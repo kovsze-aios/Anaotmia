@@ -502,5 +502,110 @@
         "status": "core"
       }
     }
+  },
+  {
+    "id": "oer-fizy-termodynamika-gazow-i-entropia",
+    "domainId": "fizyka-mechanika-i-termodynamika",
+    "domainTitle": "Mechanika klasyczna, płyny i termodynamika medyczna",
+    "sourcePdf": "OpenStax_PL_Fizyka_dla_szkol_wyzszych_Tom_2.pdf",
+    "processingMode": "CONCEPT_SYNTHESIS",
+    "data": {
+      "chapterTitle": "Termodynamika gazu doskonałego, przemiany izobaryczno-adiabatyczne, cykl Carnota i entropia",
+      "toc": [
+        {
+          "title": "Równanie Clapeyrona i I zasada termodynamiki w przemianach gazowych",
+          "anchorId": "i-zasada-przemiany"
+        },
+        {
+          "title": "Cykl Carnota, maksymalna sprawność silników i II zasada termodynamiki",
+          "anchorId": "cykl-carnota-sprawnosc"
+        },
+        {
+          "title": "Statystyczny sens entropii (ΔS ≥ 0) i układy biologiczne",
+          "anchorId": "entropia-ii-zasada"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"i-zasada-przemiany\">Równanie stanu gazu doskonałego i I zasada termodynamiki</h2><p>Stan równowagowy gazu doskonałego opisuje równanie Clapeyrona <strong>p·V = n·R·T</strong> (gdzie T w kelwinach, R ≈ 8,31 J·mol⁻¹·K⁻¹), zaś energia wewnętrzna gazu doskonałego zależy wyłącznie od temperatury bezwzględnej (dla gazu jednoatomowego U = 3/2 nRT). <strong>Pierwsza zasada termodynamiki</strong> stanowi zasadę zachowania energii: <strong>ΔU = Q + W</strong> (gdy W oznacza pracę wykonaną nad gazem; przy użyciu pracy wykonanej przez gaz ΔU = Q − W_gaz).</p><ul><li><strong>Przemiana izochoryczna (V = const):</strong> brak zmiany objętości (W = 0), cała dostarczona energia cieplna zwiększa energię wewnętrzną: <strong>ΔU = Qᵥ = n·Cᵥ·ΔT</strong>.</li><li><strong>Przemiana izotermiczna (T = const):</strong> ΔU = 0, zatem ciepło pobrane przez gaz zamienia się w całości w pracę rozprężania.</li><li><strong>Przemiana izobaryczna (p = const):</strong> gaz wykonuje pracę W_gaz = p·ΔV = n·R·ΔT oraz ogrzewa się, stąd ciepło molowe pod stałym ciśnieniem spełnia relację Mayera: <strong>Cp = Cᵥ + R</strong>.</li><li><strong>Przemiana adiabatyczna (Q = 0):</strong> brak wymiany ciepła z otoczeniem (szybkie sprężanie/rozprężanie; krzywa na wykresie p(V) stromo opada zgodnie z p·V^γ = const). Rozprężanie adiabatyczne chłodzi układ (ΔU = W ＜ 0), sprężanie go ogrzewa.</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"cykl-carnota-sprawnosc\">Silniki cieplne, chłodziarki i graniczna sprawność cyklu Carnota</h2><p>W zamkniętym cyklu termodynamicznym na wykresie p(V) po powrocie do stanu wyjściowego całkowita zmiana energii wewnętrznej wynosi zero (<strong>ΔU = 0</strong>), dlatego praca netto w jednym cyklu odpowiada polu wewnątrz pętli wykresu (<strong>W = Q₁ − |Q₂|</strong> przy obiegu zgodnym z ruchem wskazówek zegara).</p><ul><li><strong>Sprawność rzeczywista silnika:</strong> η = W / Q₁ = 1 − |Q₂| / Q₁ ＜ 1. Żaden silnik pracujący cyklicznie nie może zamienić 100% pobranego ciepła na pracę bez oddania części energii do chłodnicy (sformułowanie Kelvina-Plancka II zasady termodynamiki).</li><li><strong>Cykl Carnota (teoretyczne maksimum odwracalne):</strong> składa się z dwóch izoterm i dwóch adiabat między temperaturą grzejnicy T₁ a chłodnicy T₂ (w kelwinach!): <strong>η_max = 1 − T₂ / T₁</strong>. Podniesienie temperatury grzejnicy lub obniżenie temperatury chłodnicy zwiększa górny limit sprawności.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"entropia-ii-zasada\">Entropia i strzałka czasu w układach fizycznych i biologicznych</h2><p><strong>Entropia (S)</strong> jest funkcją stanu wyrażającą w ujęciu Boltzmanna liczbę mikrostanów realizujących dany stan makroskopowy (S = k_B·ln Ω) — miarę rozproszenia energii w układzie. W odwracalnej wymianie ciepła zmiana entropii wynosi <strong>ΔS = Q_odwr / T</strong>.</p><ul><li><strong>II zasada termodynamiki:</strong> w każdym układzie izolowanym entropia w procesach samorzutnych rośnie lub pozostaje stała w procesach odwracalnych (<strong>ΔS_izolowanego ≥ 0</strong>).</li><li><strong>Układy otwarte w biologii:</strong> organizmy żywe utrzymują wysokie lokalne uporządkowanie (niska entropia własna) wyłącznie jako układy otwarte — pobierają energię użyteczną (fotony, glukoza) i oddają do otoczenia ciepło oraz proste produkty metaboliczne o wyższej entropii, zwiększając całkowitą entropię Wszechświata.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Na wykresie p(V) porównaj nachylenie adiabaty i izotermy przechodzących przez ten sam punkt początkowy podczas rozprężania gazu.",
+          "answer": "Adiabata opada bardziej stromo niż izoterma, ponieważ przy rozprężaniu bez dopływu ciepła (Q = 0) gaz wykonuje pracę kosztem własnej energii wewnętrznej — oprócz wzrostu objętości spada także temperatura T, co wymusza szybszy spadek ciśnienia."
+        },
+        {
+          "question": "Oblicz maksymalną teoretyczną sprawność silnika pracującego między grzejnicą o temp. 327 °C a chłodnicą o temp. 27 °C.",
+          "answer": "Po przeliczeniu na kelwiny: T₁ = 600 K, T₂ = 300 K → η_max = 1 − 300/600 = 0,50 (50%)."
+        },
+        {
+          "question": "Dlaczego żywa komórka budująca złożone białka z aminokwasów nie łamie II zasady termodynamiki?",
+          "answer": "Komórka jest układem otwartym: lokalny spadek entropii przy syntezie makrocząsteczek jest z nawiązką kompensowany wzrostem entropii otoczenia wskutek hydrolizy ATP i rozpraszania ciepła metabolicznego."
+        }
+      ]
+    }
+  },
+  {
+    "id": "oer-fizy-astrofizyka-diagram-hr-i-kosmologia",
+    "domainId": "fizyka-elektromagnetyzm-i-obrazowanie",
+    "domainTitle": "Elektromagnetyzm, optyka i fizyka obrazowania medycznego",
+    "sourcePdf": "OpenStax_Astronomy_1e_CC-BY.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie OpenStax Astronomy (Licencja CC BY 4.0)",
+    "data": {
+      "chapterTitle": "Astrofizyka i kosmologia (Matura PR 2023+): prawo Wiena, diagram H-R, ewolucja gwiazd i prawo Hubble'a",
+      "toc": [
+        {
+          "title": "Promieniowanie gwiazd (prawo Stefana-Boltzmanna i Wiena) oraz cykl p-p",
+          "anchorId": "promieniowanie-i-wien"
+        },
+        {
+          "title": "Diagram Hertzsprunga-Russella (H-R) i etapy ewolucji gwiazd",
+          "anchorId": "diagram-hr-ewolucja"
+        },
+        {
+          "title": "Przesunięcie ku czerwieni (Doppler), prawo Hubble'a i promieniowanie tła CMB",
+          "anchorId": "kosmologia-hubble"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"promieniowanie-i-wien\">Widmo gwiazd jako ciała doskonale czarnego — prawo Wiena i Stefana-Boltzmanna</h2><p>Informacje o temperaturze, rozmiarach i składzie chemicznym odległych gwiazd odczytujemy wyłącznie z ich promieniowania elektromagnetycznego (traktując fotosferę gwiazdy jak ciało doskonale czarne z nałożonymi liniami absorpcyjnymi Fraunhofera):</p><ul><li><strong>Prawo przesunięć Wiena:</strong> długość fali odpowiadająca maksimum natężenia promieniowania jest odwrotnie proporcjonalna do temperatury fotosfery: <strong>λ_max · T = b ≈ 2,898·10⁻³ m·K</strong>. Gwiazdy gorące (T ≈ 20 000 K) świecą na niebiesko-biało, Słońce (T ≈ 5800 K) w zakresie żółto-zielonym (~500 nm), a chłodne (T ≈ 3000 K) na czerwono.</li><li><strong>Prawo Stefana-Boltzmanna:</strong> całkowita moc promieniowania (jasność absolutna / świetlność L) rośnie z czwartą potęgą temperatury i polem powierzchni gwiazdy: <strong>L = 4π·R² · σ · T⁴</strong>.</li><li><strong>Źródło energii gwiazd ciągu głównego:</strong> synteza termojądrowa czterech protonów w jądro helu ⁴He w cyklu protonowo-protonowym (deficyt masy Δm uwalnia ΔE = Δm·c²), co przeciwdziała zapadaniu grawitacyjnemu gwiazdy (równowaga hydrostatyczna).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"diagram-hr-ewolucja\">Diagram Hertzsprunga-Russella (H-R) i drogi ewolucji gwiazd</h2><p><strong>Diagram H-R</strong> porządkuje gwiazdy według jasności absolutnej / świetlności L (oś pionowa, rosnąca w górę) oraz temperatury efektywnej T lub typu widmowego O-B-A-F-G-K-M (<strong>uwaga maturalna CKE: oś temperatury na klasycznym diagramie H-R rośnie w LEWO!</strong>):</p><ul><li><strong>Ciąg główny (90% gwiazd, np. Słońce G2):</strong> ukośne pasmo od gorących, jasnych gwiazd błękitnych (góra-lewo) do chłodnych czerwonych karłów (dół-prawo). O pozycji na ciągu decyduje początkowa <strong>masa gwiazdy</strong>.</li><li><strong>Czerwone olbrzymy i nadolbrzymy (góra-prawo):</strong> niska temperatura fotosfery (kolor czerwony), ale ogromna moc L z racji gigantycznego promienia R (L ∝ R²T⁴) po wyczerpaniu wodoru w jądrze.</li><li><strong>Białe karły (dół-lewo):</strong> bardzo gorące, ale skrajnie małe (rozmiary Ziemi → niska L), końcowe jądro gwiazd o masie zbliżonej do słonecznej (≤ 1,44 M☉ — granica Chandrasekhara) stabilizowane ciśnieniem zdegenerowanego gazu elektronowego; gwiazdy masywne (o masie powyżej 8 M☉) kończą jako wybuch supernowej typu II i gwiazda neutronowa lub czarna dziura.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"kosmologia-hubble\">Rozszerzanie się Wszechświata, prawo Hubble'a i promieniowanie reliktowe</h2><p>Obserwacje widm odległych galaktyk ujawniły systematyczne przesunięcie linii widmowych ku dłuższym falom (<strong>redshift z = Δλ/λ₀</strong>), wynikające z ekspansji przestrzeni kosmicznej:</p><ul><li><strong>Prawo Hubble'a–Lemaître'a:</strong> prędkość oddalania się odległych galaktyk rośnie wprost proporcjonalnie do ich odległości od obserwatora: <strong>v = H₀ · d</strong> (gdzie odwrotność stałej Hubble'a 1/H₀ pozwala oszacować rząd wieku Wszechświata na ok. 13,8 mld lat).</li><li><strong>Mikrofalowe promieniowanie tła (CMB):</strong> izotropowe promieniowanie reliktowe o widmie ciała doskonale czarnego odpowiadającym temperaturze ok. <strong>2,73 K</strong> (maksimum w paśmie mikrofalowym), uwolnione ok. 380 tys. lat po Wielkim Wybuchu w epoce rekombinacji elektronów z protonami w obojętne atomy wodoru — kluczowy dowód obserwacyjny modelu Wielkiego Wybuchu.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Gwiazda X jest czerwoną gwiazdą (chłodniejszą od Słońca), lecz jej moc promieniowania L jest 100 razy większa od słonecznej. Na którym obszarze diagramu H-R leży gwiazda X i co wynika z prawa Stefana-Boltzmanna dla jej promienia?",
+          "answer": "Leży w prawym górnym rogu diagramu H-R (czerwony olbrzym/nadolbrzym); ponieważ L = 4πR²σT⁴, aby przy niższej temperaturze T wypromieniować 100× większą moc, gwiazda musi mieć promień wielokrotnie większy od promienia Słońca."
+        },
+        {
+          "question": "Jak zmienia się barwa promieniowania ciała doskonale czarnego przy dwukrotnym wzroście jego temperatury bezwzględnej T i jak zmienia się moc całkowita?",
+          "answer": "Z prawa Wiena λ_max maleje 2-krotnie (przesunięcie barwy ku falom krótszym/błękitowi), a z prawa Stefana-Boltzmanna całkowita moc promieniowania rośnie 2⁴ = 16-krotnie."
+        },
+        {
+          "question": "Dlaczego odwrotność stałej Hubble'a (t ≈ 1/H₀) pozwala w pierwszym przybliżeniu oszacować wiek Wszechświata?",
+          "answer": "Zakładając w przybliżeniu jednostajne tempo ekspansji v = H₀·d, czas potrzebny na przebycie obecnej odległości d od momentu t = 0 wynosi t = d / v = d / (H₀·d) = 1 / H₀."
+        }
+      ]
+    }
   }
 ]

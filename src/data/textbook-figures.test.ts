@@ -13,13 +13,13 @@ import {
 } from "./textbook-figures";
 
 describe("Interactive Textbook Figures Engine", () => {
-  it("provides the 32 cross-subject figures across Anatomy, Physiology, Biology, Chemistry, Physics, and OER departments", () => {
+  it("provides the 38 cross-subject figures across Anatomy, Physiology, Biology, Chemistry, Physics, and OER departments", () => {
     expect(ANATOMIA_TEXTBOOK_FIGURES).toHaveLength(8);
     expect(FIZJOLOGIA_TEXTBOOK_FIGURES).toHaveLength(5);
     expect(BIOLOGIA_TEXTBOOK_FIGURES).toHaveLength(7);
     expect(CHEMIA_TEXTBOOK_FIGURES).toHaveLength(7);
-    expect(OER_TEXTBOOK_FIGURES).toHaveLength(5);
-    expect(ALL_TEXTBOOK_FIGURES).toHaveLength(32);
+    expect(OER_TEXTBOOK_FIGURES).toHaveLength(11);
+    expect(ALL_TEXTBOOK_FIGURES).toHaveLength(38);
 
     const osteonFigs = getFiguresForChapter({
       subject: "anatomia",
@@ -180,6 +180,27 @@ describe("Interactive Textbook Figures Engine", () => {
       chapterTitle: "Kopce binarne",
     });
     expect(oerHeapFigs.some((f) => f.id === "fig-inf-kopiec-binarny")).toBe(true);
+
+    const hrFigs = getFiguresForChapter({
+      subject: "fizyka",
+      chapterId: "oer-fizy-astrofizyka-diagram-hr-i-kosmologia",
+      chapterTitle: "Astrofizyka i diagram H-R",
+    });
+    expect(hrFigs.some((f) => f.id === "fig-fizy-diagram-hr-ewolucja-gwiazd")).toBe(true);
+
+    const pcrFigs = getFiguresForChapter({
+      subject: "biologia",
+      chapterId: "bio4-czesc-901-biotechnologia-molekularna-pcr-elektroforeza-i-crispr",
+      chapterTitle: "Biotechnologia molekularna",
+    });
+    expect(pcrFigs.some((f) => f.id === "fig-bio-pcr-i-crispr-cas9")).toBe(true);
+
+    const starlingFigs = getFiguresForChapter({
+      subject: "fizjologia",
+      chapterId: "fizjo-oer-mikrokrazenie-starlinga-i-rownowaga-kwasowo-zasadowa",
+      chapterTitle: "Mikrokrążenie Starlinga",
+    });
+    expect(starlingFigs.some((f) => f.id === "fig-fizjo-kapilara-starlinga-i-bufor")).toBe(true);
   });
 
   it("has valid calibrated hotspots, 3D entity/pin bridges, animation steps, and CC-BY sample assets", () => {

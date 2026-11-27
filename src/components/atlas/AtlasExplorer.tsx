@@ -844,7 +844,7 @@ export default function AtlasExplorer({
           aria-label={isPl ? "Przekroje anatomiczne 3D" : "3D Clipping Planes"}
         >
           <div className="atlas-clipping-head">
-            <strong>{isPl ? "🔪 Przekroje anatomiczne X / Y / Z" : "Anatomical Slices"}</strong>
+            <strong>{isPl ? "Przekroje anatomiczne X / Y / Z" : "Anatomical Slices"}</strong>
             <button type="button" onClick={resetClipping} className="atlas-clipping-reset">
               {isPl ? "Reset przekrojów" : "Reset"}
             </button>
@@ -894,7 +894,7 @@ export default function AtlasExplorer({
           aria-label="Egzamin Praktyczny — Szpilki Anatomiczne"
         >
           <div className="atlas-szpilki-header">
-            <span className="atlas-szpilki-badge">📍 Egzamin Praktyczny — Szpilka</span>
+            <span className="atlas-szpilki-badge">Egzamin Praktyczny — Szpilka</span>
             {szpilkiStats.total > 0 && (
               <span className="atlas-szpilki-score">
                 Wynik: {szpilkiStats.correct}/{szpilkiStats.total}
@@ -919,7 +919,7 @@ export default function AtlasExplorer({
                 className="atlas-szpilki-reveal-btn"
               >
                 <Eye size={14} />
-                <span>👁️ Sprawdź odpowiedź</span>
+                <span>Sprawdź odpowiedź</span>
               </Button>
             ) : (
               <Button
@@ -931,12 +931,12 @@ export default function AtlasExplorer({
                 className="atlas-szpilki-reveal-btn"
               >
                 <CheckCircle2 size={14} />
-                <span>Umiem ✅ — Następna</span>
+                <span>Umiem — Następna</span>
               </Button>
             )}
             <Button variant="ghost" onClick={pickNextSzpilkiPin}>
               <Shuffle size={14} />
-              <span>🎲 Następna szpilka</span>
+              <span>Następna szpilka</span>
             </Button>
           </div>
           {szpilkiRevealed && (

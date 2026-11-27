@@ -192,7 +192,7 @@ function MaturaSubjectViewInner({
     : `Arkusze CKE`;
 
   return (
-    <div className="matura-layout">
+    <div className="matura-layout overflow-x-clip">
       {/* Sidebar */}
       <aside className={`matura-sidebar ${HIDE_SCROLLBAR} overscroll-contain`}>
         <div className="matura-sidebar__header flex-col items-stretch gap-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
@@ -315,7 +315,7 @@ function MaturaSubjectViewInner({
       </aside>
 
       {/* Main content */}
-      <main className="matura-content !w-full !max-w-6xl pt-[max(1rem,env(safe-area-inset-top))]">
+      <main className="matura-content !w-full !max-w-6xl pb-16 sm:pb-24 pt-[max(1rem,env(safe-area-inset-top))]">
         <div className="matura-content__inner">
           {/* Unified Breadcrumb Navigation Bar matching TheoryReaderPage */}
           <nav aria-label="Okruszki" className="mb-3 w-full text-sm">

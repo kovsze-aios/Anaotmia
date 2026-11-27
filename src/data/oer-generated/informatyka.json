@@ -437,5 +437,57 @@
         "status": "core"
       }
     }
+  },
+  {
+    "id": "oer-info-reprezentacja-liczb-architektura-von-neumanna-i-sieci",
+    "domainId": "informatyka-algorytmy-i-bioinformatyka",
+    "domainTitle": "Algorytmy, bazy danych i obliczenia w bioinformatyce",
+    "sourcePdf": "OpenStax_Intro_Computer_Science_CC-BY-NC-SA.pdf",
+    "processingMode": "CONCEPT_SYNTHESIS",
+    "data": {
+      "chapterTitle": "Reprezentacja danych (U2, IEEE-754), architektura von Neumanna, sieci TCP/IP i asynchroniczność w JS",
+      "toc": [
+        {
+          "title": "Systemy pozycyjne, kod U2 liczb ujemnych i zmiennoprzecinkowość IEEE-754",
+          "anchorId": "reprezentacja-danych-u2-ieee"
+        },
+        {
+          "title": "Architektura von Neumanna, cykl rozkazowy CPU i hierarchia pamięci",
+          "anchorId": "architektura-von-neumanna"
+        },
+        {
+          "title": "Model sieciowy TCP/IP, HTTP i pętla zdarzeń (Event Loop) w JavaScript",
+          "anchorId": "tcp-ip-js-event-loop"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"reprezentacja-danych-u2-ieee\">Systemy pozycyjne (BIN/HEX), kod uzupełnień do dwóch (U2) i precyzja zmiennoprzecinkowa</h2><p>W systemach cyfrowych podstawową jednostką informacji jest bit (0 lub 1). Ponieważ 4 bity kodują dokładnie jedną cyfrę szesnastkową (0–F), system <strong>szesnastkowy (HEX)</strong> stanowi zwięzły zapis adresów pamięci i bajtów binarnych.</p><ul><li><strong>Liczby całkowite ze znakiem w kodzie U2 (Two's Complement):</strong> dla liczby <em>n</em>-bitowej bit najstarszy (MSB) ma wagę <strong>−2ⁿ⁻¹</strong> (zakres od −2ⁿ⁻¹ do 2ⁿ⁻¹ − 1, brak podwójnego zera!). Zanegowanie liczby w U2: odwracamy wszystkie bity (NOT) i dodajemy 1 (np. dla 8 bitów −1 to 11111111₂). Dodawanie i odejmowanie wykonuje ten sam sumator.</li><li><strong>Liczby zmiennoprzecinkowe IEEE-754 (32/64-bit):</strong> składają się z bitu znaku, wykładnika z przesunięciem (bias) i mantysy binarnej. Ułamki dziesiętne jak <code>0.1</code> lub <code>0.2</code> mają <strong>nieskończone rozwinięcie okresowe w systemie binarnym</strong>, stąd w obliczeniach <code>0.1 + 0.2 !== 0.3</code> (wymagane porównanie z tolerancją |a − b| ＜ ε lub arytmetyka całkowitoliczbowa!).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"architektura-von-neumanna\">Architektura von Neumanna, cykl pobierz–dekoduj–wykonaj i hierarchia pamięci</h2><p>Większość komputerów opiera się na <strong>architekturze von Neumanna</strong>, w której wspólna pamięć przechowuje zarówno dane, jak i kod maszynowy programu:</p><ul><li><strong>Główne komponenty CPU:</strong> jednostka arytmetyczno-logiczna (<strong>ALU</strong>), jednostka sterująca (<strong>CU</strong>) z licznikiem rozkazów (<strong>PC</strong>) wskazującym następny adres w pamięci oraz szybkie rejestry wewnętrzne.</li><li><strong>Cykl rozkazowy:</strong> pobranie instrukcji (<em>Fetch</em>) → dekodowanie (<em>Decode</em>) → wykonanie w ALU (<em>Execute</em>) → inkrementacja PC.</li><li><strong>Hierarchia pamięci (kompromis szybkość vs pojemność):</strong> Rejestry CPU (poniżej 1 ns) → Pamięć Cache L1/L2/L3 (SRAM, lokalność czasowa i przestrzenna) → Pamięć RAM (DRAM) → Pamięć masowa NVMe/SSD. Przepustowość magistrali pamięć–procesor stanowi tzw. <em>wąskie gardło von Neumanna</em>.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"tcp-ip-js-event-loop\">Stos protokołów TCP/IP, DNS/HTTP oraz model asynchroniczny w JavaScript</h2><p>Komunikacja w Internecie korzysta z warstwowego stosu <strong>TCP/IP</strong>:</p><ul><li><strong>Warstwa sieciowa (IP):</strong> adresacja logiczna (IPv4 32-bit / IPv6 128-bit) oraz wyznaczanie trasy pakietów (routing) bez gwarancji kolejności dostarczenia.</li><li><strong>Warstwa transportowa (TCP vs UDP):</strong> <strong>TCP</strong> gwarantuje kolejność i retransmisję przez uzgadnianie połączenia (<em>SYN → SYN-ACK → ACK</em>; kluczowe dla HTTP/HTTPS); <strong>UDP</strong> wysyła datagramy bez narzutu potwierdzeń (wideo na żywo, zapytania <strong>DNS</strong> zamieniające domeny na adresy IP).</li><li><strong>Jednowątkowy JavaScript i Event Loop:</strong> silnik JS wykonuje kod synchroniczny na jednym <strong>stosie wywołań (Call Stack)</strong>. Operacje sieciowe (<code>fetch</code>) i timery są delegowane środowisku (Web API / libuv), a funkcje zwrotne trafiają do kolejki mikrozadań (<strong>Microtask Queue — wyższy priorytet dla Promises / async-await</strong>) lub makrozadań (<code>setTimeout</code>) — pętla zdarzeń przenosi zadanie na stos po jego opróżnieniu, zapobiegając blokowaniu UI.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Dlaczego w większości języków programowania wyrażenie 0.1 + 0.2 == 0.3 zwraca wartość fałsz (false)?",
+          "answer": "Liczby 0.1 i 0.2 w reprezentacji binarnej IEEE-754 mają nieskończone rozwinięcia okresowe, które po zaokrągleniu do 53 bitów mantysy dają niewielki błąd przybliżenia po zsumowaniu."
+        },
+        {
+          "question": "Na czym polega kluczowa zaleta kodowania liczb ujemnych w systemie U2 względem znaku i modułu (ZM)?",
+          "answer": "W kodzie U2 zero ma dokładnie jedną reprezentację (brak +0 i −0), a procesor wykonuje zarówno dodawanie, jak i odejmowanie liczb ze znakiem tym samym układem sumatora binarnego."
+        },
+        {
+          "question": "W jakiej kolejności wykonają się w JavaScript: synchroniczny console.log('A'), callback z setTimeout(fn, 0) oraz handler Promise.resolve().then(...) — i dlaczego?",
+          "answer": "Najpierw wykona się synchroniczny console.log('A') na stosie wywołań, następnie po opróżnieniu stosu pętla zdarzeń opróżni całą kolejkę mikrozadań (Promise.then), a dopiero na końcu uruchomi makrozadanie z setTimeout."
+        }
+      ]
+    }
   }
 ]

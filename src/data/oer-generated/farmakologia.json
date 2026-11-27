@@ -428,5 +428,57 @@
         "status": "core"
       }
     }
+  },
+  {
+    "id": "oer-farm-zywienie-kliniczne-witaminy-i-mikroelementy",
+    "domainId": "farmakologia-kinetyka-i-dynamika",
+    "domainTitle": "Farmakokinetyka ADME, receptory i farmakoterapia kliniczna",
+    "sourcePdf": "Human_Nutrition_2020e_Hawaii_CC-BY-NC-SA.pdf",
+    "processingMode": "CONCEPT_SYNTHESIS",
+    "data": {
+      "chapterTitle": "Żywienie kliniczne i metabolizm: makroskładniki, witaminy (A, D, E, K, grupa B, C) oraz mikroelementy",
+      "toc": [
+        {
+          "title": "Bilans energetyczny, białka pełnowartościowe i kwasy tłuszczowe (ω-3 / ω-6)",
+          "anchorId": "makroskladniki-i-bilans"
+        },
+        {
+          "title": "Witaminy rozpuszczalne w tłuszczach (A, D, E, K) vs w wodzie (B, C) i niedobory",
+          "anchorId": "witaminy-niedobory-nadmiary"
+        },
+        {
+          "title": "Mikroelementy (Fe, I, Ca, K, Zn) oraz interakcje lek–pożywienie",
+          "anchorId": "mikroelementy-i-interakcje"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"makroskladniki-i-bilans\">Makroskładniki odżywcze, gęstość energetyczna i aminokwasy egzogenne</h2><p>Wartość energetyczna podstawowych makroskładników (czynniki Atwatera) wynosi ok. <strong>4 kcal/g dla węglowodanów i białek</strong> oraz <strong>9 kcal/g dla tłuszczów</strong> (etanol dostarcza ok. 7 kcal/g). Białko pełnowartościowe zawiera wszystkie niezbędne aminokwasy egzogenne (m.in. lizynę, metioninę, leucynę, walinę, izoleucynę, fenyloalaninę, treoninę, tryptofan) w proporcjach zbliżonych do zapotrzebowania organizmu.</p><ul><li><strong>Niezbędne nienasycone kwasy tłuszczowe (NNKT):</strong> człowiek nie wprowadza wiązań podwójnych powyżej atomu C9, dlatego kwasy <strong>linolowy (ω-6)</strong> i <strong>α-linolenowy (ω-3 → EPA/DHA)</strong> muszą pochodzić z diety jako prekursory eikozanoidów regulujących stan zapalny i krzepliwość.</li><li><strong>Bilans azotowy:</strong> dodatni w okresie wzrostu, ciąży i rekonwalescencji; ujemny w głodzeniu, ciężkich oparzeniach i sepsie (katabolizm białek mięśniowych).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"witaminy-niedobory-nadmiary\">Witaminy lipofilne (A, D, E, K) vs hydrofilne (C i grupa B) — kofaktory i zespoły niedoboru</h2><p><strong>Witaminy rozpuszczalne w tłuszczach (A, D, E, K)</strong> wymagają prawidłowego wydzielania żółci i lipazy do wchłaniania w micelach jelitowych; magazynują się głównie w wątrobie i tkance tłuszczowej, przez co ich przedawkowanie grozi hiperwitaminozą:</p><ul><li><strong>Witamina A (retinol/β-karoten):</strong> składnik rodopsyny pręcików siatkówki oraz regulator różnicowania nabłonków; niedobór wywołuje <em>kurzą ślepotę</em> (nyktalopię) i rogowacenie spojówek.</li><li><strong>Witamina D (kalcytriol 1,25-(OH)₂D₃):</strong> działa jak hormon steroidowy nasilający wchłanianie Ca²⁺ i PO₄³⁻ w jelicie — niedobór prowadzi do <em>krzywicy</em> u dzieci i <em>osteomalacji/osteoporozy</em> u dorosłych.</li><li><strong>Witamina E (tokoferole):</strong> główny lipofilny antyoksydant chroniący nienasycone kwasy błon komórkowych przed peroksydacją lipidów.</li><li><strong>Witamina K (filochinon):</strong> kofaktor γ-karboksylacji reszt glutaminianu w wątrobowej syntezie czynników krzepnięcia <strong>II, VII, IX, X</strong> (antagonista doustnych antykoagulantów jak warfaryna).</li></ul><p><strong>Witaminy rozpuszczalne w wodzie (grupa B i witamina C):</strong> z wyjątkiem <strong>B₁₂ (kobalamina)</strong> nie są szeroko magazynowane i nadmiar wydalany jest z moczem. Pełnią rolę koenzymów: <strong>B₁ (tiamina → TPP, niedobór: beri-beri / encefalopatia Wernickego)</strong>, <strong>B₃ (NAD⁺, pelagra)</strong>, <strong>B₆ (PLP w transaminacji aminokwasów)</strong>, <strong>B₉ (kwas foliowy — synteza dTMP, profilaktyka wad cewy nerwowej)</strong>, <strong>B₁₂ (wymaga czynnika wewnętrznego Castle'a w żołądku! niedobór → anemia megaloblastyczna i neuropatia)</strong> oraz <strong>witamina C (askorbinian — hydroksylacja kolagenu → szkorbut; ułatwia redukcję Fe³⁺ → Fe²⁺ w jelicie)</strong>.</p>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"mikroelementy-i-interakcje\">Kluczowe pierwiastki mineralne oraz interakcje lek–pożywienie</h2><p>Biodostępność leków i składników mineralnych w przewodzie pokarmowym podlega silnym interakcjom fizykochemicznym:</p><ul><li><strong>Żelazo (Fe²⁺ hemowe vs Fe³⁺ niehemowe):</strong> wchłania się lepiej w dwunastnicy w postaci Fe²⁺ (witamina C redukuje żelazo i poprawia absorpcję; fityniany zbóż i taniny herbaty ją hamują).</li><li><strong>Wapń (Ca²⁺) i interakcje lekowe:</strong> jony Ca²⁺/Mg²⁺ z nabiału i leków zobojętniających chelatują antybiotyki tetracyklinowe (doksycyklina) i fluorochinolony w świetle jelita, tworząc niewchłanialne kompleksy i znosząc działanie leku!</li><li><strong>Witamina K vs warfaryna oraz sok grejpfrutowy vs CYP3A4:</strong> gwałtowne wahania podaży zielonych warzyw (szpinak, kapusta) zmieniają INR przy terapii warfaryną; furanokumaryny soku grejpfrutowego nieodwracalnie blokują jelitowy izoenzym <strong>CYP3A4</strong>, grożąc toksycznym stężeniem statyn i blokerów kanałów wapniowych.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Dlaczego przewlekłe zapalenie błony śluzowej żołądka z zanikiem komórek okładzinowych (niedokrwistość złośliwa Addisona-Biermera) powoduje niedokrwistość megaloblastyczną, mimo prawidłowej zawartości witaminy B₁₂ w diecie?",
+          "answer": "Komórki okładzinowe żołądka wydzielają glikoproteinowy czynnik wewnętrzny Castle'a (IF), bez którego kobalamina (B₁₂) nie może związać się ze swoistym receptorem w końcowym odcinku jelita krętego i ulec wchłonięciu — w efekcie zaburzona jest synteza DNA w erytroblastach szpiku."
+        },
+        {
+          "question": "Dlaczego w celu lepszego wchłaniania doustnych preparatów żelaza nie należy popijać ich herbatą ani mlekiem, lecz zaleca się sok z witaminą C?",
+          "answer": "Taniny herbaty tworzą nierozpuszczalne kompleksy z żelazem, a wapń z mleka konkuruje na poziomie transportu jelitowego; kwas askorbinowy (witamina C) zakwasza treść dwunastnicy i redukuje słabo przyswajalne jony Fe³⁺ do łatwo transportowanego jonu Fe²⁺."
+        },
+        {
+          "question": "W jaki sposób niedrożność dróg żółciowych lub przewlekłe biegunki tłuszczowe prowadzą do skazy krwotocznej?",
+          "answer": "Brak soli kwasów żółciowych uniemożliwia emulgację lipidów i wchłanianie rozpuszczalnej w tłuszczach witaminy K, co zatrzymuje γ-karboksylację zależnych od niej wątrobowych czynników krzepnięcia II, VII, IX i X."
+        }
+      ]
+    }
   }
 ]

@@ -26,6 +26,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -174,7 +175,7 @@ def strip_rubric_noise(text: str) -> str:
         flags=re.IGNORECASE,
     )
     cleaned = re.sub(
-        r"(?:^|\s)(?:I|II|III|IV|V|VI|VII|VIII|IX|X|XI)\.\s*(?:Wykorzystanie|Rozumowanie|Opanowanie|Poznanie|Pogłębienie|Poszukiwanie|Korzystanie)[\s\S]{0,360}?(?:problemów\.?|informacji\.?|praktycznych\.?|życia\.?|\[\…\]\.?)",
+        r"(?:^|\s)(?:I|II|III|IV|V|VI|VII|VIII|IX|X|XI)\.\s*(?:Postawa|Wykorzystanie|Rozumowanie|Opanowanie|Poznanie|Pogłębienie|Poszukiwanie|Korzystanie)[\s\S]{0,420}?(?:ekosystemów\.?|problemów\.?|informacji\.?|praktycznych\.?|życia\.?|\[\…\]\.?)",
         "\n",
         cleaned,
         flags=re.IGNORECASE,
@@ -191,7 +192,7 @@ def strip_rubric_noise(text: str) -> str:
         cleaned,
         flags=re.IGNORECASE,
     )
-    # 2. Inline fragments & PDF footer watermarks
+    # 2. Inline fragments, rubric notes & PDF footer watermarks
     inline_patterns = (
         r"Więcej\s+arkuszy\s+znajdziesz\s+na\s+stronie\s*:?\s*\S+",
         r"(?:I+\.?\s*)?(?:Rozumowanie\s+)?i\s+zastosowanie\s+nabytej\s+wiedzy\s+do\s+rozwiązywania\s+problemów\.?",
@@ -205,6 +206,8 @@ def strip_rubric_noise(text: str) -> str:
         r"budowy\s+i\s+funkcjonowania\s+organizmu\s+ludzkiego\.?",
         r"stosuje\s+regułę\s+przekory[\s\S]{0,120}?(?:\[\…\]\.?|dynamicznej\.?)",
         r"wymienia\s+najważniejsze\s+(?:choroby|protisty)[\s\S]{0,180}?(?:\)\s*\[\…\]\.?|\)\.)",
+        r"\((?:kolejność\s+(?:nie\s+ma\s+znaczenia|dowolna)|(?:odpowiedź\s+)?wybierz\s+spośród[^)]*|dopuszczalne\s*:[^)]*|dopuszcza\s+się[^)]*|nie\s+wymaga\s+się[^)]*)\)",
+        r"\b(?:poprawne\s+opisanie\s+(?:słupków|osi|wykresu)|opisanie\s+osi)\s*:\s*",
         r"\.\s*\(\d+[–-]\d+\)\s*",
     )
     for pat in inline_patterns:
@@ -219,6 +222,8 @@ def strip_rubric_noise(text: str) -> str:
         if RUBRIC_LINE_RE.match(ln) or RUBRIC_FRAGMENT_RE.search(ln):
             continue
         if re.match(r"^(?:0|1|2|3|4)\s*p(?:kt)?\.?\s*[–-]", ln, re.IGNORECASE):
+            continue
+        if re.match(r"^(?:Dopuszcza\s+się|Należy\s+uznać|Nie\s+uznaje\s+się|Za\s+sam\s+wybór|Uwaga[!:])", ln, re.IGNORECASE):
             continue
         if re.match(r"^\d+(?:\.\d+)?\.\s*\(\d+[–-]\d+\)\s*$", ln):
             continue
@@ -322,13 +327,38 @@ SCI_TOKEN_MAP: dict[str, str] = {
     "NaHSO4": "NaHSO₄",
     "KHSO4": "KHSO₄",
     "CaO": "CaO",
+    "PBr3": "PBr₃",
+    "PCl3": "PCl₃",
+    "PCl5": "PCl₅",
+    "H3PO3": "H₃PO₃",
+    "CaC2": "CaC₂",
+    "Al4C3": "Al₄C₃",
+    "K2SiO3": "K₂SiO₃",
+    "Na2CrO4": "Na₂CrO₄",
+    "BaCrO4": "BaCrO₄",
+    "MgSiO3": "MgSiO₃",
+    "C2H5": "C₂H₅",
+    "C3H7": "C₃H₇",
+    "C4H9": "C₄H₉",
+    "C6H5": "C₆H₅",
+    "C6H4": "C₆H₄",
+    "C17H35": "C₁₇H₃₅",
+    "C17H33": "C₁₇H₃₃",
+    "C15H31": "C₁₅H₃₁",
+    "CH3": "CH₃",
+    "CH2": "CH₂",
+    "NH2": "NH₂",
+    "COOH": "COOH",
+    "OCOCH3": "OCOCH₃",
+    "NH4": "NH₄",
+    "H3O": "H₃O",
 }
 
 SCI_IONS: list[tuple[str, str]] = [
     (r"\bCr2O7\s*\^?\s*2[-−]", "Cr₂O₇²⁻"),
     (r"\bSO4\s*\^?\s*2[-−]", "SO₄²⁻"),
     (r"\bSO3\s*\^?\s*2[-−]", "SO₃²⁻"),
-    (r"\bCO3\s*\^?\s*2[-−]", "CO₃²⁻"),
+    (r"\bCO3\s*\^?\s*2[-−]|\bCO\s*2\s*[−-]\s*3\b", "CO₃²⁻"),
     (r"\bHPO4\s*\^?\s*2[-−]", "HPO₄²⁻"),
     (r"\bPO4\s*\^?\s*3[-−]", "PO₄³⁻"),
     (r"\bH2PO4\s*[-−]", "H₂PO₄⁻"),
@@ -341,6 +371,7 @@ SCI_IONS: list[tuple[str, str]] = [
     (r"\bH3O\s*\+", "H₃O⁺"),
     (r"\bNADP\s*\+", "NADP⁺"),
     (r"\bNAD\s*\+", "NAD⁺"),
+    (r"\b(\d*)\s*e\s*[-−](?=\s|$|[,.;:)\]+])", r"\1e⁻"),
     (r"\bOH\s*[-−](?=\s|$|[,.;:)\]])", "OH⁻"),
     (r"\bH\s*\+(?=\s|$|[,.;:)\]])", "H⁺"),
     (r"\bNa\s*\+(?=\s|$|[,.;:)\]])", "Na⁺"),
@@ -370,38 +401,104 @@ _SCI_FORMULA_PATTERN = re.compile(
 
 
 _SUPERSCRIPT_DIGITS = str.maketrans("-−0123456789", "⁻⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+_SUBSCRIPT_DIGITS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 
 
 def _to_superscript(s: str) -> str:
     return s.translate(_SUPERSCRIPT_DIGITS)
 
 
+def _to_subscript(s: str) -> str:
+    return s.translate(_SUBSCRIPT_DIGITS)
+
+
 def normalize_sci_unicode(text: str) -> str:
-    """Normalizes chemistry/physics formulas, ions, arrows, and Wingdings PDF symbols into clean Unicode."""
+    """Normalizes chemistry/physics formulas, ions, arrows, and Wingdings/CMap PDF symbols into clean Unicode."""
     if not text:
         return ""
-    text = html.unescape(text)
-    # Replace private-use PDF Symbol/Wingdings glyphs often emitted by CKE keys
+    out = html.unescape(text)
+
+    # Specific PDF font-encoding repairs
+    out = re.sub(
+        r"\u0adb\u0ad9\s*=\s*\n?\s*\u0adb\s+\u0ada\s+\u0ad9\s+\u0adb\s*\n?\s*\u0adb\s+\u0ada\s+\u0ad9\s+\u0adb",
+        "20 = (2 1 0 2) / (2 1 0 2)",
+        out,
+    )
+    out = out.replace("\u0adb", "2").replace("\u0ad9", "0").replace("\u0ada", "1")
+    out = re.sub(r"\u0be3\s*\u0bc6\s*\n?\s*\u0bcb\s*\u0bcd", "(p · M) / (R · T)", out)
+    out = out.replace("\u0bcd→", "T →").replace("\u0bcd", "T")
+    out = re.sub(r"\u1231[⎯─\-]*\u122e", " ⇌ ", out)
+    out = re.sub(r"\u1231[⎯─\-→>]*", " ⇌ ", out)
+    out = re.sub(r"[⎯─\-<]*\u122e", " ⇌ ", out)
+    out = re.sub(r"←[⎯─\-]+[⎯─→]*", " ⇌ ", out)
+    out = re.sub(r"[⎯─]{2,}→", " → ", out)
+
     glyph_map = {
+        "\u123e": "[",
+        "\u123f": "]",
+        "\u1242": "[",
+        "\u1243": "]",
+        "\u0d63": "[",
+        "\u0d67": "]",
+        "\u0d6c": "(",
+        "\u0d70": ")",
+        "\u0d5c": "{",
+        "\u0b3e": "⁺",
+        "\u0b3f": "⁻",
+        "\u0b36": "²",
+        "\u0b34": "₀",
+        "\u0b78": "₀",
+        "\u0b5f": "ₐ",
+        "\uf0e6": "(",
+        "\uf0e7": "(",
+        "\uf0e8": "(",
+        "\uf0f6": ")",
+        "\uf0f7": ")",
+        "\uf0f8": ")",
+        "\uf0e9": "[",
+        "\uf0ea": "[",
+        "\uf0eb": "[",
+        "\uf0f9": "]",
+        "\uf0fa": "]",
+        "\uf0fb": "]",
+        "\uf0e1": "⟨",
+        "\uf0f1": "⟩",
+        "\uf080": " ⇌ ",
         "\uf0de": " ⇒ ",
         "\uf0ae": " → ",
+        "\uf022": " → ",
         "\uf0ab": " ⇌ ",
+        "\uf0a7": "•",
+        "\uf0b7": "•",
+        "\uf0d7": "·",
         "\uf0b4": "·",
         "\uf0b1": "±",
         "\uf044": "Δ",
         "\uf0b0": "°",
         "\uf02d": "−",
+        "\uf073": "σ",
         "\uf067": "γ",
         "\uf061": "α",
         "\uf062": "β",
+        "\uf0b3": "≥",
+        "\uf0a3": "≤",
+        "\uf0b9": "≠",
+        "\uf0bb": "≈",
     }
-    out = text
     for g, rep in glyph_map.items():
         if g in out:
             out = out.replace(g, rep)
 
+    # Strip any remaining PUA glyphs and normalize Mathematical Bold/Italic (U+1D400..U+1D7FF)
+    out = re.sub(r"[\uE000-\uF8FF]", "", out)
+    out = "".join(
+        unicodedata.normalize("NFKC", ch) if 0x1D400 <= ord(ch) <= 0x1D7FF else ch
+        for ch in out
+    )
+
     out = re.sub(r"\s*<[-=]+>\s*|⇄", " ⇌ ", out)
     out = re.sub(r"\s*-->\s*|\s*->\s*", " → ", out)
+    out = re.sub(r"\s*==>\s*|\s*=>\s*", " ⇒ ", out)
     out = re.sub(r"\b[Dd]elta\s*([HUGS])\b", r"Δ\1", out)
     out = re.sub(r"(\d)\s*(?:st\.\s*C|°\s*C|oC)\b", r"\1 °C", out)
     out = re.sub(
@@ -410,10 +507,27 @@ def normalize_sci_unicode(text: str) -> str:
         out,
     )
 
+    # Rejoin spaced carbon/hydrogen PDF OCR fragments like "C H3", "C H2", "C H₂"
+    out = re.sub(r"\bC\s+H([23₂₃]?)\b", r"CH\1", out)
+
     for pat, rep in SCI_IONS:
         out = re.sub(pat, rep, out)
 
     out = _SCI_FORMULA_PATTERN.sub(lambda m: SCI_TOKEN_MAP[m.group(1)], out)
+    # Catch compound organic group chains like (CH3)2, CH3CH(OH)CH2CH3, CH3–CH2–CH3, C6H5Cl
+    out = re.sub(
+        r"(?<![A-Za-z0-9_])(CH|NH|C6H|C2H|C3H|C4H|SO|NO|PO|SiO|CrO|AlO|MnO)([2-9])(?![0-9A-Za-z])",
+        lambda m: f"{m.group(1)}{_to_subscript(m.group(2))}",
+        out,
+    )
+    out = re.sub(
+        r"(CH|NH|OH|Cl|Br|NO|SO)([2-4])(?=[A-Z(])",
+        lambda m: f"{m.group(1)}{_to_subscript(m.group(2))}",
+        out,
+    )
+    out = re.sub(r"\)(2|3|4)(?![0-9])", lambda m: f"){_to_subscript(m.group(1))}", out)
+    out = re.sub(r"CH₃(?=[A-Z(])", "CH₃", out)
+    out = out.replace("CH3", "CH₃").replace("CH2", "CH₂").replace("NH2", "NH₂")
     out = re.sub(r"[ \t]{2,}", " ", out).strip()
     return out
 
@@ -587,8 +701,68 @@ def extract_concise_answer(official_key: str) -> tuple[str, list[str]]:
             lines.append(ln_clean)
 
     concise = normalize_sci_unicode(" ".join(lines).strip())
-    if len(concise) > 360:
-        concise = concise[:357].rsplit(" ", 1)[0] + "..."
+
+    # Strip inline examiner/rubric meta-clauses and collapse LUB/ALBO synonyms cleanly
+    concise = re.sub(
+        r"\s*(?:Uwaga[!:]|Dopuszcza\s+się|Należy\s+uznać|Nie\s+uznaje\s+się|Za\s+sam\s+wybór|Schemat\s+punktowania|Zasady\s+oceniania|Wymagania\s+ogólne|Wymagania\s+szczegółowe)[\s\S]*$",
+        "",
+        concise,
+        flags=re.IGNORECASE,
+    ).strip()
+    concise = re.sub(
+        r"\s*(?:VI\.\s*Postawa\s+wobec|I\.\s*Poznanie\s+świata|\[\…\])[\s\S]*$",
+        "",
+        concise,
+        flags=re.IGNORECASE,
+    ).strip()
+    concise = re.sub(
+        r"\s+(?:Zadanie\s+\d+(?:\.\d+)?\.?|W\s+rozwiązaniu\s+zadania)[\s\S]*$",
+        "",
+        concise,
+        flags=re.IGNORECASE,
+    ).strip()
+    concise = re.sub(
+        r"^(?:zadania,\s*w\s+którym\s+|do\s+zadań\s+[\d.–-]+\s*)",
+        "",
+        concise,
+        flags=re.IGNORECASE,
+    ).strip()
+    concise = re.sub(
+        r"\((?:kolejność\s+(?:nie\s+ma\s+znaczenia|dowolna)|dopuszczalne[^)]*|wybierz\s+spośród[^)]*|dopuszcza\s+się[^)]*)\)",
+        "",
+        concise,
+        flags=re.IGNORECASE,
+    ).strip()
+    concise = re.sub(r"\s*\(\s*(?:LUB|ALBO)\b[^.\n)]*\)?", "", concise).strip()
+    concise = re.sub(r"\s+\b(?:LUB|ALBO)\b[\s\S]*$", "", concise).strip()
+    concise = re.sub(r"^(?:LUB|ALBO)\b\s*", "", concise).strip()
+    concise = re.sub(r"…\s*([A-Za-z0-9]+)\s*…", r"\1", concise)
+    concise = concise.replace("[…]", "")
+    concise = re.sub(r"…+|\.{3,}", "", concise).strip(" ,;:")
+    concise = re.sub(r"\s{2,}", " ", concise).strip()
+
+    # Cap length cleanly at complete sentence/clause boundaries — NEVER append "..."
+    if len(concise) > 290:
+        sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZŻŹĆĄŚĘŁÓŃ0-9])", concise)
+        kept: list[str] = []
+        total_len = 0
+        for sent in sentences:
+            if not sent.strip():
+                continue
+            if total_len + len(sent) + 1 <= 290 or not kept:
+                kept.append(sent.strip())
+                total_len += len(sent) + 1
+            else:
+                break
+        concise = " ".join(kept).strip()
+        if len(concise) > 310:
+            for sep in (". ", "; ", ", ", " / ", " "):
+                pos = concise.rfind(sep, 120, 305)
+                if pos != -1:
+                    concise = concise[:pos].rstrip(" ,;/")
+                    break
+            else:
+                concise = concise[:305].rsplit(" ", 1)[0]
 
     marked: list[str] = []
     if compound_mc_prefix:
@@ -598,14 +772,17 @@ def extract_concise_answer(official_key: str) -> tuple[str, list[str]]:
         if mc_hits:
             marked = mc_hits[:3]
     else:
-        # Also detect standalone choice letter line before prose in compound answers
         lead_choice = re.match(r"^(?:Odpowiedź\s*)?([A-F])(?:\s*[–-]\s*|\s+(?=[a-ząćęłńóśźż]))", concise)
         if lead_choice:
             marked = [lead_choice.group(1)]
 
     fallback_str = strip_rubric_noise(cleaned).replace("\n", " ")
+    fallback_str = re.sub(r"\s+(?:LUB|ALBO)\s+[^\n.;]+", "", fallback_str)
+    fallback_str = re.sub(r"…{2,}|\.{3,}", "", fallback_str)
     fallback_str = normalize_sci_unicode(re.sub(r"\s+", " ", fallback_str).strip())
-    return concise or fallback_str[:240], marked
+    if len(fallback_str) > 240:
+        fallback_str = fallback_str[:240].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return concise or fallback_str, marked
 
 
 def extract_truth_choices(sub: dict[str, Any], official_key: str, concise_answer: str) -> list[str]:
@@ -632,6 +809,30 @@ def extract_truth_choices(sub: dict[str, Any], official_key: str, concise_answer
     return []
 
 
+def _trim_clean(txt: str, limit: int) -> str:
+    txt = re.sub(
+        r"\s*\b(?:Schemat\s+punktowania|Zasady\s+oceniania|Wymagania\s+(?:ogólne|szczegółowe)|Dopuszcza\s+się|Należy\s+uznać|Nie\s+uznaje\s+się|Za\s+sam\s+wybór|poprawne\s+opisanie\s+(?:słupków|osi)|Uwaga[!:]|VI\.\s*Postawa\s+wobec|\[\…\])[\s\S]*$",
+        "",
+        txt,
+        flags=re.IGNORECASE,
+    )
+    txt = re.sub(r"\s*\(\s*(?:LUB|ALBO)\b[^.\n)]*\)?", "", txt)
+    txt = re.sub(r"^\s*(?:LUB|ALBO)\b\s*", "", txt)
+    txt = re.sub(r"\s+\b(?:LUB|ALBO)\b[^\n.;]*", "", txt)
+    txt = re.sub(r"…\s*([A-Za-z0-9]+)\s*…", r"\1", txt)
+    txt = re.sub(r"…+|\.{3,}", "", txt)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    if len(txt) <= limit:
+        return txt
+    pos = txt.rfind(". ", 80, limit)
+    if pos != -1:
+        return txt[: pos + 1].strip()
+    pos = txt.rfind("; ", 80, limit)
+    if pos != -1:
+        return txt[:pos].strip()
+    return txt[:limit].rsplit(" ", 1)[0].rstrip(" ,;:")
+
+
 def extract_margin_note(subtask: dict[str, Any]) -> str:
     verb = (subtask.get("operationalVerb") or "").strip()
     steps = subtask.get("animatedSteps") or []
@@ -642,11 +843,11 @@ def extract_margin_note(subtask: dict[str, Any]) -> str:
             plain = re.sub(r"^Przyczyna\s*→\s*Mechanizm\s*→\s*Skutek\s*\([^)]*\)\s*:?\s*", "", plain)
             plain = strip_rubric_noise(plain).replace("\n", " ").strip()
             if plain:
-                plain = normalize_sci_unicode(plain)
-                return (f"[{verb}] " if verb else "") + (plain[:210] + ("..." if len(plain) > 210 else ""))
+                plain = normalize_sci_unicode(_trim_clean(plain, 210))
+                return (f"[{verb}] " if verb else "") + plain
     key = strip_rubric_noise(subtask.get("officialAnswerKey") or "").replace("\n", " ").strip()
-    key = normalize_sci_unicode(re.sub(r"\s+", " ", key))
-    return (f"[{verb}] " if verb else "") + (key[:180] + ("..." if len(key) > 180 else ""))
+    key = normalize_sci_unicode(_trim_clean(key, 180))
+    return (f"[{verb}] " if verb else "") + key
 
 
 def is_rubric_table(extracted: list[list[str | None]]) -> bool:
@@ -930,29 +1131,36 @@ def resolve_collision_free_rect(
     allow_band_fallback: bool = True,
 ) -> tuple[float, float, float, float] | None:
     """
-    Guarantees a rectangle that strictly does NOT intersect any printed word bbox on the page.
-    Tries trimming `cand` first, then searches task-local whitespace, then page-level whitespace.
+    Guarantees a rectangle that strictly does NOT intersect any printed word bbox on the page
+    AND never jumps above the task header (`y_bounds[0]`).
     """
     res = _slice_empty_rect(cand, printed, placed, min_w=min_w, min_h=min_h, pad=0.12)
+    y_floor = max(5.5, y_bounds[0] - 0.35)
+    y_ceil = min(91.5, max(y_floor + min_h, y_bounds[1]))
     if res is None and allow_band_fallback:
         res = _find_whitespace_bands(
             printed,
             placed,
-            y_bounds[0],
-            y_bounds[1],
-            min_w=max(min_w, 12.0),
+            y_floor,
+            y_ceil,
+            min_w=max(min_w, 10.0),
             min_h=min_h,
         )
     if res is None and allow_band_fallback:
+        # Expand strictly DOWNWARDS inside [y_floor, min(91.5, y_ceil + 8.0)] with slightly relaxed height
         res = _find_whitespace_bands(
             printed,
             placed,
-            7.5,
-            91.5,
-            min_w=max(min_w, 8.0),
-            min_h=max(1.2, min_h * 0.85),
+            y_floor,
+            min(91.5, max(y_ceil + 8.0, y_floor + 12.0)),
+            min_w=max(min_w, 7.0),
+            min_h=max(1.15, min_h * 0.78),
         )
     if res is None:
+        return None
+
+    # Enforce vertical lower bound so no fallback slice accidentally drifts above header
+    if res[3] < y_floor + 0.5:
         return None
 
     # Snap inward after rounding to 2 decimals so zero raw-rect intersections occur
@@ -1052,41 +1260,62 @@ def scan_pdf_exam_geometry(
 
             header_indices = [i for i, ev in enumerate(page_events) if ev["task_num"]]
 
-            # Also record word-level subtask header Y bands so subtasks embedded inside compound blocks are located
-            sub_word_hits: list[tuple[str, float]] = []
+            # Build unified sorted markers from BOTH block-level headers AND word-level subtask hits
+            marker_map: dict[str, tuple[float, float]] = {}
             for wi, wd in enumerate(page_words):
                 t = wd["txt"]
                 if wi + 1 < len(page_words) and t.lower() == "zadanie":
                     nxt = re.match(r"^(\d+(?:\.\d+)?)\.?$", page_words[wi + 1]["txt"])
                     if nxt:
-                        sub_word_hits.append((nxt.group(1), wd["y0"]))
-                elif re.match(r"^(\d+\.\d+)\.$", t) and wd["x0"] < 20.0:
-                    sub_word_hits.append((t[:-1], wd["y0"]))
-            sub_word_hits.sort(key=lambda item: item[1])
-            for idx_hit, (tnum_hit, y_start) in enumerate(sub_word_hits):
-                y_end = sub_word_hits[idx_hit + 1][1] if idx_hit + 1 < len(sub_word_hits) else 91.0
-                if tnum_hit not in task_bands:
-                    task_bands[tnum_hit] = (page_no, y_start, max(y_start + 4.0, y_end))
+                        tn = nxt.group(1)
+                        marker_map.setdefault(tn, (wd["y0"], wd["y1"]))
+                elif re.match(r"^(\d+\.\d+)\.$", t) and wd["x0"] < 25.0:
+                    tn = t[:-1]
+                    marker_map.setdefault(tn, (wd["y0"], wd["y1"]))
 
-            # 1. Non-table anchors strictly below printed prompt text / on dotted lines
-            for h_idx_pos, ev_idx in enumerate(header_indices):
-                ev = page_events[ev_idx]
-                tnum = ev["task_num"]
-                next_ev_idx = (
-                    header_indices[h_idx_pos + 1]
-                    if h_idx_pos + 1 < len(header_indices)
-                    else len(page_events)
-                )
-                following = page_events[ev_idx + 1 : next_ev_idx]
-                next_y0 = page_events[next_ev_idx]["y0"] if next_ev_idx < len(page_events) else 91.0
+            for idx in header_indices:
+                ev = page_events[idx]
+                tn = ev["task_num"]
+                if tn and tn not in marker_map:
+                    marker_map[tn] = (ev["y0"], min(ev["y1"], ev["y0"] + 4.0))
+
+            # Locate bottom examiner box to prevent anchors falling into scoring grid
+            exam_footer_y = 91.0
+            for wd in page_words:
+                if wd["y0"] > 65.0 and wd["txt"].lower() == "wypełnia":
+                    exam_footer_y = min(exam_footer_y, wd["y0"] - 0.6)
+
+            markers = sorted(
+                ((tn, ys, ye) for tn, (ys, ye) in marker_map.items()),
+                key=lambda item: (item[1], len(item[0])),
+            )
+
+            for m_pos, (tnum, m_y0, m_y1) in enumerate(markers):
+                next_y0 = markers[m_pos + 1][1] if m_pos + 1 < len(markers) else exam_footer_y
+                # If this is a parent bundle header directly followed by sub-1 (e.g. "1" -> "1.1"), allow parent fallback to span until next bundle or sub
+                if "." not in tnum:
+                    nxt_bundle = next(
+                        (markers[k][1] for k in range(m_pos + 1, len(markers)) if "." not in markers[k][0] or not markers[k][0].startswith(f"{tnum}.")),
+                        exam_footer_y,
+                    )
+                    bundle_end = max(m_y1 + 3.0, nxt_bundle)
+                else:
+                    bundle_end = max(m_y1 + 2.5, next_y0)
+
                 if tnum not in task_bands:
-                    task_bands[tnum] = (page_no, ev["y0"], max(ev["y1"] + 3.0, next_y0))
+                    task_bands[tnum] = (page_no, m_y0, bundle_end)
 
-                # Word-level MC options ('A.', 'B.', ...) -> left-margin checkmark boxes
+                region_end_y = max(m_y1 + 2.0, next_y0)
                 region_words = [
                     wd for wd in page_words
-                    if wd["y0"] >= ev["y0"] - 0.5 and wd["y1"] <= next_y0 + 0.5
+                    if wd["y0"] >= m_y0 - 0.4 and wd["y1"] <= region_end_y + 0.3
                 ]
+                following = [
+                    ev for ev in page_events
+                    if ev["y0"] >= m_y0 - 0.4 and ev["y0"] < region_end_y - 0.2 and not ev["task_num"]
+                ]
+
+                # Word-level MC options ('A.', 'B.', ...) -> left-margin checkmark boxes
                 mc_boxes: dict[str, dict[str, float]] = {}
                 for wd in region_words:
                     m_opt = re.match(r"^([A-F])\.$", wd["txt"])
@@ -1106,9 +1335,9 @@ def scan_pdf_exam_geometry(
                         cand_mc,
                         printed_rects,
                         [],
-                        (by0_w - 0.5, by1_w + 0.5),
+                        (by0_w - 0.3, by1_w + 0.4),
                         min_w=1.8,
-                        min_h=1.3,
+                        min_h=1.2,
                         allow_band_fallback=False,
                     )
                     if free_mc:
@@ -1119,7 +1348,7 @@ def scan_pdf_exam_geometry(
                             "heightPct": round(free_mc[3] - free_mc[1], 2),
                         }
 
-                # Group dot_words by horizontal row so inline labels like "Aparat Golgiego:" aren't enclosed
+                # Group dot_words by horizontal row so inline labels aren't enclosed
                 dot_words = [
                     wd for wd in region_words
                     if DOTTED_LINE_RE.match(wd["txt"])
@@ -1134,17 +1363,17 @@ def scan_pdf_exam_geometry(
                             dot_rows[-1].append(dw)
 
                     dx0 = min(dw["x0"] for dw in dot_words)
-                    dy0 = min(dw["y0"] for dw in dot_words) - 0.45
+                    dy0 = max(m_y0, min(dw["y0"] for dw in dot_words) - 0.45)
                     dx1 = max(dw["x1"] for dw in dot_words)
-                    dy1 = max(dw["y1"] for dw in dot_words) + 0.35
+                    dy1 = min(region_end_y, max(dw["y1"] for dw in dot_words) + 0.35)
                     cand_dot = (max(6.0, dx0), max(5.0, dy0), min(91.0, dx1), min(91.5, dy1))
                     free_dot = resolve_collision_free_rect(
                         cand_dot,
                         printed_rects,
                         [],
-                        (ev["y0"], next_y0),
-                        min_w=14.0,
-                        min_h=1.8,
+                        (m_y0, region_end_y),
+                        min_w=12.0,
+                        min_h=1.6,
                         allow_band_fallback=False,
                     )
                     if free_dot:
@@ -1158,9 +1387,9 @@ def scan_pdf_exam_geometry(
                 dot_blocks = [f for f in following if f["is_dots"]]
                 pf_blocks = [f for f in following if f["is_pf"]]
                 mc_blocks = [f for f in following if f["is_mc"]]
-                prompt_blocks = [
-                    f for f in following
-                    if not f["is_dots"] and not f["is_pf"] and "Wypełnia" not in f["txt"]
+                prompt_words = [
+                    wd for wd in region_words
+                    if _is_printed_token(wd["txt"]) and "wypełnia" not in wd["txt"].lower()
                 ]
 
                 if dot_box:
@@ -1174,31 +1403,31 @@ def scan_pdf_exam_geometry(
                 elif dot_blocks:
                     cand_anchor = (
                         min(f["x0"] for f in dot_blocks),
-                        min(f["y0"] for f in dot_blocks) - 0.3,
+                        max(m_y0, min(f["y0"] for f in dot_blocks) - 0.3),
                         max(f["x1"] for f in dot_blocks),
-                        max(f["y1"] for f in dot_blocks) + 0.3,
+                        min(region_end_y, max(f["y1"] for f in dot_blocks) + 0.3),
                     )
                     box_type = "open-answer"
                 elif pf_blocks:
                     cand_anchor = (
                         76.0,
-                        min(f["y0"] for f in pf_blocks),
+                        max(m_y0, min(f["y0"] for f in pf_blocks)),
                         89.0,
-                        min(89.0, max(f["y1"] for f in pf_blocks) + 3.0),
+                        min(region_end_y, max(f["y1"] for f in pf_blocks) + 3.0),
                     )
                     box_type = "true-false"
                 elif mc_blocks:
                     cand_anchor = (
                         max(2.0, min(f["x0"] for f in mc_blocks) - 5.2),
-                        min(f["y0"] for f in mc_blocks),
+                        max(m_y0, min(f["y0"] for f in mc_blocks)),
                         max(4.0, min(f["x0"] for f in mc_blocks) - 0.35),
-                        max(f["y1"] for f in mc_blocks),
+                        min(region_end_y, max(f["y1"] for f in mc_blocks)),
                     )
                     box_type = "multiple-choice"
                 else:
-                    last_prompt_y1 = max([ev["y1"], *(f["y1"] for f in prompt_blocks)])
-                    by0 = min(84.0, last_prompt_y1 + 0.6)
-                    by1 = max(by0 + 5.0, min(90.0, next_y0 - 0.6))
+                    last_prompt_y1 = max([m_y1, *(wd["y1"] for wd in prompt_words)])
+                    by0 = max(m_y0 + 0.4, min(84.0, last_prompt_y1 + 0.4))
+                    by1 = max(by0 + 4.0, min(region_end_y - 0.3, 90.0))
                     cand_anchor = (10.5, by0, 89.5, by1)
                     box_type = "calculation-grid" if (by1 - by0) >= 12.0 else "open-answer"
 
@@ -1206,7 +1435,7 @@ def scan_pdf_exam_geometry(
                     "pageNumber": page_no,
                     "boxType": box_type,
                     "candRect": cand_anchor,
-                    "yBounds": (ev["y0"], next_y0),
+                    "yBounds": (m_y0, region_end_y),
                 }
                 if mc_boxes:
                     anchor_entry["mcBoxes"] = mc_boxes
@@ -1229,12 +1458,10 @@ def scan_pdf_exam_geometry(
                     continue
 
                 tb_top_pct = (tb.bbox[1] / h) * 100.0
-                preceding_headers = [
-                    page_events[idx]
-                    for idx in header_indices
-                    if page_events[idx]["y0"] <= tb_top_pct + 2.0
+                preceding_markers = [
+                    tn for (tn, ys, _) in markers if ys <= tb_top_pct + 2.0
                 ]
-                owner_tnum = preceding_headers[-1]["task_num"] if preceding_headers else None
+                owner_tnum = preceding_markers[-1] if preceding_markers else None
                 if not owner_tnum:
                     continue
 

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import type { NavDomain } from "@/server/models";
 import { CkeExamSheetsRepositoryView } from "./matura/CkeExamTasksSection";
+import { MonochromeIcon } from "./ui/MonochromeIcon";
 
 export interface TheorySubjectLandingProps {
   /** Route the chapters live under, e.g. `/theory/biologia`. */
@@ -87,8 +88,9 @@ export function TheorySubjectLanding({
                   aria-expanded={isExpanded}
                   className="textbook-welcome__domain-btn flex items-center justify-between gap-2 focus-ring"
                 >
-                  <span className="truncate font-medium">
-                    {domain.icon} {domain.title}
+                  <span className="flex min-w-0 items-center gap-2 font-medium">
+                    <MonochromeIcon icon={domain.icon} className="size-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
+                    <span className="truncate">{domain.title}</span>
                   </span>
                   <span className="flex shrink-0 items-center gap-2 text-xs text-zinc-500">
                     <span className="tabular-nums">{domain.sections.length}</span>

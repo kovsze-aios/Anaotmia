@@ -3,6 +3,7 @@ import { disambiguateSectionTitles } from "../sectionTitles";
 import { enrichSectionWithCkeMetadata } from "../matura-cke";
 import type { StructuredChapter } from "@/types/theory";
 import * as generated from "@/data/biologia/dzialy";
+import biologiaOerJson from "@/data/oer-generated/biologia.json";
 
 /**
  * The "Biologia na czasie" series, in publication order.
@@ -45,8 +46,13 @@ const CZESCI = [
 
 interface ChapterEntry {
   id: string;
+  domainId?: string;
+  processingMode?: string;
+  licenseAttribution?: string;
   data: StructuredChapter;
 }
+
+const oerEntries = biologiaOerJson as unknown as ChapterEntry[];
 
 /**
  * Read as a namespace rather than by named import.
@@ -68,6 +74,8 @@ function excerpt(html: string, limit = 300): string {
 
 function mapToSection(item: ChapterEntry): TextbookSection {
   const d = item.data;
+  const licenseAttribution =
+    item.processingMode === "DIRECT_ADAPTATION" ? item.licenseAttribution : undefined;
   return enrichSectionWithCkeMetadata("biologia", {
     id: item.id,
     title: d.chapterTitle,
@@ -75,6 +83,7 @@ function mapToSection(item: ChapterEntry): TextbookSection {
     toc: d.toc,
     chapterQuiz: d.chapterQuiz,
     ckeMetadata: d.ckeMetadata,
+    licenseAttribution,
     content: [],
     recallQuestions: (d.chapterQuiz || []).map((q, idx) => ({
       id: `${item.id}-q-${idx + 1}`,
@@ -87,16 +96,18 @@ function mapToSection(item: ChapterEntry): TextbookSection {
   });
 }
 
-/** Parts the pipeline has actually produced. */
-const generatedParts: TextbookDomain[] = CZESCI.map((czesc) => ({
-  id: czesc.id,
-  title: czesc.title,
-  shortTitle: czesc.shortTitle,
-  icon: czesc.icon,
-  sections: disambiguateSectionTitles(
-    (chapters[`${czesc.tag}Chapters`] ?? []).map(mapToSection),
-  ),
-})).filter((domain) => domain.sections.length > 0);
+/** Parts the pipeline has actually produced + vetted OER chapters per part. */
+const generatedParts: TextbookDomain[] = CZESCI.map((czesc) => {
+  const baseChapters = chapters[`${czesc.tag}Chapters`] ?? [];
+  const extraChapters = oerEntries.filter((entry) => entry.domainId === czesc.id);
+  return {
+    id: czesc.id,
+    title: czesc.title,
+    shortTitle: czesc.shortTitle,
+    icon: czesc.icon,
+    sections: disambiguateSectionTitles([...baseChapters, ...extraChapters].map(mapToSection)),
+  };
+}).filter((domain) => domain.sections.length > 0);
 
 /**
  * Biology, the "Biologia na czasie" series and nothing else.

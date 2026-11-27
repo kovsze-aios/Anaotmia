@@ -1,0 +1,160 @@
+[
+  {
+    "id": "anat-oer-krazenie-plodowe-i-topografia-srodpiersia",
+    "domainId": "tom-1-anatomia-ogolna-sciany-tulowia",
+    "domainTitle": "Tom 1: Anatomia Ogólna i Ściany Tułowia",
+    "sourcePdf": "Gray's Basic Anatomy 2.pdf",
+    "processingMode": "CONCEPT_SYNTHESIS",
+    "data": {
+      "chapterTitle": "Topografia śródpiersia oraz układ krążenia płodowego i jego przemiany pourodzeniowe",
+      "toc": [
+        {
+          "title": "Podział śródpiersia (górne, przednie, środkowe i tylne) oraz ich zawartość",
+          "anchorId": "topografia-srodpiersia"
+        },
+        {
+          "title": "Krążenie płodowe: żyła pępkowa, przewód żylny, otwór owalny i przewód tętniczy",
+          "anchorId": "krazenie-plodowe"
+        },
+        {
+          "title": "Mechanizm zamknięcia połączeń płodowych po pierwszym oddechu i pozostałości anatomiczne",
+          "anchorId": "przemiany-pourodzeniowe"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"topografia-srodpiersia\">Topografia śródpiersia (Mediastinum) i płaszczyzna mostkowa Ludwiga</h2><p>Śródpiersie stanowi środkową przestrzeń jamy klatki piersiowej zawartą pomiędzy obiema jamami opłucnowymi (bocznie), mostkiem (z przodu), kręgosłupem piersiowym (z tyłu), otworem górnym klatki piersiowej i przeponą. Kluczową granicą orientacyjną jest <strong>płaszczyzna poprzeczna przechodząca przez kąt mostka (płaszczyzna Ludwiga, Th4–Th5)</strong>, która dzieli śródpiersie na górne i dolne (na tym poziomie rozgałęzia się tchawica oraz kończy się łuk aorty).</p><ul><li><strong>Śródpiersie górne (Mediastinum superius):</strong> zawiera grasicę, żyły ramienno-głowowe, górny odcinek żyły głównej górnej, łuk aorty wraz z pniem ramienno-głowowym, tętnicą szyjną wspólną lewą i podobojczykową lewą, tchawicę, przełyk, przewód piersiowy oraz nerwy błędne i przeponowe.</li><li><strong>Śródpiersie dolne — przednie, środkowe i tylne:</strong> śródpiersie przednie (za trzonem mostka, zawiera tkankę tłuszczową i dolny brzeg grasicy), śródpiersie środkowe (osierdzie, serce i korzenie wielkich naczyń) oraz śródpiersie tylne (aorta zstępująca piersiowa, żyła nieparzysta i nieparzysta krótka, przełyk ze splotem przełykowym nerwów błędnych, przewód piersiowy i pnie współczulne leżące przy kręgosłupie).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"krazenie-plodowe\">Układ krążenia płodowego — trzy fizjologiczne przecieki (shunty)</h2><p>W życiu płodowym wymiana gazowa zachodzi w łożysku, a nie w zapadniętych, wypełnionych płynem płucach o bardzo wysokim oporze naczyniowym. Aby uprzywilejować mózgowie i mięsień sercowy najbardziej natlenowaną krwią z łożyska, układ naczyniowy płodu wykorzystuje trzy przecieki omijające narządy wtórne:</p><ul><li><strong>Przewód żylny (Ductus venosus Arantii):</strong> utlenowana krew z łożyska powraca pojedynczą <strong>żyłą pępkową</strong> i w około połowie omija zatoki miąższu wątroby przez przewód żylny bezpośrednio do żyły głównej dolnej (VCI).</li><li><strong>Otwór owalny (Foramen ovale):</strong> grzebień zastawki żyły głównej dolnej kieruje strumień najlepiej utlenowanej krwi w prawym przedsionku bezpośrednio przez otwór owalny do lewego przedsionka → lewej komory → łuku aorty i tętnic wieńcowych oraz dogłowowych.</li><li><strong>Przewód tętniczy (Ductus arteriosus Botalli):</strong> krew żylna z górnej połowy ciała kierowana jest przez zastawkę trójdzielną do pnia płucnego; wysokie ciśnienie w krążeniu płucnym spycha większość tej krwi z pnia płucnego przez przewód tętniczy bezpośrednio do aorty zstępującej i dalej dwiema <strong>tętnicami pępkowymi</strong> (odgałęzienia tętnic biodrowych wewnętrznych) z powrotem do łożyska.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"przemiany-pourodzeniowe\">Zmiany hemodynamiczne przy urodzeniu i pozostałości anatomiczne u dorosłego</h2><p>Pierwszy wdech noworodka rozpręża pęcherzyki płucne, gwałtownie obniżając naczyniowy opór płucny, podczas gdy zaciśnięcie sznura pępowinowego podnosi opór krążenia systemowego:</p><ul><li><strong>Zamknięcie otworu owalnego:</strong> wzrost powrotu krwi żylnej z płuc podnosi ciśnienie w lewym przedsionku powyżej ciśnienia w prawym przedsionku, dociskając przegrodę pierwszą do krawędzi otworu owalnego → anatomiczne zarośnięcie tworzy <strong>dół owalny (fossa ovalis)</strong>.</li><li><strong>Zamknięcie przewodu tętniczego (Botalla):</strong> wzrost pO₂ we krwi i spadek stężenia prostaglandyn (PGE₂) wywołują skurcz mięśniówki gładkiej przewodu w ciągu pierwszych godzin/dni życia (przetrwały przewód PDA leczy się farmakologicznie inhibitorami COX jak indometacyna/ibuprofen) → zarośnięcie tworzy <strong>więzadło tętnicze (ligamentum arteriosum)</strong> pod którym przebiega lewy nerw krtaniowy wsteczny.</li><li><strong>Pozostałości układu pępkowego:</strong> żyła pępkowa zarasta w <strong>więzadło obłe wątroby (ligamentum teres hepatis)</strong> w wolnym brzegu więzadła sierpowatego; przewód żylny w <strong>więzadło żylne (ligamentum venosum)</strong>; a dystalne odcinki tętnic pępkowychna przedniej ścianie brzucha tworzą <strong>więzadła pępkowe przyśrodkowe</strong>.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Jaką funkcję pełni otwór owalny u płodu i w wyniku jakiego mechanizmu ulega czynnościowemu zamknięciu natychmiast po urodzeniu?",
+          "answer": "U płodu otwór owalny kieruje utlenowaną krew z żyły głównej dolnej z prawego przedsionka wprost do lewego przedsionka, omijając wysokociśnieniowe krążenie płucne; po pierwszym oddechu spadek oporu płucnego zwiększa powrót żylny do lewego przedsionka i wyższe ciśnienie po stronie lewej dociska zastawkę otworu owalnego (pozostawiając dół owalny)."
+        },
+        {
+          "question": "Wymień struktury anatomiczne człowieka dorosłego powstające po zarośnięciu: (1) żyły pępkowej, (2) przewodu żylnego, (3) przewodu tętniczego Botalla.",
+          "answer": "(1) Żyła pępkowa → więzadło obłe wątroby (ligamentum teres hepatis); (2) Przewód żylny Arancjusza → więzadło żylne (ligamentum venosum); (3) Przewód tętniczy Botalla → więzadło tętnicze (ligamentum arteriosum)."
+        },
+        {
+          "question": "Jaki kluczowy orientacyjnie nerw owija się pod łukiem aorty tuż obok więzadła tętniczego w śródpiersiu?",
+          "answer": "Lewy nerw krtaniowy wsteczny (gałąź lewego nerwu błędnego X), co tłumaczy jego podatność na porażenie przy tętniakach łuku aorty lub zabiegach chirurgicznych zamknięcia przetrwałego przewodu tętniczego."
+        }
+      ]
+    }
+  },
+  {
+    "id": "anat-oer-biomechanika-stawow-konczyny-dolnej-i-miednicy",
+    "domainId": "tom-2-konczyna-gorna-i-dolna",
+    "domainTitle": "Tom 2: Kończyna Górna i Kończyna Dolna",
+    "sourcePdf": "OpenStax_Anatomy_and_Physiology_1e_CC-BY.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie OpenStax Anatomy and Physiology (Licencja CC BY 4.0)",
+    "data": {
+      "chapterTitle": "Biomechanika stawów kończyny dolnej i obręczy miednicznej: staw biodrowy, kolanowy (ACL/PCL) i skokowy",
+      "toc": [
+        {
+          "title": "Staw biodrowy i więzadła stabilizujące w postawie wyprostowanej",
+          "anchorId": "biomechanika-stawu-biodrowego"
+        },
+        {
+          "title": "Staw kolanowy: więzadła krzyżowe (ACL/PCL), łąkotki i ryglowanie kolana",
+          "anchorId": "kolano-acl-pcl-lakotki"
+        },
+        {
+          "title": "Staw skokowo-goleniowy i skokowy dolny oraz urazy sportowe (triada kolana)",
+          "anchorId": "staw-skokowy-i-urazy"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"biomechanika-stawu-biodrowego\">Staw biodrowy (Articulatio coxae) — stabilność kulisto-panewkowa</h2><p>W odróżnieniu od płytkiej panewki stawu ramiennego (ukierunkowanej na maksymalny zakres ruchu kosztem częstych zwichnięć, w tym uszkodzeń nerwu pachowego przy zwichnięciu dolnym), <strong>staw biodrowy</strong> jest stawem kulistym panewkowym (<em>articulatio cotylica</em>) pogłębionym przez chrzęstny <strong>obrąbek panewkowy (labrum acetabulare)</strong>. Jego priorytetem biomechanicznym jest przenoszenie ciężaru tułowia na kończyny dolne podczas chodu i skoku.</p><ul><li><strong>Więzadło biodrowo-udowe (ligamentum iliofemorale — Bertina):</strong> najsilniejsze więzadło w ciele człowieka (w kształcie odwróconego Y). Napina się podczas wyprostu stawu biodrowego, zapobiegając biernej przeproście miednicy do tyłu bez potrzeby stałej pracy mięśniowej w pozycji stojącej.</li><li><strong>Więzadło łonowo-udowe i kulszowo-udowe:</strong> ograniczają odpowiednio nadmierne odwiedzenie oraz rotację wewnętrzną uda.</li><li><strong>Więzadło głowy kości udowej:</strong> leży wewnątrzstawowo, prowadzi drobną gałąź tętnicy zasłonowej zaopatrującą przyczep głowy kości udowej (u dorosłych główna perfuzja głowy pochodzi jednak z tętnic okalających udo przyśrodkowej i bocznej — złamanie szyjki wewnątrztorebkowe grozi martwicą jałową głowy!).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"kolano-acl-pcl-lakotki\">Kompleks więzadłowo-łąkotkowy stawu kolanowego i mechanizm ryglowania</h2><p><strong>Staw kolanowy (articulatio genus)</strong> jest największym stawem człowieka o budowie zawiasowej zmodyfikowanej (kłykciowej): dopuszcza zgięcie/prostowanie w płaszczyźnie strzałkowej, a przy zgiętym kolanie — niewielką rotację zewnętrzną i wewnętrzną goleni dzięki obecności dwóch półksiężycowatych chrzęstnowłóknistych <strong>łąkotek</strong>.</p><ul><li><strong>Więzadło krzyżowe przednie (ACL):</strong> biegnie od przedniego pola międzykłykciowego piszczeli skośnie ku górze, tyłowi i bokowi do przyśrodkowej powierzchni kłykcia bocznego kości udowej. Zapobiega <strong>przedniemu przemieszczaniu piszczeli względem kości udowej</strong> (test szuflady przedniej / test Lachmana) oraz przeprostowi.</li><li><strong>Więzadło krzyżowe tylne (PCL):</strong> grubsze i silniejsze od ACL; biegnie od tylnego pola międzykłykciowego piszczeli ku przodowi i górze do bocznej powierzchni kłykcia przyśrodkowego kości udowej. Zapobiega tylnemu przemieszczeniu piszczeli (kluczowe przy schodzeniu ze schodów lub stoku).</li><li><strong>Więzadło poboczne piszczelowe (MCL) vs strzałkowe (LCL):</strong> MCL zrasta się mocno z torebką stawową oraz <strong>łąkotką przyśrodkową</strong> (dlatego uraz koślawiąco-rotacyjny kolana uszkadza równocześnie MCL, ACL i łąkotkę przyśrodkową — <em>nieszczęśliwa triada O'Donoghue</em>!).</li><li><strong>Mechanizm ryglowania końcowego (screw-home mechanism):</strong> w ostatnich 15° wyprostu kość udowa rotuje się nieznacznie do wewnątrz względem ustalonej piszczeli (lub piszczel na zewnątrz), napinając więzadła krzyżowe i poboczne oraz klinując stawy — mięsień podkolanowy (<em>m. popliteus</em>) odryglowuje kolano rotując udo na zewnątrz przed rozpoczęciem zgięcia.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"staw-skokowy-i-urazy\">Stawy stopy i asymetryczna podatność więzadeł skokowych na skręcenie</h2><p><strong>Staw skokowo-goleniowy (górny staw skokowy):</strong> typowy staw zawiasowy utworzony przez widełki kostek (przyśrodkowa piszczeli i boczna strzałki) obejmujące bloczek kości skokowej. Ponieważ bloczek jest szerszy z przodu niż z tyłu, stabilność kostna jest największa w zgięciu grzbietowym (np. podczas przysiadu), a najmniejsza w zgięciu podeszwowym (wtedy najłatwiej o skręcenie!).</p><ul><li><strong>Skręcenie inwersyjne (odwrócenie stopy):</strong> ponad 85% skręceń dotyczy bocznego przedziału stawu po gwałtownym podwinięciu stopy do wewnątrz; pierwszym rozrywanym więzadłem jest przednie więzadło skokowo-strzałkowe (<strong>ATFL</strong>), następnie piętowo-strzałkowe (CFL).</li><li><strong>Więzadło trójgraniaste (przyśrodkowe):</strong> potężny, wachlarzowaty kompleks stabilizujący stronę przyśrodkową przed nadmierną ewersją (rzadziej ulega zerwaniu, prędzej dochodzi do złamania awulsyjnego kostki przyśrodkowej).</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Dlaczego uraz rotacyjno-koślawiący kolana tak często prowadzi jednocześnie do uszkodzenia więzadła pobocznego piszczelowego (MCL) i łąkotki przyśrodkowej, podczas gdy łąkotka boczna pozostaje zwykle nienaruszona?",
+          "answer": "Więzadło poboczne piszczelowe (MCL) jest szeroko i ściśle zrośnięte z torebką stawową oraz obwodowym brzegiem łąkotki przyśrodkowej (co ogranicza jej ruchomość), natomiast więzadło poboczne strzałkowe (LCL) ma kształt okrągłego pasma oddzielonego od torebki i łąkotki bocznej przez ścięgno mięśnia podkolanowego."
+        },
+        {
+          "question": "Jaką funkcję pełni mięsień podkolanowy (m. popliteus) w pierwszej fazie zginania w pełni wyprostowanego stawu kolanowego?",
+          "answer": "Mięsień podkolanowy rotuje udo na zewnątrz względem ustalonej piszczeli (lub piszczel do wewnątrz w otwartym łańcuchu), odryglowując mechanizm końcowego wyprostu (screw-home) i umożliwiając zgięcie stawu."
+        },
+        {
+          "question": "Dlaczego staw skokowo-goleniowy jest najbardziej niestabilny przy ustawieniu stopy w zgięciu podeszwowym (np. na palcach lub w butach na obcasie)?",
+          "answer": "Bloczek kości skokowej jest klinowaty (szerszy w części przedniej niż tylnej); w zgięciu podeszwowym węższa tylna część bloczka wchodzi w szerszą przednią część widełek kostek goleni, co stwarza luz boczny sprzyjający skręceniu inwersyjnemu."
+        }
+      ]
+    }
+  },
+  {
+    "id": "anat-oer-nerwy-czaszkowe-i-uklad-autonomiczny",
+    "domainId": "tom-4-szyja-glowa-i-mozgowie",
+    "domainTitle": "Tom 4: Szyja, Głowa i Mózgowie",
+    "sourcePdf": "OpenStax_Anatomy_and_Physiology_1e_CC-BY.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie OpenStax Anatomy and Physiology (Licencja CC BY 4.0)",
+    "data": {
+      "chapterTitle": "Nerwy czaszkowe I–XII (otwory podstawy czaszki, składowe ruchowe i przywspółczulne) oraz układ autonomiczny",
+      "toc": [
+        {
+          "title": "Klasyfikacja czynnościowa nerwów czaszkowych I–XII i otwory podstawy czaszki",
+          "anchorId": "nerwy-czaszkowe-otwory"
+        },
+        {
+          "title": "Włókna przywspółczulne w nerwach III, VII, IX i rola nerwu błędnego (X)",
+          "anchorId": "włokna-przywspolczulne-x"
+        },
+        {
+          "title": "Układ współczulny (Th1–L2) vs przywspółczulny (S2–S4) — neuroprzekaźniki i receptory",
+          "anchorId": "uklad-autonomiczny-porownanie"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"nerwy-czaszkowe-otwory\">Nerwy czaszkowe I–XII — topografia podstawy czaszki i podział czynnościowy</h2><p>Dwanaście par nerwów czaszkowych opuszcza mózgowie przez ściśle określone otwory i kanały podstawy czaszki (z wyjątkiem nerwów I i II, które stanowią właściwie wypustki przodomózgowia pokryte oponami):</p><ul><li><strong>I (Węchowy — czuciowy):</strong> nici węchowe przez blaszkę sitową kości sitowej.</li><li><strong>II (Wzrokowy — czuciowy):</strong> kanał wzrokowy w skrzydle mniejszym kości klinowej (wraz z tętnicą oczną).</li><li><strong>III (Okoruchowy — ruchowy + przywspółczulny), IV (Bloczkowy — ruchowy), VI (Odwodzący — ruchowy):</strong> opuszczają czaszkę przez <strong>szczelinę oczodołową górną</strong> razem z pierwszą gałęzią n. V (V1 oczny); IV unerwia m. skośny górny oka, VI m. prosty boczny, a III pozostałe mięśnie zewnątrzgałkowe i dźwigacz powieki.</li><li><strong>V (Trójdzielny — mieszany):</strong> główne czucie twarzy/rogówki/zębów + mięśnie żucia (V3 żuchwowy). Przebieg trzech gałęzi: V1 przez szczelinę oczodołową górną, V2 (szczękowy) przez <strong>otwór okrągły</strong>, V3 przez <strong>otwór owalny</strong>.</li><li><strong>VII (Twarzowy) i VIII (Przedsionkowo-ślimakowy):</strong> wchodzą do <strong>otworu słuchowego wewnętrznego</strong>; VII unerwia ruchowo mięśnie mimiczne (opuszczając czaszkę przez otwór rylcowo-sutkowy), smak z 2/3 przednich języka (struna bębenkowa) i gruczoły łzowe/ślinowe.</li><li><strong>IX (Językowo-gardłowy), X (Błędny), XI (Dodatkowy):</strong> opuszczają czaszkę wspólnie przez <strong>otwór szyjny</strong> (razem z żyłą szyjną wewnętrzną); XII (Podjęzykowy — mięśnie języka) przechodzi przez kanał nerwu podjęzykowego.</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"włokna-przywspolczulne-x\">Część czaszkowa układu przywspółczulnego — nerwy III, VII, IX oraz błędny X</h2><p>W obrębie czaszki wyłącznie <strong>cztery nerwy czaszkowe (III, VII, IX, X)</strong> niosą przedzwojowe włókna przywspółczulne przełączające się w zwojach obwodowych blisko narządu wykonawczego:</p><ul><li><strong>Nerw okoruchowy (III) → zwój rzęskowy:</strong> unerwia mięsień zwieracz źrenicy (zwężenie źrenicy — <em>miosis</em> w odruchu na światło) oraz mięsień rzęskowy (akomodacja do widzenia z bliska).</li><li><strong>Nerw twarzowy (VII):</strong> przez nerw skalisty większy → <strong>zwój skrzydłowo-podniebienny</strong> (gruczoł łzowy i gruczoły błony śluzowej nosa/podniebienia) oraz przez strunę bębenkową → <strong>zwój podżuchwowy</strong> (ślinianka podżuchwowa i podjęzykowa).</li><li><strong>Nerw językowo-gardłowy (IX) → zwój uszny:</strong> pobudza wydzielanie śliny wodnistej przez <strong>śliniankę przyuszną</strong> oraz przewodzi czucie ciśnienia z zatoki tętnicy szyjnej (baroreceptory!).</li><li><strong>Nerw błędny (X — nervus vagus):</strong> zapewnia ok. <strong>75% całego odpływu przywspółczulnego</strong> organizmu! Przez zwoje śródścienne w klatce piersiowej i jamie brzusznej (aż do zgięcia okrężniczego lewego wg Cannona-Böhma) zwalnia rytm serca (węzeł SA/AV), zwęża oskrzela, nasila perystaltykę przewodu pokarmowego i sekrecję gruczołów trawiennych.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"uklad-autonomiczny-porownanie\">Antagonizm i organizacja układu współczulnego vs przywspółczulnego</h2><p>Autonomiczny układ nerwowy (AUN) utrzymuje homeostazę narządów wewnętrznych poprzez dwuneuronowy szereg: <strong>neuron przedzwojowy</strong> (w OUN) → synapsa w zwoju autonomicznym → <strong>neuron zazwojowy</strong> → efektor (mięsień gładki, kardiomiocyt, gruczoł).</p><ul><li><strong>Część współczulna (torakolumbalna Th1–L2/L3):</strong> krótkie włókna przedzwojowe (neuroprzekaźnik <strong>ACh</strong> na receptor Nₙ w pniu współczulnym lub zwojach przedkręgowych: trzewny, krezkowy górny/dolny), długie włókna zazwojowe uwalniające <strong>noradrenalinę (NA)</strong> na receptory adrenergiczne α i β (wyjątek: gruczoły potowe unerwione cholinergicznie przez M₃!). Rdzeń nadnerczy pełni rolę zmodyfikowanego zwoju współczulnego uwalniającego adrenalinę (80%) i NA wprost do krwi.</li><li><strong>Część przywspółczulna (kraniosakralna: pnie mózgu III, VII, IX, X + rdzeń krzyżowy S2–S4 dla zstępnicy, odbytnicy i pęcherza):</strong> długie włókna przedzwojowe (ACh → Nₙ), krótkie włókna zazwojowe w samym narządzie uwalniające również <strong>acetylocholinę (ACh)</strong> na receptory muskarynowe <strong>M₂ (serce)</strong> i <strong>M₃ (mięśnie gładkie i gruczoły)</strong>.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Porażenie lewego nerwu okoruchowego (III) wywołuje charakterystyczny obraz kliniczny oka — opisz i uzasadnij położenie gałki ocznej, powieki i szerokość źrenicy.",
+          "answer": "Opada powieka górna (porażenie m. dźwigacza powieki), gałka oczna ustawia się w dół i na zewnątrz (przewaga niezrównoważonych mięśni prostego bocznego n. VI i skośnego górnego n. IV), a źrenica staje się maksymalnie rozszerzona (mydriaza) i nie reaguje na światło z powodu zniesienia przywspółczulnego pobudzenia m. zwieracza źrenicy."
+        },
+        {
+          "question": "Wymień trzy główne otwory podstawy czaszki i dopasuj do nich: (a) nerw wzrokowy II, (b) gałąź żuchwową V3 nerwu trójdzielnego, (c) nerw błędny X.",
+          "answer": "(a) kanał wzrokowy (canalis opticus); (b) otwór owalny (foramen ovale); (c) otwór szyjny (foramen jugulare)."
+        },
+        {
+          "question": "W którym dokładnie miejscu różnią się długości włókien oraz neuroprzekaźniki zazwojowe pomiędzy układem współczulnym a przywspółczulnym?",
+          "answer": "W układzie współczulnym zwoje leżą blisko kręgosłupa (krótki przedzwojowy akson ACh, długi zazwojowy akson uwalniający noradrenalinę na α/β — poza gruczołami potowymi), natomiast w przywspółczulnym zwoje leżą w obrębie ściany lub tuż przy narządzie docelowym (długi przedzwojowy akson ACh, krótki zazwojowy akson uwalniający także acetylocholinę na receptory muskarynowe M)."
+        }
+      ]
+    }
+  }
+]

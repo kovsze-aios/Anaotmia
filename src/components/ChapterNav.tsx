@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { NavDomain } from "@/server/models";
+import { MonochromeIcon } from "./ui/MonochromeIcon";
 
 interface ChapterNavProps {
   domains: NavDomain[];
@@ -78,11 +79,12 @@ export function ChapterNav({
             onClick={() => toggleDomain(domain.id)}
             aria-expanded={expandedDomains.has(domain.id)}
           >
-            <span>
-              {domain.icon && (
-                <span className="chapter-nav__icon">{domain.icon}</span>
-              )}
-              {domain.shortTitle}
+            <span className="flex min-w-0 items-center gap-1.5">
+              <MonochromeIcon
+                icon={domain.icon}
+                className="chapter-nav__icon size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400"
+              />
+              <span className="truncate">{domain.shortTitle}</span>
             </span>
             <span className="chapter-nav__chevron" aria-hidden="true">
               {expandedDomains.has(domain.id) ? "▾" : "▸"}

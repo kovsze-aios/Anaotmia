@@ -2,6 +2,15 @@ import type { TextbookDomain, TextbookSection } from "../../models";
 import { disambiguateSectionTitles } from "../sectionTitles";
 import type { StructuredChapter } from "@/types/theory";
 import { tom2Chapters } from "@/data/anatomia/tomy";
+import anatomiaOerJson from "@/data/oer-generated/anatomia.json";
+
+interface OerEntry {
+  id: string;
+  domainId: string;
+  processingMode?: string;
+  licenseAttribution?: string;
+  data: StructuredChapter;
+}
 
 /** Pierwsze ~300 znaków tekstu strony, ucięte na granicy słowa. */
 function excerpt(html: string, limit = 300): string {
@@ -11,14 +20,22 @@ function excerpt(html: string, limit = 300): string {
   return text.slice(0, cut > 0 ? cut : limit) + "…";
 }
 
-function mapToSection(item: { id: string; data: StructuredChapter }): TextbookSection {
+function mapToSection(item: {
+  id: string;
+  processingMode?: string;
+  licenseAttribution?: string;
+  data: StructuredChapter;
+}): TextbookSection {
   const d = item.data;
+  const licenseAttribution =
+    item.processingMode === "DIRECT_ADAPTATION" ? item.licenseAttribution : undefined;
   return {
     id: item.id,
     title: d.chapterTitle,
     pages: d.pages,
     toc: d.toc,
     chapterQuiz: d.chapterQuiz,
+    licenseAttribution,
     content: [],
     recallQuestions: (d.chapterQuiz || []).map((q, idx) => ({
       id: `${item.id}-q-${idx + 1}`,
@@ -35,10 +52,14 @@ function mapToSection(item: { id: string; data: StructuredChapter }): TextbookSe
   };
 }
 
+const extraTom2 = (anatomiaOerJson as unknown as OerEntry[]).filter(
+  (entry) => entry.domainId === "tom-2-konczyna-gorna-i-dolna",
+);
+
 export const tom2Domain: TextbookDomain = {
   id: "tom-2-konczyna-gorna-i-dolna",
   title: "Tom 2: Kończyna Górna i Kończyna Dolna",
   shortTitle: "Tom 2: Kończyny",
   icon: "🦾",
-  sections: disambiguateSectionTitles(tom2Chapters.map(mapToSection)),
+  sections: disambiguateSectionTitles([...tom2Chapters, ...extraTom2].map(mapToSection)),
 };

@@ -1,0 +1,370 @@
+[
+  {
+    "id": "chem2-czesc-1-roztwory-wodne-ph-hydroliza-i-bufory",
+    "domainId": "chemia-fizyczna-roztwory-i-elektrochemia",
+    "domainTitle": "Chemia fizyczna: roztwory wodne, równowagi jonowe i elektrochemia",
+    "sourcePdf": "OpenAGH_Chemia_ogolna_PL_CC-BY-SA.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie zasobów Open AGH (Licencja CC BY-SA 4.0)",
+    "data": {
+      "chapterTitle": "Roztwory wodne, teorie kwasów i zasad, prawo Ostwalda, hydroliza soli i roztwory buforowe",
+      "toc": [
+        {
+          "title": "Teorie Brønsteda-Lowry'ego i Lewisa oraz autotoprotoliza wody",
+          "anchorId": "teorie-kwasow-i-zasad"
+        },
+        {
+          "title": "Prawo rozcieńczeń Ostwalda i hydroliza kationowo-anionowa soli",
+          "anchorId": "ostwald-i-hydroliza"
+        },
+        {
+          "title": "Roztwory buforowe i równanie Hendersona-Hasselbalcha",
+          "anchorId": "bufory-hendersona-hasselbalcha"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"teorie-kwasow-i-zasad\">Teorie Brønsteda-Lowry'ego i Lewisa — mechanizm przenoszenia protonów i par elektronowych</h2><p>W układach wodnych i bezwodnych reaktywność kwasowo-zasadowa zależy od zdolności drobiny do wymiany protonu <strong>H⁺</strong> lub pary elektronowej. Według <strong>teorii Brønsteda-Lowry'ego</strong> kwas jest donorem protonu (np. H₃O⁺, NH₄⁺, CH₃COOH, HSO₄⁻), a zasada akceptorem protonu (np. OH⁻, NH₃, CH₃COO⁻, CO₃²⁻). Każda reakcja protolizy łączy dwie <strong>sprzężone pary kwas–zasada</strong> różniące się dokładnie jednym protonem.</p><p><strong>Teoria Lewisa</strong> rozszerza opis na układy bezprotonowe: <strong>kwas Lewisa</strong> dysponuje pustym orbitalem walencyjnym i przyjmuje parę elektronową (np. AlCl₃, BF₃, katony Zn²⁺, Cu²⁺, Al³⁺), tworząc wiązanie koordynacyjne z <strong>zasadą Lewisa</strong> będącą donorem wolnej pary elektronowej (NH₃, H₂O, Cl⁻, OH⁻).</p><ul><li><strong>Autoprotoliza wody:</strong> 2H₂O ⇌ H₃O⁺ + OH⁻. Iloczyn jonowy wody w temperaturze 25 °C wynosi <strong>Kw = [H₃O⁺]·[OH⁻] = 10⁻¹⁴</strong>, co definiuje skalę <strong>pH = −log[H₃O⁺]</strong> oraz relację <strong>pH + pOH = 14</strong>.</li><li><strong>Amfiprotyczność jonów:</strong> aniony wodorosoli takie jak HCO₃⁻ czy H₂PO₄⁻ mogą zarówno oddawać proton (HCO₃⁻ + OH⁻ ⇌ CO₃²⁻ + H₂O), jak i go przyjmować (HCO₃⁻ + H₃O⁺ ⇌ H₂CO₃ + H₂O).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"ostwald-i-hydroliza\">Prawo rozcieńczeń Ostwalda i mechanizm hydrolizy soli</h2><p>Dysocjacja słabych elektrolitów jednowodorowych HA + H₂O ⇌ H₃O⁺ + A⁻ podlega termodynamicznej <strong>stałej dysocjacji Ka</strong>, zależnej wyłącznie od temperatury. Zależność między stałą dysocjacji, stopniem dysocjacji α a stężeniem początkowym C₀ wyraża <strong>prawo rozcieńczeń Ostwalda</strong>:</p><p><strong>Ka = (α² · C₀) / (1 − α)</strong>. Gdy <strong>α ≤ 0,05</strong> (czyli C₀/Ka ≥ 400), mianownik upraszcza się do 1 i zachodzi przybliżenie <strong>Ka ≈ α² · C₀</strong> oraz <strong>[H₃O⁺] ≈ √(Ka · C₀)</strong>. Rozcieńczanie roztworu powoduje wzrost stopnia dysocjacji α (układ zwiększa liczbę jonów zgodnie z regułą przekory), choć samo bezwzględne stężenie jonów [H₃O⁺] maleje i pH rośnie.</p><ul><li><strong>Hydroliza anionowa (sole słabych kwasów i mocnych zasad):</strong> np. Na₂CO₃, CH₃COONa, KCN, Na₂S. Anion słabego kwasu wiąże H⁺ z wody (CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻), podnosząc [OH⁻] → <strong>odczyn zasadowy (pH ＞ 7)</strong>.</li><li><strong>Hydroliza kationowa (sole mocnych kwasów i słabych zasad):</strong> np. NH₄Cl, FeCl₃, Al(NO₃)₃, CuSO₄. Kation NH₄⁺ oddaje proton wodzie (NH₄⁺ + H₂O ⇌ NH₃·H₂O + H₃O⁺), a uwodnione kationy metali jak [Al(H₂O)₆]³⁺ odszczepiają proton od skoordynowanej cząsteczki H₂O → <strong>odczyn kwasowy (pH ＜ 7)</strong>.</li><li><strong>Brak hydrolizy:</strong> NaCl, KNO₃, Na₂SO₄ (jony pochodzące od mocnych kwasów i mocnych zasad nie odtwarzają cząsteczek obojętnych → <strong>pH = 7</strong> w 25 °C).</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"bufory-hendersona-hasselbalcha\">Roztwory buforowe — utrzymywanie stałego pH mimo dodatku kwasu lub zasady</h2><p><strong>Bufor</strong> to mieszanina słabego kwasu i jego soli z mocną zasadą (np. bufor octanowy CH₃COOH / CH₃COONa lub fosforanowy H₂PO₄⁻ / HPO₄²⁻) albo słabej zasady i jej soli z mocnym kwasem (np. bufor amonowy NH₃·H₂O / NH₄Cl). Wysokie stężenia obu form sprzężonych zapewniają buforowi pojemność neutralizacyjną:</p><ul><li><strong>Dodatek mocnego kwasu (H₃O⁺):</strong> jony H₃O⁺ reagują z nadmiarową zasadą sprzężoną (np. CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O), zamieniając mocny kwas w słabo zdysocjowany kwas buforu — spadek pH jest minimalny.</li><li><strong>Dodatek mocnej zasady (OH⁻):</strong> jony OH⁻ zobojętniane są przez rezerwuar słabego kwasu (CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O) — wzrost pH jest minimalny.</li><li><strong>Równanie Hendersona-Hasselbalcha:</strong> <strong>pH = pKa + log([zasada sprzężona] / [kwas])</strong>. Gdy [A⁻] = [HA], bufor osiąga maksymalną pojemność przy <strong>pH = pKa</strong>, a rozcieńczenie buforu nie zmienia stosunku molowego [A⁻]/[HA], więc pH roztworu pozostaje niemal stałe.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Jak zmienia się stopień dysocjacji α oraz pH wodnego roztworu słabego kwasu CH₃COOH po 100-krotnym rozcieńczeniu wodą w stałej temperaturze?",
+          "answer": "Stopień dysocjacji α rośnie (ok. 10-krotnie w zakresie stosowalności przybliżenia √(Ka/C₀)), ponieważ maleje prawdopodobieństwo rekombinacji jonów; natomiast stężenie jonów [H₃O⁺] spada, co skutkuje wzrostem wartości pH w stronę 7."
+        },
+        {
+          "question": "Dlaczego wodny roztwór chlorku glinu (AlCl₃) zabarwia papierek wskaźnikowy na czerwono?",
+          "answer": "Kation Al³⁺ ulega w wodzie hydratacji do [Al(H₂O)₆]³⁺ i hydrolizie kationowej ([Al(H₂O)₆]³⁺ + H₂O ⇌ [Al(OH)(H₂O)₅]²⁺ + H₃O⁺), zwiększając stężenie jonów oksoniowych H₃O⁺ (pH < 7)."
+        },
+        {
+          "question": "Jakie jest pH buforu złożonego z 0,2 mol/dm³ CH₃COOH (pKa = 4,76) i 0,2 mol/dm³ CH₃COONa oraz czy zmieni się po 2-krotnym rozcieńczeniu wodą?",
+          "answer": "Ponieważ [CH₃COO⁻]/[CH₃COOH] = 1, log(1) = 0 i pH = pKa = 4,76; po umiarkowanym rozcieńczeniu iloraz stężeń sprzężonej pary pozostaje 1:1, więc pH buforu nie ulega zmianie."
+        }
+      ]
+    }
+  },
+  {
+    "id": "chem2-czesc-2-iloczyn-rozpuszczalnosci-kso-i-reakcje-straceniowe",
+    "domainId": "chemia-fizyczna-roztwory-i-elektrochemia",
+    "domainTitle": "Chemia fizyczna: roztwory wodne, równowagi jonowe i elektrochemia",
+    "sourcePdf": "Chem1_Virtual_Textbook_Lower_CC-BY.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie materiałów Chem1 Virtual Textbook (S. Lower, Licencja CC BY 3.0)",
+    "data": {
+      "chapterTitle": "Iloczyn rozpuszczalności (Kₛₒ), warunek wytrącenia osadu i efekt wspólnego jonu",
+      "toc": [
+        {
+          "title": "Równowaga heterogeniczna i iloczyn rozpuszczalności Kₛₒ",
+          "anchorId": "rownowaga-kso"
+        },
+        {
+          "title": "Zależność Kₛₒ od rozpuszczalności molowej S i kryterium strącania",
+          "anchorId": "zaleznosc-kso-i-s"
+        },
+        {
+          "title": "Efekt wspólnego jonu i selektywne strącanie osadów",
+          "anchorId": "efekt-wspolnego-jonu"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"rownowaga-kso\">Równowaga dynamiczna osad ⇌ roztwór nasycony i definicja Kₛₒ</h2><p>W roztworze nasyconym stykającym się ze stałą fazą trudno rozpuszczalnej soli lub wodorotlenku ustala się równowaga dynamiczna między szybkością rozpuszczania kryształu a szybkością krystalizacji jonów: <strong>MₐX_b(s) ⇌ a Mᵇ⁺(aq) + b Xᵃ⁻(aq)</strong>.</p><p>Ponieważ aktywność czystego ciała stałego jest stała i włączona do stałej równowagi, stan ten opisuje bezwymiarowy w termodynamice (na maturze wyrażany w molach/dm³ w odpowiedniej potędze) <strong>iloczyn rozpuszczalności Kₛₒ</strong>:</p><p><strong>Kₛₒ = [Mᵇ⁺]ᵃ · [Xᵃ⁻]ᵇ</strong></p><ul><li>Wartość <strong>Kₛₒ</strong> zależy wyłącznie od <strong>temperatury</strong> (oraz charakteru substancji i rozpuszczalnika) — nie zależy od ilości stałego osadu na dnie naczynia.</li><li>Im mniejsza wartość Kₛₒ (dla soli o tym samym typie stechiometrycznym!), tym substancja jest trudniej rozpuszczalna w wodzie (np. Kₛₒ(AgI) ≈ 8,5·10⁻¹⁷ ＜ Kₛₒ(AgBr) ≈ 5,4·10⁻¹³ ＜ Kₛₒ(AgCl) ≈ 1,8·10⁻¹⁰).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"zaleznosc-kso-i-s\">Przeliczanie rozpuszczalności molowej S na Kₛₒ oraz warunek wytrącenia osadu</h2><p>Jeśli w czystej wodzie rozpuszczalność molowa związku wynosi <strong>S (mol·dm⁻³)</strong>, stężenia jonów w roztworze nasyconym wynikają wprost ze stechiometrii równania dysocjacji:</p><ul><li><strong>Typ AB (np. AgCl, BaSO₄, CaCO₃):</strong> [M⁺] = S, [X⁻] = S → <strong>Kₛₒ = S²</strong> → S = √Kₛₒ.</li><li><strong>Typ AB₂ lub A₂B (np. PbI₂, Mg(OH)₂, Ag₂CrO₄):</strong> [M²⁺] = S, [X⁻] = 2S → <strong>Kₛₒ = S · (2S)² = 4S³</strong>.</li><li><strong>Typ AB₃ lub A₃B (np. Al(OH)₃, Fe(OH)₃, Ag₃PO₄):</strong> [M³⁺] = S, [X⁻] = 3S → <strong>Kₛₒ = S · (3S)³ = 27S⁴</strong>.</li></ul><p><strong>Pułapka maturalna CKE:</strong> nie wolno porównywać rozpuszczalności dwóch soli o różnych typach stechiometrycznych (np. AgCl i Ag₂CrO₄) bezpośrednio na podstawie samej wartości Kₛₒ — należy zawsze wyznaczyć ich rozpuszczalność molową <strong>S</strong>!</p><p>Po zmieszaniu dwóch roztworów zawierających jony osadotwórcze obliczamy chwilowy iloczyn stężeń jonów <strong>Iⱼ</strong> (z uwzględnieniem rozcieńczenia do łącznej objętości V₁ + V₂): gdy <strong>Iⱼ ＞ Kₛₒ</strong> (roztwór przesycony) → wytrąca się osad; gdy <strong>Iⱼ ≤ Kₛₒ</strong> → osad nie powstaje.</p>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"efekt-wspolnego-jonu\">Efekt wspólnego jonu oraz roztwarzanie osadów zmianą pH</h2><p>Wprowadzenie do nasyconego roztworu trudno rozpuszczalnej soli (np. AgCl) dobrze rozpuszczalnego elektrolitu zawierającego wspólny jon (np. NaCl lub AgNO₃) skokowo podnosi stężenie tego jonu w roztworze. Zgodnie z <strong>regułą przekory Le Chateliera–Brauna</strong> układ przeciwdziała temu zaburzeniu, przesuwając równowagę <strong>AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq)</strong> w lewo i wytrącając dodatkową porcję osadu, aż iloczyn [Ag⁺]·[Cl⁻] powróci do stałej wartości Kₛₒ.</p><ul><li><strong>Skutek ilościowy:</strong> rozpuszczalność molowa trudno rozpuszczalnej soli w roztworze zawierającym wspólny jon jest zawsze znacznie <strong>mniejsza</strong> niż w czystej wodzie.</li><li><strong>Selektywne strącanie (rozdział kationów):</strong> dodając odczynnik strącający powoli do mieszaniny kationów (np. Ag⁺, Ba²⁺, Mg²⁺), można strącać osady kolejno według rosnącego wymaganego stężenia anionu (najpierw AgCl, potem BaCrO₄, na końcu MgSiO₃ po przesączeniu poprzedniego osadu).</li><li><strong>Wpływ pH:</strong> wodorotlenki Mg(OH)₂ czy sole słabych kwasów (CaCO₃, Ba₃(PO₄)₂) roztwarzają się po zakwaszeniu, ponieważ H₃O⁺ wiąże OH⁻ lub CO₃²⁻, przesuwając równowagę rozpuszczania w prawo (obniżając Iⱼ poniżej Kₛₒ).</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Czy wolno twierdzić, że sól o wyższej wartości Kₛₒ ma zawsze większą rozpuszczalność molową S niż sól o niższym Kₛₒ?",
+          "answer": "Nie. Bezpośrednie porównywanie Kₛₒ jest miarodajne tylko dla soli tego samego typu stechiometrycznego (np. AB vs AB); porównując np. AgCl (AB, Kₛₒ = S²) z Ag₂CrO₄ (A₂B, Kₛₒ = 4S³), należy obliczyć dokładne wartości S."
+        },
+        {
+          "question": "Wyjaśnij, dlaczego przy obliczaniu możliwości strącenia osadu po zmieszaniu dwóch równych objętości roztworów każdy jon w równaniu Iⱼ musi mieć stężenie podzielone przez 2.",
+          "answer": "Po zmieszaniu dwóch równych objętości roztworów całkowita objętość układu ulega podwojeniu przy zachowaniu liczby moli jonów, co oznacza dwukrotne obniżenie stężeń molowych jeszcze przed zajściem reakcji strącania."
+        },
+        {
+          "question": "Jak zmieni się masa osadu BaSO₄ w równowadze z nasyconym roztworem po dolaniu stężonego roztworu Na₂SO₄ w stałej temperaturze?",
+          "answer": "Masa osadu wzrośnie, ponieważ wprowadzenie wspólnego jonu SO₄²⁻ przesuwa równowagę BaSO₄(s) ⇌ Ba²⁺ + SO₄²⁻ w lewo (efekt wspólnego jonu zmniejszający stężenie Ba²⁺ i rozpuszczalność soli)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "chem2-czesc-3-elektrochemia-szereg-napieciowy-ogniwa-i-korozja",
+    "domainId": "chemia-fizyczna-roztwory-i-elektrochemia",
+    "domainTitle": "Chemia fizyczna: roztwory wodne, równowagi jonowe i elektrochemia",
+    "sourcePdf": "OpenAGH_Podstawy_chemii_nieorganicznej_PL_CC-BY-SA.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie zasobów Open AGH (Licencja CC BY-SA 4.0)",
+    "data": {
+      "chapterTitle": "Elektrochemia: bilans jonowo-elektronowy redoks, potencjały standardowe, ogniwo Daniella i korozja",
+      "toc": [
+        {
+          "title": "Metoda połówkowa (jonowo-elektronowa) w środowisku kwasowym i zasadowym",
+          "anchorId": "bilans-polowkowy-redoks"
+        },
+        {
+          "title": "Szereg napięciowy, ogniwo Daniella i zapis schematu ogniwa",
+          "anchorId": "ogniwo-daniella-sem"
+        },
+        {
+          "title": "Elektroliza oraz korozja elektrochemiczna i ochrona protektorowa",
+          "anchorId": "elektroliza-i-korozja"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"bilans-polowkowy-redoks\">Bilans jonowo-elektronowy reakcji redoks zależny od pH środowiska</h2><p>W reakcjach utleniania–redukcji (redoks) sumaryczna liczba elektronów oddanych przez reduktor równa się liczbie elektronów pobranych przez utleniacz. Stosując <strong>zapis połówkowy</strong>, bilans tlenu i wodoru dostosowujemy do odczynu roztworu:</p><ul><li><strong>Środowisko kwasowe (H⁺ / H₃O⁺):</strong> nadmiar atomów tlenu usuwa się, wiążąc je z H⁺ do <strong>H₂O</strong> (np. MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O; Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O).</li><li><strong>Środowisko obojętne lub zasadowe (OH⁻):</strong> nadmiar atomów tlenu równoważy się cząsteczkami H₂O po stronie z większą ilością tlenu, uwalniając jony <strong>OH⁻</strong> (np. MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂↓ + 4OH⁻; Al + 4OH⁻ → [Al(OH)₄]⁻ + 3e⁻).</li><li><strong>Typowa pułapka CKE:</strong> w reakcjach metali szlachetnych i półszlachetnych (Cu, Ag) z HNO₃ stężony kwas redukuje się zwykle do brunatnego gazu <strong>NO₂</strong>, a rozcieńczony do bezbarwnego <strong>NO</strong> (utleniającego się na powietrzu do NO₂).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"ogniwo-daniella-sem\">Ogniwo galwaniczne (ogniwo Daniella) i siła elektromotoryczna (SEM)</h2><p><strong>Ogniwo galwaniczne</strong> zamienia energię chemiczną samorzutnej reakcji redoks na energię elektryczną poprzez rozdzielenie w przestrzeni procesu utleniania i redukcji oraz połączenie półogniw przewodnikiem zewnętrznym (przepływ elektronów) i kluczem elektrolitycznym (przepływ jonów wyrównujący ładunek).</p><p>W klasycznym <strong>ogniwie Daniella</strong> półogniwo cynkowe (E°(Zn²⁺/Zn) = −0,76 V) styka się przez klucz z KNO₃ lub KCl z półogniwem miedziowym (E°(Cu²⁺/Cu) = +0,34 V):</p><ul><li><strong>Anoda (⊖):</strong> półogniwo o niższym potencjale standardowym (Zn) — zachodzi <strong>utlenianie</strong>: Zn(s) → Zn²⁺(aq) + 2e⁻ (masa płytki cynkowej maleje).</li><li><strong>Katoda (⊕):</strong> półogniwo o wyższym potencjale standardowym (Cu) — zachodzi <strong>redukcja</strong>: Cu²⁺(aq) + 2e⁻ → Cu(s) (masa płytki miedzianej rośnie, roztwór CuSO₄ blednie).</li><li><strong>Schemat konwencjonalny ogniwa:</strong> <strong>⊖ Zn(s) | Zn²⁺(aq) || Cu²⁺(aq) | Cu(s) ⊕</strong>. Elektrony płyną obwodem zewnętrznym zawsze od anody (⊖) do katody (⊕).</li><li><strong>SEM ogniwa:</strong> <strong>SEM = E°katody − E°anody</strong> = +0,34 V − (−0,76 V) = <strong>1,10 V</strong>.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"elektroliza-i-korozja\">Elektroliza roztworów wodnych oraz ochrona przeciwkorozyjna</h2><p>W przeciwieństwie do ogniwa, <strong>elektroliza</strong> jest procesem wymuszonym przez zewnętrzne źródło prądu stałego: <strong>katoda ma znak (⊖)</strong> (redukcja kationów o najwyższym potencjale E° lub H₂O → H₂↑ + 2OH⁻), a <strong>anoda ma znak (⊕)</strong> (utlenianie anionów prostych o niskim potencjale jak Cl⁻, Br⁻, I⁻ lub wody 2H₂O → O₂↑ + 4H⁺ + 4e⁻ zamiast tlenowych anionów SO₄²⁻, NO₃⁻).</p><ul><li><strong>Korozja elektrochemiczna stali (Fe):</strong> w kropli wody z rozpuszczonym tlenem w żelazie powstają mikroogniwa: żelazo utlenia się anodowo do Fe²⁺ (dalej do rdzy Fe₂O₃·nH₂O), a na domieszkach węgla zachodzi depolaryzacja tlenowa O₂ + 2H₂O + 4e⁻ → 4OH⁻.</li><li><strong>Ochrona katodowa (protektorowa):</strong> połączenie stalowego kadłuba lub rurociągu z blokiem metalu aktywniejszego o niższym potencjale E° (np. <strong>Mg</strong> E° = −2,37 V lub <strong>Zn</strong> E° = −0,76 V) czyni z protektora anodę ulegającą roztworzeniu, chroniąc żelazo (katodę). Uszkodzona powłoka cynowa (Sn, E° = −0,14 V ＞ −0,44 V dla Fe) przyspiesza natomiast rdzewienie stali!</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Jak zmienia się znak elektrod (anoda i katoda) między ogniwem galwanicznym a elektrolizerem, i jaka reakcja zawsze zachodzi na anodzie?",
+          "answer": "W ogniwie anoda jest ujemna (⊖) a katoda dodatnia (⊕); w elektrolizerze polaryzacja zewnętrzna odwraca znaki (anoda ⊕, katoda ⊖), lecz niezależnie od urządzenia na anodzie ZAWSZE zachodzi utlenianie, a na katodzie ZAWSZE redukcja."
+        },
+        {
+          "question": "Dlaczego po zarysowaniu blachy stalowej ocynkowanej (Zn) żelazo nie rdzewieje w miejscu rysy, podczas gdy zarysowanie blachy ocynowanej (Sn) przyspiesza korozję żelaza?",
+          "answer": "Cynk ma niższy potencjał standardowy (E° = −0,76 V) niż żelazo (−0,44 V), więc tworzy w obecności elektrolitu anodę ochronną ulegającą utlenianiu przed żelazem; cyna (E° = −0,14 V) ma wyższy potencjał, więc żelazo staje się anodą i koroduje szybciej."
+        },
+        {
+          "question": "Jakie gazy wydzielą się na obojętnych elektrodach platynowych podczas elektrolizy wodnego roztworu Na₂SO₄?",
+          "answer": "Na katodzie redukuje się woda (wydziela się H₂ i powstają jony OH⁻), a na anodzie utlenia się woda (wydziela się O₂ i powstają jony H⁺), ponieważ kationy Na⁺ są zbyt aktywne, a aniony SO₄²⁻ mają siarkę na najwyższym (+VI) stopniu utlenienia."
+        }
+      ]
+    }
+  },
+  {
+    "id": "chem3-czesc-1-weglowodory-hybrydyzacja-i-mechanizmy-reakcji",
+    "domainId": "chemia-organiczna-i-polimery",
+    "domainTitle": "Chemia organiczna: węglowodory, pochodne funkcyjne i polimery",
+    "sourcePdf": "OpenStax_Organic_Chemistry_10e_McMurry_CC-BY-NC-SA.pdf",
+    "processingMode": "CONCEPT_SYNTHESIS",
+    "data": {
+      "chapterTitle": "Węglowodory nasycone, nienasycone i aromatyczne: hybrydyzacja oraz mechanizmy SR, AE i SE",
+      "toc": [
+        {
+          "title": "Hybrydyzacja atomów węgla sp³, sp², sp oraz izomeria cis-trans",
+          "anchorId": "hybrydyzacja-i-cis-trans"
+        },
+        {
+          "title": "Substytucja rodnikowa (SR) i addycja elektrofilowa (AE) — reguła Markownikowa",
+          "anchorId": "mechanizmy-sr-ae"
+        },
+        {
+          "title": "Substytucja elektrofilowa (SE) w pierścieniu aromatycznym i wpływ kierujący podstawników",
+          "anchorId": "substytucja-se-benzen"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"hybrydyzacja-i-cis-trans\">Hybrydyzacja orbitali atomowych węgla i warunki izomerii geometrycznej</h2><p>Właściwości geometryczne oraz trwałość szkieletów węglowych wynikają bezpośrednio z typu hybrydyzacji orbitali walencyjnych atomu węgla:</p><ul><li><strong>Hybrydyzacja sp³ (alkany, cykloalkany):</strong> wyłącznie 4 wiązania σ o kącie tetraedrycznym <strong>109,5°</strong>; możliwa swobodna rotacja wokół osi wiązania C–C (powstawanie konformerów).</li><li><strong>Hybrydyzacja sp² (alkeny, areny):</strong> 3 wiązania σ w jednej płaszczyźnie (kąty <strong>~120°</strong>) i 1 zdelokalizowane lub zlokalizowane wiązanie π prostopadłe do płaszczyzny cząsteczki.</li><li><strong>Hybrydyzacja sp (alkiny):</strong> 2 wiązania σ o układzie <strong>liniowym (180°)</strong> oraz 2 prostopadłe do siebie wiązania π w wiązaniu potrójnym C≡C.</li></ul><p>Sztywne wiązanie π blokuje swobodny obrót wokół wiązania C=C. Jeśli <strong>każdy</strong> z dwóch atomów węgla tworzących wiązanie podwójne C=C łączy się z dwoma różnymi podstawnikami (a ≠ b oraz c ≠ d), powstają dwa nieprzekształcalne samorzutnie <strong>izomery geometryczne cis–trans (E–Z)</strong>.</p>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"mechanizmy-sr-ae\">Mechanizm substytucji rodnikowej (SR) i addycji elektrofilowej (AE)</h2><p><strong>Alkany (substytucja rodnikowa SR):</strong> nieodbarwiające wody bromowej w ciemności alkany reagują z Cl₂ lub Br₂ po zainicjowaniu promieniowaniem UV (hν) lub wysoką temperaturą (homolityczne rozerwanie wiązania X–X). Szybkość podstawienia wodoru rośnie wraz z trwałością powstającego rodnika: <strong>C(III°) ＞ C(II°) ＞ C(I°)</strong>, dlatego bromowanie propanu prowadzi głównie do 2-bromopropanu, a chlorowanie toluenu na świetle zachodzi wyłącznie w grupie metylowej (powstaje (chlorometylo)benzen).</p><p><strong>Alkeny i alkiny (addycja elektrofilowa AE):</strong> obecność elektronów π sprawia, że wiązanie wielokrotne jest nukleofilem atakującym elektrofile (Br₂ w wodzie bromowej, HBr, H₂O/H⁺) — alkeny natychmiast odbarwiają wodę bromową i KMnO₄. Przy addycji cząsteczek niesymetrycznych (HX, H₂O) obowiązuje <strong>reguła Markownikowa</strong>: proton H⁺ przyłącza się do atomu węgla o większej liczbie atomów wodoru, generując trwalszy karbokation wyższej rzędowości (III° ＞ II° ＞ I°).</p><p>W reakcji odwrotnej — <strong>eliminacji (E)</strong> HX z halogenoalkanów pod wpływem stężonego etanolowego roztworu KOH lub dehydratacji alkoholi (reguła Zajcewa) głównym produktem jest alken bardziej podstawiony przy wiązaniu C=C.</p>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"substytucja-se-benzen\">Aromatyczność benzenu i substytucja elektrofilowa (SE)</h2><p>Pierścień benzenu tworzy sześć równocennych wiązań o rzędowości 1,5 (sekstet elektronów π w chmurze nad i pod płaszczyzną pierścienia). Dzięki energii rezonansowej benzen jest odporny na łagodne utleniacze (nie odbarwia KMnO₄) oraz ulega głównie <strong>substytucji elektrofilowej (SE)</strong> w obecności kwasów Lewisa (FeBr₃, FeCl₃) lub mieszaniny nitrującej (stęż. HNO₃ + stęż. H₂SO₄), odtwarzając układ aromatyczny.</p><ul><li><strong>Podstawniki I rodzaju (kierujące w położenia orto i para):</strong> grupy bogate w elektrony lub donorowe indukcyjnie: <strong>–OH, –NH₂, –OCH₃, –R (np. –CH₃)</strong> oraz halogeny (–Cl, –Br). Pierwsze grupy dodatkowo aktywują pierścień (toluen nitruje się znacznie łatwiej niż benzen).</li><li><strong>Podstawniki II rodzaju (kierujące w położenie meta):</strong> grupy elektronoakceptorowe o wysokim stopniu utlenienia atomu połączonego z pierścieniem: <strong>–NO₂, –COOH, –CHO, –SO₃H, –CN</strong>. Dezaktywują pierścień i kierują kolejny elektrofil w pozycję <em>meta</em> (3-).</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Jakie produkty organiczne dominują w reakcjach toluenu z chlorem: (a) w ciemności wobec FeCl₃, (b) na świetle (hν)?",
+          "answer": "(a) W obecności FeCl₃ zachodzi substytucja elektrofilowa SE w pierścieniu kierowana przez grupę –CH₃ (I rodzaju) do mieszaniny 1-chloro-2-metylobenzenu (o-chlorotoluenu) i 1-chloro-4-metylobenzenu (p-chlorotoluenu). (b) Na świetle zachodzi substytucja rodnikowa SR w łańcuchu bocznym, dając (chlorometylo)benzen."
+        },
+        {
+          "question": "Który związek szybciej i z wyższą wydajnością ulegnie addycji HCl zgodnie z regułą Markownikowa do but-1-enu, tworząc 2-chlorobutan zamiast 1-chlorobutanu — dlaczego?",
+          "answer": "Przyłączenie H⁺ do atomu C1 tworzy trwalszy II-rzędowy karbokation (C2) stabilizowany efektem indukcyjnym grup alkilowych, dlatego nukleofilowy jon Cl⁻ atakuje głównie C2, dając 2-chlorobutan jako produkt dominujący."
+        },
+        {
+          "question": "Wyjaśnij, dlaczego but-1-en nie tworzy izomerów cis-trans, natomiast but-2-en już tak.",
+          "answer": "W but-1-enie przy atomie węgla C1 znajdują się dwa identyczne podstawniki (dwa atomy wodoru H), co wyklucza izomerię geometryczną; w but-2-enie oba atomy C=C mają parę różnych podstawników (–H oraz –CH₃)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "chem3-czesc-2-alkohole-fenole-aldehydy-i-ketony-proby-analityczne",
+    "domainId": "chemia-organiczna-i-polimery",
+    "domainTitle": "Chemia organiczna: węglowodory, pochodne funkcyjne i polimery",
+    "sourcePdf": "OpenStax_Organic_Chemistry_10e_McMurry_CC-BY-NC-SA.pdf",
+    "processingMode": "CONCEPT_SYNTHESIS",
+    "data": {
+      "chapterTitle": "Alkohole, fenole, aldehydy i ketony: rzędowość, kwasowość oraz próby Tollensa, Trommera i Lucasa",
+      "toc": [
+        {
+          "title": "Alkohole mono-, polihydroksylowe i fenole — kwasowość i próby odróżniające",
+          "anchorId": "alkohole-i-fenole"
+        },
+        {
+          "title": "Utlenianie alkoholi (CuO, KMnO₄, Cr₂O₇²⁻) w zależności od rzędowości",
+          "anchorId": "utlenianie-alkoholi"
+        },
+        {
+          "title": "Aldehydy i ketony — budowa grupy karbonylowej, próba Tollensa i Trommera",
+          "anchorId": "aldehydy-ketony-proby"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"alkohole-i-fenole\">Alkohole vs fenole — rola wiązań wodorowych i rezonansowa stabilizacja fenolanów</h2><p>Rzędowość alkoholu odpowiada rzędowości atomu węgla związanego bezpośrednio z grupą <strong>–OH</strong>. Wysokie temperatury wrzenia alkoholi i dobrą rozpuszczalność krótkich łańcuchów (metanol, etanol, glicerol) w wodzie zapewniają międzycząsteczkowe wiązania wodorowe. Alkohole reagują z metalami aktywnymi (Na, K) dając alkoholany i H₂↑, lecz jako słabsze kwasy od wody nie reagują z NaOH(aq).</p><ul><li><strong>Fenol (C₆H₅OH):</strong> wolna para elektronowa tlenu sprzęga się ze zdelokalizowanym układem π pierścienia benzenowego, osłabiając wiązanie O–H i stabilizując jon fenolanowy C₆H₅O⁻. Dzięki temu fenol ma <strong>słabe właściwości kwasowe (Ka ≈ 10⁻¹⁰)</strong> i reaguje z wodnym roztworem <strong>NaOH</strong> (tworzy fenolan sodu), ale jest słabszy od kwasu węglowego H₂CO₃ (CO₂ wypiera fenol z fenolanu!).</li><li><strong>Próby identyfikacyjne fenolu:</strong> z FeCl₃ daje <strong>fioletowy kompleks</strong>, a z wodą bromową natychmiast wytrąca biały osad 2,4,6-tribromofenolu.</li><li><strong>Alkohole polihydroksylowe (glikol etylenowy, glicerol):</strong> na zimno roztwarzają niebieski osad Cu(OH)₂, tworząc <strong>szafirowy (ciemnoniebieski) klarowny roztwór</strong> chelatowego kompleksu miedziowego.</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"utlenianie-alkoholi\">Utlenianie alkoholi oraz próba Lucasa (HCl / ZnCl₂)</h2><p>Łatwość utleniania alkoholi zależy od obecności atomu wodoru przy węglu karbinolowym C–OH:</p><ul><li><strong>Alkohole I-rzędowe:</strong> przy ogrzewaniu z czarnym tlenkiem miedzi(II) CuO ulegają odwodornieniu i utlenieniu do <strong>aldehydów</strong> (R–CH₂OH + CuO → R–CHO + Cu↓ + H₂O; pojawia się ceglastoczerwony nalot Cu). Silne utleniacze (K₂Cr₂O₇/H⁺, KMnO₄/H⁺) utleniają je dalej do kwasów karboksylowych R–COOH.</li><li><strong>Alkohole II-rzędowe:</strong> z CuO lub K₂Cr₂O₇/H⁺ przechodzą wyłącznie w <strong>ketony</strong> (R₁–CH(OH)–R₂ → R₁–CO–R₂).</li><li><strong>Alkohole III-rzędowe (np. 2-metylopropan-2-ol):</strong> brak atomu wodoru przy C–OH uniemożliwia łagodne utlenianie z zachowaniem szkieletu węglowego. Natomiast w <strong>próbie Lucasa</strong> (stęż. HCl + bezw. ZnCl₂) alkohole III° reagują natychmiast (najtrwalszy karbokation III°) z wydzieleniem mętnej warstwy halogenoalkanu.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"aldehydy-ketony-proby\">Reakcje addycji nukleofilowej i próby utleniania aldehydów vs ketonów</h2><p>W grupie karbonylowej <strong>C=O</strong> atom węgla ma hybrydyzację sp² i cząstkowy ładunek dodatni δ⁺ (tlen δ⁻). Dzięki temu aldehydy i ketony przyłączają alkohole (tworząc hemiacetale i acetale, co jest kluczowe przy tworzeniu pierścieniowych form cukrów) oraz wodór wobec katalizatorów Ni/Pt (redukcja do alkoholi I° z aldehydów i II° z ketonów).</p><ul><li><strong>Próba Tollensa (amoniakalny roztwór Ag₂O — odczynnik [Ag(NH₃)₂]⁺ / OH⁻ na gorąco):</strong> wyłącznie <strong>aldehydy</strong> redukują jony srebra do metalicznego srebra osiadającego w postaci <strong>lustra srebrowego</strong>: R–CHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → R–COO⁻ + 2Ag↓ + 4NH₃ + 2H₂O.</li><li><strong>Próba Trommera (świeżo strącony Cu(OH)₂ / OH⁻ na gorąco):</strong> aldehydy redukują niebieski osad Cu(OH)₂ do <strong>ceglastoczerwonego osadu Cu₂O</strong>: R–CHO + 2Cu(OH)₂ + OH⁻ → R–COO⁻ + Cu₂O↓ + 3H₂O.</li><li><strong>Próba jodoformowa (I₂ + NaOH):</strong> dodatnia (żółty osad CHI₃ o charakterystycznym zapachu) dla etanalu oraz metyloketonów zawierających ugrupowanie CH₃–C(=O)– (oraz alkoholi z ugrupowaniem CH₃–CH(OH)–).</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Jak jednym doświadczeniem w temperaturze pokojowej odróżnić roztwór fenolu, glicerolu i etanolu?",
+          "answer": "Do próbek dodać świeżo strąconą zawiesinę Cu(OH)₂ (dla glikoli/glicerolu → szafirowy klarowny roztwór) lub NaOH z fenoloftaleiną (tylko fenol reaguje jako słaby kwas, odbarwiając różowy roztwór) oraz wodę bromową (fenol daje biały osad 2,4,6-tribromofenolu)."
+        },
+        {
+          "question": "Dlaczego próba Trommera wymaga ogrzania i środowiska zasadowego, a bez ogrzewania z Cu(OH)₂ reaguje tylko glicerol?",
+          "answer": "Glicerol tworzy bez ogrzewania rozpuszczalny szafirowy chelat dzięki sąsiednim grupom –OH; dopiero ogrzanie z aldehydem dostarcza energii aktywacji do redukcji Cu(II) do czerwonego tlenku miedzi(I) Cu₂O↓, natomiast w środowisku zasadowym produktem utlenienia aldehydu jest zawsze anion karboksylanowy R–COO⁻."
+        },
+        {
+          "question": "Zapisz bilans reakcji utleniania propan-2-olu za pomocą K₂Cr₂O₇ w środowisku kwasowym.",
+          "answer": "3 CH₃–CH(OH)–CH₃ + Cr₂O₇²⁻ + 8H⁺ → 3 CH₃–CO–CH₃ + 2Cr³⁺ + 7H₂O (barwa roztworu zmienia się z pomarańczowej na zieloną)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "chem3-czesc-3-kwasy-karboksylowe-estry-tluszcze-i-stereoizomeria",
+    "domainId": "chemia-organiczna-i-polimery",
+    "domainTitle": "Chemia organiczna: węglowodory, pochodne funkcyjne i polimery",
+    "sourcePdf": "OpenStax_Organic_Chemistry_10e_McMurry_CC-BY-NC-SA.pdf",
+    "processingMode": "CONCEPT_SYNTHESIS",
+    "data": {
+      "chapterTitle": "Kwasy karboksylowe, estry, tłuszcze oraz stereoizomeria optyczna (projekcje Fischera D/L, forma mezo)",
+      "toc": [
+        {
+          "title": "Moc kwasów karboksylowych (efekt indukcyjny) i kwas mrówkowy",
+          "anchorId": "moc-kwasow-karboksylowych"
+        },
+        {
+          "title": "Estryfikacja Fischera, hydroliza zasadowa (zmydlanie) i uwodornianie tłuszczów",
+          "anchorId": "estry-i-tluszcze"
+        },
+        {
+          "title": "Chiralność, enancjomery, diastereoizomery i nieczynna optycznie forma mezo",
+          "anchorId": "stereoizomeria-optyczna"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"moc-kwasow-karboksylowych\">Reaktywność kwasów karboksylowych i wpływ efektu indukcyjnego na Ka</h2><p>Kwasy karboksylowe są silniejszymi kwasami od fenoli i alkoholi, ponieważ oderwanie protonu z grupy <strong>–COOH</strong> prowadzi do symetrycznie zdelokalizowanego anionu karboksylanowego <strong>R–COO⁻</strong> (oba wiązania węgiel–tlen stają się równocenne z ujemnym ładunkiem rozmytym po równo między dwa atomy tlenu). Dzięki temu reagują nawet ze słabymi solami jak NaHCO₃ i Na₂CO₃ z wydzieleniem CO₂↑.</p><ul><li><strong>Wpływ długości łańcucha:</strong> efekt elektrodonorowy grup alkilowych nieco zmniejsza stałą dysocjacji Ka w szeregu homologicznym (HCOOH jest znacznie silniejszy niż CH₃COOH).</li><li><strong>Ujemny efekt indukcyjny (−I) halogenów:</strong> obecność silnie elektroujemnych atomów F, Cl lub Br przy węglu α odciąga gęstość elektronową, zwiększając polaryzację wiązania O–H i stabilizując anion: <strong>CH₃COOH (Ka = 1,8·10⁻⁵) ＜ CH₂ClCOOH ＜ CHCl₂COOH ＜ CCl₃COOH</strong>.</li><li><strong>Wyjątkowość kwasu metanowego (HCOOH):</strong> zawiera ugrupowanie –CHO obok –COOH, dlatego jako jedyny kwas monokarboksylowy daje pozytywne próby Tollensa i Trommera oraz odbarwia zakwaszony KMnO₄ (utlenia się do CO₂ i H₂O).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"estry-i-tluszcze\">Estryfikacja równowagowa, hydroliza estrów oraz tłuszcze i mydła</h2><p><strong>Estryfikacja:</strong> odwracalna reakcja kwasu karboksylowego i alkoholu katalizowana mocnym kwasem (stęż. H₂SO₄): <strong>R₁–COOH + R₂–OH ⇌ R₁–COOR₂ + H₂O</strong>. Doświadczenia ze znakowanym izotopem ¹⁸O udowodniły, że woda powstaje z grupy <strong>–OH kwasu</strong> oraz atomu <strong>–H alkoholu</strong>.</p><ul><li><strong>Hydroliza kwasowa estru</strong> jest procesem odwracalnym (prowadzi do mieszaniny kwasu i alkoholu), natomiast <strong>hydroliza zasadowa (zmydlanie)</strong> z NaOH/KOH biegnie praktycznie do końca (nieodwracalnie), ponieważ wytrącający się jon karboksylanowy R–COO⁻ nie reaguje ponownie z alkoholem.</li><li><strong>Tłuszcze właściwe:</strong> triestry glicerolu i wyższych kwasów karboksylowych (nasyconych: palmitynowy C₁₅H₃₁COOH, stearynowy C₁₇H₃₅COOH → tłuszcze stałe; nienasyconych: oleinowy C₁₇H₃₃COOH → oleje ciekłe odbarwiające Br₂(aq) i ulegające uwodornieniu katalitycznemu do tłuszczów stałych).</li><li><strong>Roztwory wodne mydeł (np. C₁₇H₃₅COONa):</strong> ulegają hydrolizie anionowej dając odczyn <strong>zasadowy</strong> i pienią się w wodzie miękkiej, natomiast w wodzie twardej (Ca²⁺, Mg²⁺) wytrącają nierozpuszczalne osady mydeł wapniowych i magnezowych.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"stereoizomeria-optyczna\">Chiralność, projekcje Fischera (D/L) oraz izomeria mezo</h2><p>Atom węgla o hybrydyzacji sp³ połączony z <strong>czterema różnymi podstawnikami</strong> stanowi centrum stereogeniczne (asymetryczny atom węgla <strong>C*</strong>). Cząsteczka pozbawiona płaszczyzny symetrii oraz środka symetrii nie nakłada się na swoje lustrzane odbicie — nazywamy ją <strong>chiralną</strong> i wykazuje ona czynność optyczną (skręca płaszczyznę światła liniowo spolaryzowanego).</p><ul><li><strong>Enancjomery:</strong> para stereoizomerów będących niepokrywającymi się odbiciami lustrzanymi (mają przeciwne konfiguracje na WSZYSTKICH centrach C*). Mają identyczne temperatury wrzenia, topnienia i gęstości, lecz przeciwne znaki skręcalności optycznej; ich równomolowa mieszanina to nieczynny optycznie <strong>racemat</strong>.</li><li><strong>Konfiguracja D / L w projekcji Fischera:</strong> główny łańcuch piszemy pionowo z najbardziej utlenionym atomem węgla u góry (wiązania poziome skierowane przed płaszczyznę, pionowe w głąb); położenie grupy –OH lub –NH₂ przy najniżej położonym C* po <strong>prawej stronie oznacza szereg D</strong>, po <strong>lewej szereg L</strong>.</li><li><strong>Diastereoizomery i forma mezo:</strong> stereoizomery niebędące odbiciami lustrzanymi (różnią się konfiguracją tylko części centrów C*) mają odmienne właściwości fizyczne. Cząsteczka zawierająca dwa centra C*, ale przecięta wewnętrzną płaszczyzną symetrii (np. <strong>kwas mezo-winowy</strong>) jest <strong>achiralna i nieczynna optycznie</strong>.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Dlaczego zasadową hydrolizę estru nazywamy reakcją nieodwracalną (zmydlaniem), w przeciwieństwie do hydrolizy kwasowej?",
+          "answer": "W środowisku zasadowym powstały kwas karboksylowy natychmiast zobojętnia się trwale jonami OH⁻ do niereaktywnego nukleofilowo anionu karboksylanowego R–COO⁻, co usuwa produkt z równowagi estryfikacji i wymusza całkowity przereagowanie estru."
+        },
+        {
+          "question": "Dlaczego kwas 2,3-dihydroksybutanodiowy (kwas winowy) posiada dwa centra chiralności C*, lecz tworzy łącznie tylko trzy (nie cztery) stereoizomery?",
+          "answer": "Ponieważ oba centra C2* i C3* niosą ten sam zestaw podstawników, konfiguracja R,S posiada wewnętrzną płaszczyznę symetrii — odbicia lustrzane tego układu są tożsame i tworzą jedną nieczynną optycznie formę mezo oprócz pary enancjomerów D i L."
+        },
+        {
+          "question": "W jaki sposób za pomocą jednego odczynnika chemicznego odróżnić ciekły olej roślinny (trioleinian glicerolu) od stopionego tłuszczu zwierzęcego (tristearynianu glicerolu)?",
+          "answer": "Dodanie wody bromowej Br₂(aq) do obu próbek powoduje natychmiastowe odbarwienie roztworu w próbce oleju roślinnego na skutek reakcji addycji elektrofilowej bromu do wiązań podwójnych C=C w resztach kwasu oleinowego; tłuszcz nasycony nie odbarwia wody bromowej."
+        }
+      ]
+    }
+  },
+  {
+    "id": "chem3-czesc-4-aminy-aminokwasy-cukry-i-chemia-polimerow",
+    "domainId": "chemia-organiczna-i-polimery",
+    "domainTitle": "Chemia organiczna: węglowodory, pochodne funkcyjne i polimery",
+    "sourcePdf": "OpenAGH_Podstawy_chemii_polimerow_PL_CC-BY-SA.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie zasobów Open AGH (Licencja CC BY-SA 4.0)",
+    "data": {
+      "chapterTitle": "Aminy, aminokwasy (punkt izoelektryczny pI), sacharydy Hawortha oraz reakcje polimeryzacji i polikondensacji",
+      "toc": [
+        {
+          "title": "Zasadowość amin, jony obojnacze aminokwasów i wiązanie peptydowe",
+          "anchorId": "aminy-i-aminokwasy"
+        },
+        {
+          "title": "Cyklizacja cukrów (wzory Hawortha α/β) oraz cukry redukujące vs nieredukujące",
+          "anchorId": "sacharydy-haworth"
+        },
+        {
+          "title": "Chemia polimerów: polimeryzacja łańcuchowa vs polikondensacja (PET, poliamidy, PLA)",
+          "anchorId": "chemia-polimerow"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"aminy-i-aminokwasy\">Zasadowość amin, punkt izoelektryczny pI aminokwasów i próby na białka</h2><p><strong>Aminy</strong> są pochodnymi amoniaku wykazującymi właściwości zasadowe dzięki wolnej parze elektronowej atomu azotu: alkiloaminy (np. metyloamina CH₃NH₂) są mocniejszymi zasadami niż amoniak na skutek efektu elektrodonorowego grupy metylowej, natomiast <strong>anilina (C₆H₅NH₂)</strong> jest wielokrotnie słabszą zasadą od NH₃, gdyż wolna para azotu sprzęga się z pierścieniem benzenowym.</p><ul><li><strong>Równowaga kwasowo-zasadowa α-aminokwasów:</strong> przy <strong>pH = pI (punkt izoelektryczny)</strong> przeważa dipolarny <strong>jon obojnaczy H₃N⁺–CH(R)–COO⁻</strong> (nie wędruje w polu elektrycznym). Przy <strong>pH ＜ pI</strong> dominuje forma kationowa H₃N⁺–CH(R)–COOH, a przy <strong>pH ＞ pI</strong> — anionowa H₂N–CH(R)–COO⁻.</li><li><strong>Wykrywanie peptydów i białek:</strong> <strong>próba biuretowa</strong> (Cu(OH)₂/OH⁻ na zimno) daje <strong>fioletowy roztwór</strong> wyłącznie dla cząsteczek posiadających co najmniej dwa wiązania peptydowe (od tripeptydów wzwyż); <strong>próba ksantoproteinowa</strong> (stęż. HNO₃) daje <strong>żółte zabarwienie</strong> w obecności reszt aminokwasów aromatycznych (Tyr, Phe, Trp).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"sacharydy-haworth\">Cyklizacja monosacharydów do wzorów Hawortha i redukcyjność disacharydów</h2><p>Alkoholoaldehydy (aldozy, np. D-glukoza) i alkoholoketony (ketozy, np. D-fruktoza) tworzą wewnątrzcząsteczkowe cykliczne <strong>hemiacetale</strong> (pierścienie piranozowe 6-członowe lub furanozowe 5-członowe). W zapisie pierścieniowym <strong>Hawortha</strong> dla D-cukrów grupy –OH leżące w projekcji Fischera po <strong>prawej stronie</strong> kierujemy <strong>pod płaszczyznę pierścienia</strong>, a po lewej — <strong>nad pierścień</strong>; grupa –CH₂OH przy C5 skierowana jest nad pierścień.</p><ul><li><strong>Anomery α i β (D-glukopiranoza):</strong> nowy atom C1 zyskuje anomerową grupę –OH: w anomerze <strong>α</strong> grupa –OH przy C1 leży <strong>pod pierścieniem</strong> (<em>trans</em> względem –CH₂OH przy C5), a w anomerze <strong>β</strong> — <strong>nad pierścieniem</strong> (<em>cis</em> względem –CH₂OH).</li><li><strong>Redukcyjność cukrów:</strong> glukoza i fruktoza dają pozytywną próbę Tollensa i Trommera (fruktoza w środowisku zasadowym ulega enolizacji i izomeryzacji do glukozy), lecz <strong>woda bromowa</strong> utlenia wyłącznie glukozę (aldozę). Spośród disacharydów <strong>maltoza i laktoza są redukujące</strong> (mają wolną grupę hemiacetalową zdolną otworzyć pierścień), natomiast <strong>sacharoza nie ma właściwości redukujących</strong> (wiązanie α,β-1,2-glikozydowe blokuje oba węgle anomerowe).</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"chemia-polimerow\">Polimeryzacja addycyjna vs polikondensacja — makrocząsteczki w praktyce CKE</h2><p>Syntezę wielkocząsteczkowych polimerów prowadzimy dwiema fundamentalnie odmiennymi drogami, co determinuje zarówno stechiometrię reakcji, jak i rodzaj wiązań w łańcuchu głównym:</p><ul><li><strong>Polimeryzacja addycyjna (łańcuchowa):</strong> monomery zawierają wiązanie wielokrotne C=C (etylen, propylen, styren, chlorek winylu, tetrafluoroetylen, buta-1,3-dien). Pęknięcie wiązania π łączy mer za merem <strong>bez powstawania produktów ubocznych</strong> (100% atomów monomeru wchodzi do polimeru, szkielet czysto węglowy C–C).</li><li><strong>Polikondensacja (stopniowa):</strong> wymaga monomerów dwufunkcyjnych (np. kwas dikarboksylowy + diol lub diamina, bądź hydroksykwas jak kwas mlekowy dający biodegradowalny polilaktyd <strong>PLA</strong>). Obok polimeru wydziela się zawsze <strong>małocząsteczkowy produkt uboczny</strong> (najczęściej H₂O lub HCl).</li><li><strong>Flagowy przykład egzaminacyjny CKE — PET:</strong> poli(tereftalan) etylenu (poliester stosowany na butelki i włókna) powstaje w polikondensacji kwasu benzeno-1,4-dikarboksylowego (<strong>HOOC–C₆H₄–COOH</strong>) oraz etano-1,2-diolu (<strong>HO–CH₂–CH₂–OH</strong>) z odszczepieniem cząsteczek wody; wiązanie estrowe ulega z czasem hydrolizie zasadowej lub kwasowej.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Jak odróżnić wodne roztwory glukozy i fruktozy, skoro oba monosacharydy dają ceglastoczerwony osad w próbie Trommera?",
+          "answer": "Za pomocą wody bromowej Br₂(aq): wyłącznie glukoza (aldoza zawierająca wolną lub łatwo otwierającą się grupę aldehydową bez udziału mocnej zasady) utlenia się do kwasu glukonowego i odbarwia brunatnożółtą wodę bromową; fruktoza nie powoduje odbarwienia."
+        },
+        {
+          "question": "Dlaczego wodne roztwory metyloaminy barwią fenoloftaleinę na malinowo, podczas gdy roztwór wodny aniliny praktycznie jej nie zabarwia?",
+          "answer": "W metyloaminie grupa –CH₃ wywiera dodatni efekt indukcyjny zwiększający gęstość elektronową na atomie azotu i ułatwiający przyłączenie protonu z wody (stężenie OH⁻ wyraźnie rośnie); w anilinie wolna para elektronowa azotu wchodzi w rezonans z sekstetem π pierścienia benzenowego, przez co jej zasadowość jest o rzędy wielkości mniejsza."
+        },
+        {
+          "question": "Podaj wzory półstrukturalne dwóch monomerów potrzebnych do otrzymania poli(tereftalanu) etylenu (PET) i nazwij typ tej reakcji.",
+          "answer": "Polikondensacja: kwas benzeno-1,4-dikarboksylowy (HOOC–C₆H₄–COOH) oraz etano-1,2-diol (HO–CH₂–CH₂–OH), przebiegająca z wydzieleniem wody H₂O jako produktu ubocznego."
+        }
+      ]
+    }
+  }
+]

@@ -710,12 +710,12 @@ export function CkeSolvedPdfPageOverlay({
   }, [annotations]);
 
   const renderPaginationRow = () => (
-    <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
+    <div className="grid grid-cols-[auto_1fr_auto] items-center gap-1.5 sm:gap-2">
       <button
         type="button"
         onClick={onPrevPage}
         disabled={!onPrevPage || !canPrevPage || showAllPages}
-        className="focus-ring inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-100 disabled:pointer-events-none disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 sm:text-sm"
+        className="focus-ring inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 py-2 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-100 disabled:pointer-events-none disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 sm:px-3 sm:text-sm"
       >
         <ChevronLeft className="size-3.5 shrink-0" aria-hidden="true" />
         <span>Poprzednia</span>
@@ -729,7 +729,7 @@ export function CkeSolvedPdfPageOverlay({
         type="button"
         onClick={onNextPage}
         disabled={!onNextPage || !canNextPage || showAllPages}
-        className="focus-ring inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-100 disabled:pointer-events-none disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 sm:text-sm"
+        className="focus-ring inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 py-2 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-100 disabled:pointer-events-none disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 sm:px-3 sm:text-sm"
       >
         <span>Następna</span>
         <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
@@ -1021,7 +1021,10 @@ export function CkeSolvedPdfPageOverlay({
             : "Brudnopis / strona bez pól odpowiedzi"}
         </p>
       ) : (
-        <details className="group mt-3 rounded-xl border border-zinc-200 bg-white dark:border-zinc-800/80 dark:bg-zinc-950/80">
+        <details
+          key={`key-panel-${pageNumber}-${deduplicatedAnnotations[0]?.id ?? "page"}`}
+          className="group mt-3 rounded-xl border border-zinc-200 bg-white dark:border-zinc-800/80 dark:bg-zinc-950/80"
+        >
           <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-xs font-medium text-zinc-700 transition-colors hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-zinc-100 sm:text-sm">
             <span>Oficjalny klucz i zasady oceniania CKE (pokaż rozwiązanie)</span>
             <ChevronDown

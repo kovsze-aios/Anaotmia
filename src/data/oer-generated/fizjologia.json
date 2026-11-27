@@ -1,0 +1,107 @@
+[
+  {
+    "id": "fizjo-oer-mikrokrazenie-starlinga-i-rownowaga-kwasowo-zasadowa",
+    "domainId": "dzial-4-krazenie",
+    "domainTitle": "Krążenie",
+    "sourcePdf": "OpenStax_Anatomy_and_Physiology_1e_CC-BY.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie OpenStax Anatomy and Physiology (Licencja CC BY 4.0)",
+    "data": {
+      "chapterTitle": "Mikrokrążenie i siły Starlinga oraz równowaga kwasowo-zasadowa krwi (bufor wodorowęglanowy)",
+      "toc": [
+        {
+          "title": "Dynamika wymiany w kapilarach — prawo Starlinga i mechanizm obrzęków",
+          "anchorId": "sily-starlinga-kapilary"
+        },
+        {
+          "title": "Bufor wodorowęglanowy krwi (pH 7,35–7,45) i równanie Hendersona-Hasselbalcha",
+          "anchorId": "bufor-wodoroweglanowy"
+        },
+        {
+          "title": "Kwasice i zasadowice oddechowe oraz metaboliczne — kompensacja płucno-nerkowa",
+          "anchorId": "kwasice-zasadowice-kompensacja"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"sily-starlinga-kapilary\">Wymiana płynowa w naczyniach włosowatych — równowaga sił Starlinga</h2><p>Przepływ netto wody i drobnocząsteczkowych substancji między osoczem w kapilarze a przestrzenią śródmiąższową regulują cztery ciśnienia zestawione w <strong>równaniu Starlinga</strong> (efektywne ciśnienie filtracyjne <strong>NFP = (Pc + πif) − (Pif + πc)</strong>):</p><ul><li><strong>Ciśnienie hydrostatyczne krwi kapilarnej (Pc):</strong> popycha płyn z kapilary do tkanek. Na początku kapilary (koniec tętniczkowy) wynosi ok. <strong>35 mmHg</strong>, co przewyższa siłę wciągającą i wymusza <strong>filtrację</strong> (wyjście osocza bezbiałkowego na zewnątrz); na końcu żylnym spada do ok. <strong>15–17 mmHg</strong>.</li><li><strong>Ciśnienie onkotyczne białek osocza (πc, ~25–28 mmHg):</strong> generowane głównie przez <strong>albuminy</strong>, które nie przechodzą przez zdrową ścianę naczynia — zatrzymuje i zasysa wodę z powrotem do wnętrza kapilary (<strong>reabsorpcja</strong> przeważa na końcu żylnym!).</li><li><strong>Patomechanizmy obrzęków:</strong> (1) wzrost ciśnienia hydrostatycznego w prawokomorowej niewydolności serca lub zakrzepicy żylnej (Pc↑); (2) <strong>hipoalbuminemia</strong> w marskości wątroby lub zespole nerczycowym (πc↓ → ucieczka płynu do tkanek i wodobrzusze); (3) utrudniony odpływ chłonki (limfa odprowadza ok. 2–3 l nadmiaru filtratu dziennie) lub histamina zwiększająca przepuszczalność śródbłonka dla białek w zapaleniu.</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"bufor-wodoroweglanowy\">Układ buforowy wodorowęglanowy jako otwarty bufor fizjologiczny krwi</h2><p>Prawidłowe pH krwi tętniczej mieści się w wąskim przedziale <strong>7,35–7,45</strong> (krytyczne dla konformacji białek enzymatycznych i aktywności kanałów jonowych). Głównym regulatorem pH płynu pozakomórkowego jest otwarty <strong>układ wodorowęglanowy</strong> sprzężony z oddychaniem i nerkami:</p><p><strong>CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻</strong></p><ul><li>Równowagę pierwszą przyspiesza wewnątrzerytrocytarna i nerkowa <strong>anhydraza węglanowa</strong>.</li><li>Dzięki temu, że <strong>pCO₂</strong> (komponent oddechowy) może być natychmiast obniżane przez hiperwentylację płuc, a <strong>[HCO₃⁻]</strong> (komponent metaboliczny) regulowany jest przez cewki nerkowe (resorpcja wodorowęglanów i wydzielanie H⁺ z jonami NH₄⁺ / H₂PO₄⁻), bufor ten osiąga ogromną pojemność mimo niskiego pKa (~6,1) w porównaniu z pH krwi 7,40: <strong>pH ≈ 6,1 + log([HCO₃⁻] / (0,03 · pCO₂))</strong>.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"kwasice-zasadowice-kompensacja\">Zaburzenia równowagi kwasowo-zasadowej i mechanizmy kompensacji</h2><p>Zmiana czynnika oddechowego (pCO₂) wywołuje wtórną kompensację nerkową (powolną: godziny–dni), natomiast zaburzenie metaboliczne ([HCO₃⁻]) wywołuje natychmiastową kompensację oddechową (minuty poprzez pobudzenie/hamowanie chemoreceptorów):</p><ul><li><strong>Kwasica oddechowa (pCO₂↑, pH ＜ 7,35):</strong> hipowentylacja (POChP, przedawkowanie opioidów) zatrzymuje CO₂ → nerki zwiększają wydalanie H⁺ i regenerują więcej HCO₃⁻.</li><li><strong>Zasadowica oddechowa (pCO₂↓, pH ＞ 7,45):</strong> hiperwentylacja (napad paniki, aklimatyzacja wysokogórska) „wypłukuje” CO₂, obniżając stężenie H⁺ i zwiększając wiązanie wolnego Ca²⁺ przez albuminy (stąd tężyczka hiperwentylacyjna!).</li><li><strong>Kwasica metaboliczna ([HCO₃⁻]↓, pH ＜ 7,35):</strong> kwasica mleczanowa lub ketonowa (cukrzyca typu 1), przewlekła biegunka (utrata HCO₃⁻ z jelit) albo niewydolność nerek → natychmiastowa głęboka, przyspieszona hiperwentylacja kompensacyjna (<strong>oddech Kussmaula</strong>) obniżająca pCO₂.</li><li><strong>Zasadowica metaboliczna ([HCO₃⁻]↑, pH ＞ 7,45):</strong> uporczywe wymioty (utrata HCl soku żołądkowego) → kompensacyjna hipowentylacja zatrzymująca CO₂.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Dlaczego ciężkie uszkodzenie miąższu wątroby (marskość) lub masywny białkomocz (zespół nerczycowy) prowadzą do powstania uogólnionych obrzęków tkanek miękkich i wodobrzusza?",
+          "answer": "Spadek syntezy lub nerkowa utrata albumin osocza gwałtownie obniża ciśnienie onkotyczne krwi kapilarnej (πc), zmniejszając siłę wciągającą wodę z powrotem na żylnym końcu włośniczek — przewaga ciśnienia hydrostatycznego (Pc) wymusza nadmierną filtrację płynu do przestrzeni śródmiąższowej."
+        },
+        {
+          "question": "Dlaczego pacjent w głębokim napadzie paniki z intensywną hiperwentylacją może odczuwać mrowienie wokół ust i bolesne skurcze rąk (tężyczkę)?",
+          "answer": "Hiperwentylacja nadmiernie usuwa CO₂, wywołując ostrą zasadowicę oddechową (pH > 7,45); przy wyższym pH grupy karboksylowe albumin osocza oddają jony H⁺ i wiążą więcej zjonizowanego wapnia Ca²⁺, co obniża stężenie biologicznie aktywnej frakcji Ca²⁺ i zwiększa pobudliwość kanałów sodowych neuronów ruchowych."
+        },
+        {
+          "question": "W jaki sposób organizm pacjenta z niekontrolowaną kwasicą ketonową w cukrzycy typu 1 uruchamia szybką kompensację już w ciągu kilku minut?",
+          "answer": "Nagromadzone ketokwasy zużywają jony HCO₃⁻ i obniżają pH krwi tętniczej; chemoreceptory obwodowe (kłębki szyjne/aortalne) pobudzają ośrodek oddechowy w rdzeniu przedłużonym do głębokiego i szybkiego oddychania (oddech Kussmaula), wydychając CO₂ i przesuwając równowagę H⁺ + HCO₃⁻ → CO₂↑ + H₂O w prawo."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fizjo-oer-adaptacja-wysilkowa-vo2max-i-termoregulacja",
+    "domainId": "dzial-9-metabolizm-i-termoregulacja",
+    "domainTitle": "Metabolizm i termoregulacja",
+    "sourcePdf": "anatomy-and-physiology-2.pdf",
+    "processingMode": "CONCEPT_SYNTHESIS",
+    "data": {
+      "chapterTitle": "Fizjologia wysiłku fizycznego: systemy energetyczne (ATP–PCr, VO₂max, EPOC) i termoregulacja podwzgórzowa",
+      "toc": [
+        {
+          "title": "Sekwencja źródeł ATP w mięśniach i próg mleczanowy (LT)",
+          "anchorId": "energetyka-wysilku-atp-pcr"
+        },
+        {
+          "title": "Pułap tlenowy (VO₂max), dług tlenowy (EPOC) i adaptacje treningowe",
+          "anchorId": "vo2max-i-dlug-tlenowy"
+        },
+        {
+          "title": "Termoregulacja podwzgórzowa podczas wysiłku i mechanizm gorączki vs hipertermii",
+          "anchorId": "termoregulacja-wysilkowa"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"energetyka-wysilku-atp-pcr\">Kontinuum energetyczne wysiłku fizycznego i rola progu mleczanowego</h2><p>W spoczynku włókno mięśniowe magazynuje zapas ATP wystarczający zaledwie na 1–2 sekundy maksymalnego skurczu. Podtrzymanie pracy wymaga natychmiastowej resyntezy ATP z trzech nakładających się szlaków:</p><ul><li><strong>System fosfagenowy (ATP–fosfokreatyna PCr, 0–10 s):</strong> kinaza kreatynowa błyskawicznie przenosi grupę fosforanową z fosfokreatyny na ADP (<strong>PCr + ADP ⇌ ATP + kreatyna</strong>) bez udziału tlenu i bez tworzenia mleczanu (sprint 100 m, skok, podnoszenie ciężaru).</li><li><strong>Glikoliza beztlenowa (10–90 s maksymalnego wysiłku):</strong> rozkład glikogenu mięśniowego do pirogronianu i <strong>mleczanu (H⁺ + mleczan⁻)</strong> — szybka, lecz niskowydajna produkcja (2–3 mole ATP netto z reszty glukozowej); narastanie H⁺ współodpowiada za zmęczenie obwodowe.</li><li><strong>Fosforylacja oksydacyjna (powyżej 2 min):</strong> utlenianie węglowodanów i kwasów tłuszczowych w mitochondriach (włókna wolnokurczliwe typu I bogate w mioglobinę i kapilary). <strong>Próg mleczanowy (LT / próg przemian beztlenowych OBLA)</strong> to intensywność wysiłku, powyżej której tempo produkcji mleczanu przewyższa możliwości jego utylizacji (m.in. w sercu, włóknach oksydacyjnych i w wątrobowym <strong>cyklu Cori'ch</strong>).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"vo2max-i-dlug-tlenowy\">Pułap tlenowy VO₂max (równanie Ficka) i powysiłkowy dług tlenowy (EPOC)</h2><p><strong>VO₂max</strong> wyraża maksymalną objętość tlenu pochłanianą i zużywaną przez organizm w jednostce czasu podczas wysiłku angażującego duże grupy mięśniowe (<strong>ml·kg⁻¹·min⁻¹</strong>). Zgodnie z <strong>równaniem Ficka</strong> zależy ono od rzutu serca oraz ekstrakcji tlenu w tkankach:</p><p><strong>VO₂max = Qmax × (CaO₂ − CvO₂) = (HRmax × SVmax) × (różnica tętniczo-żylna O₂)</strong></p><ul><li><strong>Główna adaptacja wytrzymałościowa do treningu tlenowego:</strong> nie wzrasta tętno maksymalne (HRmax ≈ 220 − wiek spada z wiekiem), lecz rośnie <strong>objętość wyrzutowa serca (SVmax)</strong> (przerost ekscentryczny lewej komory i wzrost objętości osocza) oraz gęstość mitochondriów i sieci kapilarnej w mięśniach (większa różnica tętniczo-żylna CaO₂−CvO₂).</li><li><strong>Powysiłkowe zwiększone zużycie tlenu (EPOC — dawniej „dług tlenowy”):</strong> utrzymująca się po zakończeniu biegu podwyższona konsumpcja O₂ służy do: (1) resyntezy zużytego PCr i ponownego wysycenia mioglobiny oraz hemoglobiny (faza szybka), (2) usuwania mleczanu w wątrobie (glukoneogeneza Cori'ch), spłacenia wyższego kosztu pracy oddechowej/sercowej oraz obniżenia podwyższonej temperatury ciała (faza wolna).</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"termoregulacja-wysilkowa\">Termoregulacja podwzgórzowa: strefa przedwzrokowa, pocenie i różnica między gorączką a hipertermią</h2><p>Podczas wysiłku ok. <strong>75–80% wydatkowanej energii chemicznej rozprasza się jako ciepło</strong>. Integratorem odpowiedzi termoregulacyjnej jest przednie podwzgórze (pole przedwzrokowe), odbierające impulsy z termoreceptorów centralnych (temperatura krwi) i skórnych:</p><ul><li><strong>Obrona przed przegrzaniem:</strong> hamowanie tonusu współczulnego naczyń skórnych (<strong>wazodylatacja skórna</strong> zwiększająca konwekcję i promieniowanie) oraz cholinergiczne współczulne pobudzenie gruczołów ekrynowych potowych — podczas intensywnego wysiłku i wysokiej temperatury otoczenia jedynym skutecznym kanałem oddawania ciepła staje się <strong>parowanie potu</strong> (stąd wysoka wilgotność powietrza drastycznie przyspiesza udar cieplny!).</li><li><strong>Gorączka vs hipertermia wysiłkowa:</strong> w <strong>gorączce</strong> pirogeny (IL-1β, TNF-α → PGE₂ w podwzgórzu) przestawiają fizjologiczny <em>set-point</em> w górę (np. do 39 °C), przez co chory czuje zimno i ma dreszcze (obrona nowej normy; leki jak paracetamol/NLPZ hamują COX i obniżają set-point). W <strong>hipertermii wysiłkowej</strong> <em>set-point</em> pozostaje 37 °C — zawodzi wydolność chłodzenia (paracetamol nie działa, kluczowe jest fizyczne chłodzenie i nawodnienie).</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Dlaczego długotrwały trening wytrzymałościowy podnosi VO₂max przede wszystkim poprzez wzrost objętości wyrzutowej (SV) i gęstości kapilar, a nie przez zwiększenie tętna maksymalnego (HRmax)?",
+          "answer": "Tętno maksymalne jest zdeterminowane głównie właściwościami elektrofizjologicznymi węzła SA i spada z wiekiem niezależnie od wytrenowania; trening tlenowy wywołuje natomiast objętościowy przerost lewej komory, wzrost objętości osocza (zwiększone obciążenie wstępne wg prawa Franka-Starlinga) oraz angiogenezę w mięśniach, co podnosi zarówno SVmax, jak i ekstrakcję tlenu z krwi."
+        },
+        {
+          "question": "Wyjaśnij, dlaczego paracetamol lub ibuprofen są skuteczne w zbijaniu gorączki infekcyjnej, lecz nie zapobiegają ani nie leczą udaru cieplnego (hipertermii wysiłkowej).",
+          "answer": "NLPZ i paracetamol hamują cyklooksygenazę i syntezę prostaglandyny E₂ (PGE₂) w podwzgórzu, przywracając podwyższony termostat biologiczny (set-point) do 37 °C; w hipertermii wysiłkowej set-point nie jest przestawiony — temperatura rośnie wyłącznie z powodu przewagi produkcji ciepła i niewydolności parowania potu."
+        },
+        {
+          "question": "Jaką rolę w podtrzymaniu pracy mięśniowej przy przedłużonym wysiłku o umiarkowanie wysokiej intensywności pełni wątrobowy cykl Cori'ch?",
+          "answer": "Wątroba pobiera mleczan uwalniany z pracujących mięśni szkieletowych, utlenia go do pirogronianu i na drodze glukoneogenezy odtwarza glukozę uwalnianą z powrotem do krwi jako paliwo dla mięśni oraz OUN."
+        }
+      ]
+    }
+  }
+]

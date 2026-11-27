@@ -1,0 +1,266 @@
+[
+  {
+    "id": "bio2-czesc-901-wirusy-bakterie-plazmidy-i-antybiotykoopornosc",
+    "domainId": "biologia-na-czasie-2-roznorodnosc-organizmow",
+    "domainTitle": "Biologia na czasie 2 — Różnorodność organizmów",
+    "sourcePdf": "Microbiology_Kaiser_CC-BY.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie Microbiology (G. Kaiser, LibreTexts, Licencja CC BY 4.0)",
+    "data": {
+      "chapterTitle": "Wirusy, bakterie, plazmidy oraz mechanizmy horyzontalnego transferu genów i antybiotykooporności",
+      "toc": [
+        {
+          "title": "Cykl lityczny vs lizogeniczny bakteriofagów i cykl retrowirusów (HIV)",
+          "anchorId": "cykle-wirusow"
+        },
+        {
+          "title": "Budowa komórki prokariotycznej — ściana Gram(+) vs Gram(−) i przetrwalniki",
+          "anchorId": "bakterie-gram-mureina"
+        },
+        {
+          "title": "Plazmidy, koniugacja, transformacja i narastanie oporności na antybiotyki",
+          "anchorId": "plazmidy-antybiotykoopornosc"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"cykle-wirusow\">Wirusy jako bezkomórkowe pasożyty wewnątrzkomórkowe — cykle replikacyjne</h2><p>Wirusy nie prowadzą własnego metabolizmu ani syntezy białek (brak rybosomów i układów generujących ATP), dlatego ich namnażanie jest bezwzględnie zależne od maszynerii biochemicznej gospodarza. Zależnie od strategii zakażenia bakteriofagi realizują dwa główne scenariusze:</p><ul><li><strong>Cykl lityczny (fagi zjadliwe):</strong> adsorpcja przez rozpoznanie swoistych receptorów błonowych/ściennych → wstrzyknięcie DNA → natychmiastowe przejęcie polimeraz gospodarza i synteza białek kapsydu → złożenie nowych wirionów → enzymatyczna liza ściany komórkowej przez <strong>lizozym fagowy</strong> i śmierć bakterii.</li><li><strong>Cykl lizogeniczny (fagi łagodne):</strong> DNA faga wbudowuje się w genofor bakterii jako nieaktywny <strong>profag</strong> i powiela biernie wraz z podziałami komórkowymi gospodarza aż do zadziałania czynnika indukującego (np. promieniowania UV), który wywołuje przejście w cykl lityczny.</li><li><strong>Retrowirusy (np. HIV):</strong> posiadają dwie nici (+)ssRNA oraz enzym <strong>odwrotną transkryptazę</strong> przepisującą RNA na cDNA, które za pomocą integrazy wbudowuje się jako <strong>prowirus</strong> do genomu limfocytów Th CD4⁺ gospodarza.</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"bakterie-gram-mureina\">Ściana mureinowa bakterii Gram-dodatnich i Gram-ujemnych oraz funkcja antybiotyków</h2><p>Prokariotyczne komórki bakterii nie mają jądra komórkowego ani organelli obłonionych (genom tworzy kolistą cząsteczkę DNA w obszarze zwanym nukleoidem). Zewnętrzną ochronę przed lizą osmotyczną stanowi ściana komórkowa zbudowana z <strong>mureiny (peptydoglikanu)</strong> — polimeru cukrowo-peptydowego niespotykanego u eukariontów.</p><ul><li><strong>Bakterie Gram-dodatnie (Gram+):</strong> gruba, wielowarstwowa sieć mureiny poprzecinana kwasami tejchojowymi — zatrzymuje fiolet krystaliczny (wybarwiają się na fioletowo) i jest bezpośrednio wrażliwa na działanie <strong>penicyliny</strong> hamującej wiązanie krzyżowe peptydoglikanu.</li><li><strong>Bakterie Gram-ujemne (Gram−):</strong> cienka warstwa mureiny okryta dodatkową <strong>zewnętrzną błoną fosfolipidowo-lipopolisacharydową (LPS)</strong> stanowiącą barierę dla wielu antybiotyków i lizozymu (po płukaniu odbarwiają się i przyjmują różową safraninę).</li><li><strong>Endospory (przetrwalniki):</strong> formy przetrwalne niektórych bakterii (<em>Bacillus</em>, <em>Clostridium</em>) o odwodnionym wnętrzu chronionym grubymi osłonkami, odporne na wysychanie i gotowanie — służą przetrwaniu niekorzystnych warunków, a nie rozmnażaniu!</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"plazmidy-antybiotykoopornosc\">Plazmidy i horyzontalny transfer genów w ewolucji oporności</h2><p>Oprócz chromosomu bakteryjnego w cytoplazmie mogą występować drobne, koliste cząsteczki pozachromosomowego DNA zwane <strong>plazmidami</strong>, zdolne do autonomicznej replikacji i niosące geny dające przewagę selekcyjną (np. geny enzymów rozkładających antybiotyki, takie jak β-laktamazy rozszczepiające pierścień penicylin).</p><ul><li><strong>Koniugacja:</strong> bezpośredni kontakt dwóch komórek za pomocą pilusa płciowego kodowanego przez plazmid F (dawca F⁺ przekazuje kopię plazmidu biorcy F⁻, np. plazmidu R oporności na antybiotyki).</li><li><strong>Transformacja:</strong> pobieranie wolnego DNA uwolnionego ze środowiska przez kompetentną komórkę bakterii (klasyczne doświadczenie Griffitha ze szczepami R i S dwoinki zapalenia płuc).</li><li><strong>Transdukcja:</strong> przypadkowe przeniesienie fragmentu bakteryjnego DNA z jednej bakterii do drugiej przez bakteriofaga podczas cyklu infekcyjnego.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Dlaczego antybiotyki β-laktamowe (np. penicylina) niszczą dzielące się bakterie, ale nie działają przeciw wirusom ani na komórki człowieka?",
+          "answer": "Penicyliny blokują enzymy syntetyzujące wiązania krzyżowe w bakteryjnej mureinie (peptydoglikanie); ani wirusy (brak własnego metabolizmu i ściany komórkowej), ani komórki człowieka (brak ściany z mureiny) nie posiadają tego celu molekularnego."
+        },
+        {
+          "question": "Jaka strukturalna różnica powoduje, że bakterie Gram-ujemne wykazują większą wrodzoną oporność na lizozym niż bakterie Gram-dodatnie?",
+          "answer": "Bakterie Gram-ujemne posiadają nad cienką warstwą mureiny zewnętrzną błonę lipidowo-polisacharydową (z białkami porynowymi), która mechanicznie ogranicza dostęp dużych cząsteczek lizozymu do peptydoglikanu."
+        },
+        {
+          "question": "Czym różni się rozmnażanie bakterii od tworzenia endospory (przetrwalnika)?",
+          "answer": "Podział bakterii (amitoza / podział prosty) zwiększa liczbę osobników z jednej komórki w dwie potomne; natomiast z jednej komórki wegetatywnej powstaje zawsze tylko jedna endospora (i przy kiełkowaniu daje jedną bakterię), więc służy ona wyłącznie przetrwaniu stresu środowiskowego."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bio4-czesc-901-biotechnologia-molekularna-pcr-elektroforeza-i-crispr",
+    "domainId": "biologia-na-czasie-4-genetyka-ewolucja-i-ekologia",
+    "domainTitle": "Biologia na czasie 4 — Genetyka, ewolucja i ekologia",
+    "sourcePdf": "Online_Open_Genetics_Nickle_CC-BY-SA.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie Online Open Genetics (T. Nickle, I. Barrette-Ng, Licencja CC BY-SA 4.0)",
+    "data": {
+      "chapterTitle": "Biotechnologia molekularna: enzymy restrykcyjne, PCR, elektroforeza DNA i edycja genomu CRISPR-Cas9",
+      "toc": [
+        {
+          "title": "Enzymy restrykcyjne, ligazy i klonowanie w wektorach plazmidowych",
+          "anchorId": "restryktazy-i-plazmidy"
+        },
+        {
+          "title": "Łańcuchowa reakcja polimerazy (PCR) i rozdział elektroforetyczny DNA",
+          "anchorId": "pcr-i-elektroforeza"
+        },
+        {
+          "title": "System CRISPR-Cas9 i porównanie z klasycznymi organizmami GMO",
+          "anchorId": "crispr-cas9-inżynieria"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"restryktazy-i-plazmidy\">Enzymy restrykcyjne (molekularne nożyczki) i wektory rekombinacyjne</h2><p>Podstawą inżynierii genetycznej jest cięcie DNA w ściśle zdefiniowanych miejscach palindromowych za pomocą bakteryjnych <strong>endonukleaz restrykcyjnych</strong> (hydrolizujących wiązania fosfodiestrowe obu nici DNA). Przecięcie asymetryczne generuje jednoniciowe, komplementarne <strong>lepkie końce</strong>, które po połączeniu z docelowym fragmentem wyciętym tym samym enzymem stabilizują wiązania wodorowe, a <strong>ligaza DNA</strong> trwale zszywa przerwy cukrowo-fosforanowe.</p><ul><li><strong>Budowa wektora plazmidowego:</strong> zawiera miejsce inicjacji replikacji (<em>ori</em>), kasetę polilinkera (MCS) z unikalnymi miejscami cięcia restryktaz oraz <strong>gen markerowy</strong> (np. gen oporności na ampicylinę <em>ampᴿ</em> i/lub gen <em>lacZ</em>) umożliwiający odróżnienie komórek, które pobrały rekombinowany plazmid (selekcja na pożywce z antybiotykiem).</li><li><strong>Wykorzystanie cDNA przy ekspresji genów eukariotycznych w bakteriach:</strong> bakterie nie przeprowadzają splicingu intronów, dlatego do plazmidu wklonowuje się ciągłą sekwencję egzonową (cDNA) zsyntetyzowaną na matrycy dojrzałego mRNA przez odwrotną transkryptazę (produkcja insuliny ludzkiej w <em>E. coli</em>).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"pcr-i-elektroforeza\">Łańcuchowa reakcja polimerazy (PCR) i elektroforeza w żelu agarozowym</h2><p>Metoda <strong>PCR</strong> pozwala na wykładnicze namnożenie w probówce wybranego fragmentu DNA bez udziału żywych komórek dzięki cyklicznym zmianom temperatury i zastosowaniu termostabilnej <strong>polimerazy DNA Taq</strong> (z <em>Thermus aquaticus</em>), odpornej na denaturację w 95 °C:</p><ul><li><strong>1. Denaturacja (~94–95 °C):</strong> pękają wiązania wodorowe między zasadami azotowymi — dwuniciowy DNA rozdziela się na pojedyncze matryce (wiązania kowalencyjne fosfodiestrowe nie pękają!).</li><li><strong>2. Przyłączanie starterów / hybrydyzacja (~50–65 °C):</strong> dwa krótkie jednoniciowe DNA (startery <em>forward</em> i <em>reverse</em>) wiążą się komplementarnie na końcach powielanego odcinka, dostarczając wolną grupę 3'-OH niezbędną dla polimerazy.</li><li><strong>3. Wydłużanie / elongacja (72 °C):</strong> polimeraza Taq przyłącza deoksyrybonukleotydy (dNTP) w kierunku 5' → 3'. Po <em>n</em> cyklach uzyskujemy <strong>2ⁿ</strong> kopii.</li></ul><p><strong>Elektroforeza żelowa:</strong> ujemnie naładowane grupy fosforanowe (PO₄³⁻) w szkielecie DNA powodują wędrówkę fragmentów od katody (⊖) ku anodzie (⊕). Krótsze odcinki napotykają mniejszy opór porów żelu i wędrują <strong>szybciej</strong> (bliżej dolnej krawędzi), co stanowi podstawę analizy RFLP, testów na ojcostwo (markery STR) i wykrywania mutacji.</p>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"crispr-cas9-inżynieria\">Precyzyjna edycja genomu CRISPR-Cas9 (wymaganie Nowej Matury 2023+)</h2><p><strong>CRISPR-Cas9</strong> to adaptowany bakteryjny system obrony przed fagami działający jak programowalny kompleks tnący DNA złożony z dwóch składników:</p><ul><li><strong>Cząsteczka prowadząca gRNA (sgRNA):</strong> zawiera 20-nukleotydowy odcinek komplementarny do wybranej sekwencji docelowej w genomie — zmiana sekwencji gRNA przeprogramowuje kompleks na dowolny inny gen bez modyfikacji białka.</li><li><strong>Endonukleaza Cas9:</strong> wiąże kompleks gRNA–DNA w pobliżu krótkiego motywu <strong>PAM</strong> (np. 5'-NGG-3') i wykonuje dwuniciowe pęknięcie DNA (DSB).</li><li><strong>Ścieżki naprawy komórkowej:</strong> bez matrycy naprawczej zachodzi błądzące łączenie końców <strong>NHEJ</strong> wyłączające zmutowany gen (<em>knock-out</em>); w obecności dostarczonej matrycy DNA zachodzi precyzyjna naprawa homologiczna <strong>HDR</strong> wprowadzająca poprawny allel (terapia chorób jednogenowych jak anemia sierpowata).</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Dlaczego do reakcji PCR niezbędne są startery DNA, a nie wystarczają sama matryca DNA, polimeraza Taq i wolne nukleotydy dNTP?",
+          "answer": "Polimerazy DNA (w tym Taq) nie potrafią rozpocząć syntezy nowej nici de novo na jednoniciowej matrycy — wymagają istniejącego, komplementarnie związanego fragmentu z wolną grupą 3'-OH, którą zapewniają właśnie startery definiujące granice powielanego odcinka."
+        },
+        {
+          "question": "W jakim kierunku względem elektrod poruszają się fragmenty DNA podczas elektroforezy i od jakiej cechy zależy ich pozycja w żelu?",
+          "answer": "Dzięki ujemnie naładowanym resztom fosforanowym w szkielecie DNA wszystkie fragmenty migrują od katody (⊖) do anody (⊕), natomiast szybkość migracji jest odwrotnie zależna od długości (masy) fragmentu — najkrótsze pasma leżą najdalej od studzienek startowych (najbliżej anody)."
+        },
+        {
+          "question": "Co jest przyczyną niepowodzenia próby otrzymania aktywnej eukariotycznej insuliny w komórkach E. coli, jeśli do plazmidu wklonowano gen bezpośrednio wycięty z genomowego DNA człowieka zamiast cDNA?",
+          "answer": "Geny jądrowe eukariontów zawierają niekodujące introny; bakterie (prokarionty) nie posiadają spliceosomu ani aparatury wycinania intronów, więc przetłumaczą introny razem z egzonami, tworząc niefunkcjonalny polipeptyd (często przedwcześnie zakończony kodonem STOP)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bio2-czesc-902-botanika-porownawcza-przemiana-pokolen-i-fitohormony",
+    "domainId": "biologia-na-czasie-2-roznorodnosc-organizmow",
+    "domainTitle": "Biologia na czasie 2 — Różnorodność organizmów",
+    "sourcePdf": "Botany_Ha_Morrow_Algiers_CC-BY-NC.pdf",
+    "processingMode": "CONCEPT_SYNTHESIS",
+    "data": {
+      "chapterTitle": "Botanika porównawcza: ewolucja przemiany pokoleń roślin, transport ksylemowo-floemowy i fitohormony",
+      "toc": [
+        {
+          "title": "Redukcja gametofitu od mszaków przez paprotniki do okrytonasiennych",
+          "anchorId": "przemiana-pokolen-ewolucja"
+        },
+        {
+          "title": "Podwójne zapłodnienie i transport wody (ksylem) oraz asymilatów (floem)",
+          "anchorId": "zaplodnienie-i-transport-roslin"
+        },
+        {
+          "title": "Regulacja fitohormonalna wzrostu, spoczynku nasion i tropizmów",
+          "anchorId": "fitohormony-i-tropizmy"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"przemiana-pokolen-ewolucja\">Ewolucyjny trend redukcji gametofitu w przemianie pokoleń roślin lądowych</h2><p>Wszystkie rośliny lądowe charakteryzuje heteromorficzna przemiana pokoleń, w której haplo- i diploidalne fazy rozwojowe rozgraniczają dwa kluczowe procesy: <strong>mejoza</strong> daje haploidalne zarodniki (1n), a <strong>zapłodnienie</strong> odtwarza diploidalną zygotę (2n) rozwijającą się w sporofit. Podbój środowiska lądowego wymusił dominację trwalszego diploidalnego <strong>sporofitu</strong> (2n maskuje szkodliwe mutacje recesywne i wytwarza tkanki przewodzące):</p><ul><li><strong>Mszaki (np. płonnik):</strong> pokoleniem dominującym, samożywnym i wieloletnim jest haploidalny <strong>gametofit (1n)</strong> (łodyżka z listkami i chwytnikami). Sporofit (bezlistna seta z puszką zarodnią) żyje krótko i pasożytuje na gametoficie. Zapłodnienie wymaga obecności kropli wody (uwicione plemniki).</li><li><strong>Paprotniki (paprocie, widłaki, skrzypy):</strong> dominuje diploidalny, samodzielny <strong>sporofit (2n)</strong> o wykształconych korzeniach, łodygach i liściach; gametofit to drobne przedrośle (1n), nadal jednak uzależnione od wody podczas zapłodnienia.</li><li><strong>Rośliny nasienne (nago- i okrytonasienne):</strong> uniezależnienie zapłodnienia od wody zewnętrznej dzięki łagiewce pyłkowej transportującej komórki plemnikowe; gametofit zredukowany jest do kilku komórek całkowicie osłoniętych w tkankach sporofitu (męski = ziarno pyłku; żeński = woreczek zalążkowy / bielmo pierwotne).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"zaplodnienie-i-transport-roslin\">Podwójne zapłodnienie okrytonasiennych oraz mechanizm spójnościowo-transpiracyjny</h2><p>Unikalną cechą roślin okrytonasiennych jest <strong>podwójne zapłodnienie</strong> po wyrośnięciu łagiewki pyłkowej do woreczka zalążkowego:</p><ul><li>Jedna komórka plemnikowa (1n) łączy się z komórką jajową (1n) → powstaje diploidalna <strong>zygota (2n) → zarodek nasienia</strong>.</li><li>Druga komórka plemnikowa (1n) łączy się z diploidalną komórką centralną (2n) → powstaje triploidalna komórka macierzysta dająca <strong>bielmo wtórne (3n)</strong> (u nagonasiennych bielmo pierwotne jest 1n, pochodzące z gametofitu żeńskiego przed zapłodnieniem!).</li></ul><p><strong>Transport w naczyniach i cewkach drewna (ksylemu):</strong> zachodzi pasywnie w górę wyłącznie przez martwe, zdrewniałe elementy naczyniowe dzięki ujemnemu ciśnieniu wywołanemu <strong>siłą ssącą transpiracji</strong> szparkowej oraz spójności (kohezji) cząsteczek wody (wiązania wodorowe) i adhezji do ścian naczyń (teoria napięcia–kohezji Dixon–Joly'ego).</p><p><strong>Transport asymilatów w łyku (floemie):</strong> zachodzi aktywnie w obu kierunkach (z liści do korzeni lub wczesną wiosną z bulw do pąków) w żywych bezjądrowych rurkach sitowych wspieranych metabolicznie przez komórki towarzyszące na zasadzie przepływu masowego wywołanego gradientem ciśnienia osmotycznego (model Müncha).</p>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"fitohormony-i-tropizmy\">Fitohormony i mechanizm kierunkowego wzrostu (tropizmy)</h2><p>Rośliny koordynują wzrost, opadanie liści i reakcje stresowe przez równowagę stężeń pięciu klasycznych grup hormonów roślinnych:</p><ul><li><strong>Auksyny (IAA):</strong> wytwarzane w merystemach wierzchołkowych pędu, spływają polarnie w dół. W niskich stężeniach stymulują wydłużanie komórek pędu (zakwaszanie ściany komórkowej i aktywacja ekspansyn), natomiast w tym samym stężeniu <strong>hamują</strong> wzrost komórek korzenia! Odpowiadają za dominację wierzchołkową oraz dodatni fototropizm pędu (przemieszczają się na stronę zacienioną pędu, przyspieszając jej wydłużanie → wygięcie pędu ku światłu) i dodatni geotropizm korzenia.</li><li><strong>Gibereliny (GA):</strong> wydłużają międzywęźla (likwidują karłowatość), indukują kwitnienie i przełamują spoczynek nasion, stymulując w nich syntezę α-amylazy trawiącej skrobię podczas kiełkowania.</li><li><strong>Cytokininy:</strong> pobudzają podziały komórkowe (cytokinezę), znoszą dominację wierzchołkową auksyn (pobudzają rozwój pąków bocznych) i opóźniają starzenie się liści.</li><li><strong>Kwas abscysynowy (ABA) vs etylen:</strong> ABA hamuje kiełkowanie, utrzymuje spoczynek nasion i w stresie suszy wymusza szybkie zamykanie aparatów szparkowych (wypływ jonów K⁺ i spadek turgoru komórek szparkowych); gazowy etylen przyspiesza dojrzewanie owoców oraz opadanie liści.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Jak wytłumaczyć pozorną sprzeczność, że po poziomym ułożeniu siewki to samo podwyższone stężenie auksyn po dolnej stronie organu powoduje wygięcie pędu w górę, a korzenia w dół?",
+          "answer": "Komórki pędu i korzenia różnią się progiem wrażliwości na auksyny: wysokie stężenie auksyn po dolnej stronie stymuluje wzrost wydłużeniowy komórek pędu (pęd rośnie szybciej od dołu → wygina się ku górze), natomiast to samo stężenie jest już ponadoptymalne (hamujące) dla wrażliwych komórek korzenia, więc szybciej rośnie strona górna i korzeń zagina się w dół."
+        },
+        {
+          "question": "Porównaj ploidalność oraz moment powstania tkanki spichrzowej (bielma) w nasieniu sosny zwyczajnej (nagonasienne) i pszenicy (okrytonasienne).",
+          "answer": "U sosny bielmo pierwotne jest haploidalne (1n) i rozwija się z tkanki gametofitu żeńskiego jeszcze przed zapłodnieniem; u pszenicy bielmo wtórne jest triploidalne (3n) i powstaje dopiero w wyniku podwójnego zapłodnienia (po fuzji plemnika 1n z diploidalną komórką centralną 2n)."
+        },
+        {
+          "question": "W jaki sposób kwas abscysynowy (ABA) chroni roślinę przed nadmierną utratą wody podczas suszy glebowej?",
+          "answer": "Wzrost stężenia ABA pobudza otwarcie kanałów jonowych w błonach komórek szparkowych, powodując gwałtowny odpływ K⁺ i anionów na zewnątrz; spadek potencjału osmotycznego wywołuje osmotyczny wypływ wody z komórek szparkowych, utratę ich turgoru i natychmiastowe zamknięcie szparek."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bio3-czesc-901-immunologia-mhc-odpowiedz-komorkowa-i-humoralna",
+    "domainId": "biologia-na-czasie-3-anatomia-i-fizjologia-czlowieka",
+    "domainTitle": "Biologia na czasie 3 — Anatomia i fizjologia człowieka",
+    "sourcePdf": "Human_Biology_Wakim_Grewal_CC-BY.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie Human Biology (S. Wakim, M. Grewal, LibreTexts, Licencja CC BY 4.0)",
+    "data": {
+      "chapterTitle": "Immunologia człowieka: białka MHC klasy I i II, odpowiedź komórkowa vs humoralna oraz konflikt serologiczny",
+      "toc": [
+        {
+          "title": "Odporność nieswoista i rola prezentacji antygenów przez kompleks MHC",
+          "anchorId": "odpornosc-nieswoista-i-mhc"
+        },
+        {
+          "title": "Limfocyty Tc (odpowiedź komórkowa) vs limfocyty B i przeciwciała (odpowiedź humoralna)",
+          "anchorId": "odpowiedz-komorkowa-vs-humoralna"
+        },
+        {
+          "title": "Odporność czynna/bierna, szczepienia, alergie i konflikt serologiczny Rh",
+          "anchorId": "odpornosc-czynna-bierna-rh"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"odpornosc-nieswoista-i-mhc\">Bariery nieswoiste i prezentacja antygenów za pomocą białek MHC I oraz MHC II</h2><p><strong>Odporność nieswoista (wrodzona)</strong> działa natychmiast i jednakowo wobec różnych patogenów bez tworzenia pamięci immunologicznej: tworzą ją bariery anatomiczno-chemiczne (skóra, kwaśne pH soku żołądkowego, lizozym we łzach i ślinie), fagocyty (neutrofile i makrofagi), komórki NK niszczące komórki pozbawione prawidłowego MHC oraz układ dopełniacza i interferony (białka wydzielane przez komórki zakażone wirusem w celu ostrzeżenia sąsiednich komórek).</p><p><strong>Główny układ zgodności tkankowej (MHC):</strong></p><ul><li><strong>Białka MHC klasy I:</strong> obecne na błonie <strong>wszystkich komórek jądrzastych</strong> organizmu (brak ich na erytrocytach). Prezentują fragmenty własnych białek syntetyzowanych wewnątrz komórki — w tym peptydy wirusowe lub nowotworowe, sygnalizując limfocytom cytotoksycznym Tc (CD8⁺) konieczność eliminacji komórki.</li><li><strong>Białka MHC klasy II:</strong> występują wyłącznie na wyspecjalizowanych komórkach prezentujących antygen (<strong>APC</strong>: makrofagi, komórki dendrytyczne, limfocyty B). Prezentują fragmenty pochłoniętych i strawionych w fagolizosomach antygenów zewnątrzkomórkowych limfocytom pomocniczym <strong>Th (CD4⁺)</strong>.</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"odpowiedz-komorkowa-vs-humoralna\">Mechanizm odpowiedzi swoistej komórkowej i humoralnej (selekcja klonalna)</h2><p>Po rozpoznaniu obcego antygenu na białku MHC II aktywowany limfocyt <strong>Th (CD4⁺)</strong> wydziela cytokiny (interleukiny) będące sygnałem aktywacji obu ramion odpowiedzi swoistej (zakażenie wirusem HIV niszczącym Th wyłącza całą odporność nabytą!):</p><ul><li><strong>Odpowiedź komórkowa (limfocyty Tc CD8⁺):</strong> zwalcza własne komórki zakażone wirusami, komórki nowotworowe i przeszczepy. Po rozpoznaniu obcego peptydu na MHC I limfocyt Tc uwalnia <strong>perforyny</strong> (dziurawiące błonę komórki docelowej) oraz <strong>granzymy</strong> indukujące jej programowaną śmierć (apoptozę).</li><li><strong>Odpowiedź humoralna (limfocyty B i plazmocyty):</strong> limfocyt B rozpoznaje natywny antygen receptorem BCR, pobudzony przez Th dzieli się klonalnie na <strong>komórki plazmatyczne</strong> wydzielające przeciwciała (immunoglobuliny klasy IgG, IgM, IgA, IgE) neutralizujące patogeny pozakomórkowe (bakterie, toksyny) oraz <strong>komórki pamięci</strong> zapewniające gwałtowną i wysokomianową odpowiedź wtórną przy kolejnym kontakcie.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"odpornosc-czynna-bierna-rh\">Odporność czynna i bierna, reakcje alergiczne oraz konflikt serologiczny</h2><p>W medycynie wyróżniamy cztery tryby nabywania odporności swoistej:</p><ul><li><strong>Czynna naturalna:</strong> przebycie zakażenia → organizm sam wytwarza przeciwciała i komórki pamięci.</li><li><strong>Czynna sztuczna:</strong> podanie <strong>szczepionki</strong> (osłabione lub zabite drobnoustroje, toksoidy, mRNA) → powstawanie własnych przeciwciał i długoletnich komórek pamięci bez przechorowania pełnoobjawowej infekcji.</li><li><strong>Bierna naturalna vs sztuczna:</strong> matczyne przeciwciała <strong>IgG przenikające przez łożysko</strong> oraz <strong>IgA z siarą mleka</strong> dają noworodkowi odporność bierną naturalną; podanie gotowej <strong>surowicy odpornościowej</strong> (np. przeciw jadowi żmii lub toksynie tężcowej) daje odporność natychmiastową, ale krótkotrwałą (brak własnych komórek pamięci).</li><li><strong>Konflikt serologiczny (układ Rh):</strong> zachodzi wyłącznie gdy <strong>matka ma grupę Rh⁻, a płód odziedziczył po ojcu allel D (Rh⁺)</strong>. W pierwszej ciąży ryzyko jest minimalne, lecz podczas porodu krwinki płodu przedostają się do krwiobiegu matki, immunizując ją do wytworzenia przeciwciał anty-D klasy IgG. W kolejnej ciąży z płodem Rh⁺ przeciwciała matki IgG przenikają przez łożysko i wywołują hemolizę erytrocytów płodu (zapobiega się podaniem immunoglobuliny anty-D zaraz po pierwszym porodzie!).</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Dlaczego krwiodawstwo czerwonych krwinek i osocza podlega ścisłym zasadom zgodności ABO/Rh, natomiast przy przeszczepach tkanek jądrzastych kluczowa jest zgodność HLA (MHC)?",
+          "answer": "Dojrzałe erytrocyty człowieka nie mają jądra ani białek MHC klasy I, więc nie wywołują cytotoksycznej reakcji odrzucenia przez Tc, a jedynie aglutynację zależną od antygenów A/B i Rh; wszystkie komórki jądrzaste tkanek stałych niosą unikalne białka MHC I rozpoznawane w razie niezgodności przez limfocyty Tc biorcy."
+        },
+        {
+          "question": "Wyjaśnij, w jakim celu kobiecie Rh⁻ bezpośrednio po pierwszym porodzie dziecka Rh⁺ podaje się gotowe przeciwciała anty-D (immunoglobulinę anty-RhD).",
+          "answer": "Podane przeciwciała anty-D szybko wiążą i niszczą erytrocyty płodu Rh⁺, które dostały się do krwiobiegu matki podczas porodu, zanim jej własne limfocyty B zdążą je rozpoznać i wytworzyć komórki pamięci immunologicznej zagrażające kolejnemu dziecku Rh⁺."
+        },
+        {
+          "question": "Czym różni się odpowiedź pierwotna od odpowiedzi wtórnej po podaniu dawki przypominającej szczepionki?",
+          "answer": "W odpowiedzi wtórnej istniejące już specyficzne komórki pamięci B i Th reagują niemal bez fazy opóźnienia (krótsza faza lag), szybciej różnicują się w plazmocyty i osiągają wielokrotnie wyższe, dłużej utrzymujące się stężenie przeciwciał IgG."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bio4-czesc-902-ekologia-populacji-obiegi-pierwiastkow-i-bioroznorodnosc",
+    "domainId": "biologia-na-czasie-4-genetyka-ewolucja-i-ekologia",
+    "domainTitle": "Biologia na czasie 4 — Genetyka, ewolucja i ekologia",
+    "sourcePdf": "Environmental_Biology_Fisher_CC-BY.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie Environmental Biology (M. Fisher, Open Oregon, Licencja CC BY 4.0)",
+    "data": {
+      "chapterTitle": "Ekologia populacji, zasada Gausego, obiegi azotu i węgla (eutrofizacja) oraz ochrona bioróżnorodności",
+      "toc": [
+        {
+          "title": "Krzywe wzrostu populacji (typ J vs typ S) i strategie życiowe r oraz K",
+          "anchorId": "wzrost-populacji-i-strategie"
+        },
+        {
+          "title": "Nisza ekologiczna, zasada Gausego i zależności międzygatunkowe",
+          "anchorId": "nisza-i-konkurencja"
+        },
+        {
+          "title": "Obieg azotu i węgla, eutrofizacja wód oraz poziomy bioróżnorodności",
+          "anchorId": "obiegi-pierwiastkow-eutrofizacja"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"wzrost-populacji-i-strategie\">Dynamika liczebności populacji: krzywe wzrostu J i S oraz selekcja typu r i K</h2><p>Tempo przyrostu liczebności populacji zależy od potencjału biotycznego oraz oporu środowiska (ograniczona baza pokarmowa, przestrzeń, patogeny i drapieżniki):</p><ul><li><strong>Wzrost wykładniczy (krzywa J):</strong> występuje chwilowo w warunkach nieograniczonych zasobów (np. kolonizacja nowego siedliska przez gatunek inwazyjny); brak fazy wyhamowania aż do gwałtownego załamania po wyczerpaniu zasobów.</li><li><strong>Wzrost logistyczny (krzywa S):</strong> po fazie przyspieszenia opór środowiska hamuje przyrost i liczebność stabilizuje się wokół <strong>pojemności środowiska (K)</strong> — maksymalnej liczby osobników, jaką dany ekosystem może trwale wyżywić.</li><li><strong>Strategia r vs K:</strong> gatunki typu <strong>r</strong> (np. mszyce, chwasty jednoroczne, drobnoustroje) mają małe rozmiary, wczesne dojrzewanie, ogromną liczbę potomstwa i brak opieki (wysoka śmiertelność młodzieży — krzywa przeżywania III typu); gatunki typu <strong>K</strong> (np. słoń, orzeł, człowiek) żyją długo, wydają nieliczne potomstwo i otaczają je intensywną opieką (krzywa I typu).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"nisza-i-konkurencja\">Nisza podstawowa i realizowana, zasada Gausego oraz piramidy ekologiczne</h2><p><strong>Nisza ekologiczna</strong> obejmuje całokształt wymagań życiowych populacji (tolerancje abiotyczne, rodzaj pokarmu, pora aktywności). Rozróżniamy <strong>niszę podstawową</strong> (maksymalny zakres bez konkurentów) i węższą <strong>niszę realizowaną</strong> (ograniczoną przez konkurencję i drapieżnictwo).</p><ul><li><strong>Zasada konkurencyjnego wypierania Gausego:</strong> dwa gatunki o identycznych lub niemal pokrywających się niszach ekologicznych nie mogą trwale koegzystować w tym samym siedlisku — silniejszy konkurent wypiera słabszego albo następuje podział nisz (przesunięcie cech).</li><li><strong>Przepływ energii vs krążenie materii:</strong> materia (pierwiastki C, N, P) krąży w ekosystemie w zamkniętym obiegu dzięki reducentom (bakterie, grzyby), natomiast <strong>energia przepływa jednokierunkowo</strong> — na każdym kolejnym poziomie troficznym zaledwie ok. <strong>10%</strong> energii wbudowywane jest w nową biomasę (ok. 90% rozprasza się jako ciepło w oddychaniu komórkowym), dlatego łańcuchy pokarmowe liczą zwykle 4–5 ogniw.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"obiegi-pierwiastkow-eutrofizacja\">Obieg azotu i węgla, eutrofizacja zbiorników oraz bioróżnorodność</h2><p>Większość organizmów nie potrafi bezpośrednio przyswajać gazowego azotu atmosferycznego N₂ (potrójne wiązanie kowalencyjne N≡N). Jego włączenie do ekosystemu opiera się na bakteriach:</p><ul><li><strong>Wiązanie N₂ (diazotrofia):</strong> wolno żyjące <em>Azotobacter</em>, sinice oraz symbiotyczne bakterie brodawkowe (<em>Rhizobium</em>) w korzeniach roślin motylkowych przekształcają N₂ przy użyciu enzymu <strong>nitrogenazy</strong> (wrażliwej na tlen, stąd leghemoglobina w brodawkach wiąże nadmiar O₂!) do jonów NH₄⁺.</li><li><strong>Nitryfikacja (bakterie chemosyntetyzujące w glebie dobrze natlenionej):</strong> dwuetapowe utlenianie NH₄⁺ → NO₂⁻ (<em>Nitrosomonas</em>) → łatwo przyswajalne dla roślin azotany(V) NO₃⁻ (<em>Nitrobacter</em>).</li><li><strong>Denitryfikacja (warunki beztlenowe):</strong> redukcja NO₃⁻ do gazowego N₂ zamykająca cykl w warunkach podmokłych.</li><li><strong>Eutrofizacja wód:</strong> spływ nadmiaru biogenów (azotanów i fosforanów z nawozów i ścieków) wywołuje zakwit fitoplanktonu i sinic na powierzchni → odcięcie światła roślinom dennym → obumieranie fitoplanktonu i gwałtowne mnożenie się bakterii rozkładających martwą materię, które <strong>zużywają rozpuszczony tlen</strong> → przyducha i wymieranie fauny dennej.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Jaką funkcję pełni białko leghemoglobina w brodawkach korzeniowych roślin bobowatych (np. łubinu) zasiedlonych przez bakterie Rhizobium?",
+          "answer": "Leghemoglobina wiąże nadmiar tlenu i utrzymuje bardzo niskie stężenie wolnego O₂ wokół enzymu nitrogenazy (który ulega nieodwracalnej inaktywacji przez tlen), zapewniając jednocześnie bakteroidom kontrolowaną dostawę tlenu do oddychania dostarczającego dużych ilości ATP na redukcję N₂."
+        },
+        {
+          "question": "Wyjaśnij mechanizm powstawania stref beztlenowych (przyduchy) przy dnie jeziora na skutek przedostania się do wody nadmiaru nawozów fosforanowych i azotowych.",
+          "answer": "Dopływ fosforanów i azotanów powoduje gwałtowny zakwit glonów i sinic na powierzchni wody, które ograniczają dostęp światła do głębiej rosnących roślin. Po masowym obumarciu ogromnej biomasy fitoplanktonu bakterie heterotroficzne i grzyby rozkładają szczątki w procesach oddychania tlenowego, wyczerpując zapas O₂ rozpuszczonego w wodzie i powodując śmierć ryb oraz bezkręgowców."
+        },
+        {
+          "question": "Dlaczego spadek liczebności drapieżników szczytowych może spowodować spadek różnorodności gatunkowej na niższych poziomach troficznych?",
+          "answer": "Usunięcie drapieżnika szczytowego uwalnia najefektywniejszego konsumenta lub gatunek dominujący konkurencyjnie na niższym poziomie, który gwałtownie się rozmnaża i zgodnie z zasadą Gausego wypiera lub wyjada słabsze gatunki współwystępujące (efekt gatunku kluczowego)."
+        }
+      ]
+    }
+  }
+]

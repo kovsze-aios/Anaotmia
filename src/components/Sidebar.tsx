@@ -2,7 +2,23 @@
 
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
-import { Box, BookOpen, GraduationCap } from "lucide-react";
+import {
+  BookOpen,
+  Box,
+  Brain,
+  Dna,
+  FileText,
+  FlaskConical,
+  GraduationCap,
+  HeartPulse,
+  Leaf,
+  Pill,
+  Sigma,
+  Stethoscope,
+  Terminal,
+  X,
+  Zap,
+} from "lucide-react";
 
 import type { SidebarNavigation } from "@/server/models";
 import { useI18n } from "@/i18n";
@@ -11,10 +27,12 @@ import { HIDE_SCROLLBAR } from "@/lib/utils";
 /* ─── Accordion group ─── */
 function AccordionGroup({
   label,
+  icon,
   defaultExpanded = false,
   children,
 }: {
   label: string;
+  icon?: React.ReactNode;
   defaultExpanded?: boolean;
   children: React.ReactNode;
 }) {
@@ -27,7 +45,10 @@ function AccordionGroup({
         onClick={() => setExpanded(!expanded)}
         aria-expanded={expanded}
       >
-        <span>{label}</span>
+        <span className="flex min-w-0 items-center gap-2">
+          {icon}
+          <span className="truncate">{label}</span>
+        </span>
         <span className="sidebar-accordion__chevron" aria-hidden="true">
           {expanded ? "▲" : "▼"}
         </span>
@@ -136,11 +157,11 @@ export function SidebarDrawer({
           </Link>
           <button
             ref={closeButtonRef}
-            className="mobile-drawer__close focus-ring rounded-sm"
+            className="mobile-drawer__close focus-ring inline-flex items-center justify-center rounded-sm"
             onClick={onClose}
             aria-label={t.sidebar.closeMenu}
           >
-            ✕
+            <X className="size-4" aria-hidden="true" />
           </button>
         </div>
         <nav className={`mobile-drawer__nav ${HIDE_SCROLLBAR} overscroll-contain`}>
@@ -166,8 +187,8 @@ export function SidebarDrawer({
 
           <div className="mobile-drawer__divider" />
 
-          {/* ─── 🩺 ANATOMIA ─── */}
-          <AccordionGroup label={`🩺 ${t.sidebar.anatomy}`} defaultExpanded={false}>
+          {/* ─── ANATOMIA ─── */}
+          <AccordionGroup label={t.sidebar.anatomy} icon={<Stethoscope className="size-4 shrink-0 text-zinc-400" aria-hidden="true" />} defaultExpanded={false}>
             {anatomyLinks.map((l) => (
               <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>
                 {l.label}
@@ -177,8 +198,8 @@ export function SidebarDrawer({
 
           <div className="mobile-drawer__divider" />
 
-          {/* ─── 🫀 FIZJOLOGIA ─── */}
-          <AccordionGroup label={`🫀 ${t.sidebar.physiology}`} defaultExpanded={false}>
+          {/* ─── FIZJOLOGIA ─── */}
+          <AccordionGroup label={t.sidebar.physiology} icon={<HeartPulse className="size-4 shrink-0 text-zinc-400" aria-hidden="true" />} defaultExpanded={false}>
             {physiologyLinks.map((l) => (
               <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>
                 {l.label}
@@ -188,29 +209,31 @@ export function SidebarDrawer({
 
           <div className="mobile-drawer__divider" />
 
-          {/* ─── 🌿 BIOLOGIA ─── */}
-          <AccordionGroup label={`🌿 ${t.sidebar.biology}`} defaultExpanded={false}>
+          {/* ─── BIOLOGIA ─── */}
+          <AccordionGroup label={t.sidebar.biology} icon={<Leaf className="size-4 shrink-0 text-zinc-400" aria-hidden="true" />} defaultExpanded={false}>
             {biologyLinks.map((l) => (
               <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>
                 {l.label}
               </Link>
             ))}
-            <Link href="/matura/biologia" className="drawer-link focus-ring" onClick={onClose}>
-              📝 {t.sidebar.examSheetsBiology}
+            <Link href="/matura/biologia" className="drawer-link flex items-center gap-2 focus-ring" onClick={onClose}>
+              <FileText className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+              <span>{t.sidebar.examSheetsBiology}</span>
             </Link>
           </AccordionGroup>
 
           <div className="mobile-drawer__divider" />
 
-          {/* ─── 🧪 CHEMIA ─── */}
-          <AccordionGroup label={`🧪 ${t.sidebar.chemistry}`} defaultExpanded={false}>
+          {/* ─── CHEMIA ─── */}
+          <AccordionGroup label={t.sidebar.chemistry} icon={<FlaskConical className="size-4 shrink-0 text-zinc-400" aria-hidden="true" />} defaultExpanded={false}>
             {chemistryLinks.map((l) => (
               <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>
                 {l.label}
               </Link>
             ))}
-            <Link href="/matura/chemia" className="drawer-link focus-ring" onClick={onClose}>
-              📝 {t.sidebar.examSheetsChemistry}
+            <Link href="/matura/chemia" className="drawer-link flex items-center gap-2 focus-ring" onClick={onClose}>
+              <FileText className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+              <span>{t.sidebar.examSheetsChemistry}</span>
             </Link>
           </AccordionGroup>
 
@@ -219,9 +242,10 @@ export function SidebarDrawer({
             DZIAŁY AKADEMICKIE OER (STUDIA &amp; EXTRA)
           </div>
 
-          <AccordionGroup label={`⚡ ${t.sidebar.physics}`} defaultExpanded={false}>
-            <Link href="/theory/fizyka" className="drawer-link focus-ring" onClick={onClose}>
-              📘 Przegląd działu Fizyka
+          <AccordionGroup label={t.sidebar.physics} icon={<Zap className="size-4 shrink-0 text-zinc-400" aria-hidden="true" />} defaultExpanded={false}>
+            <Link href="/theory/fizyka" className="drawer-link flex items-center gap-2 focus-ring" onClick={onClose}>
+              <BookOpen className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+              <span>Przegląd działu Fizyka</span>
             </Link>
             {physicsLinks.map((l) => (
               <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>
@@ -232,9 +256,10 @@ export function SidebarDrawer({
 
           <div className="mobile-drawer__divider" />
 
-          <AccordionGroup label={`📐 ${t.sidebar.mathematics}`} defaultExpanded={false}>
-            <Link href="/theory/matematyka" className="drawer-link focus-ring" onClick={onClose}>
-              📘 Przegląd działu Matematyka i Statystyka
+          <AccordionGroup label={t.sidebar.mathematics} icon={<Sigma className="size-4 shrink-0 text-zinc-400" aria-hidden="true" />} defaultExpanded={false}>
+            <Link href="/theory/matematyka" className="drawer-link flex items-center gap-2 focus-ring" onClick={onClose}>
+              <BookOpen className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+              <span>Przegląd działu Matematyka i Statystyka</span>
             </Link>
             {mathematicsLinks.map((l) => (
               <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>
@@ -245,9 +270,10 @@ export function SidebarDrawer({
 
           <div className="mobile-drawer__divider" />
 
-          <AccordionGroup label={`🧬 ${t.sidebar.biochemistry}`} defaultExpanded={false}>
-            <Link href="/theory/biochemia" className="drawer-link focus-ring" onClick={onClose}>
-              📘 Przegląd działu Biochemia
+          <AccordionGroup label={t.sidebar.biochemistry} icon={<Dna className="size-4 shrink-0 text-zinc-400" aria-hidden="true" />} defaultExpanded={false}>
+            <Link href="/theory/biochemia" className="drawer-link flex items-center gap-2 focus-ring" onClick={onClose}>
+              <BookOpen className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+              <span>Przegląd działu Biochemia</span>
             </Link>
             {biochemistryLinks.map((l) => (
               <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>
@@ -258,9 +284,10 @@ export function SidebarDrawer({
 
           <div className="mobile-drawer__divider" />
 
-          <AccordionGroup label={`🧠 ${t.sidebar.neurobiology}`} defaultExpanded={false}>
-            <Link href="/theory/neurobiologia" className="drawer-link focus-ring" onClick={onClose}>
-              📘 Przegląd działu Neurobiologia
+          <AccordionGroup label={t.sidebar.neurobiology} icon={<Brain className="size-4 shrink-0 text-zinc-400" aria-hidden="true" />} defaultExpanded={false}>
+            <Link href="/theory/neurobiologia" className="drawer-link flex items-center gap-2 focus-ring" onClick={onClose}>
+              <BookOpen className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+              <span>Przegląd działu Neurobiologia</span>
             </Link>
             {neurobiologyLinks.map((l) => (
               <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>
@@ -271,9 +298,10 @@ export function SidebarDrawer({
 
           <div className="mobile-drawer__divider" />
 
-          <AccordionGroup label={`💊 ${t.sidebar.pharmacology}`} defaultExpanded={false}>
-            <Link href="/theory/farmakologia" className="drawer-link focus-ring" onClick={onClose}>
-              📘 Przegląd działu Farmakologia
+          <AccordionGroup label={t.sidebar.pharmacology} icon={<Pill className="size-4 shrink-0 text-zinc-400" aria-hidden="true" />} defaultExpanded={false}>
+            <Link href="/theory/farmakologia" className="drawer-link flex items-center gap-2 focus-ring" onClick={onClose}>
+              <BookOpen className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+              <span>Przegląd działu Farmakologia</span>
             </Link>
             {pharmacologyLinks.map((l) => (
               <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>
@@ -284,9 +312,10 @@ export function SidebarDrawer({
 
           <div className="mobile-drawer__divider" />
 
-          <AccordionGroup label={`💻 ${t.sidebar.informatics}`} defaultExpanded={false}>
-            <Link href="/theory/informatyka" className="drawer-link focus-ring" onClick={onClose}>
-              📘 Przegląd działu Informatyka
+          <AccordionGroup label={t.sidebar.informatics} icon={<Terminal className="size-4 shrink-0 text-zinc-400" aria-hidden="true" />} defaultExpanded={false}>
+            <Link href="/theory/informatyka" className="drawer-link flex items-center gap-2 focus-ring" onClick={onClose}>
+              <BookOpen className="size-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
+              <span>Przegląd działu Informatyka</span>
             </Link>
             {informaticsLinks.map((l) => (
               <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>

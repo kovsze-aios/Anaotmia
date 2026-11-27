@@ -420,5 +420,57 @@
         "status": "core"
       }
     }
+  },
+  {
+    "id": "oer-biochem-transaminacja-deaminacja-i-cykl-mocznikowy",
+    "domainId": "biochemia-enzymologia-i-energetyka",
+    "domainTitle": "Kinetyka enzymatyczna i termodynamika biochemiczna",
+    "sourcePdf": "Fundamentals_of_Biochemistry_Jakubowski_CC-BY-NC-SA.pdf",
+    "processingMode": "CONCEPT_SYNTHESIS",
+    "data": {
+      "chapterTitle": "Metabolizm azotowy aminokwasów: transaminacja (PLP), deaminacja oksydacyjna i cykl mocznikowy",
+      "toc": [
+        {
+          "title": "Transaminacja z udziałem aminotransferaz (AST/ALT) i witaminy B₆",
+          "anchorId": "transaminacja-plp"
+        },
+        {
+          "title": "Deaminacja oksydacyjna glutaminianu i transport amoniaku (glutamina, alanina)",
+          "anchorId": "deaminacja-glutaminian"
+        },
+        {
+          "title": "Cykl mocznikowy (ornitynowy Krebsa-Henseleita) i toksyczność amoniaku",
+          "anchorId": "cykl-mocznikowy"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"transaminacja-plp\">Transaminacja — zbieranie grup aminowych przez α-ketoglutaran</h2><p>Organizm nie magazynuje nadmiaru wolnych aminokwasów. Ich katabolizm rozpoczyna się od oddzielenia grupy aminowej (–NH₂) od szkieletu węglowego na drodze <strong>transaminacji</strong> katalizowanej przez aminotransferazy wymagające jako koenzymu <strong>fosforanu pirydoksalu (PLP — pochodna witaminy B₆)</strong>:</p><p><strong>Aminokwas + α-ketoglutaran ⇌ α-ketokwas + L-glutaminian</strong></p><ul><li>Reakcja jest w pełni odwracalna i nie uwalnia wolnego amoniaku — zbiera grupy aminowe w jednym wspólnym akceptorze, tworząc <strong>L-glutaminian</strong>.</li><li><strong>Kliniczne markery uszkodzenia tkanek:</strong> aminotransferaza alaninowa (<strong>ALT</strong>: alanina + α-ketoglutaran ⇌ pirogronian + glutaminian; wysoka swoistość dla hepatocytów) oraz aminotransferaza asparaginianowa (<strong>AST</strong>: wątroba, mięsień sercowy, mięśnie szkieletowe).</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"deaminacja-glutaminian\">Deaminacja oksydacyjna w mitochondrium oraz bezpieczny transport azotu we krwi</h2><p>Wolny jon amonowy (<strong>NH₄⁺ / NH₃</strong>) jest silnie neurotoksyczny, dlatego z tkanek obwodowych (zwłaszcza mięśni szkieletowych i mózgu) nie wędruje do wątroby w postaci wolnej, lecz związany w dwóch nietoksycznych nośnikach:</p><ul><li><strong>Cykl glukozowo-alaninowy (mięśnie → wątroba):</strong> podczas pracy mięśni pirogronian z glikolizy odbiera grupę aminową z glutaminianu (katalizator ALT), tworząc <strong>alaninę</strong>, która krwią wędruje do wątroby, oddaje azot do cyklu mocznikowego i odtwarza glukozę w glukoneogenezie.</li><li><strong>Glutamina jako uniwersalny transporter NH₃:</strong> syntetaza glutaminowa (kosztem 1 ATP) włącza toksyczny amoniak do glutaminianu, tworząc obojętną <strong>glutaminę</strong> transportowaną z mózgu do wątroby i nerek.</li><li><strong>Deaminacja oksydacyjna glutaminianu:</strong> w macierzy mitochondriów hepatocytów <strong>dehydrogenaza glutaminianowa</strong> (NAD⁺/NADP⁺) odszczepia wolny amoniak do syntezy mocznika, regenerując α-ketoglutaran.</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"cykl-mocznikowy\">Cykl mocznikowy Krebsa–Henseleita (wątroba: mitochondrium + cytozol)</h2><p><strong>Cykl mocznikowy</strong> zachodzi wyłącznie w wątrobie (jedyny narząd z pełnym kompletem 5 enzymów) i przekształca dwa źródła azotu w rozpuszczalny w wodzie, nietoksyczny <strong>mocznik H₂N–CO–NH₂</strong> wydalany przez nerki:</p><ul><li><strong>Dwa donory azotu mocznika:</strong> jeden atom azotu pochodzi z wolnego jonu <strong>NH₄⁺</strong> (włączonego z HCO₃⁻ kosztem 2 ATP przez mitochondrialną <em>syntetazę karbamoilofosforanową I</em> aktywowaną allosterycznie przez N-acetyloglutaminian), a drugi atom azotu dostarcza w cytozolu <strong>L-asparaginian</strong> (łączący się z cytruliną kosztem rozkładu 1 ATP do AMP + PPi).</li><li><strong>Bilans energetyczny:</strong> zużycie 4 wiązań wysokoenergetycznych ATP na cząsteczkę mocznika (częściowo zwracane dzięki fumaranowi włączanemu do cyklu Krebsa).</li><li><strong>Encefalopatia wątrobowa:</strong> niewydolność wątroby powoduje hiperamonemię; nadmiar NH₃ w astrocytach wyczerpuje α-ketoglutaran cyklu Krebsa i powoduje osmotyczne gromadzenie glutaminy (obrzęk mózgu i deficyt ATP).</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Skąd pochodzą oba atomy azotu w cząsteczce mocznika CO(NH₂)₂ syntetyzowanego w hepatocytach?",
+          "answer": "Jeden atom azotu pochodzi bezpośrednio z wolnego jonu amonowego NH₄⁺ (z deaminacji oksydacyjnej glutaminianu) wiązanego w karbamoilofosforanie w mitochondrium, natomiast drugi atom azotu dostarcza L-asparaginian w cytozolu podczas syntezy argininobursztynianu."
+        },
+        {
+          "question": "Dlaczego niedobór witaminy B₆ (pirydoksyny) hamuje zarówno katabolizm zbędnych aminokwasów, jak i syntezę wielu aminokwasów endogennych?",
+          "answer": "Aktywna forma witaminy B₆ — fosforan pirydoksalu (PLP) — jest niezbędnym kofaktorem wszystkich aminotransferaz (transaminaz) przenoszących grupy –NH₂ między α-aminokwasami a α-ketokwasami."
+        },
+        {
+          "question": "W jaki sposób mięśnie szkieletowe bezpiecznie pozbywają się grup aminowych bez zatrucia krwi wolnym amoniakiem?",
+          "answer": "Przenoszą grupę aminową przez glutaminian na pirogronian (w reakcji ALT) z utworzeniem alaniny (cykl glukozowo-alaninowy) lub wiążą NH₃ w glutaminę, które bezpiecznie docierają z krwią do wątroby."
+        }
+      ]
+    }
   }
 ]

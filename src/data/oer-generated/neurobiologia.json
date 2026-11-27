@@ -428,5 +428,58 @@
         "status": "core"
       }
     }
+  },
+  {
+    "id": "oer-neuro-pamiec-robocza-ltp-i-warunkowanie",
+    "domainId": "neurobiologia-komorkowa-i-synaptyczna",
+    "domainTitle": "Neurobiologia komórkowa, synaptyczna i układy sensoryczno-motoryczne",
+    "sourcePdf": "OpenStax_Psychology_1e_CC-BY.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie OpenStax Psychology (Licencja CC BY 4.0)",
+    "data": {
+      "chapterTitle": "Pamięć robocza, konsolidacja hipokampalna, plastyczność synaptyczna (LTP) i warunkowanie",
+      "toc": [
+        {
+          "title": "Systemy pamięci: robocza (kora przedczołowa) vs deklaratywna (hipokamp)",
+          "anchorId": "systemy-pamieci-hipokamp"
+        },
+        {
+          "title": "Długotrwałe wzmocnienie synaptyczne (LTP) — receptory AMPA i NMDA",
+          "anchorId": "ltp-ampa-nmda"
+        },
+        {
+          "title": "Warunkowanie klasyczne (Pawłow) vs sprawcze (Skinner) i układ nagrody",
+          "anchorId": "warunkowanie-uklad-limbiczny"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"systemy-pamieci-hipokamp\">Anatomia funkcjonalna pamięci — kora przedczołowa, hipokamp i prążkowie</h2><p>Pamięć nie jest zlokalizowana w jednym ośrodku — stanowi sieć rozproszonych układów o wyspecjalizowanych rolach czasowych i wykonawczych:</p><ul><li><strong>Pamięć robocza (operacyjna):</strong> utrzymywana aktywnie przez pętle rewerberacyjne w <strong>korze przedczołowej grzbietowo-bocznej (DLPFC)</strong>, o pojemności ok. 4±1 porcji informacji przez kilkanaście sekund bez trwałej przebudowy synaptycznej.</li><li><strong>Konsolidacja pamięci deklaratywnej (epizodycznej i semantycznej):</strong> zachodzi za pośrednictwem <strong>hipokampa i przyśrodkowego płata skroniowego</strong> (obustronne uszkodzenie hipokampa — przypadek pacjenta H.M. — powoduje głęboką amnezję następczą dla nowych faktów przy zachowanej pamięci proceduralnej i wspomnień z dzieciństwa zmagazynowanych w korze nowej!).</li><li><strong>Pamięć proceduralna (nawyki ruchowe):</strong> jądra podstawy (prążkowie) i móżdżek — uczenie jazdy na rowerze czy gry na instrumencie pomija świadome przywoływanie hipokampalne.</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"ltp-ampa-nmda\">Komórkowy mechanizm uczenia się: długotrwałe wzmocnienie synaptyczne (LTP)</h2><p>Zgodnie z regułą Hebba wysokoczęstotliwościowa stymulacja szlaków glutaminianergicznych w hipokampie (obszar CA1) wywołuje trwały wzrost amplitudy EPSP zwany <strong>LTP (Long-Term Potentiation)</strong>:</p><ul><li><strong>Krok 1 (Receptor AMPA i depolaryzacja):</strong> glutaminian otwiera kanały jonotropowe <strong>AMPA</strong> powodując napływ Na⁺ i depolaryzację kolca dendrytycznego neuronu postsynaptycznego.</li><li><strong>Krok 2 (Odblokowanie receptora NMDA jako detektora koincydencji):</strong> w potencjale spoczynkowym kanał receptora <strong>NMDA</strong> jest zablokowany przez pozakomórkowy jon <strong>Mg²⁺</strong>. Dopiero równoczesne związanie glutaminianu I silna depolaryzacja błony przez AMPA wypycha Mg²⁺ z poru NMDA, umożliwiając masowy napływ jonów <strong>Ca²⁺</strong> do wnętrza kolca dendrytycznego.</li><li><strong>Krok 3 (Przebudowa strukturalna):</strong> Ca²⁺ aktywuje kinazę <strong>CaMKII</strong> oraz szlak PKA/CREB, co we wczesnej fazie wbudowuje dodatkowe receptory AMPA w błonę postsynaptyczną, a w późnej fazie LTP indukuje syntezę nowych białek i rozrost kolców dendrytycznych (konsolidacja).</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"warunkowanie-uklad-limbiczny\">Warunkowanie klasyczne i instrumentalne oraz układ nagrody</h2><p>Organizmy modyfikują zachowanie dwoma podstawowymi mechanizmami asocjacyjnymi:</p><ul><li><strong>Warunkowanie klasyczne (reaktywne, Pawłowa):</strong> kojarzenie neutralnego bodźca warunkowego (CS, np. dźwięk dzwonka) z bezwarunkowym (US, pokarm lub wstrząs), aż sam CS wywoła odruchową reakcję warunkową (CR); w warunkowaniu lęku kluczową rolę odgrywa <strong>ciało migdałowate (amygdala)</strong>.</li><li><strong>Warunkowanie sprawcze (instrumentalne, Skinnera):</strong> prawdopodobieństwo powtórzenia dobrowolnej reakcji ruchowej zależy od konsekwencji — <strong>wzmocnienia</strong> (dodatnie = podanie nagrody; ujemne = usunięcie bodźca awersyjnego, co RÓWNIEŻ zwiększa częstość zachowania!) lub <strong>kary</strong> zmniejszającej częstość reakcji.</li><li><strong>Układ nagrody (szlak mezolimbiczny):</strong> projekcja dopaminergiczna z pola brzusznego nakrywki (VTA) do <strong>jądra półleżącego (nucleus accumbens)</strong> koduje <strong>błąd predykcji nagrody</strong>.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Dlaczego receptor glutaminianowy NMDA w neuronach hipokampa nazywany jest molekularnym detektorem koincydencji?",
+          "answer": "Do otwarcia kanału NMDA dla jonów Ca²⁺ niezbędne są dwa jednoczesne zdarzenia: związanie glutaminianu ORAZ silna depolaryzacja błony postsynaptycznej (np. przez AMPA), która usuwa blokujący światło kanału jon Mg²⁺."
+        },
+        {
+          "question": "Dlaczego chory z obustronnym uszkodzeniem hipokampa (pacjent H.M.) potrafi nauczyć się rysowania w lustrze (poprawia wyniki z dnia na dzień), choć każdego ranka uważa zadanie za zupełnie nowe?",
+          "answer": "Hipokamp jest niezbędny do konsolidacji pamięci deklaratywnej/epizodycznej (świadomego pamiętania samego wydarzenia), natomiast pamięć proceduralna (nabywanie sprawności motorycznych) zapisuje się niezależnie w układzie prążkowia i móżdżku."
+        },
+        {
+          "question": "Jaka jest fundamentalna różnica między wzmocnieniem ujemnym a karą w warunkowaniu sprawczym Skinnera?",
+          "answer": "Wzmocnienie ujemne ZWIĘKSZA częstość zachowania poprzez usunięcie bodźca awersyjnego (np. zapięcie pasów wyłącza alarm); kara ZMNIEJSZA częstość zachowania przez podanie bodźca nieprzyjemnego lub odebranie nagrody."
+        }
+      ]
+    }
   }
 ]

@@ -2,6 +2,7 @@ import type { TextbookDomain, TextbookSection } from "../../models";
 import { disambiguateSectionTitles } from "../sectionTitles";
 import type { StructuredChapter } from "@/types/theory";
 import * as generated from "@/data/fizjologia/dzialy";
+import fizjologiaOerJson from "@/data/oer-generated/fizjologia.json";
 
 /**
  * The physiology textbook, in reading order.
@@ -26,8 +27,13 @@ const DZIALY = [
 
 interface ChapterEntry {
   id: string;
+  domainId?: string;
+  processingMode?: string;
+  licenseAttribution?: string;
   data: StructuredChapter;
 }
+
+const oerEntries = fizjologiaOerJson as unknown as ChapterEntry[];
 
 /**
  * Read as a namespace rather than by named import.
@@ -50,12 +56,15 @@ function excerpt(html: string, limit = 300): string {
 
 function mapToSection(item: ChapterEntry): TextbookSection {
   const d = item.data;
+  const licenseAttribution =
+    item.processingMode === "DIRECT_ADAPTATION" ? item.licenseAttribution : undefined;
   return {
     id: item.id,
     title: d.chapterTitle,
     pages: d.pages,
     toc: d.toc,
     chapterQuiz: d.chapterQuiz,
+    licenseAttribution,
     content: [],
     recallQuestions: (d.chapterQuiz || []).map((q, idx) => ({
       id: `${item.id}-q-${idx + 1}`,
@@ -69,16 +78,18 @@ function mapToSection(item: ChapterEntry): TextbookSection {
   };
 }
 
-/** Chapters the pipeline has actually produced. */
-const generatedDomains: TextbookDomain[] = DZIALY.map((dzial) => ({
-  id: dzial.id,
-  title: dzial.title,
-  shortTitle: dzial.shortTitle,
-  icon: dzial.icon,
-  sections: disambiguateSectionTitles(
-    (chapters[`${dzial.tag}Chapters`] ?? []).map(mapToSection),
-  ),
-})).filter((domain) => domain.sections.length > 0);
+/** Chapters the pipeline has actually produced + vetted OER chapters per domain. */
+const generatedDomains: TextbookDomain[] = DZIALY.map((dzial) => {
+  const baseChapters = chapters[`${dzial.tag}Chapters`] ?? [];
+  const extraChapters = oerEntries.filter((entry) => entry.domainId === dzial.id);
+  return {
+    id: dzial.id,
+    title: dzial.title,
+    shortTitle: dzial.shortTitle,
+    icon: dzial.icon,
+    sections: disambiguateSectionTitles([...baseChapters, ...extraChapters].map(mapToSection)),
+  };
+}).filter((domain) => domain.sections.length > 0);
 
 /**
  * The physiology module.

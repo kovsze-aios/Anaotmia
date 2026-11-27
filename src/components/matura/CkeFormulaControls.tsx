@@ -156,23 +156,23 @@ export function CurriculumModeSwitcher({
   }[] = [
     {
       id: "full",
-      label: "🔬 Pełna Wiedza (100% + Extra)",
-      shortLabel: "🔬 Pełna (100%)",
+      label: "Pełna Wiedza (100% + Extra)",
+      shortLabel: "Pełna (100%)",
     },
     {
       id: "matura-2023",
-      label: "🎓 Matura 2023+ (Nowa)",
-      shortLabel: "🎓 Matura 2023+",
+      label: "Matura 2023+ (Nowa)",
+      shortLabel: "Matura 2023+",
     },
     {
       id: "matura-2015",
-      label: "📜 Matura 2015 (Stara)",
-      shortLabel: "📜 Matura 2015",
+      label: "Matura 2015 (Stara)",
+      shortLabel: "Matura 2015",
     },
     {
       id: "cke-exams",
-      label: "📄 Oficjalne Arkusze CKE",
-      shortLabel: "📄 Arkusze CKE",
+      label: "Oficjalne Arkusze CKE",
+      shortLabel: "Arkusze CKE",
     },
   ];
 

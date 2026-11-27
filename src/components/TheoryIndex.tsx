@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { useI18n } from "@/i18n";
 import { SUBJECT_CARDS, EXAM_SHEETS } from "./subjectCatalog";
+import { MonochromeIcon } from "./ui/MonochromeIcon";
 
 /**
  * Card grid for the `/theory` index.
@@ -23,8 +24,11 @@ export function TheoryIndex() {
       <div className="topics__subjectboxes">
         {SUBJECT_CARDS.map((card) => (
           <Link key={card.key} href={card.href} className="subject-card focus-ring">
-            <div className="subject-card__img" style={{ background: card.color }}>
-              <span className="subject-card__icon">{card.icon}</span>
+            <div className="subject-card__img border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+              <MonochromeIcon
+                icon={card.icon}
+                className="size-11 text-zinc-700 dark:text-zinc-200"
+              />
             </div>
             <div className="subject-card__content">
               <div className="subject-card__subtitle">{t.subjects[card.subtitleKey]}</div>
@@ -44,8 +48,11 @@ export function TheoryIndex() {
       <div className="topics__subjectboxes">
         {EXAM_SHEETS.map((sheet) => (
           <Link key={sheet.href} href={sheet.href} className="subject-card focus-ring">
-            <div className="subject-card__img" style={{ background: sheet.color }}>
-              <span className="subject-card__icon">{sheet.icon}</span>
+            <div className="subject-card__img border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+              <MonochromeIcon
+                icon={sheet.icon}
+                className="size-11 text-zinc-700 dark:text-zinc-200"
+              />
             </div>
             <div className="subject-card__content">
               <div className="subject-card__subtitle">{t.subjects.maturaSubtitle}</div>

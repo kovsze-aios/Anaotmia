@@ -1045,10 +1045,10 @@ const MATURA_CHEMIA_COURSE = defineMaturaCourse({
           duration: "25 min",
           isFreePreview: false,
           relatedTheoryPath:
-            "/theory/chemia-matura-2023/cm23-cke-chem-seed-redoks-ogniwa-core",
+            "/theory/chemia/chem2-czesc-3-elektrochemia-szereg-napieciowy-ogniwa-i-korozja",
           summary:
             "Zasada wyznaczania anody i katody po potencjałach standardowych E°, zapis konwencji IUPAC schematu ogniwa, rola klucza elektrolitycznego i kierunek przepływu elektronów.",
-          figureId: "fig-chem-ogniwo-daniella",
+          figureId: "fig-chem-ogniwo-daniella-i-elektroliza",
           contentHtml:
             "<p>W każdym ogniwie galwanicznym pracującym samorzutnie półogniwo o <strong>niższym potencjale standardowym E°</strong> pełni rolę <strong>anody (⊖)</strong>, na której zachodzi <strong>utlenianie</strong> (rozpuszczanie metalu do roztworu i ubytek masy elektrody lub oddawanie elektronów). Półogniwo o <strong>wyższym potencjale E°</strong> jest <strong>katodą (⊕)</strong>, na której zachodzi <strong>redukcja</strong>.</p><p>Elektrony płyną w obwodzie zewnętrznym (drucie) zawsze <strong>od anody (⊖) do katody (⊕)</strong>. Aby ogniwo pracowało, oba roztwory musi łączyć <strong>klucz elektrolityczny</strong> (umożliwiający migrację jonów w celu zachowania obojętności elektrycznej obu półogniw). Siła elektromotoryczna wynosi: <code>SEM = E°katody − E°anody > 0</code>.</p>",
           keyTakeaways: [
@@ -1100,9 +1100,10 @@ const MATURA_CHEMIA_COURSE = defineMaturaCourse({
           duration: "30 min",
           isFreePreview: false,
           relatedTheoryPath:
-            "/theory/chemia-matura-2023/cm23-cke-chem-seed-izomeria-optyczna-2023",
+            "/theory/chemia/chem3-czesc-1-weglowodory-hybrydyzacja-i-mechanizmy-reakcji",
           summary:
             "Substytucja rodnikowa, addycja według Markownikowa, kierowanie orto/para vs meta w pierścieniu benzenowym oraz projekcje Fischera, enancjomery i forma mezo.",
+          figureId: "fig-chem-izomeria-i-mechanizmy-organiczne",
           contentHtml:
             "<p>Wybór mechanizmu w chemii organicznej zależy od warunków: światło UV (<strong>hν</strong>) inicjuje <strong>substytucję rodnikową (SR)</strong> przy atomach C(sp³) o jak najwyższej rzędowości (<em>C III° > II° > I°</em>). W obecności kwasów Lewisa (<strong>FeCl₃/FeBr₃</strong>) pierścień aromatyczny ulega <strong>substytucji elektrofilowej (SE)</strong> — grupy alkilowe, −OH, −NH₂ i halogeny kierują w położenia <em>orto/para</em>, natomiast grupy −NO₂, −COOH, −CHO i −SO₃H kierują w <em>meta</em>.</p><p>W <strong>Formule 2023+</strong> pamiętaj o centrum chiralności <strong>C*</strong> (4 różne podstawniki): mieszanina równomolowa pary niepokrywających się odbić lustrzanych (<strong>enancjomerów</strong>) to nieczynny optycznie racemat, a izomer z 2+ centrami C* i wewnętrzną płaszczyzną symetrii to achiralna <strong>forma mezo</strong>.</p>",
           keyTakeaways: [
@@ -1148,7 +1149,7 @@ const MATURA_CHEMIA_COURSE = defineMaturaCourse({
           duration: "29 min",
           isFreePreview: false,
           relatedTheoryPath:
-            "/theory/chemia-matura-2023/cm23-cke-chem-seed-aldehydy-ketony-core",
+            "/theory/chemia/chem3-czesc-2-alkohole-fenole-aldehydy-i-ketony-proby-analityczne",
           summary:
             "Strategia rozwiązywania wieloetapowych ciągów przemian organicznych oraz odróżnianie alkoholi I/II/III°, fenoli, aldehydów, ketonów, kwasu mrówkowego i cukrów.",
           contentHtml:

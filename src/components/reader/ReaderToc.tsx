@@ -8,6 +8,7 @@ import type { ReaderPosition, ReaderSpine } from "@/server/models";
 import { useI18n } from "@/i18n";
 import { HIDE_SCROLLBAR, cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { MonochromeIcon } from "@/components/ui/MonochromeIcon";
 
 /**
  * Frames the drawer gets to lay itself out before the auto-scroll gives up.
@@ -143,7 +144,7 @@ export function ReaderToc({ spine, position, basePath }: ReaderTocProps) {
                       className="size-4 shrink-0 transition-transform group-open:rotate-90"
                       aria-hidden="true"
                     />
-                    {volume.icon && <span aria-hidden="true">{volume.icon}</span>}
+                    <MonochromeIcon icon={volume.icon} className="size-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
                     <span className="flex-1 truncate">{volume.shortTitle}</span>
                     <span className="shrink-0 text-xs font-normal tabular-nums text-zinc-400 dark:text-zinc-500">
                       {n(chapters.length || volume.chapterCount)}

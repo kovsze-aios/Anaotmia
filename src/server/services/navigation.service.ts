@@ -69,7 +69,7 @@ export function getSidebarNavigation(): SidebarNavigation {
     const firstSection = domain.sections[0];
     return {
       href: firstSection ? `/theory/anatomia/${firstSection.id}` : "/theory/anatomia",
-      label: `${domain.icon} ${domain.title}`,
+      label: domain.title,
     };
   });
 
@@ -79,29 +79,29 @@ export function getSidebarNavigation(): SidebarNavigation {
   // route land somewhere different each time.
   const physiology = fizjologiaTheory.map((domain) => ({
     href: `/theory/fizjologia?domain=${encodeURIComponent(domain.id)}`,
-    label: `${domain.icon} ${domain.title}`,
+    label: domain.title,
   }));
 
   const biology = biologiaTheory.map((domain) => ({
     href: "/theory/biologia",
-    label: `${domain.icon} ${domain.title}`,
+    label: domain.title,
   }));
 
   const chemistry = chemiaTheory.map((domain) => ({
     href: "/theory/chemia",
-    label: `${domain.icon} ${domain.title}`,
+    label: domain.title,
   }));
 
   const maturaBiology = [
     {
       href: "/theory/biologia-matura-2023",
-      label: "🟢 Biologia — Nowa Matura (Formuła 2023+)",
+      label: "Biologia — Nowa Matura (Formuła 2023+)",
       badge: "NOWA 2023+",
       formula: "2023" as const,
     },
     {
       href: "/theory/biologia-matura-2015",
-      label: "🟡 Biologia — Matura Formuła 2015",
+      label: "Biologia — Matura Formuła 2015",
       badge: "FORMUŁA 2015",
       formula: "2015" as const,
     },
@@ -111,7 +111,7 @@ export function getSidebarNavigation(): SidebarNavigation {
         href: first
           ? `/theory/biologia-matura-2023/${first.id}`
           : "/theory/biologia-matura-2023",
-        label: `${domain.icon ?? "🧬"} ${domain.shortTitle}`,
+        label: domain.shortTitle,
       };
     }),
   ];
@@ -119,13 +119,13 @@ export function getSidebarNavigation(): SidebarNavigation {
   const maturaChemistry = [
     {
       href: "/theory/chemia-matura-2023",
-      label: "🟢 Chemia — Nowa Matura (Formuła 2023+)",
+      label: "Chemia — Nowa Matura (Formuła 2023+)",
       badge: "NOWA 2023+",
       formula: "2023" as const,
     },
     {
       href: "/theory/chemia-matura-2015",
-      label: "🟡 Chemia — Matura Formuła 2015",
+      label: "Chemia — Matura Formuła 2015",
       badge: "FORMUŁA 2015",
       formula: "2015" as const,
     },
@@ -135,7 +135,7 @@ export function getSidebarNavigation(): SidebarNavigation {
         href: first
           ? `/theory/chemia-matura-2023/${first.id}`
           : "/theory/chemia-matura-2023",
-        label: `${domain.icon ?? "⚗️"} ${domain.shortTitle}`,
+        label: domain.shortTitle,
       };
     }),
   ];
@@ -145,7 +145,7 @@ export function getSidebarNavigation(): SidebarNavigation {
       const first = domain.sections[0];
       return {
         href: first ? `/theory/${subject}/${first.id}` : `/theory/${subject}`,
-        label: domain.icon ? `${domain.icon} ${domain.shortTitle}` : domain.shortTitle,
+        label: domain.shortTitle,
       };
     });
 

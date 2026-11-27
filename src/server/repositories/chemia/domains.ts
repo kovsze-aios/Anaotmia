@@ -3,6 +3,7 @@ import { disambiguateSectionTitles } from "../sectionTitles";
 import { enrichSectionWithCkeMetadata } from "../matura-cke";
 import type { StructuredChapter } from "@/types/theory";
 import * as generated from "@/data/chemia/dzialy";
+import chemiaOerJson from "@/data/oer-generated/chemia.json";
 
 /**
  * Generated chemistry sources.
@@ -28,8 +29,14 @@ const CZESCI = [
 
 interface ChapterEntry {
   id: string;
+  domainId?: string;
+  domainTitle?: string;
+  processingMode?: string;
+  licenseAttribution?: string;
   data: StructuredChapter;
 }
+
+const oerEntries = chemiaOerJson as unknown as ChapterEntry[];
 
 /**
  * Read as a namespace rather than by named import.
@@ -50,6 +57,8 @@ function excerpt(html: string, limit = 300): string {
 
 function mapToSection(item: ChapterEntry): TextbookSection {
   const d = item.data;
+  const licenseAttribution =
+    item.processingMode === "DIRECT_ADAPTATION" ? item.licenseAttribution : undefined;
   return enrichSectionWithCkeMetadata("chemia", {
     id: item.id,
     title: d.chapterTitle,
@@ -57,6 +66,7 @@ function mapToSection(item: ChapterEntry): TextbookSection {
     toc: d.toc,
     chapterQuiz: d.chapterQuiz,
     ckeMetadata: d.ckeMetadata,
+    licenseAttribution,
     content: [],
     recallQuestions: (d.chapterQuiz || []).map((q, idx) => ({
       id: `${item.id}-q-${idx + 1}`,
@@ -80,13 +90,38 @@ const generatedParts: TextbookDomain[] = CZESCI.map((czesc) => ({
   ),
 })).filter((domain) => domain.sections.length > 0);
 
+const PHYSICAL_ORGANIC_DOMAINS: Array<{
+  id: string;
+  title: string;
+  shortTitle: string;
+  icon: string;
+}> = [
+  {
+    id: "chemia-fizyczna-roztwory-i-elektrochemia",
+    title: "Chemia fizyczna: roztwory wodne, równowagi jonowe i elektrochemia",
+    shortTitle: "Roztwory, Kso i elektrochemia",
+    icon: "🧪",
+  },
+  {
+    id: "chemia-organiczna-i-polimery",
+    title: "Chemia organiczna: węglowodory, pochodne funkcyjne i polimery",
+    shortTitle: "Chemia organiczna i polimery",
+    icon: "⚗️",
+  },
+];
+
+const oerChemiaDomains: TextbookDomain[] = PHYSICAL_ORGANIC_DOMAINS.map((meta) => ({
+  id: meta.id,
+  title: meta.title,
+  shortTitle: meta.shortTitle,
+  icon: meta.icon,
+  sections: disambiguateSectionTitles(
+    oerEntries.filter((entry) => entry.domainId === meta.id).map(mapToSection),
+  ),
+})).filter((domain) => domain.sections.length > 0);
+
 /**
- * Chemistry, the Bielanski volume and nothing else.
- *
- * The four hand-written thematic domains that used to sit after these were
- * removed for the same reason as biology's: "Pytania Maturalne CKE" answer-key
- * sections in the table of contents, and contents-page dot leaders in the
- * prose. The CKE exam papers remain a separate feature at /matura/chemia,
- * sourced from `./index`.
+ * Chemistry corpus: Bielański Vol. 1 plus vetted physical, equilibrium,
+ * electrochemistry and organic chemistry OER modules (all section IDs preserve `chemN-czesc-`).
  */
-export const chemiaDomains: TextbookDomain[] = generatedParts;
+export const chemiaDomains: TextbookDomain[] = [...generatedParts, ...oerChemiaDomains];

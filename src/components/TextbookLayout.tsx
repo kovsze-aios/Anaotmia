@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
 import { ChapterNav } from "./ChapterNav";
 import type { NavDomain } from "@/server/models";
 import { HIDE_SCROLLBAR } from "@/lib/utils";
@@ -62,11 +63,11 @@ export function TextbookLayout({
           </Link>
           <h2>Podręcznik</h2>
           <button
-            className="textbook-sidebar__close focus-ring rounded-sm"
+            className="textbook-sidebar__close focus-ring inline-flex items-center justify-center rounded-sm"
             onClick={() => setSidebarOpen(false)}
             aria-label="Zamknij pasek boczny"
           >
-            ✕
+            <X className="size-4" aria-hidden="true" />
           </button>
         </div>
         <ChapterNav
@@ -84,11 +85,12 @@ export function TextbookLayout({
       <main className="textbook-content">
         {/* Mobile toggle */}
         <button
-          className="textbook-mobile-toggle focus-ring"
+          className="textbook-mobile-toggle focus-ring inline-flex items-center gap-2"
           onClick={() => setSidebarOpen(true)}
           aria-expanded={sidebarOpen}
         >
-          ☰ Menu
+          <Menu className="size-4" aria-hidden="true" />
+          <span>Menu</span>
         </button>
 
         {children}

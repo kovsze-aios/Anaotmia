@@ -19,9 +19,13 @@ import {
 import { normalizeCurriculumTier, type CurriculumTier } from "@/types/curriculum";
 import * as bioGenerated from "@/data/biologia/dzialy";
 import * as chemGenerated from "@/data/chemia/dzialy";
+import biologiaOerJson from "@/data/oer-generated/biologia.json";
+import chemiaOerJson from "@/data/oer-generated/chemia.json";
 
 interface ChapterEntry {
   id: string;
+  processingMode?: string;
+  licenseAttribution?: string;
   data: StructuredChapter;
 }
 
@@ -1018,6 +1022,7 @@ function ensureEnrichedSection(
   chapter: StructuredChapter,
   curriculumList: CkeSectionCurriculum[],
   fallbackClassifier: (id: string, title: string) => CkeSectionCurriculum,
+  licenseAttribution?: string,
 ): { sectionCode: string; section: TextbookSection } {
   const existingMeta = chapter.ckeMetadata;
   const matchedCurr =
@@ -1063,6 +1068,7 @@ function ensureEnrichedSection(
     toc,
     chapterQuiz: chapter.chapterQuiz ?? [],
     ckeMetadata: meta,
+    licenseAttribution,
     content: [],
     recallQuestions: (chapter.chapterQuiz ?? []).map((q, idx) => ({
       id: `${prefixedId}-q-${idx + 1}`,
@@ -1090,23 +1096,27 @@ function buildMaturaDomains(
     grouped.set(curr.sectionCode, []);
   }
 
-  // 1. Collect all generated chapters from src/data/<kind>/dzialy
+  // 1. Collect all generated chapters from src/data/<kind>/dzialy + curated OER extensions
   const rawEntries: ChapterEntry[] = [];
   if (kind === "biologia") {
     for (const tag of ["bio1", "bio2", "bio3", "bio4", "maturaBio"]) {
       const list = bioChaptersMap[`${tag}Chapters`];
       if (list) rawEntries.push(...list);
     }
+    rawEntries.push(...(biologiaOerJson as unknown as ChapterEntry[]));
   } else {
     for (const tag of ["chem1", "maturaChem"]) {
       const list = chemChaptersMap[`${tag}Chapters`];
       if (list) rawEntries.push(...list);
     }
+    rawEntries.push(...(chemiaOerJson as unknown as ChapterEntry[]));
   }
 
   const seenRawIds = new Set<string>();
   for (const entry of rawEntries) {
     seenRawIds.add(entry.id);
+    const licenseAttr =
+      entry.processingMode === "DIRECT_ADAPTATION" ? entry.licenseAttribution : undefined;
     const { sectionCode, section } = ensureEnrichedSection(
       kind,
       entry.id,
@@ -1114,6 +1124,7 @@ function buildMaturaDomains(
       entry.data,
       curriculumList,
       classifier,
+      licenseAttr,
     );
     const bucket = grouped.get(sectionCode);
     if (bucket) {

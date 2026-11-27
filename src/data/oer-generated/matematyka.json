@@ -425,5 +425,111 @@
         "status": "core"
       }
     }
+  },
+  {
+    "id": "oer-mat-granica-ciaglosc-pochodna-i-optymalizacja",
+    "domainId": "matematyka-analiza-i-calculus",
+    "domainTitle": "Analiza matematyczna i równania w naukach przyrodniczych",
+    "sourcePdf": "OpenAGH_Pochodna_funkcji_PL_CC-BY-SA.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie zasobów Open AGH (Licencja CC BY-SA 4.0)",
+    "data": {
+      "chapterTitle": "Granice funkcji, ciągłość, pochodna oraz zadania optymalizacyjne i asymptoty (Matura PR)",
+      "toc": [
+        {
+          "title": "Granice w punkcie i nieskończoności oraz asymptoty funkcji",
+          "anchorId": "granice-i-asymptoty"
+        },
+        {
+          "title": "Pochodna funkcji, równanie stycznej i monotoniczność",
+          "anchorId": "pochodna-i-styczna"
+        },
+        {
+          "title": "Ekstrema lokalne, globalne i metoda optymalizacji maturalnej",
+          "anchorId": "optymalizacja-ekstrema"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"granice-i-asymptoty\">Granice funkcji i ciągłość oraz wyznaczanie asymptot</h2><p>Funkcja f jest ciągła w punkcie x₀ należącym do jej dziedziny wtedy i tylko wtedy, gdy istnieją skończone i równe sobie granice jednostronne równe wartości funkcji: <strong>lim(x→x₀⁻) f(x) = lim(x→x₀⁺) f(x) = f(x₀)</strong>.</p><ul><li><strong>Usuwanie symboli nieoznaczonych 0/0 i ∞/∞:</strong> przy wyrażeniach wymiernych w punkcie rozkładamy licznik i mianownik na czynniki (np. przez wzory skróconego mnożenia lub twierdzenie Bézouta); przy granicach w ±∞ dzielimy licznik i mianownik przez najwyższą potęgę x z mianownika.</li><li><strong>Asymptota pionowa x = x₀:</strong> prosta, w pobliżu której co najmniej jedna z granic jednostronnych wynosi ±∞ (kandydatami są końce przedziałów dziedziny lub miejsca zerowe mianownika niezerujące licznika).</li><li><strong>Asymptota ukośna y = ax + b (pozioma gdy a = 0):</strong> wyznaczamy w ±∞ ze wzorów <strong>a = lim(x→±∞) f(x)/x</strong> oraz <strong>b = lim(x→±∞) [f(x) − a·x]</strong>.</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"pochodna-i-styczna\">Interpretacja geometryczna pochodnej i równanie prostej stycznej</h2><p><strong>Pochodna funkcji f'(x₀)</strong> jest granicą ilorazu różnicowego przy Δx → 0 i oznacza geometrycznie współczynnik kierunkowy prostej stycznej do wykresu funkcji w punkcie (x₀, f(x₀)) (czyli tangens kąta nachylenia stycznej do osi OX): <strong>a_stycznej = f'(x₀)</strong>.</p><ul><li><strong>Równanie stycznej w punkcie (x₀, y₀):</strong> <strong>y − f(x₀) = f'(x₀) · (x − x₀)</strong>.</li><li><strong>Kryterium monotoniczności:</strong> jeśli f'(x) ＞ 0 na przedziale otwartym, funkcja jest na nim ściśle rosnąca; jeśli f'(x) ＜ 0 — ściśle malejąca.</li><li><strong>Najczęstszy błąd maturalny przy wzorze na pochodną ilorazu i funkcji złożonej:</strong> pamiętaj o znaku minus w liczniku (f/g)' = (f'g − fg')/g² oraz o mnożeniu przez pochodną funkcji wewnętrznej [f(g(x))]' = f'(g(x))·g'(x).</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"optymalizacja-ekstrema\">Ekstrema lokalne i schemat zadań optymalizacyjnych CKE</h2><p>Warunkiem koniecznym istnienia ekstremum lokalnego funkcji różniczkowalnej w punkcie wewnętrznym dziedziny jest zerowanie się pierwszej pochodnej (<strong>f'(x₀) = 0</strong>). O istnieniu ekstremum przesądza jednak <strong>warunek wystarczający</strong> — zmiana znaku pochodnej f'(x):</p><ul><li>Przejście znaku f' z <strong>(+) na (−)</strong> w x₀ → <strong>maksimum lokalne</strong>; z <strong>(−) na (+)</strong> → <strong>minimum lokalne</strong> (brak zmiany znaku, np. dla f(x) = x³ w x = 0, oznacza brak ekstremum!).</li><li><strong>4 kroki zadań optymalizacyjnych CKE:</strong> (1) Zapisz wielkość optymalizowaną jako funkcję jednej zmiennej (eliminując drugą zmienną za pomocą warunku wiążącego np. z obwodu, objętości lub podobieństwa trójkątów); (2) Wyznacz <strong>dziedzinę wynikającą z geometrii zadania</strong> (np. x ＞ 0, 2x ＜ 12); (3) Oblicz f'(x) = 0 wewnątrz dziedziny i zbadaj znak f'(x); (4) Sprawdź wartości na końcach przedziału domkniętego, jeśli dziedzina jest domknięta.</li></ul>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Czy warunek f'(x₀) = 0 jest warunkiem wystarczającym istnienia ekstremum lokalnego w punkcie x₀?",
+          "answer": "Nie — f'(x₀) = 0 jest wyłącznie warunkiem koniecznym dla funkcji różniczkowalnej; przykładowo dla f(x) = x³ pochodna zeruje się w x = 0, ale nie zmienia znaku (+ po obu stronach), więc funkcja nie ma ekstremum."
+        },
+        {
+          "question": "Jak wyznaczyć największą wartość funkcji ciągłej f(x) na przedziale domkniętym [a, b]?",
+          "answer": "Należy wyznaczyć wszystkie punkty krytyczne wewnątrz (a, b) spełniające f'(x) = 0, obliczyć wartość f w tych punktach ORAZ na obu końcach przedziału f(a) i f(b), a następnie wybrać największą z otrzymanych liczb."
+        },
+        {
+          "question": "Dlaczego prosta x = 2 nie jest asymptotą pionową funkcji f(x) = (x² − 4) / (x − 2)?",
+          "answer": "Ponieważ w punkcie x = 2 występuje symbol nieoznaczony 0/0 — po skróceniu (x−2)(x+2)/(x−2) = x+2 dla x ≠ 2 granica przy x → 2 jest skończona i wynosi 4 (jest to punkt nieciągłości usuwalnej, a nie asymptota)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "oer-mat-trygonometria-kombinatoryka-i-geometria-analityczna",
+    "domainId": "matematyka-biostatystyka",
+    "domainTitle": "Probabilistyka, rozkład normalny i biostatystyka kliniczna",
+    "sourcePdf": "OpenStax_Precalculus_1e_CC-BY.pdf",
+    "processingMode": "DIRECT_ADAPTATION",
+    "licenseAttribution": "Opracowano na podstawie OpenStax Precalculus (Licencja CC BY 4.0)",
+    "data": {
+      "chapterTitle": "Trygonometria, kombinatoryka z dwumianem Newtona oraz geometria analityczna i stereometria PR",
+      "toc": [
+        {
+          "title": "Równania i tożsamości trygonometryczne w układzie ćwiartek",
+          "anchorId": "trygonometria-rownania"
+        },
+        {
+          "title": "Reguła mnożenia, wariacje, kombinacje i dwumian Newtona",
+          "anchorId": "kombinatoryka-newton"
+        },
+        {
+          "title": "Geometria analityczna na płaszczyźnie i przekroje brył w stereometrii",
+          "anchorId": "geometria-stereometria"
+        }
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "htmlContent": "<h2 id=\"trygonometria-rownania\">Tożsamości trygonometryczne i rozwiązywanie równań okresowych</h2><p>Na okręgu jednostkowym o promieniu r = 1 punkt końcowy kąta skierowanego α ma współrzędne <strong>(cos α, sin α)</strong>. Stąd wynikają znaki w ćwiartkach oraz jedynka trygonometryczna <strong>sin²α + cos²α = 1</strong> i funkcja tg α = sin α / cos α (dla cos α ≠ 0).</p><ul><li><strong>Kluczowe wzory redukcyjne i podwojonego kąta:</strong> sin(2α) = 2·sin α·cos α; <strong>cos(2α) = cos²α − sin²α = 2·cos²α − 1 = 1 − 2·sin²α</strong> (podstawa równań kwadratowych z kosinusem!).</li><li><strong>Uwaga przy rozwiązywaniu równań typu sin x = a:</strong> zawsze wyznaczaj <strong>obie serie rozwiązań</strong> w pełnym okresie 2π (np. x = α + 2kπ lub x = π − α + 2kπ dla sinusa; x = ±α + 2kπ dla kosinusa) zanim zawęzisz zbiór do żądanego przedziału, oraz uwzględnij dziedzinę przy dzieleniu przez cos x lub mnożeniu przez tg x.</li></ul>"
+        },
+        {
+          "pageNumber": 2,
+          "htmlContent": "<h2 id=\"kombinatoryka-newton\">Zliczanie układów: permutacje, wariacje i kombinacje bez powtórzeń</h2><p>Dobór właściwego modelu kombinatorycznego zależy od dwóch pytań kontrolnych: (1) Czy kolejność elementów ma znaczenie? (2) Czy elementy mogą się powtarzać?</p><ul><li><strong>Wariacje bez powtórzeń V(n, k) = n! / (n − k)!:</strong> kolejność <strong>MA znaczenie</strong>, elementy bez powtórzeń (np. liczby o różnych cyfrach, podium w biegu na k miejsc).</li><li><strong>Kombinacje C(n, k) = (n po k) = n! / [k!·(n − k)!]:</strong> kolejność <strong>NIE ma znaczenia</strong> (wybór podzbioru, np. delegacji 3 osób z 10 lub k kul z urny jednocześnie).</li><li><strong>Wzór dwumianowy Newtona:</strong> rozwinięcie potęgi (a + b)ⁿ zawiera n+1 wyrazów o postaci <strong>(n po k)·aⁿ⁻ᵏ·bᵏ</strong> (własność symetrii (n po k) = (n po n−k) oraz trójkąt Pascala). W rachunku prawdopodobieństwa klasycznym P(A) = |A|/|Ω| pamiętaj o spójności modelu w liczniku i mianowniku (oba liczymy z uwzględnieniem kolejności albo oba jako kombinacje!).</li></ul>"
+        },
+        {
+          "pageNumber": 3,
+          "htmlContent": "<h2 id=\"geometria-stereometria\">Wektory, okręgi w geometrii analitycznej oraz kąty dwuścienne w stereometrii</h2><p><strong>Geometria analityczna (R²):</strong> okrąg o środku S = (a, b) i promieniu r spełnia równanie <strong>(x − a)² + (y − b)² = r²</strong>. Odległość punktu P = (x₀, y₀) od prostej Ax + By + C = 0 wyraża wzór <strong>d = |Ax₀ + By₀ + C| / √(A² + B²)</strong> — warunek styczności prostej do okręgu to d = r! Proste są prostopadłe wtedy i tylko wtedy, gdy ich współczynniki kierunkowe spełniają a₁·a₂ = −1 (lub iloczyn skalarny wektorów kierunkowych u·v = 0).</p><p><strong>Stereometria maturalna:</strong> kąt między dwiema ścianami (kąt dwuścienny) mierzymy zawsze między <strong>dwiema półprostymi prostopadłymi do krawędzi wspólnej w tym samym punkcie</strong>, leżącymi w obu płaszczyznach. Do dowodów prostopadłości wykorzystujemy twierdzenie o trzech prostopadłych: rzut prostokątny prostej leżącej na płaszczyźnie i prostopadła do rzutu determinują kąt prosty w przestrzeni 3D.</p>"
+        }
+      ],
+      "chapterQuiz": [
+        {
+          "question": "Jak sprawdzić, czy prosta k o równaniu 3x − 4y + 10 = 0 jest styczna do okręgu o środku S = (2, −1) i promieniu r = 4?",
+          "answer": "Obliczamy odległość środka S od prostej: d = |3·2 − 4·(−1) + 10| / √(3² + (−4)²) = |6 + 4 + 10| / 5 = 20 / 5 = 4. Ponieważ d = r, prosta jest dokładnie styczna do okręgu w jednym punkcie."
+        },
+        {
+          "question": "Dlaczego dzielenie obu stron równania sin x · cos x = sin x przez czynnik sin x bez osobnego rozpatrzenia sin x = 0 jest poważnym błędem na maturze?",
+          "answer": "Ponieważ równanie sin x = 0 dostarcza poprawnych rozwiązań x = kπ, dla których równość 0 = 0 jest spełniona — bez wydzielenia tego przypadku zgubilibyśmy połowę nieskończonego zbioru rozwiązań."
+        },
+        {
+          "question": "Czym różni się zliczanie 3-literowych haseł o różnych literach od wyboru 3-osobowego komitetu z grupy N osób?",
+          "answer": "W haśle kolejność liter tworzy różne wyniki (stosujemy wariacje bez powtórzeń lub regułę mnożenia n·(n−1)·(n−2)), natomiast w wyborze komitetu kolejność osób jest nieistotna (stosujemy kombinacje (n po 3) bez dzielenia przez 3!)."
+        }
+      ]
+    }
   }
 ]

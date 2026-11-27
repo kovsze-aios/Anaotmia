@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { useI18n } from "@/i18n";
 import { SUBJECT_CARDS, ANATOMY_DOMAINS } from "./subjectCatalog";
+import { MonochromeIcon } from "./ui/MonochromeIcon";
 
 /**
  * Landing-page subject grid.
@@ -25,8 +26,11 @@ export function Topics() {
       <div className="topics__subjectboxes">
         {SUBJECT_CARDS.map((card) => (
           <Link key={card.key} href={card.href} className="subject-card focus-ring">
-            <div className="subject-card__img" style={{ background: card.color }}>
-              <span className="subject-card__icon">{card.icon}</span>
+            <div className="subject-card__img border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+              <MonochromeIcon
+                icon={card.icon}
+                className="size-11 text-zinc-700 dark:text-zinc-200"
+              />
             </div>
             <div className="subject-card__content">
               <div className="subject-card__subtitle">{t.subjects[card.subtitleKey]}</div>
@@ -51,20 +55,11 @@ export function Topics() {
             href="/theory/anatomia"
             className="topicbox focus-ring"
           >
-            <div className="topicbox__img" style={{ background: topic.color }}>
-              <span
-                className="topicbox__icon"
-                style={{
-                  fontSize: "60px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "100%",
-                  height: "100%",
-                }}
-              >
-                {topic.icon}
-              </span>
+            <div className="topicbox__img flex items-center justify-center border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+              <MonochromeIcon
+                icon={topic.icon}
+                className="size-12 text-zinc-700 dark:text-zinc-200"
+              />
             </div>
             <div className="topicbox__content">
               <div className="topicbox__title">{t.domains[topic.key]}</div>

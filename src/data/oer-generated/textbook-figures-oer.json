@@ -505,5 +505,606 @@
         ]
       }
     ]
+  },
+  {
+    "id": "fig-chem-ogniwo-daniella-i-elektroliza",
+    "subject": "chemia",
+    "chapterIds": [
+      "chem2-czesc-3-elektrochemia-szereg-napieciowy-ogniwa-i-korozja"
+    ],
+    "titlePl": "Ogniwo galwaniczne vs elektrolizer — bieguny elektrod, klucz solny i kierunek elektronów",
+    "titleLat": "Cella galvanica et electrolysis",
+    "caption": "Porównanie samorzutnego ogniwa Daniella (anoda ⊖, katoda ⊕) z wymuszoną elektrolizą (anoda ⊕, katoda ⊖), przy zachowaniu stałej definicji procesów redoks.",
+    "renderMode": "cleanroom-svg-schematic",
+    "svgSchematicSpec": {
+      "viewBox": "0 0 100 100",
+      "theme": "electrochemical-cell",
+      "elementsSummary": "Ogniwo Daniella u góry (Zn/Zn²⁺, Cu²⁺/Cu, klucz elektrolityczny) oraz porównanie znaków elektrod w elektrolizerze u dołu."
+    },
+    "licenseAttribution": "Schemat wektorowy SportNotes (Clean-Room Synthesis)",
+    "hotspots": [
+      {
+        "id": "hs-ec-anoda",
+        "labelPl": "Anoda w ogniwie (⊖, utlenianie Zn → Zn²⁺ + 2e⁻)",
+        "labelLat": "Anodus (oxidatio)",
+        "x": 24,
+        "y": 42,
+        "description": "Półogniwo o niższym potencjale standardowym E° oddaje elektrony do obwodu zewnętrznego i ulega rozpuszczaniu (ubytek masy elektrody).",
+        "clinicalNote": "Na anodzie ZAWSZE zachodzi utlenianie — niezależnie od typu ogniwa czy elektrolizera."
+      },
+      {
+        "id": "hs-ec-mostek",
+        "labelPl": "Klucz elektrolityczny (mostek solny K⁺ / NO₃⁻)",
+        "labelLat": "Pons salinus",
+        "x": 50,
+        "y": 26,
+        "description": "Utrzymuje obojętność elektryczną obu roztworów przez migrację anionów do przestrzeni anodowej i kationów do katodowej.",
+        "clinicalNote": "Przerwanie mostka solnego natychmiast przerywa przepływ prądu w drucie."
+      },
+      {
+        "id": "hs-ec-katoda",
+        "labelPl": "Katoda w ogniwie (⊕, redukcja Cu²⁺ + 2e⁻ → Cu)",
+        "labelLat": "Cathodus (reductio)",
+        "x": 76,
+        "y": 42,
+        "description": "Półogniwo o wyższym potencjale standardowym E° przyjmuje elektrony z obwodu zewnętrznego (przyrost masy blaszki Cu).",
+        "clinicalNote": "SEM = E°_katody − E°_anody (+0,34 V − (−0,76 V) = +1,10 V)."
+      },
+      {
+        "id": "hs-ec-elektrolizer",
+        "labelPl": "Elektrolizer (źródło DC): zmiana znaków (Anoda ⊕, Katoda ⊖)",
+        "labelLat": "Electrolysis",
+        "x": 50,
+        "y": 78,
+        "description": "Zewnętrzne źródło prądu stałego wymusza kierunek reakcji niekorzystnej termodynamicznie (ΔG ＞ 0): bieguny zmieniają znaki, lecz procesy na anodzie/katodzie pozostają te same.",
+        "clinicalNote": "Prawa Faradaya wiążą masę wydzielonego produktu z ładunkiem Q = I·t."
+      }
+    ],
+    "animationSteps": [
+      {
+        "stepNumber": 1,
+        "title": "Krok 1: Utlenianie na anodzie i ruch elektronów e⁻",
+        "explanationHtml": "<p>Cynk o niższym potencjale (<strong>E° = −0,76 V</strong>) utlenia się do Zn²⁺, wysyłając elektrony przewodem zewnętrznym ku katodzie.</p>",
+        "activeHotspotIds": [
+          "hs-ec-anoda"
+        ],
+        "flowArrow": [
+          24,
+          42,
+          50,
+          14
+        ]
+      },
+      {
+        "stepNumber": 2,
+        "title": "Krok 2: Równowaga jonowa klucza i redukcja na katodzie",
+        "explanationHtml": "<p>Mostek solny wyrównuje ładunek roztworów, a jony Cu²⁺ ulegają redukcji do metalicznej miedzi na katodzie (⊕).</p>",
+        "activeHotspotIds": [
+          "hs-ec-mostek",
+          "hs-ec-katoda"
+        ],
+        "flowArrow": [
+          50,
+          26,
+          76,
+          42
+        ]
+      },
+      {
+        "stepNumber": 3,
+        "title": "Krok 3: Odwrócenie biegunowości w elektrolizerze",
+        "explanationHtml": "<p>W elektrolizie źródło prądu czyni anodę biegunem dodatnim (⊕), a katodę ujemnym (⊖) bez zmiany ról utleniania i redukcji.</p>",
+        "activeHotspotIds": [
+          "hs-ec-elektrolizer"
+        ],
+        "flowArrow": [
+          32,
+          78,
+          68,
+          78
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fig-chem-izomeria-i-mechanizmy-organiczne",
+    "subject": "chemia",
+    "chapterIds": [
+      "chem3-czesc-1-weglowodory-hybrydyzacja-i-mechanizmy-reakcji",
+      "chem3-czesc-3-kwasy-karboksylowe-estry-tluszcze-i-stereoizomeria"
+    ],
+    "titlePl": "Mechanizmy organiczne (A_E, S_E) oraz stereochemia: enancjomery vs forma mezo",
+    "titleLat": "Mechanismi organici et stereoisomeria",
+    "caption": "Addycja elektrofilowa zgodna z regułą Markownikowa, kierowanie orto/para vs meta w pierścieniu arenowym oraz projekcje Fischera izomerów optycznych i achiralnej formy mezo.",
+    "renderMode": "cleanroom-svg-schematic",
+    "svgSchematicSpec": {
+      "viewBox": "0 0 100 100",
+      "theme": "organic-reaction-mechanisms",
+      "elementsSummary": "Cztery panele: addycja A_E, substytucja S_E arenu, para enancjomerów D/L oraz forma mezo z płaszczyzną symetrii σ."
+    },
+    "licenseAttribution": "Schemat wektorowy SportNotes (Clean-Room Synthesis)",
+    "hotspots": [
+      {
+        "id": "hs-org-ae",
+        "labelPl": "Addycja elektrofilowa A_E (reguła Markownikowa)",
+        "labelLat": "Additio electrophilica",
+        "x": 27,
+        "y": 28,
+        "description": "Proton H⁺ wiąże się z węglem C=C bogatszym w wodór, aby wytworzyć stabilniejszy karbokation wyższej rzędowości (II° / III°).",
+        "clinicalNote": "Głównym produktem addycji HBr do propenu jest 2-bromopropan."
+      },
+      {
+        "id": "hs-org-se",
+        "labelPl": "Substytucja elektrofilowa S_E arenu (o/p vs meta)",
+        "labelLat": "Substitutio aromatica",
+        "x": 73,
+        "y": 28,
+        "description": "Podstawniki I rodzaju (−OH, −CH₃, −NH₂) kierują w położenia orto/para, a podstawniki II rodzaju (−NO₂, −COOH) — w położenie meta.",
+        "clinicalNote": "Wymaga katalizatora typu kwasu Lewisa (FeBr₃ lub stężony H₂SO₄)."
+      },
+      {
+        "id": "hs-org-chiral",
+        "labelPl": "Centrum chiralności C* i para enancjomerów (D / L)",
+        "labelLat": "Enantiomeri",
+        "x": 27,
+        "y": 72,
+        "description": "Atom węgla sp³ z 4 różnymi podstawnikami tworzy dwie niepokrywające się cząsteczki będące odbiciami lustrzanymi.",
+        "clinicalNote": "Równomolowa mieszanina (50:50) tworzy optycznie nieczynny racemat."
+      },
+      {
+        "id": "hs-org-mezo",
+        "labelPl": "Forma mezo (2+ centra C* oraz płaszczyzna symetrii σ)",
+        "labelLat": "Forma meso",
+        "x": 73,
+        "y": 72,
+        "description": "Wewnętrzna płaszczyzna symetrii σ powoduje wzajemną kompensację skręcalności optycznej dwóch połówek cząsteczki.",
+        "clinicalNote": "Klasyczny przykład CKE: kwas mezo-winowy jest achiralny."
+      }
+    ],
+    "animationSteps": [
+      {
+        "stepNumber": 1,
+        "title": "Krok 1: Addycja A_E alkenu przez trwały karbokation",
+        "explanationHtml": "<p>W reakcjach alkenów wiązanie π atakuje elektrofil, tworząc trwalszy karbokation (III° ＞ II° ＞ I°).</p>",
+        "activeHotspotIds": [
+          "hs-org-ae"
+        ],
+        "flowArrow": [
+          27,
+          22,
+          27,
+          39
+        ]
+      },
+      {
+        "stepNumber": 2,
+        "title": "Krok 2: Efekt kierujący podstawników w pierścieniu benzenu",
+        "explanationHtml": "<p>Grupy donorowe kierują kolejny elektrofil w pozycje <em>orto/para</em>, a grupy elektronoakceptorowe (np. −NO₂) — w pozycję <em>meta</em>.</p>",
+        "activeHotspotIds": [
+          "hs-org-se"
+        ],
+        "flowArrow": [
+          66,
+          28,
+          80,
+          28
+        ]
+      },
+      {
+        "stepNumber": 3,
+        "title": "Krok 3: Odróżnianie enancjomerów od achiralnej formy mezo",
+        "explanationHtml": "<p>W projekcji Fischera sprawdź najpierw obecność wewnętrznej płaszczyzny symetrii σ przed zastosowaniem reguły 2ⁿ.</p>",
+        "activeHotspotIds": [
+          "hs-org-chiral",
+          "hs-org-mezo"
+        ],
+        "flowArrow": [
+          38,
+          72,
+          64,
+          72
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fig-bio-pcr-i-crispr-cas9",
+    "subject": "biologia",
+    "chapterIds": [
+      "bio4-czesc-901-biotechnologia-molekularna-pcr-elektroforeza-i-crispr"
+    ],
+    "titlePl": "Łańcuchowa reakcja polimerazy (PCR) oraz system edycji genomu CRISPR-Cas9",
+    "titleLat": "Reactio polymerasis catenaria et CRISPR-Cas9",
+    "caption": "Trzy etapy termiczne cyklu PCR powielającego DNA wykładniczo (2ⁿ) oraz precyzyjne cięcie obu nici DNA (DSB) przez kompleks sgRNA–Cas9 obok motywu PAM.",
+    "renderMode": "cleanroom-svg-schematic",
+    "svgSchematicSpec": {
+      "viewBox": "0 0 100 100",
+      "theme": "pcr-crispr-schematic",
+      "elementsSummary": "Lewy panel: profil temperatur PCR (95/55/72 °C). Prawy panel: nukleaza Cas9 naprowadzana przez sgRNA w sąsiedztwie sekwencji PAM (5'-NGG-3')."
+    },
+    "licenseAttribution": "Schemat wektorowy SportNotes (Clean-Room Synthesis)",
+    "hotspots": [
+      {
+        "id": "hs-pcr-denat",
+        "labelPl": "Denaturacja termiczna (~95 °C): rozdzielenie nici dsDNA",
+        "labelLat": "Denaturatio DNA",
+        "x": 18,
+        "y": 24,
+        "description": "Wysoka temperatura zrywa wiązania wodorowe między komplementarnymi zasadami bez naruszania wiązań fosfodiestrowych.",
+        "clinicalNote": "Wymaga termostabilnej polimerazy DNA z archeonów/bakterii (np. Taq)."
+      },
+      {
+        "id": "hs-pcr-anneal",
+        "labelPl": "Przyłączanie starterów (~55 °C) i elongacja (72 °C)",
+        "labelLat": "Annealing et elongatio",
+        "x": 34,
+        "y": 53,
+        "description": "Krótkie jednoniciowe startery DNA hybrydyzują do flanek celu, zapewniając wolne końce 3'-OH do wydłużania w kierunku 5'→3'.",
+        "clinicalNote": "Po n cyklach liczba kopii docelowego fragmentu rośnie jako 2ⁿ."
+      },
+      {
+        "id": "hs-crispr-sgrna",
+        "labelPl": "Kompleks sgRNA + endonukleaza Cas9",
+        "labelLat": "Complexus CRISPR-Cas9",
+        "x": 70,
+        "y": 35,
+        "description": "Przewodnikowe RNA (sgRNA) przez komplementarne parowanie zasad kieruje enzym Cas9 w dokładnie wybrane miejsce genomu.",
+        "clinicalNote": "Cas9 przecina jednocześnie obie nici docelowej helisy DNA (DSB)."
+      },
+      {
+        "id": "hs-crispr-pam",
+        "labelPl": "Motyw PAM (5'-NGG-3') i naprawa NHEJ / HDR",
+        "labelLat": "Protospacer Adjacent Motif",
+        "x": 82,
+        "y": 62,
+        "description": "Obecność motywu PAM w DNA jest warunkiem koniecznym związania i cięcia przez Cas9 (chroni własne locus CRISPR przed autozniszczeniem).",
+        "clinicalNote": "NHEJ wyłącza gen (knock-out), a HDR z matrycą wstawia poprawną sekwencję."
+      }
+    ],
+    "animationSteps": [
+      {
+        "stepNumber": 1,
+        "title": "Krok 1: Rozplecenie matrycy i hybrydyzacja starterów w PCR",
+        "explanationHtml": "<p>Skok temperatury do <strong>95 °C</strong> rozdziela nici DNA, a ochłodzenie do <strong>~55 °C</strong> pozwala starterom przyłączyć się przed pracą polimerazy Taq w 72 °C.</p>",
+        "activeHotspotIds": [
+          "hs-pcr-denat",
+          "hs-pcr-anneal"
+        ],
+        "flowArrow": [
+          18,
+          24,
+          34,
+          53
+        ]
+      },
+      {
+        "stepNumber": 2,
+        "title": "Krok 2: Naprowadzenie nukleazy Cas9 przez sgRNA",
+        "explanationHtml": "<p>Cząsteczka przewodnikowa <strong>sgRNA</strong> rozpoznaje komplementarny odcinek 20 nt w docelowym genie.</p>",
+        "activeHotspotIds": [
+          "hs-crispr-sgrna"
+        ],
+        "flowArrow": [
+          58,
+          35,
+          78,
+          35
+        ]
+      },
+      {
+        "stepNumber": 3,
+        "title": "Krok 3: Warunek motywu PAM i naprawa po cięciu DSB",
+        "explanationHtml": "<p>Po rozpoznaniu sekwencji <strong>PAM (5'-NGG-3')</strong> Cas9 nacina obie nici, uruchamiając naprawę NHEJ (mutacja) lub HDR (edycja precyzyjna).</p>",
+        "activeHotspotIds": [
+          "hs-crispr-pam"
+        ],
+        "flowArrow": [
+          78,
+          42,
+          82,
+          62
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fig-anat-uklad-autonomiczny-i-nerw-bledny",
+    "subject": "anatomia",
+    "chapterIds": [
+      "anat-oer-nerwy-czaszkowe-i-uklad-autonomiczny"
+    ],
+    "titlePl": "Organizacja układu autonomicznego: część współczulna (Th1–L2) vs przywspółczulna (N. X)",
+    "titleLat": "Systema nervosum autonomicum",
+    "caption": "Porównanie długości włókien przed- i zazwojowych, lokalizacji zwojów oraz neuroprzekaźników (ACh vs noradrenalina) w obu gałęziach układu autonomicznego.",
+    "renderMode": "cleanroom-svg-schematic",
+    "svgSchematicSpec": {
+      "viewBox": "0 0 100 100",
+      "theme": "autonomic-cranial-nerves",
+      "elementsSummary": "Część współczulna Th1–L2 ze zwojem przykręgosłupowym i rdzeniem nadnerczy u góry oraz część przywspółczulna z nerwem błędnym X u dołu."
+    },
+    "licenseAttribution": "Schemat wektorowy SportNotes (Clean-Room Synthesis)",
+    "hotspots": [
+      {
+        "id": "hs-aut-symp",
+        "labelPl": "Szlak współczulny (Th1–L2): krótki przedzwojowy → zwój",
+        "labelLat": "Pars sympathica",
+        "x": 42,
+        "y": 28,
+        "description": "Włókno przedzwojowe wydziela ACh na receptory nikotynowe Nₙ w zwojach pnia współczulnego blisko kręgosłupa.",
+        "clinicalNote": "Długie włókno zazwojowe uwalnia głównie noradrenalinę na receptory α/β."
+      },
+      {
+        "id": "hs-aut-adrenal",
+        "labelPl": "Rdzeń nadnerczy (odpowiednik zwoju współczulnego)",
+        "labelLat": "Medulla glandulae suprarenalis",
+        "x": 81,
+        "y": 28,
+        "description": "Otrzymuje bezpośrednio włókno przedzwojowe (ACh) bez przełączenia i uwalnia adrenalinę oraz noradrenalinę wprost do krwiobiegu.",
+        "clinicalNote": "Zapewnia uogólnioną odpowiedź walka-lub-ucieczka."
+      },
+      {
+        "id": "hs-aut-vagus",
+        "labelPl": "Nerw błędny (N. X) — główna droga przywspółczulna (75% włókien)",
+        "labelLat": "Nervus vagus (X)",
+        "x": 42,
+        "y": 66,
+        "description": "Bardzo długie włókno przedzwojowe opuszcza rdzeń przedłużony i biegnie aż w okolicę narządów klatki piersiowej i jamy brzusznej.",
+        "clinicalNote": "Pozostałe nerwy czaszkowe przywspółczulne to III, VII i IX."
+      },
+      {
+        "id": "hs-aut-musc",
+        "labelPl": "Zwój śródścienny i receptor muskarynowy (M₂/M₃)",
+        "labelLat": "Ganglion intramurale",
+        "x": 84,
+        "y": 66,
+        "description": "Krótkie włókno zazwojowe uwalnia acetylocholinę pobudzającą receptory muskarynowe (zwalnianie tętna, wzrost perystaltyki).",
+        "clinicalNote": "Atropina blokuje receptory muskarynowe, znosząc hamowanie serca."
+      }
+    ],
+    "animationSteps": [
+      {
+        "stepNumber": 1,
+        "title": "Krok 1: Krótki neuron przedzwojowy części współczulnej",
+        "explanationHtml": "<p>Impuls z odcinka <strong>Th1–L2</strong> przełącza się przez ACh już w zwojach przykręgosłupowych blisko rdzenia kręgowego.</p>",
+        "activeHotspotIds": [
+          "hs-aut-symp"
+        ],
+        "flowArrow": [
+          22,
+          28,
+          42,
+          28
+        ]
+      },
+      {
+        "stepNumber": 2,
+        "title": "Krok 2: Wyrzut adrenaliny z rdzenia nadnerczy",
+        "explanationHtml": "<p>Bezpośrednie pobudzenie rdzenia nadnerczy przez włókna współczulne wyrzuca katecholaminy ogólnoustrojowo do krwi.</p>",
+        "activeHotspotIds": [
+          "hs-aut-adrenal"
+        ],
+        "flowArrow": [
+          45,
+          28,
+          74,
+          28
+        ]
+      },
+      {
+        "stepNumber": 3,
+        "title": "Krok 3: Długa droga nerwu błędnego X i receptory muskarynowe",
+        "explanationHtml": "<p>Długie włókno przywspółczulne (N. X) dociera pod ścianę narządu i przez ACh na receptorach muskarynowych przywraca homeostazę spoczynkową.</p>",
+        "activeHotspotIds": [
+          "hs-aut-vagus",
+          "hs-aut-musc"
+        ],
+        "flowArrow": [
+          22,
+          66,
+          80,
+          66
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fig-fizjo-kapilara-starlinga-i-bufor",
+    "subject": "fizjologia",
+    "chapterIds": [
+      "fizjo-oer-mikrokrazenie-starlinga-i-rownowaga-kwasowo-zasadowa"
+    ],
+    "titlePl": "Równowaga sił Starlinga w kapilarze oraz osoczowy bufor wodorowęglanowy",
+    "titleLat": "Aequilibrium Starlingii et systema bicarbonicum",
+    "caption": "Wymiana płynu przez ścianę włośniczki napędzana równowagą ciśnień hydrostatycznego (Pc) i onkotycznego (πc) oraz sprzężenie buforu wodorowęglanowego między płucami a nerkami.",
+    "renderMode": "cleanroom-svg-schematic",
+    "svgSchematicSpec": {
+      "viewBox": "0 0 100 100",
+      "theme": "starling-capillary-buffer",
+      "elementsSummary": "Kapilara z filtracją tętniczkową i resorpcją żylną, drenaż limfatyczny oraz schemat buforu HCO₃⁻/CO₂."
+    },
+    "licenseAttribution": "Schemat wektorowy SportNotes (Clean-Room Synthesis)",
+    "hotspots": [
+      {
+        "id": "hs-st-filtr",
+        "labelPl": "Koniec tętniczkowy kapilary (Pc ≈ 35 ＞ πc ≈ 25 mmHg)",
+        "labelLat": "Filtratio capillarica",
+        "x": 24,
+        "y": 30,
+        "description": "Przewaga ciśnienia hydrostatycznego nad onkotycznym wypycha wodę i drobnocząsteczkowe substancje odżywcze do przestrzeni śródmiąższowej.",
+        "clinicalNote": "Nadciśnienie żylne lub hipoalbuminemia nasilają filtrację i obrzęki."
+      },
+      {
+        "id": "hs-st-resorp",
+        "labelPl": "Koniec żylny kapilary (Pc ≈ 15 ＜ πc ≈ 25 mmHg)",
+        "labelLat": "Reabsorptio venosa",
+        "x": 72,
+        "y": 30,
+        "description": "Spadek ciśnienia hydrostatycznego wzdłuż naczynia sprawia, że ciśnienie onkotyczne albumin osocza wciąga ~85–90% płynu z powrotem.",
+        "clinicalNote": "Albuminy nie przechodzą przez zdrowy śródbłonek, tworząc stałe πc."
+      },
+      {
+        "id": "hs-st-limf",
+        "labelPl": "Naczynia limfatyczne (drenaż ~10–15% filtratu)",
+        "labelLat": "Vasa lymphatica",
+        "x": 50,
+        "y": 53,
+        "description": "Odbierają nadwyżkę płynu śródmiąższowego i drobne ilości przefiltrowanych białek z powrotem do układu żylnego.",
+        "clinicalNote": "Niedrożność dróg chłonnych wywołuje obrzęk limfatyczny."
+      },
+      {
+        "id": "hs-st-bufor",
+        "labelPl": "Bufor wodorowęglanowy (pH 7,35–7,45)",
+        "labelLat": "CO₂ + H₂O ⇄ H⁺ + HCO₃⁻",
+        "x": 50,
+        "y": 78,
+        "description": "Płuca w sekundy regulują pCO₂ (komponent oddechowy), a nerki przez godziny/dni korygują reabsorpcję i syntezę HCO₃⁻ (komponent metaboliczny).",
+        "clinicalNote": "Wzrost CO₂ przy hipowentylacji przesuwa równowagę w prawo → kwasica oddechowa."
+      }
+    ],
+    "animationSteps": [
+      {
+        "stepNumber": 1,
+        "title": "Krok 1: Filtracja na biegunie tętniczkowym kapilary",
+        "explanationHtml": "<p>Wysokie ciśnienie hydrostatyczne <strong>Pc = 35 mmHg</strong> pokonuje ciśnienie onkotyczne albumin (25 mmHg), kierując przesącz na zewnątrz.</p>",
+        "activeHotspotIds": [
+          "hs-st-filtr"
+        ],
+        "flowArrow": [
+          24,
+          28,
+          24,
+          44
+        ]
+      },
+      {
+        "stepNumber": 2,
+        "title": "Krok 2: Resorpcja żylna i domknięcie bilansu przez limfę",
+        "explanationHtml": "<p>Po spadku Pc do 15 mmHg większość płynu wraca do kapilary, a pozostałe 10–15% odprowadza układ chłonny.</p>",
+        "activeHotspotIds": [
+          "hs-st-resorp",
+          "hs-st-limf"
+        ],
+        "flowArrow": [
+          50,
+          53,
+          72,
+          30
+        ]
+      },
+      {
+        "stepNumber": 3,
+        "title": "Krok 3: Współpraca płuc i nerek w buforze HCO₃⁻/CO₂",
+        "explanationHtml": "<p>Równanie <strong>Hendersona–Hasselbalcha</strong> spaja wentylację płucną z wydalaniem nerkowym, stabilizując pH krwi na poziomie 7,35–7,45.</p>",
+        "activeHotspotIds": [
+          "hs-st-bufor"
+        ],
+        "flowArrow": [
+          20,
+          78,
+          80,
+          78
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fig-fizy-diagram-hr-ewolucja-gwiazd",
+    "subject": "fizyka",
+    "chapterIds": [
+      "oer-fizy-astrofizyka-diagram-hr-i-kosmologia"
+    ],
+    "titlePl": "Diagram Hertzsprunga–Russella (H–R) i stadia ewolucji gwiazd",
+    "titleLat": "Diagramma Hertzsprung–Russell",
+    "caption": "Zależność jasności gwiazd (L/L☉) od temperatury fotosfery i klasy widmowej (O B A F G K M): pas ciągu głównego, olbrzymy oraz białe karły.",
+    "renderMode": "cleanroom-svg-schematic",
+    "svgSchematicSpec": {
+      "viewBox": "0 0 100 100",
+      "theme": "hr-diagram-stars",
+      "elementsSummary": "Diagram H–R z osią odwróconych typów widmowych O–M, ciągiem głównym (ze Słońcem G2V), gałęzią czerwonych olbrzymów i białymi karłami."
+    },
+    "licenseAttribution": "Opracowano na podstawie zasobów OpenStax Astronomy 2e (Licencja CC BY 4.0)",
+    "hotspots": [
+      {
+        "id": "hs-hr-blue",
+        "labelPl": "Gorące masywne gwiazdy ciągu głównego (O / B)",
+        "labelLat": "Supernovae progenitores",
+        "x": 20,
+        "y": 20,
+        "description": "Wysoka masa (＞ 8 M☉) wymusza gwałtowną fuzję i temperaturę powierzchni powyżej 20 000 K; żyją zaledwie miliony lat.",
+        "clinicalNote": "Kończą ewolucję jako supernowe typu II (gwiazda neutronowa lub czarna dziura)."
+      },
+      {
+        "id": "hs-hr-main",
+        "labelPl": "Ciąg główny i Słońce (typ G2V, L = 1 L☉)",
+        "labelLat": "Sequentia principalis",
+        "x": 50,
+        "y": 50,
+        "description": "Gwiazdy spalają w jądrze wodór w hel w równowadze hydrostatycznej (jasność rośnie w przybliżeniu jako L ∝ M³·⁵).",
+        "clinicalNote": "W tym stadium przebywa obecnie około 90% wszystkich gwiazd we Wszechświecie."
+      },
+      {
+        "id": "hs-hr-giants",
+        "labelPl": "Czerwone olbrzymy i nadolbrzymy (chłodne, ogromne R)",
+        "labelLat": "Gigantes rubrae",
+        "x": 74,
+        "y": 34,
+        "description": "Mimo niskiej temperatury fotosfery (~3500 K) ogromny promień powierzchniowy (z prawa Stefana–Boltzmanna L = 4πR²σT⁴) daje gigantyczną jasność.",
+        "clinicalNote": "Stadium po wyczerpaniu wodoru w jądrze i zapłonie helu do węgla i tlenu."
+      },
+      {
+        "id": "hs-hr-white",
+        "labelPl": "Białe karły (gorące jądra bez fuzji, R ≈ R_Ziemi)",
+        "labelLat": "Nani albae",
+        "x": 30,
+        "y": 76,
+        "description": "Pozostałość po gwiazdach o małej i średniej masie (np. Słońcu): gęsta materia zdegenerowana poniżej granicy Chandrasekhara (1,44 M☉).",
+        "clinicalNote": "Powoli stygną przez miliardy lat bez dalszych reakcji termojądrowych."
+      }
+    ],
+    "animationSteps": [
+      {
+        "stepNumber": 1,
+        "title": "Krok 1: Równowaga na ciągu głównym (L ∝ M³·⁵)",
+        "explanationHtml": "<p>Większa masa początkowa gwiazdy przesuwa ją wyżej i w lewo na ciągu głównym, drastycznie skracając jej czas życia.</p>",
+        "activeHotspotIds": [
+          "hs-hr-blue",
+          "hs-hr-main"
+        ],
+        "flowArrow": [
+          20,
+          20,
+          50,
+          50
+        ]
+      },
+      {
+        "stepNumber": 2,
+        "title": "Krok 2: Zejście z ciągu głównego ku czerwonym olbrzymom",
+        "explanationHtml": "<p>Wyczerpanie wodoru w jądrze powoduje rozdymanie otoczki i przesunięcie gwiazdy w prawy górny obszar diagramu H–R.</p>",
+        "activeHotspotIds": [
+          "hs-hr-giants"
+        ],
+        "flowArrow": [
+          50,
+          50,
+          74,
+          34
+        ]
+      },
+      {
+        "stepNumber": 3,
+        "title": "Krok 3: Końcowy zrzut otoczki i stadium białego karła",
+        "explanationHtml": "<p>Gwiazdy podobne do Słońca odrzucają mgławicę planetarną, odsłaniając gorące, małe jądro przemieszczające się w lewy dolny róg wykresu.</p>",
+        "activeHotspotIds": [
+          "hs-hr-white"
+        ],
+        "flowArrow": [
+          74,
+          34,
+          30,
+          76
+        ]
+      }
+    ]
   }
 ]

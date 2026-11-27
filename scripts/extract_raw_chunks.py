@@ -147,11 +147,7 @@ def extract_department(
                 if any(k in p.name.lower() for k in ("fizjolog", "physiology", "openstax"))
             ]
         elif dept == "anatomia":
-            candidates = [
-                p
-                for p in candidates
-                if "egzamin" not in p.name.lower()
-            ]
+            candidates = list(candidates)
         pdfs.extend(candidates)
 
     if max_pdfs:

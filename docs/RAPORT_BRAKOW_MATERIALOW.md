@@ -1,0 +1,100 @@
+# Raport Inwentaryzacji Materiałów Źródłowych, Luk i Uzupełnień SportNotes (Carob Audit)
+
+**Zakres audytu:** `materiały-źródłowe/` (`241` plików na dysku) → `src/data/`, `public/cke-assets/`, `src/server/repositories/`  
+**Tryb generacji i weryfikacji:** 100% lokalny (PyMuPDF / `fitz` + ekstrakcja offline `scripts/.cache/raw_extracts/` + autorskie opracowania Clean-Room w jednolitym stylu **SportNotes House Style**, zero zewnętrznych wywołań płatnych API LLM).
+
+---
+
+## Sekcja A — Wykorzystane materiały źródłowe (`241` plików na dysku)
+
+Pełna inwentaryzacja folderu `materiały-źródłowe/` wykazała obecność **241 plików** (`136` PDF, `65` TXT, `22` MP3, `10` PY, `2` MD, `2` DOCX, `2` JPEG, `1` JPG, `1` MP4) rozmieszczonych w 9 katalogach przedmiotowych oraz pliku indeksowym `KATALOG_PODRECZNIKOW_OER.md`:
+
+| Dział źródłowy | Liczba plików | Podręczniki / korpusy źródłowe i licencje | Tryb przetworzenia | Docelowe zasoby w SportNotes |
+| :--- | :---: | :--- | :--- | :--- |
+| **`anatomia/`** | 37 | • *Anatomia człowieka* Tom 1 (A. Bochenek, M. Reicher — wyd. PZWL)<br>• *Anatomia człowieka* Tomy 1–4 (red. O. Narkiewicz, J. Moryś)<br>• *Anatomia i fizjologia człowieka* (W. Lewiński)<br>• *Gray's Basic Anatomy* (2e), *Atlas Sobotta (IA)*, `Anatomia egzamin 2026 WF.pdf`, `NOTATKI ANATOMIA POPRAWKA.docx`<br>• *OpenStax Anatomy and Physiology 1e* (`CC BY 4.0`) | `CONCEPT_SYNTHESIS` dla źródeł chronionych prawem autorskim i skryptów egzaminacyjnych; `DIRECT_ADAPTATION` z jawną atrybucją wyłącznie dla `OpenStax_Anatomy_and_Physiology_1e_CC-BY.pdf` (`CC BY 4.0`) | `src/server/repositories/anatomia/domain-tom{1..4}.ts`, `src/data/oer-generated/anatomia.json` (`3` nowe rozdziały), `src/data/oer-generated/textbook-figures-anatomia.json`, `textbook-figures-oer.json` |
+| **`biologia/`** | 96 | • **10 oficjalnych arkuszy CKE Maj 2015–2024** + zasady oceniania (`MBI-*`, `EBIP-*`) + nagrania MP3 2015 (`22` pliki) + plik WSiP Chemia (`3.b. Odpowiedzi nr 3. TERAZ MATURA CHEMIA WSIP.pdf`)<br>• Seria *Biologia na czasie 1–4 ZR* (Nowa Era), *Biologia Vademecum*, *Zadania maturalne*<br>• OER `CC BY` / `CC BY-SA`: `Bergtrom` (`CC BY`), `Biology_Kimball` (`CC BY`), `Human_Biology_Wakim_Grewal` (`CC BY`), `Principles_of_Biology` (`CC BY`), `Environmental_Biology_Fisher` (`CC BY`), `Microbiology_Kaiser` (`CC BY`), `Online_Open_Genetics_Nickle` (`CC BY-SA`), `General_Biology_Boundless` (`CC BY-SA`), `Microbiology_Boundless` (`CC BY-SA`), `OpenStax_Biology_1e` (`CC BY`)<br>• OER `NC` / restrykcje: `Botany_Ha_Morrow_Algiers` (`CC BY-NC`), `CK12_Introductory_Biology`, `OpenStax_Concepts_of_Biology` (`CC BY-NC-SA`), `OpenStax_Biology_for_AP_Courses` (`CC BY-NC-SA`), `OpenStax_Microbiology` (`CC BY-NC-SA`) | **Arkusze CKE 1:1:** rendering WebP (`271` stron w `public/cke-assets/biologia/`) + interaktywne nakładki pisma odręcznego; **`DIRECT_ADAPTATION`** z atrybucją wyłącznie dla pozycji `CC BY`/`CC BY-SA`; **`CONCEPT_SYNTHESIS`** (bez `licenseAttribution`) dla *Biologii na czasie*, *Botany CC BY-NC* oraz OpenStax `NC` | `src/data/cke-exams/biologia-cke-tasks.json`, `cke-sheets-manifest.json`, `cke-pdf-overlays.json`, `src/data/oer-generated/biologia.json` (`5` nowych rozdziałów), `textbook-figures-biologia.json`, `textbook-figures-oer.json`, `src/server/repositories/biologia/domains.ts` |
+| **`chemia/`** | 62 | • **10 oficjalnych arkuszy CKE Maj 2015–2024** + klucze/zasady (`MCH-*`, `ECHP-*`)<br>• *Podstawy chemii nieorganicznej Tom 1* (A. Bielański), *Zbiór zadań maturalnych 2010–2019* (P. Kosztołowicz), *Repetytorium matura chemia*, *Teraz Matura Chemia 2015*, `podstawa_programowa_2025.pdf`<br>• OER `CC BY` / `CC BY-SA`: `OpenAGH_Chemia_ogolna_PL` (`CC BY-SA`), `OpenAGH_Podstawy_chemii_nieorganicznej_PL` (`CC BY-SA`), `OpenAGH_Podstawy_chemii_polimerow_PL` (`CC BY-SA`), `Chem1_Virtual_Textbook_Lower` (`CC BY`), `OpenStax_Chemistry_1e` (`CC BY`)<br>• OER `NC`: `OpenStax_Chemistry_2e` (`CC BY-NC-SA`), `OpenStax_Organic_Chemistry_10e_McMurry` (`CC BY-NC-SA`) | **Arkusze CKE 1:1:** rendering WebP (`268` stron w `public/cke-assets/chemia/`) + uzupełnienie 5 brakujących kluczy zadań z 2015/2020 r.; **`DIRECT_ADAPTATION`** wyłącznie dla Open AGH / Chem1 (`CC BY`/`CC BY-SA`); **`CONCEPT_SYNTHESIS`** clean-room dla Bielańskiego, McMurry (`NC`) i repetytoriów | `src/data/cke-exams/chemia-cke-tasks.json`, `src/data/oer-generated/chemia.json` (`7` nowych rozdziałów: roztwory/pH, Kₛₒ, elektrochemia, węglowodory, funkcje tlenowe, stereoizomeria/estry, aminy/cukry/polimery), `textbook-figures-chemia.json`, `textbook-figures-oer.json`, `src/server/repositories/chemia/domains.ts` |
+| **`fizyka/`** | 10 | • *Open AGH* PL (`CC BY-SA 4.0`): Mechanika i Termodynamika, Elektromagnetyzm i Optyka, Elementy Fizyki Współczesnej<br>• *OpenStax Fizyka dla szkół wyższych* **Tomy 1, 2 i 3** (obecne wszystkie 3 tomy w PL; objęte notą zakazu AI/LLM na wydaniu polskim)<br>• *Calculus-Based Physics* (`CC BY-SA`), *OpenStax Astronomy 1e* (`CC BY 4.0`), *College Physics 1e* (`CC BY`), *Physics HighSchool* (`CC BY`) | `DIRECT_ADAPTATION` dla Open AGH (`CC BY-SA`), Schnick (`CC BY-SA`) i `Astronomy 1e` (`CC BY`); `CONCEPT_SYNTHESIS` (bez `licenseAttribution`) dla *OpenStax PL Tomy 1–3* (w tym **nowy rozdział z Tomu 2 o termodynamice gazów i entropii**) | `src/data/oer-generated/fizyka.json` (`10` rozdziałów, w tym `2` nowe), `textbook-figures-oer.json` |
+| **`matematyka_i_statystyka/`** | 18 | • **12 podręczników Open AGH PL** (`CC BY-SA 4.0`: algebra liniowa, funkcje, ciągi, granica, ciągłość, pochodna, całki, szeregi, ODE, PDE, statystyka)<br>• *OpenIntro Statistics* (`CC BY-SA 3.0`)<br>• *OpenStax Precalculus 1e* (`CC BY`), *Introductory Statistics 1e* (`CC BY`), *Calculus Vol. 1–3* (`CC BY-NC-SA`) | `DIRECT_ADAPTATION` dla Open AGH, OpenIntro, OpenStax Precalculus/IntroStats (`CC BY`/`CC BY-SA`); `CONCEPT_SYNTHESIS` dla OpenStax Calculus `NC-SA` | `src/data/oer-generated/matematyka.json` (`9` rozdziałów, w tym `2` nowe), `textbook-figures-oer.json` |
+| **`biochemia/`** | 2 | • *Biochemistry Free For All* (`CC BY-NC-SA 4.0`)<br>• *Fundamentals of Biochemistry Vol I–V* (`CC BY-NC-SA 4.0`) | Ścisła izolacja **`CONCEPT_SYNTHESIS`** bez pola `licenseAttribution` (ze względu na klauzulę `NC`) | `src/data/oer-generated/biochemia.json` (`8` rozdziałów, w tym `1` nowy) |
+| **`farmakologia_i_zywienie/`** | 4 | • *OpenStax Pharmacology for Nurses*, *OpenStax Nutrition for Nurses*, *Human Nutrition 2020e*, *Principles of Pharmacology* (wszystkie `CC BY-NC-SA 4.0`) | Ścisła izolacja **`CONCEPT_SYNTHESIS`** bez pola `licenseAttribution` (klauzula `NC`) | `src/data/oer-generated/farmakologia.json` (`8` rozdziałów, w tym `1` nowy) |
+| **`neurobiologia_i_psychologia/`** | 5 | • *OpenStax Psychology 1e* (`CC BY 4.0`)<br>• *Foundations of Neuroscience* (`CC BY-NC-SA`), *Open Neuroscience Initiative* (`CC BY-NC`), *OpenStax Intro Behavioral Neuroscience* (`CC BY-NC-SA`), *OpenStax PL Psychologia* (`CC BY-NC-SA`) | `DIRECT_ADAPTATION` dla OpenStax `Psychology 1e` (`CC BY 4.0`); `CONCEPT_SYNTHESIS` bez atrybucji dla źródeł `NC` | `src/data/oer-generated/neurobiologia.json` (`8` rozdziałów, w tym `1` nowy) |
+| **`informatyka_i_dane/`** | 6 | • *Open Data Structures* (`CC BY`), *Database Design 2e* (`CC BY`)<br>• *Eloquent JavaScript* (`CC BY-NC`), *OpenStax Intro CS / Python / Data Science* (`CC BY-NC-SA`) | `DIRECT_ADAPTATION` dla Morin i Watt (`CC BY`); `CONCEPT_SYNTHESIS` bez atrybucji dla pozycji `NC` | `src/data/oer-generated/informatyka.json` (`8` rozdziałów, w tym `1` nowy) |
+| **Dział Fizjologia** | *(synteza z `anatomia/`, `biologia/` i `biochemia/`)* | • Syntetyzowana wspólnie z anatomią i fizjologią (*Lewiński*, *OpenStax A&P 1e*, *Wakim & Grewal*) oraz uzupełniona w `fizjologia.json` | Rozszerzenie istniejącego działu o brakujące mechanizmy krążeniowo-oddechowe | `src/data/oer-generated/fizjologia.json` (`2` nowe rozdziały), `src/server/repositories/fizjologia/domains.ts` |
+
+**Podsumowanie przetworzenia offline:** Skrypt `scripts/extract_raw_chunks.py` wygenerował lokalny indeks tekstowy `scripts/.cache/raw_extracts/` (10 plików zbiorczych per dział) bez jakichkolwiek wywołań zewnętrznych modeli płatnych. Do baz CKE wprowadzono `539` realnych stron arkuszy `.webp` (`20` arkuszy majowych Biologii i Chemii 2015–2024), rozbudowanych o `12` sesji uzupełniających/pokazowych w `cke-sheets-manifest.json` (`32` arkusze łącznie) oraz `1339` nakładek odręcznych na `474` stronach (`34` arkusze w `cke-pdf-overlays.json`).
+
+---
+
+## Sekcja B — Brakujące materiały fizyczne na dysku i luki tematyczne (do ewentualnego pobrania)
+
+Poniższa lista wskazuje materiały źródłowe, których **brakowało fizycznie w folderze `materiały-źródłowe/`** na dzień audytu:
+
+1. **Brakujące oficjalne arkusze PDF CKE z Biologii PR oraz Chemii PR:**
+   - **Sesje dodatkowe czerwcowe (`2015–2024`):** na dysku w podfolderach `2015/`–`2024/` znajdowały się wyłącznie arkusze główne **majowe**. Brakuje oryginalnych plików PDF i zasad oceniania z terminów czerwcowych (`MBI-R1_2P`, `MCH-R1_2P`, `EBIP-R0-200`, `ECHP-R0-200` itd.).
+   - **Najnowsza sesja CKE `2025` (maj + czerwiec, Formuła 2023 i 2015):** brak folderów `2025/` z arkuszami egzaminacyjnymi i kluczami CKE z maja oraz czerwca 2025 r.
+   - **Oficjalne arkusze diagnostyczne i pokazowe CKE w formacie PDF:** brak oryginalnych plików PDF dla testów diagnostycznych/próbnych CKE z **września 2022**, **grudnia 2022**, **grudnia 2023** oraz **grudnia 2024** (obecne są jedynie ziarna zadaniowe i metadane w manifeście bez skanów PDF 1:1).
+   - *Uwaga porządkowa:* w `materiały-źródłowe/biologia/Biologia/2015/` znajduje się przypadkowo umieszczony plik WSiP z chemii (`3.b. Odpowiedzi nr 3. TERAZ MATURA CHEMIA WSIP.pdf`), który został pominięty podczas mapowania oficjalnych arkuszy CKE.
+
+2. **Brak oficjalnych arkuszy PDF CKE dla pozostałych przedmiotów maturalnych:**
+   - **Matematyka (Poziom Podstawowy i Rozszerzony `2015–2025`):** brak plików PDF arkuszy CKE w `matematyka_i_statystyka/`.
+   - **Fizyka PR (`2015–2025`):** brak plików PDF arkuszy CKE w `fizyka/`.
+   - **Informatyka PR (`2015–2025`):** brak plików PDF arkuszy CKE w `informatyka_i_dane/`.
+
+3. **Brakujące tomy podręczników akademickich i szkolnych w języku polskim:**
+   - **Anatomia (Bochenek i Reicher):** na dysku znajduje się wyłącznie **Tom I** (*Anatomia ogólna, kości, stawy i więzadła, mięśnie*). Brakuje **Tomów II–V** dzieła Bochenka/Reichera (trzewia, układ naczyniowy, układ nerwowy ośrodkowy/obwodowy, narządy zmysłów) — lukę tę częściowo pokrywały tomy 2–4 red. Narkiewicza i Morysia oraz *OpenStax A&P*.
+   - **Chemia organiczna, fizyczna i nieorganiczna pierwiastków po polsku:** w `chemia/` znajduje się wyłącznie **część 1** *Podstaw chemii nieorganicznej* A. Bielańskiego. Brakuje **części 2 Bielańskiego** (systematyka pierwiastków grup głównych i bloków d/f) oraz brakuje pełnych polskich podręczników szkolnych z **chemii fizycznej (pH, bufory, Kₛₒ, elektrochemia)** i **chemii organicznej** (poza anglojęzycznym tomem McMurry'ego i skrótowym repetytorium maturalnym).
+   - **Biochemia i Farmakologia w języku polskim:** w działach `biochemia/` i `farmakologia_i_zywienie/` dostępne były wyłącznie podręczniki anglojęzyczne (`Jakubowski`, `Ahern`, `OpenStax Pharmacology/Nutrition`). Brakuje polskich podręczników referencyjnych (np. *Biochemia* Bańkowskiego / Harpera, *Farmakologia* Kostowskiego / Mutschlera).
+
+---
+
+## Sekcja C — Luki uzupełnione automatycznie wiedzą naukową w jednolitym stylu SportNotes
+
+Aby platforma zachowała pełną ciągłość merytoryczną niezależnie od braków w plikach źródłowych na dysku, brakujące zagadnienia (w tym pełny blok chemii fizycznej i organicznej, zaawansowana biotechnologia i immunologia, anatomia krążenia płodowego i nerwów czaszkowych, fizjologia równowagi kwasowo-zasadowej oraz termodynamika z astrofizyką PR) zostały opracowane od podstaw jako **25 pełnych, 3-stronicowych rozdziałów** w jednolitym stylu **SportNotes House Style** (`Przyczyna → Mechanizm → Skutek`, listy High-Yield, wzory w czystym Unicode, `0` encji HTML oraz `3` pytania Active Recall w każdym rozdziale):
+
+### 1. Nowe i rozszerzone rozdziały podręcznika (`25` rozdziałów w `src/data/oer-generated/`)
+
+| Przedmiot (`src/data/oer-generated/`) | ID rozdziału | Tytuł opracowanego rozdziału | Tryb / Źródło |
+| :--- | :--- | :--- | :--- |
+| **Chemia** (`chemia.json`) | `chem2-czesc-1-roztwory-wodne-ph-hydroliza-i-bufory` | Roztwory wodne, teorie kwasów i zasad, prawo Ostwalda, hydroliza soli i roztwory buforowe | `DIRECT_ADAPTATION` (Open AGH `CC BY-SA 4.0`) |
+| **Chemia** (`chemia.json`) | `chem2-czesc-2-iloczyn-rozpuszczalnosci-kso-i-reakcje-straceniowe` | Iloczyn rozpuszczalności (Kₛₒ), warunek wytrącenia osadu i efekt wspólnego jonu | `DIRECT_ADAPTATION` (Chem1 Lower `CC BY 3.0`) |
+| **Chemia** (`chemia.json`) | `chem2-czesc-3-elektrochemia-szereg-napieciowy-ogniwa-i-korozja` | Elektrochemia: bilans jonowo-elektronowy redoks, potencjały standardowe, ogniwo Daniella i korozja | `DIRECT_ADAPTATION` (Open AGH `CC BY-SA 4.0`) |
+| **Chemia** (`chemia.json`) | `chem3-czesc-1-weglowodory-hybrydyzacja-i-mechanizmy-reakcji` | Węglowodory nasycone, nienasycone i aromatyczne: hybrydyzacja oraz mechanizmy SR, AE i SE | `CONCEPT_SYNTHESIS` |
+| **Chemia** (`chemia.json`) | `chem3-czesc-2-alkohole-fenole-aldehydy-i-ketony-proby-analityczne` | Alkohole, fenole, aldehydy i ketony: rzędowość, kwasowość oraz próby Tollensa, Trommera i Lucasa | `CONCEPT_SYNTHESIS` |
+| **Chemia** (`chemia.json`) | `chem3-czesc-3-kwasy-karboksylowe-estry-tluszcze-i-stereoizomeria` | Kwasy karboksylowe, estry, tłuszcze oraz stereoizomeria optyczna (projekcje Fischera D/L, forma mezo) | `CONCEPT_SYNTHESIS` |
+| **Chemia** (`chemia.json`) | `chem3-czesc-4-aminy-aminokwasy-cukry-i-chemia-polimerow` | Aminy, aminokwasy (punkt izoelektryczny pI), sacharydy Hawortha oraz reakcje polimeryzacji i polikondensacji | `DIRECT_ADAPTATION` (Open AGH `CC BY-SA 4.0`) |
+| **Biologia** (`biologia.json`) | `bio2-czesc-901-wirusy-bakterie-plazmidy-i-antybiotykoopornosc` | Wirusy, bakterie, plazmidy oraz mechanizmy horyzontalnego transferu genów i antybiotykooporności | `DIRECT_ADAPTATION` (Microbiology Kaiser `CC BY 4.0`) |
+| **Biologia** (`biologia.json`) | `bio2-czesc-902-botanika-porownawcza-przemiana-pokolen-i-fitohormony` | Botanika porównawcza: ewolucja przemiany pokoleń roślin, transport ksylemowo-floemowy i fitohormony | `CONCEPT_SYNTHESIS` |
+| **Biologia** (`biologia.json`) | `bio3-czesc-901-immunologia-mhc-odpowiedz-komorkowa-i-humoralna` | Immunologia człowieka: białka MHC klasy I i II, odpowiedź komórkowa vs humoralna oraz konflikt serologiczny | `DIRECT_ADAPTATION` (Human Biology `CC BY 4.0`) |
+| **Biologia** (`biologia.json`) | `bio4-czesc-901-biotechnologia-molekularna-pcr-elektroforeza-i-crispr` | Biotechnologia molekularna: enzymy restrykcyjne, PCR, elektroforeza DNA i edycja genomu CRISPR-Cas9 | `DIRECT_ADAPTATION` (Online Open Genetics `CC BY-SA 4.0`) |
+| **Biologia** (`biologia.json`) | `bio4-czesc-902-ekologia-populacji-obiegi-pierwiastkow-i-bioroznorodnosc` | Ekologia populacji, zasada Gausego, obiegi azotu i węgla (eutrofizacja) oraz ochrona bioróżnorodności | `DIRECT_ADAPTATION` (Environmental Biology `CC BY 4.0`) |
+| **Anatomia** (`anatomia.json`) | `anat-oer-krazenie-plodowe-i-topografia-srodpiersia` | Topografia śródpiersia oraz układ krążenia płodowego i jego przemiany pourodzeniowe | `CONCEPT_SYNTHESIS` |
+| **Anatomia** (`anatomia.json`) | `anat-oer-biomechanika-stawow-konczyny-dolnej-i-miednicy` | Biomechanika stawów kończyny dolnej i obręczy miednicznej: staw biodrowy, kolanowy (ACL/PCL) i skokowy | `DIRECT_ADAPTATION` (OpenStax A&P `CC BY 4.0`) |
+| **Anatomia** (`anatomia.json`) | `anat-oer-nerwy-czaszkowe-i-uklad-autonomiczny` | Nerwy czaszkowe I–XII (otwory podstawy czaszki, składowe ruchowe i przywspółczulne) oraz układ autonomiczny | `DIRECT_ADAPTATION` (OpenStax A&P `CC BY 4.0`) |
+| **Fizjologia** (`fizjologia.json`) | `fizjo-oer-mikrokrazenie-starlinga-i-rownowaga-kwasowo-zasadowa` | Mikrokrążenie i siły Starlinga oraz równowaga kwasowo-zasadowa krwi (bufor wodorowęglanowy) | `DIRECT_ADAPTATION` (OpenStax A&P `CC BY 4.0`) |
+| **Fizjologia** (`fizjologia.json`) | `fizjo-oer-adaptacja-wysilkowa-vo2max-i-termoregulacja` | Fizjologia wysiłku fizycznego: systemy energetyczne (ATP–PCr, VO₂max, EPOC) i termoregulacja podwzgórzowa | `CONCEPT_SYNTHESIS` |
+| **Fizyka** (`fizyka.json`) | `oer-fizy-termodynamika-gazow-i-entropia` | Termodynamika gazu doskonałego, przemiany izobaryczno-adiabatyczne, cykl Carnota i entropia | `CONCEPT_SYNTHESIS` (OpenStax PL Tom 2) |
+| **Fizyka** (`fizyka.json`) | `oer-fizy-astrofizyka-diagram-hr-i-kosmologia` | Astrofizyka i kosmologia (Matura PR 2023+): prawo Wiena, diagram H–R, ewolucja gwiazd i prawo Hubble'a | `DIRECT_ADAPTATION` (OpenStax Astronomy `CC BY 4.0`) |
+| **Matematyka** (`matematyka.json`) | `oer-mat-granica-ciaglosc-pochodna-i-optymalizacja` | Granice funkcji, ciągłość, pochodna oraz zadania optymalizacyjne i asymptoty (Matura PR) | `DIRECT_ADAPTATION` (Open AGH `CC BY-SA 4.0`) |
+| **Matematyka** (`matematyka.json`) | `oer-mat-trygonometria-kombinatoryka-i-geometria-analityczna` | Trygonometria, kombinatoryka z dwumianem Newtona oraz geometria analityczna i stereometria PR | `DIRECT_ADAPTATION` (OpenStax Precalculus `CC BY 4.0`) |
+| **Farmakologia** (`farmakologia.json`) | `oer-farm-zywienie-kliniczne-witaminy-i-mikroelementy` | Żywienie kliniczne i metabolizm: makroskładniki, witaminy (A, D, E, K, grupa B, C) oraz mikroelementy | `CONCEPT_SYNTHESIS` |
+| **Biochemia** (`biochemia.json`) | `oer-biochem-transaminacja-deaminacja-i-cykl-mocznikowy` | Metabolizm azotowy aminokwasów: transaminacja (PLP), deaminacja oksydacyjna i cykl mocznikowy | `CONCEPT_SYNTHESIS` |
+| **Neurobiologia** (`neurobiologia.json`) | `oer-neuro-pamiec-robocza-ltp-i-warunkowanie` | Pamięć robocza, konsolidacja hipokampalna, plastyczność synaptyczna (LTP) i warunkowanie | `DIRECT_ADAPTATION` (OpenStax Psychology `CC BY 4.0`) |
+| **Informatyka** (`informatyka.json`) | `oer-info-reprezentacja-liczb-architektura-von-neumanna-i-sieci` | Reprezentacja danych (U2, IEEE-754), architektura von Neumanna, sieci TCP/IP i asynchroniczność w JS | `CONCEPT_SYNTHESIS` |
+
+### 2. Nowe interaktywne ryciny wektorowe NOIR (`lemo-opuscar` SVG — łącznie `38` rycin)
+
+Do `src/data/oer-generated/textbook-figures-oer.json` oraz `src/components/textbook/TextbookFigureCard.tsx` dodano **6 nowych interaktywnych schematów wektorowych** w monochromatycznym stylu NOIR (każdy wyposażony w 4 kalibrowane znaczniki i 3 kroki animacji):
+
+1. `fig-chem-ogniwo-daniella-i-elektroliza` — *Ogniwo galwaniczne vs elektrolizer*
+2. `fig-chem-izomeria-i-mechanizmy-organiczne` — *Mechanizmy organiczne (A_E, S_E) oraz enancjomery vs forma mezo*
+3. `fig-bio-pcr-i-crispr-cas9` — *Łańcuchowa reakcja polimerazy (PCR) i system edycji genomu CRISPR-Cas9*
+4. `fig-anat-uklad-autonomiczny-i-nerw-bledny` — *Organizacja układu autonomicznego (Th1–L2 vs Nerw błędny X)*
+5. `fig-fizjo-kapilara-starlinga-i-bufor` — *Równowaga sił Starlinga w kapilarze oraz bufor wodorowęglanowy*
+6. `fig-fizy-diagram-hr-ewolucja-gwiazd` — *Diagram Hertzsprunga–Russella (H–R) i ewolucja gwiazd*
+
+### 3. Naprawa arkuszy CKE 1:1, kluczy zadań i geometrii nakładek
+
+- Uzupełniono **5 brakujących kluczy CKE** w `src/data/cke-exams/chemia-cke-tasks.json` bezpośrednio na podstawie oryginalnych plików zasad oceniania PDF (`CKE-CHEM-2015-MAJ-ZAD14` [14.1, 14.2], `CKE-CHEM-2015-MAJ-ZAD19` [19.1, 19.2], `CKE-CHEM-2020-MAJ-ZAD38`, `ZAD39`, `ZAD40`).
+- Naprawiono uszkodzone glify PDF Font CMap (m.in. wzory zębowe `20 = (2 1 0 2) / (2 1 0 2)`, wzór gazowy `(p · M) / (R · T)`, indeksy dolne/górne w chemii organicznej i nieorganicznej).
+- Wyeliminowano wszystkie `70` inwersji osi Y i kolizje nadruku PDF w `scripts/fabryka_cke_pdf_overlays.py` — końcowy audyt `scripts/audit_cke_overlays.py` oraz `scripts/audit_platform.py` wykazał **0 błędów** (`TOTAL ISSUES: 0`, `1316/1316` sprawdzonych ramek bez kolizji z tekstem arkusza).

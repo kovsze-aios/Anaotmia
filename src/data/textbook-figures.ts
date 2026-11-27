@@ -445,6 +445,69 @@ const FIGURE_KEYWORD_RULES: Array<{
       "kolejki-priorytetowe",
     ],
   },
+  {
+    figureId: "fig-chem-ogniwo-daniella-i-elektroliza",
+    scope: "chemBiochem",
+    keywords: [
+      "elektroliz",
+      "korozj",
+      "szereg-napieciowy",
+      "ogniw",
+    ],
+  },
+  {
+    figureId: "fig-chem-izomeria-i-mechanizmy-organiczne",
+    scope: "chemBiochem",
+    keywords: [
+      "weglowodor",
+      "kwasy-karboksylowe",
+      "stereoizomeri",
+      "izomeri",
+      "enancjomer",
+      "mezo",
+    ],
+  },
+  {
+    figureId: "fig-bio-pcr-i-crispr-cas9",
+    scope: "bioAnatPhysio",
+    keywords: [
+      "biotechnologia-molekularna",
+      "crispr",
+      "elektroforez",
+      "pcr",
+      "plazmid",
+    ],
+  },
+  {
+    figureId: "fig-anat-uklad-autonomiczny-i-nerw-bledny",
+    scope: "bioAnatPhysio",
+    keywords: [
+      "nerwy-czaszkowe",
+      "uklad-autonomiczny",
+      "nerw-bledny",
+      "układ autonomiczny",
+    ],
+  },
+  {
+    figureId: "fig-fizjo-kapilara-starlinga-i-bufor",
+    scope: "bioAnatPhysio",
+    keywords: [
+      "mikrokrazenie",
+      "starling",
+      "rownowaga-kwasowo-zasadowa",
+      "równowaga kwasowo-zasadowa",
+    ],
+  },
+  {
+    figureId: "fig-fizy-diagram-hr-ewolucja-gwiazd",
+    scope: "physics",
+    keywords: [
+      "astrofizyk",
+      "diagram-hr",
+      "kosmolog",
+      "ewolucja-gwiazd",
+    ],
+  },
 ];
 
 export function getFigureById(id: string): TextbookFigure | undefined {

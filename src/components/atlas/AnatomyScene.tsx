@@ -1016,7 +1016,7 @@ export default function AnatomyScene({
       if (index >= 0) {
         const partName = labelsRef.current.formatPartName(atlas.parts[index].name);
         hover.textContent =
-          latest.current.mode === "peel" ? `🔪 Odsłoń: ${partName}` : partName;
+          latest.current.mode === "peel" ? `Odsłoń: ${partName}` : partName;
         hover.style.left = `${Math.max(8, Math.min(x + 14, el.clientWidth - 260))}px`;
         hover.style.top = `${Math.max(8, Math.min(y + 18, el.clientHeight - 55))}px`;
       }
@@ -1532,7 +1532,7 @@ export default function AnatomyScene({
               labelWrap.className = "atlas-pin-text";
               if (szpilkiMode) {
                 const q = document.createElement("strong");
-                q.textContent = "📍 [ ? ] Nazwij strukturę";
+                q.textContent = "[ ? ] Nazwij strukturę";
                 labelWrap.appendChild(q);
               } else {
                 const plEl = document.createElement("strong");

@@ -1,0 +1,117 @@
+"use client";
+
+import {
+  Atom,
+  Baby,
+  BarChart3,
+  BatteryCharging,
+  Bone,
+  BookOpen,
+  Brain,
+  Dna,
+  Droplets,
+  FileText,
+  Flame,
+  FlaskConical,
+  Globe,
+  GraduationCap,
+  HeartPulse,
+  Leaf,
+  Magnet,
+  Microscope,
+  Pill,
+  ScrollText,
+  Shield,
+  Sigma,
+  Stethoscope,
+  Terminal,
+  Utensils,
+  Wind,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  "📖": BookOpen,
+  "📘": BookOpen,
+  "🦾": Bone,
+  "🦴": Bone,
+  "🫀": HeartPulse,
+  "❤️": HeartPulse,
+  "❤": HeartPulse,
+  "🧠": Brain,
+  "🔬": Microscope,
+  "🌿": Leaf,
+  "🧬": Dna,
+  "⚗️": FlaskConical,
+  "⚗": FlaskConical,
+  "🧪": FlaskConical,
+  "🧫": Microscope,
+  "⚡": Zap,
+  "🧲": Magnet,
+  "📐": Sigma,
+  "📊": BarChart3,
+  "🧮": Sigma,
+  "💊": Pill,
+  "💻": Terminal,
+  "🩺": Stethoscope,
+  "🫁": Wind,
+  "🍽️": Utensils,
+  "🍽": Utensils,
+  "💧": Droplets,
+  "🛡️": Shield,
+  "🛡": Shield,
+  "👶": Baby,
+  "🔥": Flame,
+  "📝": FileText,
+  "📄": FileText,
+  "🎓": GraduationCap,
+  "📜": ScrollText,
+  "🌍": Globe,
+  "⚛️": Atom,
+  "⚛": Atom,
+  "🔋": BatteryCharging,
+  "💪": Bone,
+  "🫘": Droplets,
+  "👁": Microscope,
+  "👁️": Microscope,
+  "🏛️": BookOpen,
+  "🏛": BookOpen,
+  "💎": Atom,
+  "🔗": Atom,
+  "⛽": Flame,
+  "🍶": FlaskConical,
+  "🕯️": Flame,
+  "🕯": Flame,
+  "🎯": FileText,
+};
+
+const SLUG_MAP: Record<string, LucideIcon> = {
+  anatomia: Stethoscope,
+  fizjologia: HeartPulse,
+  biologia: Leaf,
+  chemia: FlaskConical,
+  fizyka: Zap,
+  matematyka: Sigma,
+  biochemia: Dna,
+  neurobiologia: Brain,
+  farmakologia: Pill,
+  informatyka: Terminal,
+  matura: FileText,
+  kursy: GraduationCap,
+};
+
+export function MonochromeIcon({
+  icon,
+  subjectSlug,
+  className = "size-4 shrink-0 text-zinc-500 dark:text-zinc-400",
+}: {
+  icon?: string | null;
+  subjectSlug?: string;
+  className?: string;
+}) {
+  const key = icon?.trim() ?? "";
+  const slugKey = subjectSlug?.toLowerCase().trim() ?? "";
+  const Comp = ICON_MAP[key] ?? SLUG_MAP[slugKey] ?? BookOpen;
+  return <Comp className={className} aria-hidden="true" />;
+}

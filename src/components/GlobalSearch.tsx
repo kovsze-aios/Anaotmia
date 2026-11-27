@@ -17,11 +17,11 @@ import { useI18n } from "@/i18n";
 const SUBJECT_GROUPS = ["Anatomia", "Biologia", "Chemia", "Fizjologia", "Matura"] as const;
 
 const SUBJECT_HEADINGS: Record<(typeof SUBJECT_GROUPS)[number], string> = {
-  Anatomia: "🩺 Anatomia",
-  Biologia: "🌿 Biologia",
-  Chemia: "🧪 Chemia",
-  Fizjologia: "🫀 Fizjologia",
-  Matura: "📝 Matura",
+  Anatomia: "Anatomia",
+  Biologia: "Biologia",
+  Chemia: "Chemia",
+  Fizjologia: "Fizjologia",
+  Matura: "Matura",
 };
 
 /** Requests below this length are skipped — one letter has no search intent. */

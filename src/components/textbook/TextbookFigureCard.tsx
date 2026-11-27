@@ -660,7 +660,7 @@ function SchematicArtwork({
           <line x1="72" y1="74" x2="90" y2="74" stroke="#d4d4d8" strokeWidth="0.9" />
           <line x1="10" y1="46" x2="24" y2="46" stroke="#d4d4d8" strokeWidth="1.1" />
           <line x1="82" y1="46" x2="82" y2="74" stroke="#a1a1aa" strokeWidth="0.7" strokeDasharray="1.2 1" />
-          <text x="83.5" y="61" fill="#e4e4e7" fontSize="2.7">ΔH&lt;0</text>
+          <text x="83.5" y="61" fill="#e4e4e7" fontSize="2.7">{"ΔH < 0"}</text>
 
           {/* Uncatalyzed path peaking at (48, 20) */}
           <path
@@ -683,7 +683,7 @@ function SchematicArtwork({
           {/* Endothermic inset top-right around (76, 22) */}
           <rect x="59" y="9" width="33" height="23" rx="2" fill="#18181b" stroke="#3f3f46" strokeWidth="0.6" />
           <path d="M 62 28 L 67 28 Q 71 13 75 21 L 89 21" fill="none" stroke="#d4d4d8" strokeWidth="0.9" />
-          <text x="61" y="14" fill="#e4e4e7" fontSize="2.4">ΔH&gt;0 (endo)</text>
+          <text x="61" y="14" fill="#e4e4e7" fontSize="2.4">{"ΔH > 0 (endo)"}</text>
         </g>
       )}
 
@@ -1186,6 +1186,198 @@ function SchematicArtwork({
             </g>
           ))}
           <text x="50" y="84" textAnchor="middle" fill="#d4d4d8" fontSize="2.7">Indeksy tablicy: 2i+1, 2i+2 • O(log n)</text>
+        </g>
+      )}
+
+      {/* 33. Ogniwo Daniella vs Elektrolizer */}
+      {theme === "electrochemical-cell" && (
+        <g>
+          {/* Górny panel: ogniwo galwaniczne */}
+          <polyline points="24,22 24,13 76,13 76,22" fill="none" stroke="#d4d4d8" strokeWidth="0.95" />
+          <rect x="42" y="9" width="16" height="8" rx="1.8" fill="#18181b" stroke="#e4e4e7" strokeWidth="0.7" />
+          <text x="50" y="14.2" textAnchor="middle" fill="#fafafa" fontSize="2.5" fontWeight="700">SEM = 1,10 V</text>
+          <text x="31" y="11" fill="#a1a1aa" fontSize="2.4">e⁻ →</text>
+
+          {/* Półogniwo anodowe Zn / Zn2+ */}
+          <rect x="10" y="28" width="28" height="28" rx="2" fill="#18181b" fillOpacity="0.85" stroke="#52525b" strokeWidth="0.75" />
+          <rect x="21" y="20" width="6" height="28" rx="1" fill="#71717a" stroke="#fafafa" strokeWidth="0.7" />
+          <text x="24" y="53" textAnchor="middle" fill="#e4e4e7" fontSize="2.6">Zn (⊖) → Zn²⁺</text>
+
+          {/* Półogniwo katodowe Cu / Cu2+ */}
+          <rect x="62" y="28" width="28" height="28" rx="2" fill="#18181b" fillOpacity="0.85" stroke="#52525b" strokeWidth="0.75" />
+          <rect x="73" y="20" width="6" height="28" rx="1" fill="#52525b" stroke="#fafafa" strokeWidth="0.7" />
+          <text x="76" y="53" textAnchor="middle" fill="#e4e4e7" fontSize="2.6">Cu²⁺ → Cu (⊕)</text>
+
+          {/* Klucz elektrolityczny */}
+          <path d="M 33 44 L 33 30 Q 33 25 38 25 L 62 25 Q 67 25 67 30 L 67 44" fill="none" stroke="#a1a1aa" strokeWidth="3.5" opacity="0.55" />
+          <text x="50" y="23.2" textAnchor="middle" fill="#d4d4d8" fontSize="2.3">← NO₃⁻ | K⁺ →</text>
+
+          {/* Dolny panel: elektrolizer */}
+          <rect x="12" y="63" width="76" height="28" rx="2.5" fill="#18181b" stroke="#3f3f46" strokeWidth="0.75" />
+          <text x="50" y="69.5" textAnchor="middle" fill="#fafafa" fontSize="2.7" fontWeight="700">ELEKTROLIZER (źródło DC)</text>
+          <rect x="22" y="73" width="20" height="12" rx="1.5" fill="#27272a" stroke="#e4e4e7" strokeWidth="0.6" />
+          <text x="32" y="80" textAnchor="middle" fill="#e4e4e7" fontSize="2.5">Anoda (⊕) Utl.</text>
+          <rect x="58" y="73" width="20" height="12" rx="1.5" fill="#27272a" stroke="#e4e4e7" strokeWidth="0.6" />
+          <text x="68" y="80" textAnchor="middle" fill="#e4e4e7" fontSize="2.5">Katoda (⊖) Red.</text>
+          <text x="50" y="88.5" textAnchor="middle" fill="#a1a1aa" fontSize="2.3">Anoda zawsze = utlenianie • Katoda zawsze = redukcja</text>
+        </g>
+      )}
+
+      {/* 34. Mechanizmy AE/SE oraz chiralność i forma mezo */}
+      {theme === "organic-reaction-mechanisms" && (
+        <g>
+          {/* Lewy górny: addycja AE */}
+          <rect x="6" y="10" width="42" height="37" rx="2" fill="#18181b" stroke="#3f3f46" strokeWidth="0.65" />
+          <text x="27" y="16" textAnchor="middle" fill="#fafafa" fontSize="2.7" fontWeight="700">Addycja A_E (Markownikow)</text>
+          <text x="27" y="26" textAnchor="middle" fill="#e4e4e7" fontSize="2.6">CH₃–CH=CH₂ + HBr</text>
+          <line x1="27" y1="29" x2="27" y2="35" stroke="#a1a1aa" strokeWidth="0.75" />
+          <text x="27" y="41" textAnchor="middle" fill="#d4d4d8" fontSize="2.5">CH₃–CH(Br)–CH₃ (II° C⁺)</text>
+
+          {/* Prawy górny: substytucja SE arenu */}
+          <rect x="52" y="10" width="42" height="37" rx="2" fill="#18181b" stroke="#3f3f46" strokeWidth="0.65" />
+          <text x="73" y="16" textAnchor="middle" fill="#fafafa" fontSize="2.7" fontWeight="700">Substytucja S_E arenu</text>
+          <polygon points="73,21 79,25 79,32 73,36 67,32 67,25" fill="none" stroke="#e4e4e7" strokeWidth="0.9" />
+          <circle cx="73" cy="28.5" r="3" fill="none" stroke="#a1a1aa" strokeWidth="0.6" strokeDasharray="1.3 0.8" />
+          <text x="73" y="42.5" textAnchor="middle" fill="#d4d4d8" fontSize="2.4">−OH (o/p) vs −NO₂ (meta)</text>
+
+          {/* Lewy dolny: enancjomery C* */}
+          <rect x="6" y="53" width="42" height="37" rx="2" fill="#18181b" stroke="#3f3f46" strokeWidth="0.65" />
+          <text x="27" y="59" textAnchor="middle" fill="#fafafa" fontSize="2.7" fontWeight="700">Enancjomery (C* chiralny)</text>
+          <line x1="16" y1="64" x2="16" y2="83" stroke="#e4e4e7" strokeWidth="0.8" />
+          <line x1="10" y1="73" x2="22" y2="73" stroke="#e4e4e7" strokeWidth="0.8" />
+          <line x1="27" y1="62" x2="27" y2="85" stroke="#71717a" strokeWidth="0.6" strokeDasharray="1.5 1.2" />
+          <line x1="38" y1="64" x2="38" y2="83" stroke="#e4e4e7" strokeWidth="0.8" />
+          <line x1="32" y1="73" x2="44" y2="73" stroke="#e4e4e7" strokeWidth="0.8" />
+          <text x="27" y="88" textAnchor="middle" fill="#a1a1aa" fontSize="2.2">Lustrzane D / L (racemat 50:50)</text>
+
+          {/* Prawy dolny: forma mezo */}
+          <rect x="52" y="53" width="42" height="37" rx="2" fill="#18181b" stroke="#3f3f46" strokeWidth="0.65" />
+          <text x="73" y="59" textAnchor="middle" fill="#fafafa" fontSize="2.7" fontWeight="700">Forma mezo (2 C* + pł. σ)</text>
+          <line x1="73" y1="63" x2="73" y2="83" stroke="#e4e4e7" strokeWidth="0.8" />
+          <line x1="65" y1="68" x2="81" y2="68" stroke="#d4d4d8" strokeWidth="0.7" />
+          <line x1="65" y1="78" x2="81" y2="78" stroke="#d4d4d8" strokeWidth="0.7" />
+          <line x1="59" y1="73" x2="87" y2="73" stroke="#fafafa" strokeWidth="0.7" strokeDasharray="2 1" />
+          <text x="89" y="74" fill="#fafafa" fontSize="2.6">σ</text>
+          <text x="73" y="88" textAnchor="middle" fill="#a1a1aa" fontSize="2.2">Achiralna • nieczynna optycznie</text>
+        </g>
+      )}
+
+      {/* 35. Cykl termiczny PCR i CRISPR-Cas9 */}
+      {theme === "pcr-crispr-schematic" && (
+        <g>
+          {/* Lewy panel: profil temperatur PCR */}
+          <rect x="6" y="10" width="42" height="80" rx="2" fill="#18181b" stroke="#3f3f46" strokeWidth="0.65" />
+          <text x="27" y="16" textAnchor="middle" fill="#fafafa" fontSize="2.8" fontWeight="700">Cykl PCR (2ⁿ kopii)</text>
+          <polyline
+            points="10,24 23,24 28,53 36,53 40,36 46,36"
+            fill="none"
+            stroke="#fafafa"
+            strokeWidth="1.25"
+            strokeLinejoin="round"
+          />
+          <text x="16" y="21" textAnchor="middle" fill="#e4e4e7" fontSize="2.5">95 °C Denat.</text>
+          <text x="32" y="59" textAnchor="middle" fill="#d4d4d8" fontSize="2.4">55 °C Startery</text>
+          <text x="39" y="33" textAnchor="middle" fill="#d4d4d8" fontSize="2.4">72 °C Taq</text>
+          <rect x="11" y="66" width="32" height="17" rx="1.5" fill="#27272a" stroke="#52525b" strokeWidth="0.5" />
+          <text x="27" y="73.5" textAnchor="middle" fill="#e4e4e7" fontSize="2.4">1 → 2 → 4 → 8 ... 2ⁿ</text>
+          <text x="27" y="79" textAnchor="middle" fill="#a1a1aa" fontSize="2.2">Termostabilna polimeraza</text>
+
+          {/* Prawy panel: CRISPR-Cas9 */}
+          <rect x="52" y="10" width="42" height="80" rx="2" fill="#18181b" stroke="#3f3f46" strokeWidth="0.65" />
+          <text x="73" y="16" textAnchor="middle" fill="#fafafa" fontSize="2.8" fontWeight="700">Edycja CRISPR-Cas9</text>
+          <rect x="57" y="22" width="32" height="28" rx="6" fill="#27272a" stroke="#a1a1aa" strokeWidth="0.75" />
+          <line x1="54" y1="32" x2="92" y2="32" stroke="#e4e4e7" strokeWidth="1" />
+          <line x1="54" y1="39" x2="92" y2="39" stroke="#e4e4e7" strokeWidth="1" />
+          <line x1="60" y1="35.5" x2="80" y2="35.5" stroke="#fafafa" strokeWidth="1.3" strokeDasharray="1.8 0.8" />
+          <text x="73" y="29" textAnchor="middle" fill="#fafafa" fontSize="2.5">Cas9 + sgRNA</text>
+
+          {/* Cięcie PAM DSB */}
+          <line x1="78" y1="29" x2="78" y2="43" stroke="#fafafa" strokeWidth="0.8" strokeDasharray="1.2 1" />
+          <rect x="74" y="56" width="16" height="12" rx="1.5" fill="#27272a" stroke="#d4d4d8" strokeWidth="0.6" />
+          <text x="82" y="63" textAnchor="middle" fill="#fafafa" fontSize="2.4">PAM (5&apos;-NGG-3&apos;)</text>
+          <text x="73" y="76" textAnchor="middle" fill="#d4d4d8" fontSize="2.4">Cięcie DSB → NHEJ / HDR</text>
+        </g>
+      )}
+
+      {/* 36. Układ autonomiczny (współczulny vs przywspółczulny + N. X) */}
+      {theme === "autonomic-cranial-nerves" && (
+        <g>
+          {/* Słup OUN po lewej */}
+          <rect x="7" y="14" width="15" height="72" rx="2" fill="#18181b" stroke="#52525b" strokeWidth="0.75" />
+          <text x="14.5" y="29" textAnchor="middle" fill="#e4e4e7" fontSize="2.6">Th1–L2</text>
+          <text x="14.5" y="67" textAnchor="middle" fill="#fafafa" fontSize="2.6">N. X / S2–4</text>
+
+          {/* Szlak współczulny */}
+          <line x1="22" y1="28" x2="40" y2="28" stroke="#fafafa" strokeWidth="1.2" />
+          <circle cx="42" cy="28" r="3.2" fill="#27272a" stroke="#e4e4e7" strokeWidth="0.8" />
+          <line x1="45" y1="28" x2="70" y2="28" stroke="#a1a1aa" strokeWidth="1.2" strokeDasharray="2 1" />
+          <text x="31" y="24" textAnchor="middle" fill="#d4d4d8" fontSize="2.3">ACh (Nₙ)</text>
+          <text x="58" y="24" textAnchor="middle" fill="#e4e4e7" fontSize="2.3">Noradrenalina (α/β)</text>
+          <rect x="70" y="20" width="22" height="16" rx="2" fill="#27272a" stroke="#d4d4d8" strokeWidth="0.7" />
+          <text x="81" y="29" textAnchor="middle" fill="#fafafa" fontSize="2.4">Rdzeń nadnerczy / serce</text>
+
+          {/* Szlak przywspółczulny */}
+          <line x1="22" y1="66" x2="62" y2="66" stroke="#fafafa" strokeWidth="1.3" />
+          <circle cx="65" cy="66" r="3.2" fill="#27272a" stroke="#e4e4e7" strokeWidth="0.8" />
+          <line x1="68" y1="66" x2="76" y2="66" stroke="#d4d4d8" strokeWidth="1.2" />
+          <text x="42" y="61" textAnchor="middle" fill="#e4e4e7" fontSize="2.4">Długi przedzwojowy N. X (ACh)</text>
+          <rect x="76" y="57" width="16" height="18" rx="2" fill="#27272a" stroke="#fafafa" strokeWidth="0.7" />
+          <text x="84" y="65" textAnchor="middle" fill="#fafafa" fontSize="2.4">ACh (M₂/M₃)</text>
+          <text x="84" y="70" textAnchor="middle" fill="#a1a1aa" fontSize="2.1">Odpoczynek</text>
+        </g>
+      )}
+
+      {/* 37. Mikrokrążenie Starlinga i Bufor Wodorowęglanowy */}
+      {theme === "starling-capillary-buffer" && (
+        <g>
+          {/* Górny panel: kapilara Starlinga */}
+          <rect x="10" y="22" width="80" height="14" rx="2" fill="#27272a" stroke="#e4e4e7" strokeWidth="0.8" />
+          <text x="24" y="18" textAnchor="middle" fill="#fafafa" fontSize="2.6">Tętniczka (Pc = 35)</text>
+          <text x="72" y="18" textAnchor="middle" fill="#d4d4d8" fontSize="2.6">Żyłka (Pc = 15)</text>
+          <text x="48" y="30.2" textAnchor="middle" fill="#fafafa" fontSize="2.5">πc ≈ 25 mmHg (albuminy osocza)</text>
+          {/* Strzałki filtracji i resorpcji */}
+          <line x1="24" y1="36" x2="24" y2="43" stroke="#fafafa" strokeWidth="1.1" />
+          <text x="24" y="47" textAnchor="middle" fill="#e4e4e7" fontSize="2.3">↓ Filtracja (+10)</text>
+          <line x1="72" y1="43" x2="72" y2="36" stroke="#a1a1aa" strokeWidth="1.1" />
+          <text x="72" y="47" textAnchor="middle" fill="#d4d4d8" fontSize="2.3">↑ Resorpcja (−8)</text>
+
+          {/* Naczynie limfatyczne */}
+          <line x1="18" y1="53" x2="82" y2="53" stroke="#71717a" strokeWidth="1.2" strokeDasharray="3 1.5" />
+          <text x="50" y="51.5" textAnchor="middle" fill="#a1a1aa" fontSize="2.2">Limfa odbiera nadmiar płynu (10–15%)</text>
+
+          {/* Dolny panel: bufor wodorowęglanowy */}
+          <rect x="8" y="62" width="84" height="27" rx="2.5" fill="#18181b" stroke="#3f3f46" strokeWidth="0.75" />
+          <text x="50" y="69.5" textAnchor="middle" fill="#fafafa" fontSize="2.7" fontWeight="700">Równanie Hendersona–Hasselbalcha (pH 7,35–7,45)</text>
+          <text x="50" y="78.5" textAnchor="middle" fill="#e4e4e7" fontSize="2.8">CO₂ (płuca) + H₂O ⇄ H₂CO₃ ⇄ H⁺ + HCO₃⁻ (nerki)</text>
+          <text x="50" y="85.5" textAnchor="middle" fill="#a1a1aa" fontSize="2.3">Hiperwentylacja ↓CO₂ (zasadowica) • Hipowentylacja ↑CO₂ (kwasica)</text>
+        </g>
+      )}
+
+      {/* 38. Diagram Hertzsprunga-Russella (H-R) */}
+      {theme === "hr-diagram-stars" && (
+        <g>
+          {/* Osie H-R (odwrócona oś T) */}
+          <line x1="12" y1="12" x2="12" y2="86" stroke="#71717a" strokeWidth="0.7" />
+          <line x1="12" y1="86" x2="92" y2="86" stroke="#71717a" strokeWidth="0.7" />
+          <text x="14" y="14" fill="#a1a1aa" fontSize="2.5">L/L☉ ↑</text>
+          <text x="52" y="92" textAnchor="middle" fill="#a1a1aa" fontSize="2.5">O  B  A  F  G  K  M  (← gorętsze T)</text>
+
+          {/* Ciąg główny */}
+          <path d="M 18 18 C 34 36, 54 54, 84 80" fill="none" stroke="#fafafa" strokeWidth="3.5" opacity="0.28" strokeLinecap="round" />
+          <path d="M 18 18 C 34 36, 54 54, 84 80" fill="none" stroke="#e4e4e7" strokeWidth="1.0" strokeDasharray="2 1" />
+          <circle cx="20" cy="20" r="3" fill="#fafafa" />
+          <circle cx="50" cy="50" r="2.2" fill="#fafafa" stroke="#71717a" strokeWidth="0.8" />
+          <text x="53" y="48" fill="#fafafa" fontSize="2.5">Słońce (G2V)</text>
+
+          {/* Czerwone olbrzymy i nadolbrzymy */}
+          <ellipse cx="74" cy="34" rx="11" ry="6" fill="#27272a" stroke="#d4d4d8" strokeWidth="0.8" />
+          <text x="74" y="34.8" textAnchor="middle" fill="#e4e4e7" fontSize="2.4">Olbrzymy</text>
+          <rect x="52" y="13" width="34" height="8" rx="3" fill="#27272a" stroke="#a1a1aa" strokeWidth="0.6" />
+          <text x="69" y="18" textAnchor="middle" fill="#d4d4d8" fontSize="2.3">Nadolbrzymy</text>
+
+          {/* Białe karły */}
+          <ellipse cx="30" cy="76" rx="10" ry="4.5" fill="#27272a" stroke="#a1a1aa" strokeWidth="0.8" />
+          <text x="30" y="77" textAnchor="middle" fill="#fafafa" fontSize="2.3">Białe karły</text>
         </g>
       )}
 

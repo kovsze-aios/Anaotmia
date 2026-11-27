@@ -55,6 +55,12 @@ export type SvgSchematicTheme =
   | "snell-optics"
   | "pharmacokinetics-first-order"
   | "binary-heap-tree"
+  | "electrochemical-cell"
+  | "organic-reaction-mechanisms"
+  | "pcr-crispr-schematic"
+  | "autonomic-cranial-nerves"
+  | "starling-capillary-buffer"
+  | "hr-diagram-stars"
   | "generic";
 
 export interface TextbookFigure {
