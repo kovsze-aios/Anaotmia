@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import type { NavDomain } from "@/server/models";
 import { CkeExamSheetsRepositoryView } from "./matura/CkeExamTasksSection";
+import { getSubjectAccentClasses } from "./subjectCatalog";
 import { MonochromeIcon } from "./ui/MonochromeIcon";
 
 export interface TheorySubjectLandingProps {
@@ -38,6 +39,7 @@ export function TheorySubjectLanding({
   const rawSlug = basePath.split("/").filter(Boolean).pop() ?? "";
   const subjectSlug = rawSlug.replace(/-matura-(?:2015|2023)$/, "");
   const isMaturaSubject = MATURA_SUBJECTS.has(subjectSlug);
+  const subjectAccent = getSubjectAccentClasses(subjectSlug);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -70,7 +72,7 @@ export function TheorySubjectLanding({
       <p>{intro}</p>
 
       <div className="textbook-welcome__exam w-full max-w-full min-w-0 box-border">
-        <h2 className="w-fit max-w-full rounded-md border border-zinc-200 bg-zinc-100 px-2 py-1 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
+        <h2 className="inline-flex w-fit max-w-full items-center rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
           {scopeHeading}
         </h2>
         <p>{domainsLabel}</p>
@@ -92,30 +94,36 @@ export function TheorySubjectLanding({
                   aria-expanded={isExpanded}
                   className="textbook-welcome__domain-btn flex w-full max-w-full min-w-0 box-border items-center justify-between gap-2 text-left focus-ring"
                 >
-                  <span className="flex min-w-0 flex-1 items-center gap-2 font-medium">
-                    <MonochromeIcon
-                      icon={domain.icon}
-                      className="size-4 shrink-0 text-zinc-500 dark:text-zinc-400"
-                    />
+                  <span className="flex min-w-0 flex-1 items-center gap-2.5 font-medium">
+                    <span
+                      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-xl border ${subjectAccent.squircleClass}`}
+                    >
+                      <MonochromeIcon
+                        icon={domain.icon}
+                        className="size-4 shrink-0 text-current"
+                      />
+                    </span>
                     <span className="min-w-0 flex-1 break-words leading-snug">
                       {domain.title}
                     </span>
                   </span>
-                  <span className="flex shrink-0 items-center gap-2 text-xs text-zinc-500">
-                    <span className="tabular-nums">{domain.sections.length}</span>
+                  <span className="flex shrink-0 items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400">
+                    <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium tabular-nums text-slate-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+                      {domain.sections.length}
+                    </span>
                     <span aria-hidden="true">{isExpanded ? "▾" : "▸"}</span>
                   </span>
                 </button>
 
                 {isExpanded && (
-                  <ul className="mt-2 w-full max-w-full min-w-0 box-border space-y-1 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 p-2.5 dark:border-zinc-800 dark:bg-zinc-950/90">
+                  <ul className="mt-2 w-full max-w-full min-w-0 box-border space-y-1 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/80 p-2.5 dark:border-[#222227] dark:bg-[#09090B]">
                     {domain.sections.map((section, idx) => (
                       <li key={section.id} className="min-w-0 max-w-full">
                         <Link
                           href={`${basePath}/${section.id}`}
-                          className="flex min-w-0 max-w-full items-start gap-2 rounded-md px-2.5 py-2 text-xs leading-relaxed text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                          className="flex min-w-0 max-w-full items-start gap-2 rounded-lg px-2.5 py-2 text-xs leading-relaxed text-slate-700 transition-colors hover:bg-teal-50/80 hover:text-teal-900 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
                         >
-                          <span className="shrink-0 font-mono text-zinc-400 dark:text-zinc-500">
+                          <span className="shrink-0 font-mono text-slate-400 dark:text-zinc-500">
                             {idx + 1}.
                           </span>
                           <span className="min-w-0 flex-1 break-words">
@@ -139,7 +147,7 @@ export function TheorySubjectLanding({
 
       {isMaturaSubject && (
         <>
-          <hr className="my-10 border-t border-zinc-200 dark:border-zinc-800" />
+          <hr className="my-10 border-t border-slate-200 dark:border-[#222227]" />
           <section
             id="sekcja-matura"
             aria-labelledby="matura-section-heading"
@@ -148,11 +156,11 @@ export function TheorySubjectLanding({
             <div className="mb-4">
               <h2
                 id="matura-section-heading"
-                className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100"
+                className="text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100"
               >
                 Matura
               </h2>
-              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">
                 Arkusze CKE z poprzednich lat (2015–2024) oraz arkusze próbne i diagnostyczne z
                 oryginalnymi stronami PDF i naniesionymi rozwiązaniami.
               </p>

@@ -202,22 +202,22 @@ export function AnatomyRichText({
           }}
           onMouseLeave={handleLeaveMatch}
           style={{ top: preview.top, left: preview.left }}
-          className="absolute z-50 w-80 max-w-[90vw] rounded-xl bg-zinc-950/95 border border-zinc-800 p-3.5 text-left text-zinc-200 shadow-2xl backdrop-blur-md"
+          className="absolute z-50 w-80 max-w-[90vw] rounded-2xl border border-slate-200 bg-white/95 p-3.5 text-left text-slate-800 shadow-2xl backdrop-blur-md dark:border-[#222227] dark:bg-[#09090B]/95 dark:text-zinc-200"
         >
           <div className="mb-1.5 flex items-start justify-between gap-2">
             <div>
-              <div className="text-sm font-bold text-zinc-100">
+              <div className="text-sm font-bold text-slate-900 dark:text-zinc-100">
                 {entity?.namePl ?? preview.match.pl}
               </div>
-              <div className="text-xs italic text-zinc-400">
+              <div className="text-xs italic text-slate-500 dark:text-zinc-400">
                 {entity?.nameLat ?? preview.match.latin}
               </div>
             </div>
-            <span className="shrink-0 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
+            <span className="shrink-0 rounded-full border border-teal-200/80 bg-teal-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
               {entity?.system ?? "Anatomia"}
             </span>
           </div>
-          <p className="text-xs leading-relaxed text-zinc-300">
+          <p className="text-xs leading-relaxed text-slate-700 dark:text-zinc-300">
             {entity?.summary ??
               `${entity?.namePl ?? preview.match.pl} (${entity?.nameLat ?? preview.match.latin}) — struktura anatomiczna człowieka.`}
           </p>
@@ -355,8 +355,8 @@ function linkify(
         onBlur={() => options.onLeaveMatch?.()}
         title={displayLabel}
         className={
-          "anatomy-term text-zinc-100 underline decoration-zinc-600 decoration-dotted " +
-          "underline-offset-4 hover:decoration-zinc-300 transition-colors cursor-help " +
+          "anatomy-term text-slate-900 dark:text-zinc-100 underline decoration-slate-400 dark:decoration-zinc-600 decoration-dotted " +
+          "underline-offset-4 hover:decoration-teal-600 dark:hover:decoration-zinc-300 transition-colors cursor-help " +
           "border-0 bg-transparent p-0 font-inherit focus-ring rounded-xs"
         }
       >

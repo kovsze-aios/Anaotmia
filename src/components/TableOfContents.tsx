@@ -14,8 +14,8 @@ export function TableOfContents({ items }: TableOfContentsProps) {
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="bg-zinc-50 dark:bg-zinc-900 rounded-lg p-4 mb-8 border border-zinc-200 dark:border-zinc-800">
-      <h4 className="font-bold mb-3 text-lg">Spis treści</h4>
+    <div className="mb-8 rounded-xl border border-slate-200 border-l-2 border-l-teal-600 bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-[#222227] dark:border-l-emerald-500 dark:bg-[#09090B] dark:shadow-none">
+      <h4 className="mb-3 text-base font-bold text-slate-900 dark:text-zinc-100">Spis treści</h4>
       <ul className="space-y-1">
         {items.map((item, index) => {
           // Calculate indentation based on heading level (h2 is top level, h3 is indented, etc.)
@@ -29,7 +29,7 @@ export function TableOfContents({ items }: TableOfContentsProps) {
             <li key={`${item.id}-${index}`} className={`${indentClass}`}>
               <a
                 href={`#${item.id}`}
-                className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:underline transition-colors text-sm"
+                className="text-sm text-slate-600 transition-colors hover:text-teal-700 hover:underline dark:text-zinc-400 dark:hover:text-emerald-400"
                 onClick={(e) => {
                   e.preventDefault();
                   const element = document.getElementById(item.id);

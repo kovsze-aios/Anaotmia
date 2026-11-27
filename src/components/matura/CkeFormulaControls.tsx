@@ -99,7 +99,7 @@ export function useCurriculumViewMode(
 }
 
 const MONOCHROME_BADGE_CLASS =
-  "inline-flex shrink-0 items-center rounded border px-1.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-zinc-900/90 text-zinc-300 border-zinc-800";
+  "inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase";
 
 export function CkeStatusBadge({
   status,
@@ -128,7 +128,12 @@ export function CkeStatusBadge({
             ? "CKE RDZEŃ"
             : "CKE RDZEŃ (2015 I 2023)";
 
-  return <span className={cn(MONOCHROME_BADGE_CLASS, className)}>{label}</span>;
+  const variantClass =
+    resolvedTier === "cke-2023-only"
+      ? "border-teal-200/80 bg-teal-50 text-teal-800 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300"
+      : "border-slate-200 bg-slate-100 text-slate-700 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300";
+
+  return <span className={cn(MONOCHROME_BADGE_CLASS, variantClass, className)}>{label}</span>;
 }
 
 /**
@@ -181,7 +186,7 @@ export function CurriculumModeSwitcher({
       role="group"
       aria-label="Przełącznik trybu programu nauczania i arkuszy CKE"
       className={cn(
-        "grid w-full grid-cols-2 gap-1 rounded-lg border border-zinc-800 bg-zinc-950/90 p-1 text-xs",
+        "grid w-full grid-cols-2 gap-1 rounded-2xl border border-slate-200 bg-slate-100/90 p-1 text-xs dark:border-[#222227] dark:bg-[#09090B]",
         !compact && "sm:grid-cols-4",
         className,
       )}
@@ -195,10 +200,10 @@ export function CurriculumModeSwitcher({
             onClick={() => onChange(opt.id)}
             aria-pressed={active}
             className={cn(
-              "rounded-md border px-2 py-1.5 font-medium transition-colors focus-ring truncate text-center",
+              "rounded-full border px-3 py-1.5 font-medium transition-colors focus-ring truncate text-center",
               active
-                ? "border-zinc-700 bg-zinc-800 text-zinc-100 shadow-sm"
-                : "border-transparent text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200",
+                ? "border-teal-600/30 bg-white text-teal-800 shadow-xs dark:border-emerald-500/35 dark:bg-zinc-800 dark:text-zinc-100"
+                : "border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-[#121215] dark:hover:text-zinc-200",
             )}
             title={opt.label}
           >
@@ -233,7 +238,7 @@ export function CkeFormulaSwitcher({
       role="group"
       aria-label="Filtr formuły maturalnej CKE"
       className={cn(
-        "inline-flex w-full items-center rounded-lg border border-zinc-800 bg-zinc-950/90 p-1 text-xs",
+        "inline-flex w-full items-center rounded-full border border-slate-200 bg-slate-100/90 p-1 text-xs dark:border-[#222227] dark:bg-[#09090B]",
         className,
       )}
     >
@@ -246,10 +251,10 @@ export function CkeFormulaSwitcher({
             onClick={() => onChange(opt.id)}
             aria-pressed={active}
             className={cn(
-              "flex-1 rounded-md border px-2.5 py-1.5 font-medium transition-colors focus-ring whitespace-nowrap",
+              "flex-1 rounded-full border px-2.5 py-1.5 font-medium transition-colors focus-ring whitespace-nowrap",
               active
-                ? "border-zinc-700 bg-zinc-800 text-zinc-100 shadow-sm"
-                : "border-transparent text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200",
+                ? "border-teal-600/30 bg-white text-teal-800 shadow-xs dark:border-emerald-500/35 dark:bg-zinc-800 dark:text-zinc-100"
+                : "border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-[#121215] dark:hover:text-zinc-200",
             )}
           >
             {compact ? opt.shortLabel : opt.label}

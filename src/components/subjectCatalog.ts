@@ -3,6 +3,116 @@ import type { Dictionary } from "@/i18n";
 type SubjectKey = keyof Dictionary["subjects"];
 type DomainKey = keyof Dictionary["domains"];
 
+export interface SubjectAccent {
+  squircleClass: string;
+  pillClass: string;
+  barClass: string;
+}
+
+export const SUBJECT_ACCENTS: Record<string, SubjectAccent> = {
+  anatomy: {
+    squircleClass:
+      "border-teal-200/80 bg-teal-50 text-teal-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400",
+    pillClass:
+      "border-teal-200/80 bg-teal-50/80 text-teal-800 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300",
+    barClass: "bg-teal-600 dark:bg-emerald-500",
+  },
+  physiology: {
+    squircleClass:
+      "border-rose-200/80 bg-rose-50 text-rose-600 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-400",
+    pillClass:
+      "border-rose-200/80 bg-rose-50/80 text-rose-700 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300",
+    barClass: "bg-rose-600 dark:bg-rose-500",
+  },
+  biology: {
+    squircleClass:
+      "border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400",
+    pillClass:
+      "border-emerald-200/80 bg-emerald-50/80 text-emerald-800 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300",
+    barClass: "bg-emerald-600 dark:bg-emerald-500",
+  },
+  chemistry: {
+    squircleClass:
+      "border-blue-200/80 bg-blue-50 text-blue-600 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-400",
+    pillClass:
+      "border-blue-200/80 bg-blue-50/80 text-blue-800 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-300",
+    barClass: "bg-blue-600 dark:bg-blue-500",
+  },
+  physics: {
+    squircleClass:
+      "border-indigo-200/80 bg-indigo-50 text-indigo-600 dark:border-indigo-500/25 dark:bg-indigo-500/10 dark:text-indigo-400",
+    pillClass:
+      "border-indigo-200/80 bg-indigo-50/80 text-indigo-800 dark:border-indigo-500/25 dark:bg-indigo-500/10 dark:text-indigo-300",
+    barClass: "bg-indigo-600 dark:bg-indigo-500",
+  },
+  mathematics: {
+    squircleClass:
+      "border-indigo-200/80 bg-indigo-50 text-indigo-600 dark:border-indigo-500/25 dark:bg-indigo-500/10 dark:text-indigo-400",
+    pillClass:
+      "border-indigo-200/80 bg-indigo-50/80 text-indigo-800 dark:border-indigo-500/25 dark:bg-indigo-500/10 dark:text-indigo-300",
+    barClass: "bg-indigo-600 dark:bg-indigo-500",
+  },
+  biochemistry: {
+    squircleClass:
+      "border-amber-200/80 bg-amber-50 text-amber-700 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-400",
+    pillClass:
+      "border-amber-200/80 bg-amber-50/80 text-amber-800 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-300",
+    barClass: "bg-amber-600 dark:bg-amber-500",
+  },
+  neurobiology: {
+    squircleClass:
+      "border-violet-200/80 bg-violet-50 text-violet-700 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-400",
+    pillClass:
+      "border-violet-200/80 bg-violet-50/80 text-violet-800 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-300",
+    barClass: "bg-violet-600 dark:bg-violet-500",
+  },
+  pharmacology: {
+    squircleClass:
+      "border-amber-200/80 bg-amber-50 text-amber-700 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-400",
+    pillClass:
+      "border-amber-200/80 bg-amber-50/80 text-amber-800 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-300",
+    barClass: "bg-amber-600 dark:bg-amber-500",
+  },
+  informatics: {
+    squircleClass:
+      "border-violet-200/80 bg-violet-50 text-violet-700 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-400",
+    pillClass:
+      "border-violet-200/80 bg-violet-50/80 text-violet-800 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-300",
+    barClass: "bg-violet-600 dark:bg-violet-500",
+  },
+};
+
+const SLUG_TO_ACCENT_KEY: Record<string, string> = {
+  anatomia: "anatomy",
+  anatomy: "anatomy",
+  fizjologia: "physiology",
+  physiology: "physiology",
+  biologia: "biology",
+  biology: "biology",
+  examSheetsBiology: "biology",
+  chemia: "chemistry",
+  chemistry: "chemistry",
+  examSheetsChemistry: "chemistry",
+  fizyka: "physics",
+  physics: "physics",
+  matematyka: "mathematics",
+  mathematics: "mathematics",
+  biochemia: "biochemistry",
+  biochemistry: "biochemistry",
+  neurobiologia: "neurobiology",
+  neurobiology: "neurobiology",
+  farmakologia: "pharmacology",
+  pharmacology: "pharmacology",
+  informatyka: "informatics",
+  informatics: "informatics",
+};
+
+export function getSubjectAccentClasses(slugOrKey?: string): SubjectAccent {
+  const normalized = (slugOrKey ?? "").replace(/-matura-(?:2015|2023)$/, "").trim();
+  const mapped = SLUG_TO_ACCENT_KEY[normalized] ?? normalized;
+  return SUBJECT_ACCENTS[mapped] ?? SUBJECT_ACCENTS.anatomy;
+}
+
 /**
  * Everything about a subject card that is *not* language-dependent: the route,
  * the icon and the colour. The copy is referenced by dictionary key, so the

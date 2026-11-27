@@ -122,15 +122,15 @@ export function GlobalSearch() {
               (e.target as HTMLInputElement).blur();
             }
           }}
-          className="dark:text-zinc-100 dark:placeholder-zinc-400"
-          wrapperClassName="dark:bg-zinc-800/50 dark:border-zinc-700"
-          iconClassName="dark:text-zinc-400 dark:opacity-100"
+          className="text-slate-900 placeholder-slate-500 dark:text-zinc-100 dark:placeholder-zinc-400"
+          wrapperClassName="rounded-full border-slate-200 bg-slate-50 dark:bg-zinc-900/80 dark:border-zinc-800"
+          iconClassName="text-slate-500 dark:text-zinc-400 dark:opacity-100"
         />
         {showDropdown && (
-          <div className="absolute top-full mt-2 right-0 w-80 max-h-96 overflow-y-auto rounded-lg shadow-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 z-50">
+          <div className="absolute top-full mt-2 right-0 w-80 max-h-96 overflow-y-auto rounded-2xl shadow-xl border border-slate-200 dark:border-[#222227] bg-white dark:bg-[#09090B] z-50">
             <CommandList className="max-h-[60vh] overflow-y-auto overscroll-contain">
               {isLoading ? (
-                <div className="py-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
+                <div className="py-6 text-center text-sm text-slate-500 dark:text-zinc-400">
                   {t.topbar.searching}
                 </div>
               ) : (
@@ -152,9 +152,9 @@ export function GlobalSearch() {
                             className="cursor-pointer"
                           >
                             <div className="flex flex-col gap-0.5">
-                              <span className="font-medium text-zinc-900 dark:text-zinc-100">{item.title}</span>
+                              <span className="font-medium text-slate-900 dark:text-zinc-100">{item.title}</span>
                               {item.excerpt && (
-                                <span className="line-clamp-2 text-xs leading-snug text-zinc-500 dark:text-zinc-400">
+                                <span className="line-clamp-2 text-xs leading-snug text-slate-500 dark:text-zinc-400">
                                   {item.excerpt}
                                 </span>
                               )}

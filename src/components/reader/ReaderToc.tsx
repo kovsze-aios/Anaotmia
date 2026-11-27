@@ -165,8 +165,8 @@ export function ReaderToc({ spine, position, basePath }: ReaderTocProps) {
                             className={cn(
                               "flex items-start justify-between gap-2 rounded-md px-3 py-2 text-[13px] leading-snug transition-colors focus-ring",
                               isCurrent
-                                ? "bg-zinc-100 font-medium text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100"
-                                : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900/60 dark:hover:text-zinc-200",
+                                ? "bg-teal-50 font-medium text-teal-900 dark:bg-[#121215] dark:text-emerald-400"
+                                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-900/60 dark:hover:text-zinc-200",
                             )}
                           >
                             <span className="flex-1">

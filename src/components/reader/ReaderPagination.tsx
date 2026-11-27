@@ -15,8 +15,8 @@ export interface ReaderPaginationProps {
 
 /** 44px minimum height, strict symmetry inside CSS Grid cells (`min-w-0`). */
 const CONTROL =
-  "group flex h-full min-h-[4.5rem] w-full min-w-0 items-center justify-between gap-3 rounded-xl border px-4 py-3.5 " +
-  "transition-colors focus-ring";
+  "group flex h-full min-h-[4.5rem] w-full min-w-0 items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 " +
+  "transition-all duration-200 hover:-translate-y-0.5 focus-ring";
 
 /**
  * Sequential prev/next controls.
@@ -48,8 +48,8 @@ export function ReaderPagination({ position, basePath }: ReaderPaginationProps) 
             rel="prev"
             className={cn(
               CONTROL,
-              "border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50",
-              "dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/60",
+              "border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] hover:border-teal-600/50 hover:bg-teal-50/40",
+              "dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none dark:hover:border-zinc-600 dark:hover:bg-[#121215]",
             )}
           >
             <ChevronLeft
@@ -79,8 +79,8 @@ export function ReaderPagination({ position, basePath }: ReaderPaginationProps) 
             className={cn(
               CONTROL,
               !prev && "sm:col-start-2",
-              "border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50",
-              "dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/60",
+              "border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] hover:border-teal-600/50 hover:bg-teal-50/40",
+              "dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none dark:hover:border-zinc-600 dark:hover:bg-[#121215]",
             )}
           >
             <span className="min-w-0 flex-1 text-right">

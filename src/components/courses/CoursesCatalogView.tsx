@@ -18,8 +18,21 @@ import {
   type SportNotesCourse,
   type SportNotesCourseTrack,
 } from "@/data/courses";
+import { getSubjectAccentClasses } from "@/components/subjectCatalog";
+
+function getCourseAccentKey(course: SportNotesCourse): string {
+  const s = `${course.slug} ${course.categoryLabel}`.toLowerCase();
+  if (s.includes("biol")) return "biologia";
+  if (s.includes("chem")) return "chemia";
+  if (s.includes("fizjolog")) return "fizjologia";
+  if (s.includes("biochem")) return "biochemia";
+  if (s.includes("neuro")) return "neurobiologia";
+  if (s.includes("farmak")) return "farmakologia";
+  return "anatomia";
+}
 
 function CourseCard({ course }: { course: SportNotesCourse }) {
+  const accent = getSubjectAccentClasses(getCourseAccentKey(course));
   const lessonCount = course.modules.reduce(
     (sum, m) => sum + m.lessons.length,
     0,
@@ -28,38 +41,49 @@ function CourseCard({ course }: { course: SportNotesCourse }) {
     (sum, m) => sum + m.lessons.filter((l) => l.isFreePreview).length,
     0,
   );
+  const previewPct =
+    lessonCount > 0 ? Math.round((freeCount / lessonCount) * 100) : 0;
 
   return (
-    <article className="flex min-w-0 flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700">
+    <article className="group flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-600/45 hover:shadow-[0_8px_24px_rgba(15,23,42,0.07)] sm:p-6 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none dark:hover:border-zinc-700">
       <div className="min-w-0">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider">
-          <span className="rounded border border-zinc-200 bg-zinc-100 px-2 py-0.5 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-            {course.categoryLabel}
-          </span>
-          <span className="font-mono text-zinc-500 dark:text-zinc-400">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider">
+          <div className="flex items-center gap-2.5">
+            <span
+              className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl border ${accent.squircleClass}`}
+            >
+              <GraduationCap className="size-5 text-current" aria-hidden="true" />
+            </span>
+            <span
+              className={`rounded-full border px-2.5 py-0.5 ${accent.pillClass}`}
+            >
+              {course.categoryLabel}
+            </span>
+          </div>
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400">
             {course.level}
           </span>
         </div>
 
-        <h3 className="text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-100">
+        <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
           <Link
             href={`/kursy/${course.slug}`}
-            className="focus-ring rounded-sm hover:underline"
+            className="focus-ring rounded-sm transition-colors hover:text-teal-700 dark:hover:text-emerald-400"
           >
             {course.title}
           </Link>
         </h3>
 
-        <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
           {course.subtitle}
         </p>
 
         {course.supportedFormulas && course.supportedFormulas.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
-              {course.supportedFormulas.map((f) => (
+            {course.supportedFormulas.map((f) => (
               <span
                 key={f}
-                className="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10px] font-medium text-slate-700 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300"
               >
                 {f === "2023" ? "Formuła 2023 (Nowa matura)" : "Formuła 2015"}
               </span>
@@ -68,8 +92,8 @@ function CourseCard({ course }: { course: SportNotesCourse }) {
         )}
       </div>
 
-      <div className="mt-6 border-t border-zinc-100 pt-4 dark:border-zinc-800/80">
-        <div className="mb-4 flex flex-wrap items-center gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <div className="mt-6 border-t border-slate-100 pt-4 dark:border-[#222227]">
+        <div className="mb-3 flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-zinc-400">
           <span className="inline-flex items-center gap-1">
             <Clock className="size-3.5 shrink-0" aria-hidden="true" />
             {course.duration}
@@ -79,17 +103,24 @@ function CourseCard({ course }: { course: SportNotesCourse }) {
             {lessonCount} lekcji
           </span>
           {freeCount > 0 && (
-            <span className="inline-flex items-center gap-1 font-medium text-zinc-700 dark:text-zinc-200">
+            <span className="inline-flex items-center gap-1 font-medium text-teal-700 dark:text-emerald-400">
               <PlayCircle className="size-3.5 shrink-0" aria-hidden="true" />
               {freeCount} otwarte lekcje preview
             </span>
           )}
         </div>
 
+        <div className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-[#121215]">
+          <div
+            className="h-full rounded-full bg-teal-600 transition-[width] duration-300 dark:bg-emerald-500"
+            style={{ width: `${Math.max(12, previewPct)}%` }}
+          />
+        </div>
+
         <div className="flex flex-col gap-2 sm:flex-row">
           <Link
             href={`/kursy/${course.slug}`}
-            className="focus-ring inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-zinc-900 bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+            className="focus-ring inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-full bg-teal-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-700 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
           >
             <span>Otwórz plan kursu</span>
             <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
@@ -97,7 +128,7 @@ function CourseCard({ course }: { course: SportNotesCourse }) {
           {course.examSheetHubPath && (
             <Link
               href={course.examSheetHubPath}
-              className="focus-ring inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+              className="focus-ring inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-teal-600/50 hover:bg-teal-50/60 hover:text-teal-800 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
             >
               <FileText className="size-3.5 shrink-0" aria-hidden="true" />
               <span>Arkusze 1:1</span>
@@ -152,17 +183,17 @@ export function CoursesCatalogView() {
       </nav>
 
       {/* Hero Section */}
-      <header className="mb-8 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-950/90">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+      <header className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-8 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-teal-200/80 bg-teal-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-teal-800 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300">
           <GraduationCap className="size-3.5 shrink-0" aria-hidden="true" />
           SportNotes Training Ecosystem
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-100">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-zinc-100">
           SportNotes — Kursy i Szkolenia
         </h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-zinc-400">
           Ustrukturyzowane ścieżki edukacyjne dla społeczności{" "}
-          <strong className="font-semibold text-zinc-900 dark:text-zinc-200">
+          <strong className="font-semibold text-slate-900 dark:text-zinc-200">
             SportNotes
           </strong>
           : oddzielne plany maturalne CKE w modelu 1:1 oraz specjalistyczne
@@ -173,14 +204,14 @@ export function CoursesCatalogView() {
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium">
           <Link
             href="/theory"
-            className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-slate-700 transition-colors hover:border-teal-600/50 hover:bg-teal-50/70 hover:text-teal-800 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
           >
             <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
             Przeglądaj darmowe podręczniki
           </Link>
           <Link
             href="/matura"
-            className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-slate-700 transition-colors hover:border-teal-600/50 hover:bg-teal-50/70 hover:text-teal-800 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
           >
             <FileText className="size-3.5 shrink-0" aria-hidden="true" />
             Centrum Maturalne CKE 1:1
@@ -203,10 +234,10 @@ export function CoursesCatalogView() {
               role="tab"
               aria-selected={active}
               onClick={() => setSelectedTrack(track.id)}
-              className={`focus-ring rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+              className={`focus-ring min-h-[40px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                 active
-                  ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-100"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+                  ? "border-teal-600 bg-teal-600 text-white shadow-xs dark:border-emerald-500 dark:bg-emerald-500 dark:text-zinc-950"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-teal-600/45 hover:text-teal-800 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
               }`}
             >
               {track.label}

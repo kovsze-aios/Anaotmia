@@ -30,16 +30,16 @@ export function ActiveRecall({ question, answer, examRef }: ActiveRecallProps) {
     });
   };
 
-  /* Theme-aware answer box styles using Tailwind dark: variants */
-  const answerBoxClass = "font-mono bg-zinc-900 text-zinc-100 dark:bg-white dark:text-black";
-  const answerLabelClass = "text-zinc-100 dark:text-black";
-  const answerTextClass = "text-zinc-100 dark:text-black";
-  const examRefClass = "text-zinc-400 border-zinc-600 dark:text-zinc-600 dark:border-zinc-300";
+  /* Theme-aware answer box styles using soft editorial contrast */
+  const answerBoxClass = "bg-teal-50/70 text-slate-900 dark:bg-[#121215] dark:text-zinc-100";
+  const answerLabelClass = "text-teal-800 dark:text-emerald-400 font-sans";
+  const answerTextClass = "text-slate-900 dark:text-zinc-100 font-sans font-medium";
+  const examRefClass = "text-slate-600 border-teal-200/80 dark:text-zinc-400 dark:border-zinc-800";
 
   return (
     <div
       className={`active-recall-new transition-all duration-300 ease-in-out ${
-        revealed ? "ring-1 ring-zinc-400" : ""
+        revealed ? "ring-1 ring-teal-500/40 dark:ring-emerald-500/35" : ""
       }`}
     >
       <button
