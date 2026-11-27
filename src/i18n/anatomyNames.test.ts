@@ -1,6 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  foldAnatomySearchText,
   translateAnatomyName,
   anatomySearchHaystack,
   hasAnatomyTranslation,
@@ -57,17 +60,15 @@ describe("translateAnatomyName", () => {
     expect(translateAnatomyName("Left femur", "pl")).toContain("kość");
   });
 
-  it("falls back to English for structures it does not know", () => {
+  it("translates compound BodyParts3D anatomical phrases into Polish + Latin", () => {
     expect(translateAnatomyName("Gingiva of upper jaw", "pl")).toBe(
-      "Gingiva of upper jaw",
+      "Dziąsło szczęki (Gingiva maxillae)",
     );
-    // A side qualifier on an unknown base must not be half-translated.
     expect(translateAnatomyName("Left gingiva of upper jaw", "pl")).toBe(
-      "Left gingiva of upper jaw",
+      "Lewe dziąsło szczęki (Gingiva maxillae)",
     );
-    // Compound forms beyond a leading side qualifier are left alone.
     expect(translateAnatomyName("Long head of left triceps brachii", "pl")).toBe(
-      "Long head of left triceps brachii",
+      "Głowa długa mięśnia trójgłowego ramienia lewego (Caput longum musculi tricipitis brachii sinistri)",
     );
   });
 
@@ -137,6 +138,62 @@ describe("anatomy dictionary integrity", () => {
       expect(translateAnatomyName(english), english).toBe(expected);
     }
   });
+  it("contains zero untranslated English anatomical terms in Polish labels across all dictionary entries and BodyParts3D structures", () => {
+    const FORBIDDEN_ENGLISH = new Set([
+      "left", "right", "artery", "arteries", "vein", "veins", "nerve", "nerves",
+      "muscle", "muscles", "ligament", "ligaments", "bone", "bones", "joint", "joints",
+      "tendon", "tendons", "cartilage", "gland", "glands", "lobe", "lobes",
+      "branch", "branches", "trunk", "tree", "duct", "node", "nodes",
+      "skin", "tooth", "teeth", "rib", "ribs", "jaw", "set", "of", "the",
+      "upper", "lower", "middle", "finger", "toe", "hand", "foot", "arm",
+      "forearm", "thigh", "leg", "head", "neck", "body", "wall", "cavity",
+      "chamber", "zone", "region", "subdivision", "tributary", "phalanx",
+      "disk", "valve", "leaflet", "cusp", "septum", "layer", "sheath",
+    ]);
+
+    for (const [key, term] of Object.entries(ANATOMY_TERMS_PL)) {
+      const words = term.pl
+        .toLowerCase()
+        .split(/[^a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+/)
+        .filter(Boolean);
+      const leaked = words.filter((w) => FORBIDDEN_ENGLISH.has(w));
+      expect(leaked, `English leak in dictionary "${key}": "${term.pl}"`).toEqual([]);
+    }
+
+    const cachePath = path.resolve(
+      process.cwd(),
+      "node_modules/.cache/atlas-manifest.json",
+    );
+    if (fs.existsSync(cachePath)) {
+      const manifest = JSON.parse(fs.readFileSync(cachePath, "utf8")) as {
+        parts: Array<{ id: string; name: string }>;
+        concepts: Array<{ id: string; name: string }>;
+      };
+      const allStructures = [
+        ...manifest.parts.map((p) => p.name),
+        ...manifest.concepts.map((c) => c.name),
+      ];
+      expect(allStructures.length).toBeGreaterThanOrEqual(5600);
+
+      for (const engName of allStructures) {
+        const translated = translateAnatomyName(engName, "pl");
+        expect(translated, `Untranslated structure: ${engName}`).not.toBe(engName);
+        expect(translated, `Missing (Latin) in "${engName}"`).toMatch(
+          /^[^()]+\s\([^()]+\)$/,
+        );
+        const polishPrimary = translated.slice(0, translated.lastIndexOf(" (")).trim();
+        const words = polishPrimary
+          .toLowerCase()
+          .split(/[^a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+/)
+          .filter(Boolean);
+        const leaked = words.filter((w) => FORBIDDEN_ENGLISH.has(w));
+        expect(
+          leaked,
+          `English leak in rendered Polish label for "${engName}" -> "${translated}"`,
+        ).toEqual([]);
+      }
+    }
+  });
 });
 
 describe("anatomySearchHaystack", () => {
@@ -149,6 +206,7 @@ describe("anatomySearchHaystack", () => {
     const hay = anatomySearchHaystack("Liver", "pl");
     expect(hay).toContain("wątroba");
     expect(hay).toContain("hepar");
+    expect(foldAnatomySearchText(hay)).toContain("watroba");
   });
 
   it("matches a lateral structure by its Polish form", () => {

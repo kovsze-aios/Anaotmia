@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Crosshair,
   Eye,
+  EyeOff,
   Focus,
   Hand,
   Info,
@@ -40,7 +41,12 @@ import {
   type AnatomicalSubPin,
 } from "@/data/anatomy-entities";
 import { useTheme } from "@/hooks/useTheme";
-import { useI18n, translateAnatomyName, anatomySearchHaystack } from "@/i18n";
+import {
+  useI18n,
+  translateAnatomyName,
+  anatomySearchHaystack,
+  foldAnatomySearchText,
+} from "@/i18n";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
@@ -76,6 +82,7 @@ const initial: SceneState = {
   peelDepth: 0,
   peeled: [],
   xray: false,
+  opacity: 1,
   showPins: true,
   activePinId: null,
   clipping: { enabled: false, x: 1, y: 1, z: 1 },
@@ -159,7 +166,7 @@ export default function AtlasExplorer({
 
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [state, setState] = useState(initial);
-  const [sliderMode, setSliderMode] = useState<"peel" | "explode">("peel");
+  const [sliderMode, setSliderMode] = useState<"peel" | "explode" | "opacity">("peel");
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [panel, setPanel] = useState<"layers" | "search" | null>(null);
@@ -262,20 +269,35 @@ export default function AtlasExplorer({
 
   const results = useMemo(() => {
     if (!atlas) return [];
-    const term = query.toLowerCase().trim();
+    const term = foldAnatomySearchText(query);
     if (!term) {
       return SUGGESTED.map((name) =>
         atlas.concepts.find((c) => c.name.toLowerCase() === name),
       ).filter((x): x is AtlasConcept => !!x);
     }
     return atlas.concepts
-      .filter(
-        (c) =>
-          anatomySearchHaystack(c.name, locale).includes(term) ||
-          c.id.toLowerCase().includes(term),
-      )
-      .sort((a, b) => a.name.length - b.name.length)
-      .slice(0, 80);
+      .map((c) => {
+        const haystack = foldAnatomySearchText(anatomySearchHaystack(c.name, locale));
+        const idHit = c.id.toLowerCase().includes(term);
+        if (!haystack.includes(term) && !idHit) return null;
+        const primary = foldAnatomySearchText(translateAnatomyName(c.name, locale));
+        const eng = foldAnatomySearchText(c.name);
+        let rank = 3;
+        if (primary.startsWith(term)) rank = 0;
+        else if (
+          primary.includes(` ${term}`) ||
+          primary.includes(`(${term}`)
+        ) {
+          rank = 1;
+        } else if (eng.startsWith(term)) {
+          rank = 2;
+        }
+        return { c, rank, len: primary.length };
+      })
+      .filter((x): x is { c: AtlasConcept; rank: number; len: number } => x !== null)
+      .sort((a, b) => a.rank - b.rank || a.len - b.len || a.c.name.length - b.c.name.length)
+      .slice(0, 80)
+      .map((x) => x.c);
   }, [atlas, query, locale]);
 
   const sceneLabels = useMemo(
@@ -292,6 +314,17 @@ export default function AtlasExplorer({
     [t, locale],
   );
 
+  const revealSystemsAndUnpeel = (s: SceneState, partIds: string[]) => {
+    const partSystems = partIds
+      .map((id) => parts.get(id)?.system)
+      .filter((sys): sys is SystemId => !!sys);
+    const idSet = new Set(partIds);
+    return {
+      visible: Array.from(new Set([...s.visible, ...partSystems])),
+      peeled: (s.peeled ?? []).filter((id) => !idSet.has(id)),
+    };
+  };
+
   const choose = (c: AtlasConcept) => {
     const ent = getAnatomicalEntity(c.name);
     setChosen(c);
@@ -299,6 +332,7 @@ export default function AtlasExplorer({
     setSzpilkiAnswer("");
     setState((s) => ({
       ...s,
+      ...revealSystemsAndUnpeel(s, c.elements),
       selected: c.elements,
       activePinId: ent?.pins[0]?.id ?? null,
       isolate: false,
@@ -319,14 +353,21 @@ export default function AtlasExplorer({
 
     const ent = getAnatomicalEntity(concept.name);
     const elements = "elements" in concept ? concept.elements : [concept.id];
+    const elemSet = new Set(elements);
+    const neededSystems = atlas.parts
+      .filter((p) => elemSet.has(p.id))
+      .map((p) => p.system);
     setChosen({ id: concept.id, name: concept.name, elements });
     setState((s) => ({
       ...s,
+      visible: Array.from(new Set([...s.visible, ...neededSystems])),
+      peeled: (s.peeled ?? []).filter((id) => !elemSet.has(id)),
       selected: elements,
       activePinId: ent?.pins[0]?.id ?? null,
       showPins: true,
       isolate: true,
       rotate: false,
+      focusTrigger: (s.focusTrigger ?? 0) + 1,
     }));
     if (!embedded) setDetails(true);
   }, [atlas, focusName, embedded]);
@@ -339,6 +380,7 @@ export default function AtlasExplorer({
     setSzpilkiRevealed(false);
     setState((s) => ({
       ...s,
+      ...revealSystemsAndUnpeel(s, [id]),
       selected: [id],
       activePinId: ent?.pins[0]?.id ?? null,
       isolate: false,
@@ -398,6 +440,7 @@ export default function AtlasExplorer({
     setChosen(concept);
     setState((s) => ({
       ...s,
+      ...revealSystemsAndUnpeel(s, concept.elements),
       selected: concept.elements,
       isolate: true,
       explode: 0,
@@ -627,6 +670,30 @@ export default function AtlasExplorer({
     }));
   };
 
+  const hideSelected = () => {
+    if (state.selected.length === 0) return;
+    setState((s) => {
+      const selSet = new Set(s.selected);
+      return {
+        ...s,
+        peeled: Array.from(new Set([...(s.peeled ?? []), ...s.selected])),
+        selected: s.selected.filter((id) => !selSet.has(id)),
+        isolate: false,
+      };
+    });
+    setDetails(false);
+  };
+
+  const showAllStructures = () => {
+    setState((s) => ({
+      ...s,
+      peeled: [],
+      peelDepth: 0,
+      isolate: false,
+      visible: Array.from(new Set(SYSTEMS.map((sys) => sys.id))),
+    }));
+  };
+
   const reset = () => {
     setState((s) => ({
       ...initial,
@@ -636,6 +703,10 @@ export default function AtlasExplorer({
     setChosen(null);
     setDetails(false);
     setPanel(null);
+    setClippingOpen(false);
+    setQuery("");
+    setSzpilkiRevealed(false);
+    setSzpilkiAnswer("");
   };
 
   const openPanel = (next: "layers" | "search") => {
@@ -648,11 +719,13 @@ export default function AtlasExplorer({
     t.atlas.viewFront,
     t.atlas.viewSide,
     t.atlas.viewBack,
+    t.atlas.viewTop,
   ];
 
   const activeRegion = state.region ?? "whole";
   const peelDepthPct = Math.round((state.peelDepth ?? 0) * 100);
   const explodePct = Math.round(state.explode * 100);
+  const opacityPct = Math.round((state.opacity ?? 1) * 100);
 
   return (
     <div className="atlas-studio">
@@ -997,9 +1070,9 @@ export default function AtlasExplorer({
               </button>
               <button
                 type="button"
-                onClick={() => setState((s) => ({ ...s, peeled: [] }))}
+                onClick={() => setState((s) => ({ ...s, peeled: [], peelDepth: 0 }))}
               >
-                {isPl ? "Przywróć wszystkie" : "Restore all"}
+                {isPl ? "Pokaż wszystko" : "Show all"}
               </button>
             </div>
           )}
@@ -1033,6 +1106,15 @@ export default function AtlasExplorer({
             >
               <ZoomIn size={13} />
               <span>{isPl ? "Zbliż" : "Zoom"}</span>
+            </button>
+            <button
+              type="button"
+              className="atlas-selection-chip"
+              onClick={hideSelected}
+              title={isPl ? "Ukryj wybraną strukturę" : "Hide selected structure"}
+            >
+              <EyeOff size={13} />
+              <span>{isPl ? "Ukryj" : "Hide"}</span>
             </button>
             <button
               type="button"
@@ -1226,14 +1308,23 @@ export default function AtlasExplorer({
           <span>
             {n(visibleCount)} {t.atlas.visibleStructures}
           </span>
-          <Button
-            variant="ghost"
-            onClick={() =>
-              setState((s) => ({ ...s, visible: [], selected: [], isolate: false }))
-            }
-          >
-            {t.atlas.hideAll}
-          </Button>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            {(state.visible.length < activeSystems.length ||
+              peeledList.length > 0 ||
+              (state.peelDepth ?? 0) > 0) && (
+              <Button variant="ghost" onClick={showAllStructures}>
+                {isPl ? "Pokaż wszystko" : "Show all"}
+              </Button>
+            )}
+            <Button
+              variant="ghost"
+              onClick={() =>
+                setState((s) => ({ ...s, visible: [], selected: [], isolate: false }))
+              }
+            >
+              {t.atlas.hideAll}
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -1294,7 +1385,7 @@ export default function AtlasExplorer({
       )}
 
       <nav className="atlas-view-controls atlas-glass" aria-label={t.atlas.cameraControls}>
-        {(["three-quarter", "front", "side", "back"] as View[]).map((v, i) => (
+        {(["three-quarter", "front", "side", "back", "top"] as View[]).map((v, i) => (
           <Button
             variant="ghost"
             key={v}
@@ -1472,9 +1563,21 @@ export default function AtlasExplorer({
                 <Layers3 size={12} />
                 <span>{t.atlas.explode}</span>
               </button>
+              <button
+                type="button"
+                className={`atlas-slider-tab ${sliderMode === "opacity" ? "active" : ""}`}
+                onClick={() => setSliderMode("opacity")}
+              >
+                <Eye size={12} />
+                <span>{isPl ? "Przezroczystość" : "Opacity"}</span>
+              </button>
             </div>
             <output>
-              {sliderMode === "peel" ? peelDepthPct : explodePct}
+              {sliderMode === "peel"
+                ? peelDepthPct
+                : sliderMode === "explode"
+                  ? explodePct
+                  : opacityPct}
               <span>%</span>
             </output>
           </div>
@@ -1501,7 +1604,7 @@ export default function AtlasExplorer({
                 <span>{isPl ? "Szkielet" : "Skeleton"}</span>
               </div>
             </>
-          ) : (
+          ) : sliderMode === "explode" ? (
             <>
               <Slider
                 aria-label={t.atlas.explode}
@@ -1522,6 +1625,28 @@ export default function AtlasExplorer({
               <div className="atlas-slider-endpoints">
                 <span>{t.atlas.assembled}</span>
                 <span>{t.atlas.everyPiece}</span>
+              </div>
+            </>
+          ) : (
+            <>
+              <Slider
+                aria-label={isPl ? "Przezroczystość warstw" : "Structure opacity"}
+                min={15}
+                max={100}
+                step={1}
+                value={[opacityPct]}
+                onValueChange={(v) => {
+                  const next = Array.isArray(v) ? v[0] : v;
+                  setState((s) => ({
+                    ...s,
+                    opacity: next / 100,
+                    xray: false,
+                  }));
+                }}
+              />
+              <div className="atlas-slider-endpoints">
+                <span>15% ({isPl ? "Szkło" : "Sheer"})</span>
+                <span>100% ({isPl ? "Pełna" : "Solid"})</span>
               </div>
             </>
           )}
@@ -1728,6 +1853,16 @@ export default function AtlasExplorer({
               <Button
                 variant="outline"
                 className="atlas-dissect-btn"
+                onClick={hideSelected}
+              >
+                <EyeOff size={15} />
+                <span>{isPl ? "Ukryj zaznaczone" : "Hide selected"}</span>
+              </Button>
+            </div>
+            <div className="atlas-detail-dissect-grid">
+              <Button
+                variant="outline"
+                className="atlas-dissect-btn"
                 onClick={() =>
                   setState((s) => ({
                     ...s,
@@ -1738,6 +1873,14 @@ export default function AtlasExplorer({
               >
                 <ZoomIn size={15} />
                 <span>{isPl ? "Przybliż tutaj" : "Zoom to structure"}</span>
+              </Button>
+              <Button
+                variant="outline"
+                className="atlas-dissect-btn"
+                onClick={showAllStructures}
+              >
+                <RotateCcw size={15} />
+                <span>{isPl ? "Pokaż wszystko" : "Show all"}</span>
               </Button>
             </div>
             <Button
@@ -1764,41 +1907,82 @@ export default function AtlasExplorer({
 
       <Sheet open={about} onOpenChange={setAbout}>
         <SheetContent className="atlas-about-sheet atlas-glass">
-          <div className="atlas-eyebrow">SOURCE &amp; SCOPE</div>
-          <SheetTitle className="atlas-structure-title">A body, revealed.</SheetTitle>
+          <div className="atlas-eyebrow">
+            {isPl ? "ŹRÓDŁO I ZAKRES" : "SOURCE & SCOPE"}
+          </div>
+          <SheetTitle className="atlas-structure-title">
+            {isPl ? "Anatomia człowieka w 3D." : "A body, revealed."}
+          </SheetTitle>
           <SheetDescription>
-            Explore the adult male reference anatomy from BodyParts3D.
+            {isPl
+              ? "Poznaj pełny model referencyjny anatomii prawidłowej z zasobów BodyParts3D."
+              : "Explore the adult male reference anatomy from BodyParts3D."}
           </SheetDescription>
-          <div className="atlas-about-copy" lang="en">
-            <p>
-              <strong>Male · BodyParts3D</strong>
-              <br />
-              2,234 individual meshes and 3,432 named concepts from an adult male
-              reference anatomy.
-            </p>
-            <p>
-              This reference does not contain every human structure or variation.
-              Named concepts can contain multiple pieces; each source mesh is
-              rendered once.
-            </p>
-            <p>
-              Colors and system groupings are designed for exploration. The geometry
-              is simplified for the web, and short explanations provide general
-              educational context. This is an anatomical reference,{" "}
-              <strong>not a diagnostic or clinical tool</strong>.
-            </p>
-            <h3>Source</h3>
-            <p>
-              BodyParts3D, © The Database Center for Life Science, licensed under
-              Creative Commons Attribution 4.0 International (CC BY 4.0).
-            </p>
-            <a
-              href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View license terms <ArrowUpRight size={12} />
-            </a>
+          <div className="atlas-about-copy" lang={locale}>
+            {isPl ? (
+              <>
+                <p>
+                  <strong>Mężczyzna · BodyParts3D</strong>
+                  <br />
+                  2 234 pojedyncze siatki 3D oraz 3 432 opisane struktury i pojęcia
+                  anatomiczne w modelu referencyjnym dorosłego człowieka.
+                </p>
+                <p>
+                  Model referencyjny nie obejmuje wszystkich wariantów osobniczych.
+                  Pojedyncze pojęcie może składać się z wielu części; każda siatka
+                  źródłowa renderowana jest jednokrotnie.
+                </p>
+                <p>
+                  Barwy układów ułatwiają orientację przestrzenną, a krótkie opisy
+                  zapewniają kontekst dydaktyczny. Jest to atlas edukacyjny,{" "}
+                  <strong>nie stanowi narzędzia diagnostycznego ani klinicznego</strong>.
+                </p>
+                <h3>Źródło danych</h3>
+                <p>
+                  BodyParts3D, © The Database Center for Life Science, licencja
+                  Creative Commons Attribution 4.0 International (CC BY 4.0).
+                </p>
+                <a
+                  href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Warunki licencji <ArrowUpRight size={12} />
+                </a>
+              </>
+            ) : (
+              <>
+                <p>
+                  <strong>Male · BodyParts3D</strong>
+                  <br />
+                  2,234 individual meshes and 3,432 named concepts from an adult male
+                  reference anatomy.
+                </p>
+                <p>
+                  This reference does not contain every human structure or variation.
+                  Named concepts can contain multiple pieces; each source mesh is
+                  rendered once.
+                </p>
+                <p>
+                  Colors and system groupings are designed for exploration. The geometry
+                  is simplified for the web, and short explanations provide general
+                  educational context. This is an anatomical reference,{" "}
+                  <strong>not a diagnostic or clinical tool</strong>.
+                </p>
+                <h3>Source</h3>
+                <p>
+                  BodyParts3D, © The Database Center for Life Science, licensed under
+                  Creative Commons Attribution 4.0 International (CC BY 4.0).
+                </p>
+                <a
+                  href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View license terms <ArrowUpRight size={12} />
+                </a>
+              </>
+            )}
           </div>
         </SheetContent>
       </Sheet>

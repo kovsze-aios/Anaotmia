@@ -163,7 +163,7 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
     formula: "2023",
     sheetCategory: "trial",
     symbol: "MBIP-R0-100-2203",
-    title: "Biologia PR • Arkusz Pokazowy / Próbny CKE (Formuła 2023+)",
+    title: "Biologia PR • Arkusz Pokazowy / Próbny CKE (Formuła 2023)",
     totalPoints: 6,
     totalTasks: 4,
     tasks: [
@@ -185,6 +185,12 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
           "1.1. Malonian ma budowę przestrzenną zbliżoną do bursztynianu i wiąże się odwracalnie z centrum aktywnym enzymu.\n1.2. Zwiększenie stężenia substratu wypiera inhibitor kompetycyjny i przywraca Vmax reakcji.",
         stepByStepJustification:
           "<p>Inhibitor kompetycyjny konkuruje z substratem o miejsce aktywne, zwiększając pozorne Km bez zmiany Vmax.</p>",
+        relatedChapter: {
+          subject: "biologia",
+          slug: "bio1-czesc-55-regulacja-aktywnosci-enzymow",
+          title: "Regulacja aktywności enzymów (część 1/3)",
+          href: "/theory/biologia/bio1-czesc-55-regulacja-aktywnosci-enzymow",
+        },
         subTasks: [
           {
             subTaskNumber: "1.1",
@@ -196,6 +202,12 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
             officialAnswerKey:
               "Inhibitor kompetycyjny wiąże się odwracalnie z centrum aktywnym enzymu. Duży nadmiar substratu zwiększa prawdopodobieństwo zajęcia centrum aktywnego przez bursztynian, dzięki czemu szybkość reakcji dąży do Vmax.",
             animatedSteps: [],
+            relatedChapter: {
+              subject: "biologia",
+              slug: "bio1-czesc-55-regulacja-aktywnosci-enzymow",
+              title: "Regulacja aktywności enzymów (część 1/3)",
+              href: "/theory/biologia/bio1-czesc-55-regulacja-aktywnosci-enzymow",
+            },
           },
           {
             subTaskNumber: "1.2",
@@ -218,6 +230,12 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
             },
             officialAnswerKey: "1. F, 2. P",
             animatedSteps: [],
+            relatedChapter: {
+              subject: "biologia",
+              slug: "bio1-czesc-55-regulacja-aktywnosci-enzymow",
+              title: "Regulacja aktywności enzymów (część 1/3)",
+              href: "/theory/biologia/bio1-czesc-55-regulacja-aktywnosci-enzymow",
+            },
           },
         ],
       },
@@ -239,6 +257,12 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
           "Spadek pH krwi (wzrost stężenia H+ i CO2) stabilizuje formę T hemoglobiny i zmniejsza jej powinowactwo do O2, co zwiększa uwalnianie tlenu do pracujących mięśni.",
         stepByStepJustification:
           "<p>Większe stężenie jonów wodorowych oraz CO2 powoduje przesunięcie krzywej dysocjacji oksyhemoglobiny w prawo.</p>",
+        relatedChapter: {
+          subject: "biologia",
+          slug: "bio3-czesc-60-hemoglobina-i-transport-gazow-oddechowych",
+          title: "Hemoglobina i transport gazów oddechowych",
+          href: "/theory/biologia/bio3-czesc-60-hemoglobina-i-transport-gazow-oddechowych",
+        },
       },
     ],
   },
@@ -272,6 +296,12 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
           "U mszaków dominuje gametofit (1n), natomiast u paprotników pokoleniem dominującym, samodzielnym i większym jest sporofit (2n).",
         stepByStepJustification:
           "<p>Redukcja gametofitu na rzecz sporofitu jest głównym trendem ewolucyjnym roślin lądowych.</p>",
+        relatedChapter: {
+          subject: "biologia",
+          slug: "bio2-czesc-902-botanika-porownawcza-przemiana-pokolen-i-fitohormony",
+          title: "Botanika porównawcza: ewolucja przemiany pokoleń roślin, transport ksylemowo-floemowy i fitohormony",
+          href: "/theory/biologia/bio2-czesc-902-botanika-porownawcza-przemiana-pokolen-i-fitohormony",
+        },
       },
       {
         id: "CKE-BIO-TRIAL-2015-Z2",
@@ -290,6 +320,12 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
         officialAnswerKey: "mRNA: 5'-AUG CCU GGA UAA-3' → Polipeptyd: Met – Pro – Gly (kodon STOP przerywa translację).",
         stepByStepJustification:
           "<p>Transkrypcja przebiega antyrównolegle w kierunku 5'→3' mRNA, gdzie T w matrycy odpowiada A w RNA, a UAA jest kodonem terminacyjnym.</p>",
+        relatedChapter: {
+          subject: "biologia",
+          slug: "bio4-czesc-14-odwrotna-transkrypcja-i-translacja",
+          title: "Odwrotna transkrypcja i translacja",
+          href: "/theory/biologia/bio4-czesc-14-odwrotna-transkrypcja-i-translacja",
+        },
       },
     ],
   },
@@ -301,7 +337,7 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
     formula: "2023",
     sheetCategory: "trial",
     symbol: "MCHP-R0-100-2203",
-    title: "Chemia PR • Arkusz Pokazowy / Próbny CKE (Formuła 2023+)",
+    title: "Chemia PR • Arkusz Pokazowy / Próbny CKE (Formuła 2023)",
     totalPoints: 4,
     totalTasks: 2,
     tasks: [
@@ -323,6 +359,12 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
           "n(HCl) = 0,02 mol; n(NaOH) = 0,01 mol → nadmiar H+ = 0,01 mol w V = 0,2 dm³ → [H+] = 0,05 mol/dm³ → pH = −log(0,05) ≈ 1,30.",
         stepByStepJustification:
           "<p>HCl i NaOH reagują w stosunku 1:1; po zobojętnieniu nadmiar jonów wodorowych rozcieńcza się do łącznej objętości 0,2 dm³.</p>",
+        relatedChapter: {
+          subject: "chemia",
+          slug: "chem2-czesc-1-roztwory-wodne-ph-hydroliza-i-bufory",
+          title: "Roztwory wodne, teorie kwasów i zasad, prawo Ostwalda, hydroliza soli i roztwory buforowe",
+          href: "/theory/chemia/chem2-czesc-1-roztwory-wodne-ph-hydroliza-i-bufory",
+        },
       },
       {
         id: "CKE-CHEM-TRIAL-2023-Z2",
@@ -342,6 +384,12 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
           "Anoda (−): Zn → Zn²⁺ + 2e⁻ | Katoda (+): Cu²⁺ + 2e⁻ → Cu | SEM = 0,34 V − (−0,76 V) = 1,10 V.",
         stepByStepJustification:
           "<p>Półogniwo o wyższym potencjale standardowym (Cu²⁺/Cu) pełni funkcję katody (redukcja).</p>",
+        relatedChapter: {
+          subject: "chemia",
+          slug: "chem2-czesc-3-elektrochemia-szereg-napieciowy-ogniwa-i-korozja",
+          title: "Elektrochemia: bilans jonowo-elektronowy redoks, potencjały standardowe, ogniwo Daniella i korozja",
+          href: "/theory/chemia/chem2-czesc-3-elektrochemia-szereg-napieciowy-ogniwa-i-korozja",
+        },
       },
     ],
   },
@@ -374,6 +422,12 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
         officialAnswerKey: "Hybrydyzacja sp²; 5 wiązań σ (cztery C–H oraz jedno C–C) i 1 wiązanie π (C=C).",
         stepByStepJustification:
           "<p>Atom węgla tworzy 3 wiązania σ w płaszczyźnie (kąty 120°), a niezhybrydyzowane orbitale 2p tworzą wiązanie π.</p>",
+        relatedChapter: {
+          subject: "chemia",
+          slug: "chem3-czesc-1-weglowodory-hybrydyzacja-i-mechanizmy-reakcji",
+          title: "Węglowodory nasycone, nienasycone i aromatyczne: hybrydyzacja oraz mechanizmy SR, AE i SE",
+          href: "/theory/chemia/chem3-czesc-1-weglowodory-hybrydyzacja-i-mechanizmy-reakcji",
+        },
       },
       {
         id: "CKE-CHEM-TRIAL-2015-Z2",
@@ -392,6 +446,12 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
         officialAnswerKey: "Woda bromowa (Br₂(aq)): odbarwia się tylko w próbce z glukozą (aldozą utlenianą do kwasu glukonowego).",
         stepByStepJustification:
           "<p>Próba Tollensa i Trommera jest pozytywna dla obu cukrów, natomiast łagodny utleniacz Br₂(aq) utlenia jedynie grupę aldehydową glukozy.</p>",
+        relatedChapter: {
+          subject: "chemia",
+          slug: "chem3-czesc-4-aminy-aminokwasy-cukry-i-chemia-polimerow",
+          title: "Aminy, aminokwasy (punkt izoelektryczny pI), sacharydy Hawortha oraz reakcje polimeryzacji i polikondensacji",
+          href: "/theory/chemia/chem3-czesc-4-aminy-aminokwasy-cukry-i-chemia-polimerow",
+        },
       },
     ],
   },
@@ -403,7 +463,7 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
     formula: "2023",
     sheetCategory: "official",
     symbol: "EFIP-R0-100-2405",
-    title: "Fizyka PR • CKE 2024 (maj) • Formuła 2023+",
+    title: "Fizyka PR • CKE 2024 (maj) • Formuła 2023",
     totalPoints: 4,
     totalTasks: 2,
     tasks: [
@@ -514,7 +574,7 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
     formula: "2023",
     sheetCategory: "trial",
     symbol: "MFIP-R0-PR-2203",
-    title: "Fizyka PR • Arkusz Próbny CKE (Formuła 2023+)",
+    title: "Fizyka PR • Arkusz Próbny CKE (Formuła 2023)",
     totalPoints: 2,
     totalTasks: 1,
     tasks: [
@@ -577,7 +637,7 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
     formula: "2023",
     sheetCategory: "official",
     symbol: "EMAP-P0-100-2405",
-    title: "Matematyka • CKE 2024 (maj) • Formuła 2023+",
+    title: "Matematyka • CKE 2024 (maj) • Formuła 2023",
     totalPoints: 4,
     totalTasks: 2,
     tasks: [
@@ -680,7 +740,7 @@ const SUPPLEMENTAL_CKE_SHEETS: CkeExamSheet[] = [
     formula: "2023",
     sheetCategory: "trial",
     symbol: "MMAP-P0-PR-2203",
-    title: "Matematyka • Arkusz Pokazowy / Próbny CKE (Formuła 2023+)",
+    title: "Matematyka • Arkusz Pokazowy / Próbny CKE (Formuła 2023)",
     totalPoints: 2,
     totalTasks: 1,
     tasks: [
@@ -857,6 +917,7 @@ export function getPdfOverlaysForPage(
             answerText: st.officialAnswerKey,
             interactiveTableData: st.interactiveTableData,
             step: task.stepByStepJustification,
+            relatedChapter: st.relatedChapter ?? task.relatedChapter,
           }))
         : [
             {
@@ -867,6 +928,7 @@ export function getPdfOverlaysForPage(
               answerText: task.officialAnswerKey,
               interactiveTableData: task.interactiveTableData,
               step: task.stepByStepJustification,
+              relatedChapter: task.relatedChapter,
             },
           ];
 
@@ -900,6 +962,7 @@ export function getPdfOverlaysForPage(
         truthChoices: item.interactiveTableData?.rows.map((r) =>
           r.correctAnswer.toUpperCase() === "F" ? "F" : "P",
         ),
+        relatedChapter: item.relatedChapter,
       });
     }
   }

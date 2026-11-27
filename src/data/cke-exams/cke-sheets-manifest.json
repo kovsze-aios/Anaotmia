@@ -741,7 +741,7 @@
   "biologia-2023-pokazowy-f2023": {
     "id": "biologia-2023-pokazowy-f2023",
     "symbol": "MBIP-R0-100-2203",
-    "title": "Biologia PR • Arkusz Pokazowy / Próbny CKE (Formuła 2023+)",
+    "title": "Biologia PR • Arkusz Pokazowy / Próbny CKE (Formuła 2023)",
     "pageImageUrls": [],
     "totalBundles": 2,
     "totalSubTasks": 3,
@@ -759,7 +759,7 @@
   "chemia-2023-pokazowy-f2023": {
     "id": "chemia-2023-pokazowy-f2023",
     "symbol": "MCHP-R0-100-2203",
-    "title": "Chemia PR • Arkusz Pokazowy / Próbny CKE (Formuła 2023+)",
+    "title": "Chemia PR • Arkusz Pokazowy / Próbny CKE (Formuła 2023)",
     "pageImageUrls": [],
     "totalBundles": 2,
     "totalSubTasks": 2,
@@ -777,7 +777,7 @@
   "fizyka-2024-maj-f2023": {
     "id": "fizyka-2024-maj-f2023",
     "symbol": "EFIP-R0-100-2405",
-    "title": "Fizyka PR • CKE 2024 (maj) • Formuła 2023+",
+    "title": "Fizyka PR • CKE 2024 (maj) • Formuła 2023",
     "pageImageUrls": [],
     "totalBundles": 2,
     "totalSubTasks": 2,
@@ -795,7 +795,7 @@
   "fizyka-2023-pokazowy-f2023": {
     "id": "fizyka-2023-pokazowy-f2023",
     "symbol": "MFIP-R0-PR-2203",
-    "title": "Fizyka PR • Arkusz Próbny CKE (Formuła 2023+)",
+    "title": "Fizyka PR • Arkusz Próbny CKE (Formuła 2023)",
     "pageImageUrls": [],
     "totalBundles": 1,
     "totalSubTasks": 1,
@@ -813,7 +813,7 @@
   "matematyka-2024-maj-f2023": {
     "id": "matematyka-2024-maj-f2023",
     "symbol": "EMAP-P0-100-2405",
-    "title": "Matematyka • CKE 2024 (maj) • Formuła 2023+",
+    "title": "Matematyka • CKE 2024 (maj) • Formuła 2023",
     "pageImageUrls": [],
     "totalBundles": 2,
     "totalSubTasks": 2,
@@ -831,7 +831,7 @@
   "matematyka-2023-pokazowy-f2023": {
     "id": "matematyka-2023-pokazowy-f2023",
     "symbol": "MMAP-P0-PR-2203",
-    "title": "Matematyka • Arkusz Pokazowy / Próbny CKE (Formuła 2023+)",
+    "title": "Matematyka • Arkusz Pokazowy / Próbny CKE (Formuła 2023)",
     "pageImageUrls": [],
     "totalBundles": 1,
     "totalSubTasks": 1,

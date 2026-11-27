@@ -90,17 +90,17 @@ export function buildCkeGuidelinesPageHtml(
 ): string {
   const statusBadge =
     meta.status === "2023-only"
-      ? "NOWA MATURA 2023+ (Wyłączone lub ograniczone w Formule 2015)"
+      ? "FORMUŁA 2023 (NOWA MATURA) (Wyłączone lub ograniczone w Formule 2015)"
       : meta.status === "2015-only"
         ? "FORMUŁA 2015 (Szczegółowe wymaganie archiwalne CKE)"
-        : "RDZEŃ CKE (Obowiązuje w Formule 2015 oraz Formule 2023+)";
+        : "RDZEŃ CKE (Obowiązuje w Formule 2015 oraz Formule 2023)";
 
   const reqItems = sectionCurr.requirements
     .map(
       (r) =>
         `<li><strong>[${r.code}]</strong> ${r.description}${
           r.status === "2023-only"
-            ? " <em>(Kluczowe w Formule 2023+ — [Niewymagane w Formule 2015])</em>"
+            ? " <em>(Kluczowe w Formule 2023 — [Niewymagane w Formule 2015])</em>"
             : r.status === "2015-only"
               ? " <em>(Wymaganie specyficzne dla Formuły 2015)</em>"
               : ""
@@ -127,9 +127,9 @@ export function buildCkeGuidelinesPageHtml(
     `<p><strong>Status w podstawie programowej:</strong> <em>${statusBadge}</em> — <strong>${sectionCurr.sectionCode}</strong> (${meta.requirementCodes.join(", ")}). Temat: <strong>${chapterTitle}</strong>.</p>`,
     `<h4>1. Wymagania szczegółowe CKE dla tego działu</h4>`,
     `<ul>${reqItems}</ul>`,
-    `<h4>2. Różnice między Formułą 2015 a Formułą 2023+</h4>`,
+    `<h4>2. Różnice między Formułą 2015 a Formułą 2023</h4>`,
     `<ul>`,
-    `<li><strong>Matura Formuła 2023+ (Nowa Podstawa):</strong> ${sectionCurr.formulaDifferences.formula2023}</li>`,
+    `<li><strong>Formuła 2023 (Nowa matura):</strong> ${sectionCurr.formulaDifferences.formula2023}</li>`,
     `<li><strong>Matura Formuła 2015:</strong> ${sectionCurr.formulaDifferences.formula2015}</li>`,
     `</ul>`,
     `<h4>3. Pułapki CKE i najczęstsze błędy egzaminacyjne</h4>`,
@@ -502,7 +502,7 @@ const BIOLOGY_SEED_CHAPTERS: Array<{
     status: "2023-only",
     formulas: ["2023"],
     requirementCodes: ["VIII.4.a"],
-    chapterTitle: "Precyzyjna edycja genomu: system CRISPR-Cas9 oraz sekwencjonowanie NGS [Nowa Matura 2023+]",
+    chapterTitle: "Precyzyjna edycja genomu: system CRISPR-Cas9 oraz sekwencjonowanie NGS [Formuła 2023]",
     htmlPages: [
       `<h3 id="mechanizm-edycji-genomu-crispr-cas9">Mechanizm edycji genomu w systemie CRISPR-Cas9</h3>
       <p>System <strong>CRISPR-Cas9</strong> wywodzi się z naturalnego mechanizmu obrony adaptacyjnej bakterii i archeowców przed bakteriofagami. W inżynierii genetycznej stanowi precyzyjne narzędzie molekularne pozwalające na celowane przecięcie i modyfikację wybranej sekwencji DNA w żywej komórce.</p>
@@ -538,11 +538,11 @@ const CHEMISTRY_SEED_CHAPTERS: Array<{
     status: "2023-only",
     formulas: ["2023"],
     requirementCodes: ["III.3.a"],
-    chapterTitle: "Obliczenia termochemiczne — Prawo Hessa, entalpia tworzenia i spalania [Nowa Matura 2023+]",
+    chapterTitle: "Obliczenia termochemiczne — Prawo Hessa, entalpia tworzenia i spalania [Formuła 2023]",
     htmlPages: [
       `<h3 id="prawo-hessa-i-cykle-termochemiczne">Prawo Hessa i obliczenia standardowej entalpii reakcji</h3>
       <p>Zgodnie z <strong>prawem Hessa</strong> efekt cieplny reakcji chemicznej (zmiana entalpii <strong>ΔH°</strong>) prowadzonej w stałym ciśnieniu lub w stałej objętości zależy wyłącznie od stanu początkowego (substratów) i stanu końcowego (produktów), a nie zależy od drogi (liczby etapów pośrednich), jaką biegnie reakcja.</p>
-      <h4>Dwa główne wzory obliczeniowe na maturze CKE (Formuła 2023+)</h4>
+      <h4>Dwa główne wzory obliczeniowe na maturze CKE (Formuła 2023)</h4>
       <ul>
         <li><strong>Z entalpii tworzenia (ΔH°tw):</strong> ΔH°reakcji = ∑ n · ΔH°tw(produktów) − ∑ m · ΔH°tw(substratów). Pamiętaj, że standardowa entalpia tworzenia pierwiastków w trwałym stanie podstawowym (np. O2(g), H2(g), C(grafit), N2(g)) wynosi <strong>0 kJ/mol</strong>!</li>
         <li><strong>Z entalpii spalania (ΔH°sp):</strong> ΔH°reakcji = ∑ m · ΔH°sp(substratów) − ∑ n · ΔH°sp(produktów).</li>
@@ -561,7 +561,7 @@ const CHEMISTRY_SEED_CHAPTERS: Array<{
     status: "2023-only",
     formulas: ["2023"],
     requirementCodes: ["V.4.a"],
-    chapterTitle: "Iloczyn rozpuszczalności (Kso), wytrącanie osadów i efekt wspólnego jonu [Nowa Matura 2023+]",
+    chapterTitle: "Iloczyn rozpuszczalności (Kso), wytrącanie osadów i efekt wspólnego jonu [Formuła 2023]",
     htmlPages: [
       `<h3 id="iloczyn-rozpuszczalnosci-kso">Iloczyn rozpuszczalności (Kso) i warunek strącenia osadu</h3>
       <p>W nasyconym roztworze trudno rozpuszczalnego elektrolitu ustala się stan równowagi dynamicznej między osadem a jonami w roztworze: <strong>M_aX_b(s) ⇄ a M^(b+)(aq) + b X^(a-)(aq)</strong>. Wyrażenie na <strong>iloczyn rozpuszczalności Kso</strong> ma postać: <strong>Kso = [M^(b+)]^a · [X^(a-)]^b</strong>.</p>
@@ -777,7 +777,7 @@ const CHEMISTRY_SEED_CHAPTERS: Array<{
     status: "2023-only",
     formulas: ["2023"],
     requirementCodes: ["XII.3.a"],
-    chapterTitle: "Stereoizomeria optyczna: chiralność, projekcje Fischera, enancjomery, diastereoizomery i forma mezo [Nowa Matura 2023+]",
+    chapterTitle: "Stereoizomeria optyczna: chiralność, projekcje Fischera, enancjomery, diastereoizomery i forma mezo [Formuła 2023]",
     htmlPages: [
       `<h3 id="stereoizomeria-optyczna-i-projekcje-fischera">Izomeria optyczna, projekcje Fischera i forma mezo</h3>
       <p>Atom węgla o hybrydyzacji <strong>sp3</strong> połączony z <strong>czterema różnymi podstawnikami</strong> nazywamy asymetrycznym atomem węgla (centrum chiralności / centrum stereogenicznym <strong>C*</strong>). Cząsteczka, która nie pokrywa się ze swoim odbiciem lustrzanym i nie posiada płaszczyzny symetrii, jest <strong>chiralna</strong> i czynna optycznie (skręca płaszczyznę światła spolaryzowanego).</p>

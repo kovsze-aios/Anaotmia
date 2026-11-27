@@ -56,12 +56,12 @@ function CourseCard({ course }: { course: SportNotesCourse }) {
 
         {course.supportedFormulas && course.supportedFormulas.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {course.supportedFormulas.map((f) => (
+              {course.supportedFormulas.map((f) => (
               <span
                 key={f}
                 className="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
               >
-                Formuła {f}
+                {f === "2023" ? "Formuła 2023 (Nowa matura)" : "Formuła 2015"}
               </span>
             ))}
           </div>
@@ -230,7 +230,7 @@ export function CoursesCatalogView() {
                 id="track-matura-heading"
                 className="mt-1 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-100"
               >
-                Kursy Maturalne CKE (Formuła 2015 & 2023+)
+                Kursy Maturalne CKE (Formuła 2023 i Formuła 2015)
               </h2>
             </div>
             <span className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">

@@ -2,7 +2,7 @@ import type { MaturaSubject } from "../../models";
 
 export const chemia: MaturaSubject = {
   id: "chemia",
-  title: "Chemia — Matura CKE 2015+",
+  title: "Chemia — Formuła 2023 i Formuła 2015",
   shortTitle: "Chemia",
   icon: "⚗️",
   records: [

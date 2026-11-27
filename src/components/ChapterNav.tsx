@@ -121,7 +121,7 @@ export function ChapterNav({
               href={`${maturaLandingPath}?formula=2023#sekcja-matura`}
               className="rounded-md px-2 py-1.5 text-xs text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
             >
-              Formuła 2023+ (2015+)
+              Formuła 2023 (Nowa matura)
             </Link>
             <Link
               href={`${maturaLandingPath}?formula=2015#sekcja-matura`}

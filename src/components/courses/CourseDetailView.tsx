@@ -221,7 +221,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
               key={f}
               className="rounded border border-zinc-200 bg-white px-2 py-0.5 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
             >
-              Formuła {f}
+              {f === "2023" ? "Formuła 2023 (Nowa matura)" : "Formuła 2015"}
             </span>
           ))}
         </div>

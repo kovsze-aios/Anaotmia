@@ -118,15 +118,15 @@ export function CkeStatusBadge({
   const label =
     resolvedTier === "cke-2023-only"
       ? compact
-        ? "NOWA 2023+"
-        : "NOWA MATURA 2023+"
+        ? "FORMUŁA 2023"
+        : "FORMUŁA 2023 (NOWA MATURA)"
       : resolvedTier === "cke-2015-only"
         ? "FORMUŁA 2015"
         : resolvedTier === "academic-extra"
           ? "EXTRA / STUDIA"
           : compact
             ? "CKE RDZEŃ"
-            : "CKE RDZEŃ (2015 + 2023)";
+            : "CKE RDZEŃ (2015 I 2023)";
 
   return <span className={cn(MONOCHROME_BADGE_CLASS, className)}>{label}</span>;
 }
@@ -134,8 +134,8 @@ export function CkeStatusBadge({
 /**
  * 4-Mode Segmented Control Switcher:
  * 1) Full Knowledge (100% + Extra)
- * 2) Matura 2023+ (Nowa)
- * 3) Matura 2015 (Stara)
+ * 2) Formuła 2023 (Nowa matura)
+ * 3) Formuła 2015
  * 4) Official CKE Exams
  */
 export function CurriculumModeSwitcher({
@@ -161,13 +161,13 @@ export function CurriculumModeSwitcher({
     },
     {
       id: "matura-2023",
-      label: "Matura 2023+ (Nowa)",
-      shortLabel: "Matura 2023+",
+      label: "Formuła 2023 (Nowa matura)",
+      shortLabel: "Formuła 2023",
     },
     {
       id: "matura-2015",
-      label: "Matura 2015 (Stara)",
-      shortLabel: "Matura 2015",
+      label: "Formuła 2015",
+      shortLabel: "Formuła 2015",
     },
     {
       id: "cke-exams",
@@ -224,7 +224,7 @@ export function CkeFormulaSwitcher({
 }) {
   const options: { id: FormulaFilterMode; label: string; shortLabel: string }[] = [
     { id: "all", label: "Wszystkie", shortLabel: "Wszystkie" },
-    { id: "2023", label: "Formuła 2023+ (Nowa)", shortLabel: "Formuła 2023+" },
+    { id: "2023", label: "Formuła 2023 (Nowa matura)", shortLabel: "Formuła 2023" },
     { id: "2015", label: "Formuła 2015", shortLabel: "Formuła 2015" },
   ];
 

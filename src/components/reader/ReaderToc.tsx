@@ -211,7 +211,7 @@ export function ReaderToc({ spine, position, basePath }: ReaderTocProps) {
                     onClick={() => setOpen(false)}
                     className="block rounded-lg px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
                   >
-                    Formuła 2023+ (2015+)
+                    Formuła 2023 (Nowa matura)
                   </Link>
                   <Link
                     href={`${maturaLandingPath}?formula=2015#sekcja-matura`}

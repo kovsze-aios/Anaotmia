@@ -250,7 +250,7 @@ const FIZYKA_SEEDS: OerSeedDomain[] = [
         sectionCode: "Fizyka — Termodynamika",
         requirementCodes: ["FIZ-CKE-TERMO", "THERMO-1", "THERMO-2"],
         diffs2015vs2023:
-          "Zarówno w F2015, jak i F2023+ obowiązuje bilans cieplny, pierwsza zasada termodynamiki (ΔU = Q + W) oraz sprawność cyklu Carnota; entropia S wprowadzana jest jakościowo i w rozszerzeniu akademickim.",
+          "Zarówno w F2015, jak i Formuła 2023 obowiązuje bilans cieplny, pierwsza zasada termodynamiki (ΔU = Q + W) oraz sprawność cyklu Carnota; entropia S wprowadzana jest jakościowo i w rozszerzeniu akademickim.",
         oerSource: "OpenStax University Physics Vol. 2 (CC BY 4.0) — Thermodynamics",
         htmlPages: [
           `<h2 id="fiz-zasady-termodynamiki-i-entropia">Termodynamika układów otwartych</h2>
@@ -417,7 +417,7 @@ const BIOCHEMIA_SEEDS: OerSeedDomain[] = [
         sectionCode: "Biochemia — Metabolizm węglowodanów",
         requirementCodes: ["BIOC-MET-1"],
         diffs2015vs2023:
-          "Matura 2023+ rezygnuje z nazw wszystkich 8 metabolitów pośrednich cyklu Krebsa; dział Biochemii przywraca pełne enzymy regulatorowe (PFK-1, dehydrogenaza pirogronianowa, syntaza cytrynianowa).",
+          "Formuła 2023 rezygnuje z nazw wszystkich 8 metabolitów pośrednich cyklu Krebsa; dział Biochemii przywraca pełne enzymy regulatorowe (PFK-1, dehydrogenaza pirogronianowa, syntaza cytrynianowa).",
         oerSource: "Biochemistry Free For All & OpenStax Biology 2e (CC BY 4.0)",
         htmlPages: [
           `<h2 id="biochem-cykl-krebsa-i-glukoneogeneza">Kluczowe punkty kontroli glikolizy i cyklu Krebsa</h2>

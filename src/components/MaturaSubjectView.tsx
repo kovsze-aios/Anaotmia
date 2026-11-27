@@ -301,7 +301,7 @@ function MaturaSubjectViewInner({
               className="focus-ring inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
             >
               <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
-              <span>Podręcznik {subjectName} 2023+</span>
+              <span>Podręcznik {subjectName} — Formuła 2023</span>
             </Link>
             <Link
               href="/atlas"

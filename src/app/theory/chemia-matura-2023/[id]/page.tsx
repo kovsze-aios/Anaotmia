@@ -5,7 +5,7 @@ import { getTheorySectionWithDomain } from "@/server";
 import { absoluteUrl, chapterDescription } from "@/lib/seo";
 
 const SUBJECT = "chemia-matura-2023" as const;
-const SUBJECT_LABEL = "Chemia — Matura 2023+";
+const SUBJECT_LABEL = "Chemia — Formuła 2023";
 const BASE_PATH = "/theory/chemia-matura-2023";
 
 interface Props {
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const { section, domain } = found;
-  const title = `${section.title} — Matura 2023+`;
+  const title = `${section.title} — Formuła 2023`;
   const description = chapterDescription(section);
   const url = absoluteUrl(`${BASE_PATH}/${section.id}`);
   const ogImage = `/api/og?title=${encodeURIComponent(section.title)}&domain=${encodeURIComponent(domain.title)}`;
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: url },
     openGraph: {
-      title: `${section.title} | Matura Chemia 2023+ | SportNotes`,
+      title: `${section.title} | Matura Chemia Formuła 2023 | SportNotes`,
       description,
       type: "article",
       url,
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${section.title} | Matura Chemia 2023+ | SportNotes`,
+      title: `${section.title} | Matura Chemia Formuła 2023 | SportNotes`,
       description,
       images: [ogImage],
     },

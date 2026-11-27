@@ -15,9 +15,9 @@ import {
 import { CkeStatusBadge } from "@/components/matura/CkeFormulaControls";
 
 export const metadata: Metadata = {
-  title: "Matura CKE — Podręczniki (Formuła 2023+ i 2015) oraz Arkusze",
+  title: "Matura CKE — Podręczniki (Formuła 2023 i Formuła 2015) oraz Arkusze",
   description:
-    "Dedykowane centrum maturalne CKE: 4 kompletne podręczniki cyfrowe (Biologia i Chemia w Formule 2023+ oraz Formule 2015) oraz pełne arkusze CKE 1:1 (2015–2024) z wyciętymi rycinami i animowanym kluczem odpowiedzi.",
+    "Dedykowane centrum maturalne CKE: 4 kompletne podręczniki cyfrowe (Biologia i Chemia w Formule 2023 (Nowa matura) oraz Formule 2015) oraz pełne arkusze CKE 1:1 (2015–2024) z wyciętymi rycinami i animowanym kluczem odpowiedzi.",
   openGraph: {
     siteName: "SportNotes",
   },
@@ -102,7 +102,7 @@ export default function MaturaPage() {
           <span>Centrum Maturalne CKE — Podręczniki i Arkusze</span>
         </h1>
         <p className="mt-2 max-w-3xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-          Wybierz dedykowany podręcznik dopasowany do Twojej formuły egzaminacyjnej (Nowa Matura 2023+ lub Formuła 2015) lub rozwiąż pełne 60-punktowe arkusze CKE 1:1 z wyciętymi rycinami, interaktywnymi tabelami P/F i animowanym kluczem <em>lemo-opuscar</em>.
+          Wybierz dedykowany podręcznik dopasowany do Twojej formuły egzaminacyjnej (Formuła 2023 (Nowa matura) lub Formuła 2015) lub rozwiąż pełne 60-punktowe arkusze CKE 1:1 z wyciętymi rycinami, interaktywnymi tabelami P/F i animowanym kluczem <em>lemo-opuscar</em>.
         </p>
       </div>
 
@@ -115,13 +115,13 @@ export default function MaturaPage() {
             <span className="matura-card__icon inline-flex items-center justify-center">
               <Dna className="size-6 text-zinc-700 dark:text-zinc-300" aria-hidden="true" />
             </span>
-            <CkeStatusBadge status="2023-only" />
+            <CkeStatusBadge status="2023-only" compact />
           </div>
-          <h3 className="matura-card__title">Biologia — Matura Nowa Podstawa (2023+)</h3>
+          <h3 className="matura-card__title">Biologia — Formuła 2023 (Nowa matura)</h3>
           <p className="matura-card__desc">
             11 działów CKE (Dział I–XI): od chemizmu życia i metabolizmu po inżynierię genetyczną (CRISPR-Cas9), ewolucję i ekologię.
           </p>
-          <span className="matura-card__cta">Otwórz podręcznik 2023+ →</span>
+          <span className="matura-card__cta">Otwórz podręcznik Formuła 2023 →</span>
         </Link>
 
         <Link href="/theory/biologia-matura-2015" className="matura-card min-w-0">
@@ -129,13 +129,13 @@ export default function MaturaPage() {
             <span className="matura-card__icon inline-flex items-center justify-center">
               <Leaf className="size-6 text-zinc-700 dark:text-zinc-300" aria-hidden="true" />
             </span>
-            <CkeStatusBadge status="2015-only" />
+            <CkeStatusBadge status="2015-only" compact />
           </div>
-          <h3 className="matura-card__title">Biologia — Matura Formuła 2015</h3>
+          <h3 className="matura-card__title">Biologia — Formuła 2015</h3>
           <p className="matura-card__desc">
             Pełny zakres Formuły 2015 (Dział I–XI), w tym rozszerzona systematyka bezkręgowców oraz szczegółowe cykle rozwojowe pasożytów.
           </p>
-          <span className="matura-card__cta">Otwórz podręcznik 2015 →</span>
+          <span className="matura-card__cta">Otwórz podręcznik Formuła 2015 →</span>
         </Link>
 
         <Link href="/theory/chemia-matura-2023" className="matura-card min-w-0">
@@ -143,13 +143,13 @@ export default function MaturaPage() {
             <span className="matura-card__icon inline-flex items-center justify-center">
               <Atom className="size-6 text-zinc-700 dark:text-zinc-300" aria-hidden="true" />
             </span>
-            <CkeStatusBadge status="2023-only" />
+            <CkeStatusBadge status="2023-only" compact />
           </div>
-          <h3 className="matura-card__title">Chemia — Matura Nowa Podstawa (2023+)</h3>
+          <h3 className="matura-card__title">Chemia — Formuła 2023 (Nowa matura)</h3>
           <p className="matura-card__desc">
             13 działów CKE (Dział I–XIII): budowa atomu, Prawo Hessa, iloczyn rozpuszczalności Kso, elektrochemia oraz pełna chemia organiczna i stereochemia (Fischer, Haworth).
           </p>
-          <span className="matura-card__cta">Otwórz podręcznik 2023+ →</span>
+          <span className="matura-card__cta">Otwórz podręcznik Formuła 2023 →</span>
         </Link>
 
         <Link href="/theory/chemia-matura-2015" className="matura-card min-w-0">
@@ -157,13 +157,13 @@ export default function MaturaPage() {
             <span className="matura-card__icon inline-flex items-center justify-center">
               <Beaker className="size-6 text-zinc-700 dark:text-zinc-300" aria-hidden="true" />
             </span>
-            <CkeStatusBadge status="2015-only" />
+            <CkeStatusBadge status="2015-only" compact />
           </div>
-          <h3 className="matura-card__title">Chemia — Matura Formuła 2015</h3>
+          <h3 className="matura-card__title">Chemia — Formuła 2015</h3>
           <p className="matura-card__desc">
             13 działów CKE dla zdających w Formule 2015: stechiometria, rozbudowane ciągi przemian nieorganicznych, równowagi jonowe i chemia organiczna.
           </p>
-          <span className="matura-card__cta">Otwórz podręcznik 2015 →</span>
+          <span className="matura-card__cta">Otwórz podręcznik Formuła 2015 →</span>
         </Link>
       </div>
 

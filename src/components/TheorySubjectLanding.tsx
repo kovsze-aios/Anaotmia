@@ -65,32 +65,41 @@ export function TheorySubjectLanding({
   };
 
   return (
-    <div className="textbook-welcome">
+    <div className="textbook-welcome w-full max-w-full min-w-0 box-border">
       <h1>{heading}</h1>
       <p>{intro}</p>
 
-      <div className="textbook-welcome__exam">
-        <h2 className="w-fit rounded-md border border-zinc-200 bg-zinc-100 px-2 py-1 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
+      <div className="textbook-welcome__exam w-full max-w-full min-w-0 box-border">
+        <h2 className="w-fit max-w-full rounded-md border border-zinc-200 bg-zinc-100 px-2 py-1 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
           {scopeHeading}
         </h2>
         <p>{domainsLabel}</p>
-        <div className="textbook-welcome__domain-grid">
+        <div className="textbook-welcome__domain-grid grid w-full max-w-full min-w-0 box-border grid-cols-1 gap-2.5 md:grid-cols-2">
           {visibleDomains.map((domain) => {
             const isExpanded = expandedDomainIds.has(domain.id);
             return (
               <div
                 key={domain.id}
-                className={isExpanded ? "sm:col-span-2" : undefined}
+                className={
+                  isExpanded
+                    ? "min-w-0 w-full max-w-full box-border md:col-span-2"
+                    : "min-w-0 w-full max-w-full box-border"
+                }
               >
                 <button
                   type="button"
                   onClick={() => toggleDomain(domain.id)}
                   aria-expanded={isExpanded}
-                  className="textbook-welcome__domain-btn flex items-center justify-between gap-2 focus-ring"
+                  className="textbook-welcome__domain-btn flex w-full max-w-full min-w-0 box-border items-center justify-between gap-2 text-left focus-ring"
                 >
-                  <span className="flex min-w-0 items-center gap-2 font-medium">
-                    <MonochromeIcon icon={domain.icon} className="size-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
-                    <span className="truncate">{domain.title}</span>
+                  <span className="flex min-w-0 flex-1 items-center gap-2 font-medium">
+                    <MonochromeIcon
+                      icon={domain.icon}
+                      className="size-4 shrink-0 text-zinc-500 dark:text-zinc-400"
+                    />
+                    <span className="min-w-0 flex-1 break-words leading-snug">
+                      {domain.title}
+                    </span>
                   </span>
                   <span className="flex shrink-0 items-center gap-2 text-xs text-zinc-500">
                     <span className="tabular-nums">{domain.sections.length}</span>
@@ -99,17 +108,19 @@ export function TheorySubjectLanding({
                 </button>
 
                 {isExpanded && (
-                  <ul className="mt-2 space-y-1 rounded-lg border border-zinc-200 bg-zinc-50 p-2.5 dark:border-zinc-800 dark:bg-zinc-950/90">
+                  <ul className="mt-2 w-full max-w-full min-w-0 box-border space-y-1 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50 p-2.5 dark:border-zinc-800 dark:bg-zinc-950/90">
                     {domain.sections.map((section, idx) => (
-                      <li key={section.id}>
+                      <li key={section.id} className="min-w-0 max-w-full">
                         <Link
                           href={`${basePath}/${section.id}`}
-                          className="flex items-start gap-2 rounded-md px-2.5 py-2 text-xs leading-relaxed text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                          className="flex min-w-0 max-w-full items-start gap-2 rounded-md px-2.5 py-2 text-xs leading-relaxed text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
                         >
                           <span className="shrink-0 font-mono text-zinc-400 dark:text-zinc-500">
                             {idx + 1}.
                           </span>
-                          <span>{section.title}</span>
+                          <span className="min-w-0 flex-1 break-words">
+                            {section.title}
+                          </span>
                         </Link>
                       </li>
                     ))}
@@ -129,7 +140,11 @@ export function TheorySubjectLanding({
       {isMaturaSubject && (
         <>
           <hr className="my-10 border-t border-zinc-200 dark:border-zinc-800" />
-          <section id="sekcja-matura" aria-labelledby="matura-section-heading">
+          <section
+            id="sekcja-matura"
+            aria-labelledby="matura-section-heading"
+            className="w-full max-w-full min-w-0 box-border"
+          >
             <div className="mb-4">
               <h2
                 id="matura-section-heading"

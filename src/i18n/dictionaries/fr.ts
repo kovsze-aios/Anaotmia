@@ -93,7 +93,8 @@ const fr: Dictionary = {
     viewFront: "Vue de face",
     viewSide: "Vue de côté",
     viewBack: "Vue de dos",
-    viewLetters: ["¾", "F", "C", "D"],
+    viewTop: "Vue de dessus",
+    viewLetters: ["¾", "F", "C", "D", "H"],
     autoRotate: "Rotation automatique",
     rotateModel: "Faire pivoter le modèle",
     pauseRotation: "Suspendre la rotation",
@@ -150,7 +151,7 @@ const fr: Dictionary = {
 
   subjects: {
     academicSubtitle: "Manuel universitaire",
-    maturaSubtitle: "Programme complet + Matura 2015 / 2023+",
+    maturaSubtitle: "Programme complet + Formuła 2015 / Formuła 2023",
     oerSubtitle: "Bibliothèque Universitaire OER",
     anatomy: "Anatomie",
     anatomyBody: "8 domaines anatomiques — de l'ostéologie aux organes des sens.",

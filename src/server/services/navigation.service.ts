@@ -95,13 +95,13 @@ export function getSidebarNavigation(): SidebarNavigation {
   const maturaBiology = [
     {
       href: "/theory/biologia-matura-2023",
-      label: "Biologia — Nowa Matura (Formuła 2023+)",
-      badge: "NOWA 2023+",
+      label: "Biologia — Formuła 2023 (Nowa matura)",
+      badge: "FORMUŁA 2023",
       formula: "2023" as const,
     },
     {
       href: "/theory/biologia-matura-2015",
-      label: "Biologia — Matura Formuła 2015",
+      label: "Biologia — Formuła 2015",
       badge: "FORMUŁA 2015",
       formula: "2015" as const,
     },
@@ -119,13 +119,13 @@ export function getSidebarNavigation(): SidebarNavigation {
   const maturaChemistry = [
     {
       href: "/theory/chemia-matura-2023",
-      label: "Chemia — Nowa Matura (Formuła 2023+)",
-      badge: "NOWA 2023+",
+      label: "Chemia — Formuła 2023 (Nowa matura)",
+      badge: "FORMUŁA 2023",
       formula: "2023" as const,
     },
     {
       href: "/theory/chemia-matura-2015",
-      label: "Chemia — Matura Formuła 2015",
+      label: "Chemia — Formuła 2015",
       badge: "FORMUŁA 2015",
       formula: "2015" as const,
     },

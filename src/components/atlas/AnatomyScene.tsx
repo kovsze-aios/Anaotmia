@@ -318,10 +318,11 @@ export default function AnatomyScene({
     const stopCameraAnimation = () => {
       cameraAnimating = false;
     };
-    controls.addEventListener("start", stopCameraAnimation);
-    controls.addEventListener("change", () => {
+    const markSceneDirty = () => {
       dirty = true;
-    });
+    };
+    controls.addEventListener("start", stopCameraAnimation);
+    controls.addEventListener("change", markSceneDirty);
 
     const pmrem = new T.PMREMGenerator(renderer);
     const room = new RoomEnvironment();
@@ -797,6 +798,19 @@ export default function AnatomyScene({
       dirty = true;
     };
 
+    const resolveViewDirection = (
+      viewMode: string,
+      fallback: THREE.Vector3,
+      sideX = 1,
+      sideZ = 0.08,
+    ) => {
+      if (viewMode === "front") return new T.Vector3(0, 0.03, 1).normalize();
+      if (viewMode === "back") return new T.Vector3(0, 0.03, -1).normalize();
+      if (viewMode === "side") return new T.Vector3(sideX, 0.03, sideZ).normalize();
+      if (viewMode === "top") return new T.Vector3(0, 1, 0.08).normalize();
+      return fallback.clone().normalize();
+    };
+
     const fit = (view: string, extent = 0, regionId = "whole", instant = false) => {
       const mobile = el.clientWidth < 768;
       const preset =
@@ -810,14 +824,12 @@ export default function AnatomyScene({
           const handSize = handBox.getSize(new T.Vector3());
           baseDist = Math.max(handSize.x, handSize.y, handSize.z) * (mobile ? 2.15 : 1.75);
         }
-        const dir =
-          view === "front"
-            ? new T.Vector3(0, 0.04, 1).normalize()
-            : view === "back"
-              ? new T.Vector3(0, 0.04, -1).normalize()
-              : view === "side"
-                ? new T.Vector3(target.x < -0.05 ? -1 : 1, 0.04, 0.15).normalize()
-                : new T.Vector3(...preset.direction).normalize();
+        const dir = resolveViewDirection(
+          view,
+          new T.Vector3(...preset.direction),
+          target.x < -0.05 ? -1 : 1,
+          0.15,
+        );
         const pos = target.clone().addScaledVector(dir, baseDist);
         setCameraGoal(target, pos, instant);
         return;
@@ -848,14 +860,12 @@ export default function AnatomyScene({
         extent,
       );
       if (extent > 0.8) view = "front";
-      const direction =
-        view === "front"
-          ? new T.Vector3(0, 0.02, 1)
-          : view === "back"
-            ? new T.Vector3(0, 0.02, -1)
-            : view === "side"
-              ? new T.Vector3(1, 0.02, 0)
-              : new T.Vector3(0.35, 0.06, 1).normalize();
+      const direction = resolveViewDirection(
+        view,
+        new T.Vector3(0.35, 0.06, 1),
+        1,
+        0,
+      );
       const target = new T.Vector3(
         extent > 0.1 && el.clientWidth > 767 ? -packingWidth * 0.12 : 0,
         extent > 0.1 || mobile ? 0.85 : 0.76,
@@ -904,6 +914,7 @@ export default function AnatomyScene({
     };
 
     const resize = () => {
+      if (el.clientWidth <= 0 || el.clientHeight <= 0) return;
       layoutKey = "";
       lastState = null;
       renderer.setPixelRatio(
@@ -946,6 +957,7 @@ export default function AnatomyScene({
 
     const raycastPartAt = (clientX: number, clientY: number) => {
       const rect = renderer.domElement.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return -1;
       pointer.set(
         ((clientX - rect.left) / rect.width) * 2 - 1,
         -((clientY - rect.top) / rect.height) * 2 + 1,
@@ -953,15 +965,20 @@ export default function AnatomyScene({
       raycaster.setFromCamera(pointer, camera);
       let nearest = Infinity;
       let found = -1;
-      // Only pick solid (non-ghosted, non-hidden) parts; skin only when shown alone.
+      // Only pick solid parts when present; allow translucent picking under global opacity,
+      // and treat skin as clickable only when viewed without non-skin systems.
       const hasSolidNonSkin = atlas.parts.some(
-        (p, i) => p.system !== "integumentary" && data[i * 4 + 3] > 0.5,
+        (p, i) => p.system !== "integumentary" && data[i * 4 + 3] >= 0.5,
       );
+      const hasVisibleNonSkin = atlas.parts.some(
+        (p, i) => p.system !== "integumentary" && data[i * 4 + 3] >= 0.05,
+      );
+      const minAlpha = hasSolidNonSkin ? 0.5 : 0.05;
       pickers.forEach((mesh, i) => {
         if (
           !mesh ||
-          data[i * 4 + 3] < 0.5 ||
-          (hasSolidNonSkin && atlas.parts[i].system === "integumentary")
+          data[i * 4 + 3] < minAlpha ||
+          (hasVisibleNonSkin && atlas.parts[i].system === "integumentary")
         ) {
           return;
         }
@@ -1087,6 +1104,8 @@ export default function AnatomyScene({
         lastState?.peeled !== s.peeled ||
         lastState?.peelDepth !== s.peelDepth ||
         lastState?.xray !== s.xray ||
+        lastState?.opacity !== s.opacity ||
+        lastState?.view !== s.view ||
         lastState?.clipping !== s.clipping ||
         lastState?.showPins !== s.showPins ||
         lastState?.activePinId !== s.activePinId ||
@@ -1094,6 +1113,9 @@ export default function AnatomyScene({
       const moving = Math.abs(amount - s.explode) > 0.0001;
       if (moving) {
         amount = T.MathUtils.damp(amount, s.explode, 8, dt);
+        dirty = true;
+      } else if (amount !== s.explode) {
+        amount = s.explode;
         dirty = true;
       }
 
@@ -1119,6 +1141,8 @@ export default function AnatomyScene({
         const selection = new Set(s.selected);
         const peeledSet = new Set(s.peeled ?? []);
         const peelThreshold = (s.peelDepth ?? 0) * 0.9;
+        const globalOpacity = T.MathUtils.clamp(s.opacity ?? 1, 0.12, 1);
+        const skinAlone = visible.has("integumentary") && visible.size === 1;
         const xraySelectionActive = Boolean(s.xray && selection.size > 0 && !s.isolate);
         const xrayOverviewActive = Boolean(s.xray && selection.size === 0 && !s.isolate);
 
@@ -1207,24 +1231,24 @@ export default function AnatomyScene({
             if (selected) {
               alpha = 1;
             } else if (xraySelectionActive) {
-              alpha = 0.2;
+              alpha = Math.min(0.2, globalOpacity);
             } else if (
               xrayOverviewActive &&
-              (p.system === "integumentary" ||
+              ((p.system === "integumentary" && !skinAlone) ||
                 p.system === "connective" ||
                 (p.system === "muscular" && partPeelOrder[i] < 0.48))
             ) {
-              alpha = 0.2;
-            } else if (p.system === "integumentary") {
-              alpha = 0.18;
+              alpha = Math.min(0.2, globalOpacity);
+            } else if (p.system === "integumentary" && !skinAlone) {
+              alpha = Math.min(0.18, globalOpacity);
             } else {
-              alpha = 1;
+              alpha = globalOpacity;
             }
           }
           data.set([dx, dy, dz, alpha], i * 4);
           selectedData[i * 4] = selected ? 255 : 0;
           markerPositions.set(
-            alpha > 0.5 ? [c.x + dx, c.y + dy, c.z + dz] : [10000, 10000, 10000],
+            alpha > 0.25 ? [c.x + dx, c.y + dy, c.z + dz] : [10000, 10000, 10000],
             i * 3,
           );
           const mesh = pickers[i];
@@ -1248,7 +1272,9 @@ export default function AnatomyScene({
         currentRegion !== lastRegion ||
         s.reset !== lastReset
       ) {
-        fit(s.view, amount, currentRegion, false);
+        if (!s.isolate) {
+          fit(s.view, amount, currentRegion, false);
+        }
         lastView = s.view;
         lastRegion = currentRegion;
         lastReset = s.reset;
@@ -1331,6 +1357,8 @@ export default function AnatomyScene({
       const isolateKey = s.isolate
         ? s.selected.join(",") +
           ":" +
+          s.view +
+          ":" +
           s.reset +
           ":" +
           s.inspectorOpen +
@@ -1406,9 +1434,15 @@ export default function AnatomyScene({
                 1.35,
             );
             controls.maxDistance = Math.max(40, distance * 2);
+            const isoDir = resolveViewDirection(
+              s.view,
+              new T.Vector3(0.2, 0.1, 1),
+              center.x < -0.05 ? -1 : 1,
+              0.15,
+            );
             const pos = center
               .clone()
-              .add(new T.Vector3(0.2, 0.1, 1).normalize().multiplyScalar(distance));
+              .add(isoDir.multiplyScalar(distance));
             setCameraGoal(center, pos, false);
           }
         } else if (lastIsolate) {
@@ -1429,8 +1463,7 @@ export default function AnatomyScene({
       markers.visible = amount > 0.75;
       controls.autoRotate = s.rotate && !s.isolate && amount < 0.4 && !cameraAnimating;
       controls.autoRotateSpeed = 0.75;
-      controls.update();
-      if (controls.autoRotate) dirty = true;
+      if (controls.update() || controls.autoRotate) dirty = true;
 
       if (dirty) {
         renderer.render(scene, camera);
@@ -1594,6 +1627,13 @@ export default function AnatomyScene({
       abort.abort();
       cancelAnimationFrame(frame);
       observer.disconnect();
+      controls.removeEventListener("start", stopCameraAnimation);
+      controls.removeEventListener("change", markSceneDirty);
+      renderer.domElement.removeEventListener("pointerdown", down);
+      renderer.domElement.removeEventListener("pointermove", move);
+      renderer.domElement.removeEventListener("pointerup", up);
+      renderer.domElement.removeEventListener("pointercancel", cancel);
+      renderer.domElement.removeEventListener("webglcontextlost", contextLost);
       controls.dispose();
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());

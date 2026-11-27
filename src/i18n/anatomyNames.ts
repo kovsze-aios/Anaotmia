@@ -69,10 +69,20 @@ export function translateAnatomyName(englishName: string, _locale?: Locale): str
   return englishName;
 }
 
+/** Normalizes Polish diacritics so typing e.g. "tetnica" or "watroba" matches "tętnica" / "wątroba". */
+export function foldAnatomySearchText(value: string): string {
+  return value
+    .replace(/ł/g, "l")
+    .replace(/Ł/g, "l")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
 /**
  * Text to match a search query against: the English name plus, when they
- * differ, the localized form. Searching for "wątroba" and searching for
- * "liver" should both find the liver.
+ * differ, the localized form. Searching for "wątroba", "watroba", "hepar", and
+ * "liver" should all find the liver.
  */
 export function anatomySearchHaystack(englishName: string, _locale?: Locale): string {
   const translated = translateAnatomyName(englishName);

@@ -25,7 +25,7 @@ export const SYSTEMS: { id: SystemId; color: string }[] = [
   { id: "connective", color: "#a6bdb6" },
 ];
 
-export type View = "three-quarter" | "front" | "back" | "side";
+export type View = "three-quarter" | "front" | "back" | "side" | "top";
 
 export type RegionId =
   | "whole"
@@ -176,6 +176,8 @@ export interface SceneState {
   peeled?: string[];
   /** Translucent X-Ray ghosting of unselected/outer structures. */
   xray?: boolean;
+  /** Smooth surface opacity (0.15–1.0) when X-Ray / translucency slider is adjusted. */
+  opacity?: number;
   /** Show 3D Spatial Callout Pins for the active organ. */
   showPins?: boolean;
   /** Currently inspected 3D sub-structure pin ID. */

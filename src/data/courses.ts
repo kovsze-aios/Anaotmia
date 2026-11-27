@@ -50,7 +50,7 @@ export interface SportNotesCourse {
   level: "Podstawowy" | "Średniozaawansowany" | "Zaawansowany";
   duration: string;
   examSubject?: "biologia" | "chemia" | "matematyka" | "fizyka";
-  supportedFormulas?: Array<"2015" | "2023+">;
+  supportedFormulas?: Array<"2015" | "2023">;
   examSheetHubPath?: string;
   modules: SportNotesModule[];
 }
@@ -69,7 +69,7 @@ export interface MaturaCourseBlueprint {
   categoryLabel: string;
   level: "Podstawowy" | "Średniozaawansowany" | "Zaawansowany";
   duration: string;
-  supportedFormulas: Array<"2015" | "2023+">;
+  supportedFormulas: Array<"2015" | "2023">;
   examSheetHubPath: string;
   modules: SportNotesModule[];
 }
@@ -117,14 +117,14 @@ export const COURSE_CATEGORIES: Array<{
 const MATURA_BIOLOGIA_COURSE = defineMaturaCourse({
   id: "course-matura-biologia-pr",
   slug: "matura-biologia-rozszerzona",
-  title: "Matura z Biologii PR — Kompletny Plan 100% (Formuła 2015 & 2023+)",
+  title: "Matura z Biologii PR — Kompletny Plan 100% (Formuła 2023 i Formuła 2015)",
   subtitle:
     "Systemowy plan pod klucz CKE od metodyki doświadczeń, cytologii i genetyki po fizjologię człowieka, roślin i trening pełnych arkuszy CKE 1:1 (2015–2024).",
   examSubject: "biologia",
   categoryLabel: "Matura CKE · Biologia PR",
   level: "Zaawansowany",
   duration: "14 godz. • 5 modułów",
-  supportedFormulas: ["2015", "2023+"],
+  supportedFormulas: ["2015", "2023"],
   examSheetHubPath: "/matura/biologia",
   modules: [
     {
@@ -168,7 +168,7 @@ const MATURA_BIOLOGIA_COURSE = defineMaturaCourse({
           ],
           ckePractice: [
             {
-              label: "Arkusz CKE Biologia — Maj 2024 (Formuła 2023+)",
+              label: "Arkusz CKE Biologia — Maj 2024 (Formuła 2023)",
               href: "/matura/biologia?arkusz=biologia-2024-maj-f2023",
               taskHint: "Przećwicz zadania ze słowem „Wykaż” i „Wyjaśnij” na oryginalnym arkuszu 1:1",
             },
@@ -216,7 +216,7 @@ const MATURA_BIOLOGIA_COURSE = defineMaturaCourse({
           ],
           ckePractice: [
             {
-              label: "Arkusz CKE Biologia — Maj 2023 (Formuła 2023+)",
+              label: "Arkusz CKE Biologia — Maj 2023 (Formuła 2023)",
               href: "/matura/biologia?arkusz=biologia-2023-maj-f2023",
               taskHint: "Zwróć uwagę na zadania doświadczalne z próbą kontrolną i doborem zmiennej",
             },
@@ -271,7 +271,7 @@ const MATURA_BIOLOGIA_COURSE = defineMaturaCourse({
           ],
           ckePractice: [
             {
-              label: "Arkusz CKE Biologia — Maj 2024 (Formuła 2023+)",
+              label: "Arkusz CKE Biologia — Maj 2024 (Formuła 2023)",
               href: "/matura/biologia?arkusz=biologia-2024-maj-f2023",
               taskHint: "Sprawdź zadania z kinetyki enzymów i metabolizmu energetycznego",
             },
@@ -349,7 +349,7 @@ const MATURA_BIOLOGIA_COURSE = defineMaturaCourse({
             "Kierunek pracy polimerazy DNA (5' → 3'), fragmenty Okazaki, rola starterów RNA prymazy oraz różnice ekspresji genów u prokariotów i eukariotów.",
           figureId: "fig-bio-widelki-replikacyjne",
           contentHtml:
-            "<p>Polimeraza DNA syntetyzuje nową nić wyłącznie w kierunku <strong>5' → 3'</strong> (odczytując matrycę w kierunku 3' → 5') i wymaga wolnej grupy 3'-OH dostarczonej przez starter RNA syntetyzowany przez <strong>prymazę</strong>. Z powodu antyrównoległości nici jedna z nich powstaje w sposób ciągły (<strong>nić wiodąca</strong>), a druga odcinkami jako <strong>fragmenty Okazaki</strong> (<strong>nić opóźniona</strong>), które łączy później <strong>ligaza DNA</strong>.</p><p>W <strong>Formule 2023+</strong> istotna jest również obróbka potranskrypcyjna pre-mRNA (usuwanie intronów przez splicing, dodanie czapeczki 5' oraz ogona poli-A) oraz mechanizm edycji genomu <strong>CRISPR-Cas9</strong>.</p>",
+            "<p>Polimeraza DNA syntetyzuje nową nić wyłącznie w kierunku <strong>5' → 3'</strong> (odczytując matrycę w kierunku 3' → 5') i wymaga wolnej grupy 3'-OH dostarczonej przez starter RNA syntetyzowany przez <strong>prymazę</strong>. Z powodu antyrównoległości nici jedna z nich powstaje w sposób ciągły (<strong>nić wiodąca</strong>), a druga odcinkami jako <strong>fragmenty Okazaki</strong> (<strong>nić opóźniona</strong>), które łączy później <strong>ligaza DNA</strong>.</p><p>W <strong>Formule 2023</strong> istotna jest również obróbka potranskrypcyjna pre-mRNA (usuwanie intronów przez splicing, dodanie czapeczki 5' oraz ogona poli-A) oraz mechanizm edycji genomu <strong>CRISPR-Cas9</strong>.</p>",
           keyTakeaways: [
             "Helikaza rozrywa wiązania wodorowe między zasadami azotowymi, natomiast ligaza odtwarza wiązania fosfodiestrowe.",
             "W kodzie genetycznym antykodon tRNA jest komplementarny i antyrównoległy do kodonu mRNA.",
@@ -375,7 +375,7 @@ const MATURA_BIOLOGIA_COURSE = defineMaturaCourse({
           ],
           ckePractice: [
             {
-              label: "Arkusz CKE Biologia — Maj 2023 (Formuła 2023+)",
+              label: "Arkusz CKE Biologia — Maj 2023 (Formuła 2023)",
               href: "/matura/biologia?arkusz=biologia-2023-maj-f2023",
               taskHint: "Rozwiąż zadania z zapisu sekwencji DNA → mRNA → peptyd oraz biotechnologii",
             },
@@ -547,16 +547,16 @@ const MATURA_BIOLOGIA_COURSE = defineMaturaCourse({
         {
           id: "bio-m5-l1",
           title:
-            "Arkusze Nowej Formuły 2023+ (Maj 2023 & Maj 2024) — immunologia i biotechnologia",
+            "Arkusze Formuły 2023 (Maj 2023 & Maj 2024) — immunologia i biotechnologia",
           duration: "32 min",
           isFreePreview: false,
           relatedTheoryPath:
             "/theory/biologia-matura-2023/bm23-cke-bio-seed-crispr-2023",
           summary:
-            "Praca 1:1 na najświeższych arkuszach Formuły 2023+: odpowiedź humoralna i komórkowa (IgG), szczepionki vs surowica, PCR i CRISPR-Cas9.",
+            "Praca 1:1 na najświeższych arkuszach Formuły 2023: odpowiedź humoralna i komórkowa (IgG), szczepionki vs surowica, PCR i CRISPR-Cas9.",
           figureId: "fig-bio-przeciwcialo-igg",
           contentHtml:
-            "<p>W arkuszach <strong>Formuły 2023+</strong> wyraźnie rośnie nacisk na analizę rozbudowanych wiązek tekstowo-wykresowych łączących genetykę molekularną z immunologią i ekologią. W odpowiedzi odpornościowej kluczowe jest rozróżnienie: <strong>odporność czynna</strong> (własna produkcja przeciwciał i komórek pamięci po przechorowaniu lub szczepieniu z antygenem) vs <strong>odporność bierna</strong> (podanie gotowych przeciwciał z surowicy lub przez łożysko — działa natychmiast, ale krótkotrwale bez pamięci immunologicznej).</p>",
+            "<p>W arkuszach <strong>Formuły 2023</strong> wyraźnie rośnie nacisk na analizę rozbudowanych wiązek tekstowo-wykresowych łączących genetykę molekularną z immunologią i ekologią. W odpowiedzi odpornościowej kluczowe jest rozróżnienie: <strong>odporność czynna</strong> (własna produkcja przeciwciał i komórek pamięci po przechorowaniu lub szczepieniu z antygenem) vs <strong>odporność bierna</strong> (podanie gotowych przeciwciał z surowicy lub przez łożysko — działa natychmiast, ale krótkotrwale bez pamięci immunologicznej).</p>",
           keyTakeaways: [
             "Przeciwciała (immunoglobuliny) produkują wyłącznie limfocyty B po przekształceniu w komórki plazmatyczne.",
             "Szczepionka zawiera antygen (pobudza odporność czynną sztuczną), a surowica odpornościowa — gotowe przeciwciała (odporność bierna sztuczna).",
@@ -584,12 +584,12 @@ const MATURA_BIOLOGIA_COURSE = defineMaturaCourse({
             {
               label: "Rozwiąż 1:1 — Arkusz CKE Biologia Maj 2024",
               href: "/matura/biologia?arkusz=biologia-2024-maj-f2023",
-              taskHint: "Pełny arkusz 60 pkt w Formule 2023+ z naniesionym kluczem",
+              taskHint: "Pełny arkusz 60 pkt w Formule 2023 z naniesionym kluczem",
             },
             {
               label: "Rozwiąż 1:1 — Arkusz CKE Biologia Maj 2023",
               href: "/matura/biologia?arkusz=biologia-2023-maj-f2023",
-              taskHint: "Pierwszy majowy egzamin Nowej Formuły 2023+",
+              taskHint: "Pierwszy majowy egzamin Formuły 2023",
             },
           ],
           recallChecklist: [
@@ -610,11 +610,11 @@ const MATURA_BIOLOGIA_COURSE = defineMaturaCourse({
             "Trening na klasycznych arkuszach 2015–2022: dokładne cykle rozwojowe motylicy, tasiemców, cykl przemiany pokoleń oraz zadania przekrojowe.",
           figureId: "fig-bio-cykl-krebsa",
           contentHtml:
-            "<p>Choć Nowa Formuła 2023+ ogranicza szczegółową systematykę bezkręgowców i nazewnictwo pośrednich metabolitów cyklu Krebsa, zadania z arkuszy <strong>2015–2022</strong> pozostają najlepszym treningiem logiki biologicznej, odczytu rycin mikroskopowych i analizy doświadczeń CKE.</p><p>W cyklach pasożytniczych (np. motylica wątrobowa, tasiemiec uzbrojony) zawsze kontroluj kierunek: <strong>żywiciel ostateczny</strong> to ten, w którym dochodzi do rozmnażania płciowego pasożyta (dorosła postać), natomiast w <strong>żywicielu pośrednim</strong> żyją i rozmnażają się bezpłciowo wyłącznie stadia larwalne.</p>",
+            "<p>Choć Formuła 2023 (Nowa matura) ogranicza szczegółową systematykę bezkręgowców i nazewnictwo pośrednich metabolitów cyklu Krebsa, zadania z arkuszy <strong>2015–2022</strong> pozostają najlepszym treningiem logiki biologicznej, odczytu rycin mikroskopowych i analizy doświadczeń CKE.</p><p>W cyklach pasożytniczych (np. motylica wątrobowa, tasiemiec uzbrojony) zawsze kontroluj kierunek: <strong>żywiciel ostateczny</strong> to ten, w którym dochodzi do rozmnażania płciowego pasożyta (dorosła postać), natomiast w <strong>żywicielu pośrednim</strong> żyją i rozmnażają się bezpłciowo wyłącznie stadia larwalne.</p>",
           keyTakeaways: [
             "Żywiciel ostateczny zawsze gości postać dojrzałą płciowo; żywiciel pośredni — stadium larwalne.",
             "W przemianie pokoleń mszaków dominuje haploidalny gametofit (n), a u paprotników i nasiennych — diploidalny sporofit (2n).",
-            "Rozwiązując arkusze 2015–2022 w przygotowaniu do Formuły 2023+, skupiaj się na metodologii i mechanizmach fizjologicznych.",
+            "Rozwiązując arkusze 2015–2022 w przygotowaniu do Formuły 2023, skupiaj się na metodologii i mechanizmach fizjologicznych.",
           ],
           ckeTraps: [
             {
@@ -660,14 +660,14 @@ const MATURA_BIOLOGIA_COURSE = defineMaturaCourse({
 const MATURA_CHEMIA_COURSE = defineMaturaCourse({
   id: "course-matura-chemia-pr",
   slug: "matura-chemia-rozszerzona",
-  title: "Matura z Chemii PR — Kompletny Plan 100% (Formuła 2015 & 2023+)",
+  title: "Matura z Chemii PR — Kompletny Plan 100% (Formuła 2023 i Formuła 2015)",
   subtitle:
     "Pełne przygotowanie pod klucz CKE: od konfiguracji d-blokowych i VSEPR, przez stechiometrię, pH, Kso i elektrochemię, po stereochemię Fischera i szlaki syntez organicznych.",
   examSubject: "chemia",
   categoryLabel: "Matura CKE · Chemia PR",
   level: "Zaawansowany",
   duration: "15 godz. • 5 modułów",
-  supportedFormulas: ["2015", "2023+"],
+  supportedFormulas: ["2015", "2023"],
   examSheetHubPath: "/matura/chemia",
   modules: [
     {
@@ -711,7 +711,7 @@ const MATURA_CHEMIA_COURSE = defineMaturaCourse({
           ],
           ckePractice: [
             {
-              label: "Arkusz CKE Chemia — Maj 2024 (Formuła 2023+)",
+              label: "Arkusz CKE Chemia — Maj 2024 (Formuła 2023)",
               href: "/matura/chemia?arkusz=chemia-2024-maj-f2023",
               taskHint: "Przejrzyj pierwsze zadania z budowy atomu i okresowości",
             },
@@ -760,7 +760,7 @@ const MATURA_CHEMIA_COURSE = defineMaturaCourse({
           ],
           ckePractice: [
             {
-              label: "Arkusz CKE Chemia — Maj 2023 (Formuła 2023+)",
+              label: "Arkusz CKE Chemia — Maj 2023 (Formuła 2023)",
               href: "/matura/chemia?arkusz=chemia-2023-maj-f2023",
               taskHint: "Przećwicz ocenianie kształtów cząsteczek, kątów oraz typów hybrydyzacji",
             },
@@ -814,7 +814,7 @@ const MATURA_CHEMIA_COURSE = defineMaturaCourse({
           ],
           ckePractice: [
             {
-              label: "Arkusz CKE Chemia — Maj 2024 (Formuła 2023+)",
+              label: "Arkusz CKE Chemia — Maj 2024 (Formuła 2023)",
               href: "/matura/chemia?arkusz=chemia-2024-maj-f2023",
               taskHint: "Sprawdź zadania rachunkowe ze stechiometrii, mieszanin oraz wydajności",
             },
@@ -889,7 +889,7 @@ const MATURA_CHEMIA_COURSE = defineMaturaCourse({
           relatedTheoryPath:
             "/theory/chemia/chem1-czesc-158-cieplo-reakcji-chemicznej-entalpia-i-prawo-hessa",
           summary:
-            "Obniżenie energii aktywacji przez katalizator bez zmiany entalpii ΔH oraz dwa fundamentalne wzory obliczeniowe Prawa Hessa (Formuła 2023+).",
+            "Obniżenie energii aktywacji przez katalizator bez zmiany entalpii ΔH oraz dwa fundamentalne wzory obliczeniowe Prawa Hessa (Formuła 2023).",
           figureId: "fig-chem-profil-energetyczny",
           contentHtml:
             "<p><strong>Katalizator</strong> obniża energię aktywacji reakcji w obu kierunkach (w prawo i w lewo) o tę samą wartość ΔEa, otwierając alternatywną drogę o niższym progu energetycznym kompleksu aktywnego. Dzięki temu zwiększa szybkość v₁ i v₂ oraz przyspiesza dojście do równowagi, lecz <strong>nie przesuwa położenia równowagi ani nie zmienia stałej Kc i efektu cieplnego ΔH</strong>.</p><p>W obliczeniach <strong>Prawa Hessa</strong> stosuj precyzyjnie znak i współczynniki stechiometryczne: <code>ΔH° = ∑ n·ΔH°tw(produktów) − ∑ m·ΔH°tw(substratów)</code>. Standardowa entalpia tworzenia pierwiastków w trwałym stanie podstawowym (np. O₂(g), N₂(g), C(grafit)) wynosi dokładnie <strong>0 kJ/mol</strong>.</p>",
@@ -918,7 +918,7 @@ const MATURA_CHEMIA_COURSE = defineMaturaCourse({
           ],
           ckePractice: [
             {
-              label: "Arkusz CKE Chemia — Maj 2023 (Formuła 2023+)",
+              label: "Arkusz CKE Chemia — Maj 2023 (Formuła 2023)",
               href: "/matura/chemia?arkusz=chemia-2023-maj-f2023",
               taskHint: "Zwróć uwagę na zadania z profilem energetycznym oraz Prawem Hessa",
             },
@@ -938,10 +938,10 @@ const MATURA_CHEMIA_COURSE = defineMaturaCourse({
           relatedTheoryPath:
             "/theory/chemia-matura-2023/cm23-cke-chem-seed-kso-hydroliza-2023",
           summary:
-            "Kiedy wolno stosować uproszczony wzór Ostwalda (c/K > 400), punkt połowy miareczkowania buforów (pH = pKa), jonowe równania hydrolizy oraz Kso (2023+).",
+            "Kiedy wolno stosować uproszczony wzór Ostwalda (c/K > 400), punkt połowy miareczkowania buforów (pH = pKa), jonowe równania hydrolizy oraz Kso (2023).",
           figureId: "fig-chem-miareczkowanie-bufory",
           contentHtml:
-            "<p>W zadaniach obliczeniowych na <strong>pH słabego kwasu (HA)</strong> lub słabej zasady zawsze zweryfikuj warunek przybliżenia w prawie rozcieńczeń Ostwalda: jeśli stosunek <code>c₀ / Ka ≥ 400</code> (α ≤ 5%), możesz przyjąć <code>[H⁺] = √(Ka · c₀)</code>; w przeciwnym razie rozwiąż pełne równanie kwadratowe <code>Ka = [H⁺]² / (c₀ − [H⁺])</code>!</p><p>W <strong>hydrolizie soli</strong> nie pisz strzałki w jedną stronę dla kwasu czy zasady — reagują wyłącznie jony pochodzące od słabego elektrolitu z wodą w sposób odwracalny (np. <code>CH₃COO⁻ + H₂O ⇄ CH₃COOH + OH⁻</code> → odczyn zasadowy, pH > 7). W nowej Formule 2023+ obowiązuje ponadto <strong>iloczyn rozpuszczalności Kso</strong> (AB: S²; AB₂/A₂B: 4S³) i efekt wspólnego jonu.</p>",
+            "<p>W zadaniach obliczeniowych na <strong>pH słabego kwasu (HA)</strong> lub słabej zasady zawsze zweryfikuj warunek przybliżenia w prawie rozcieńczeń Ostwalda: jeśli stosunek <code>c₀ / Ka ≥ 400</code> (α ≤ 5%), możesz przyjąć <code>[H⁺] = √(Ka · c₀)</code>; w przeciwnym razie rozwiąż pełne równanie kwadratowe <code>Ka = [H⁺]² / (c₀ − [H⁺])</code>!</p><p>W <strong>hydrolizie soli</strong> nie pisz strzałki w jedną stronę dla kwasu czy zasady — reagują wyłącznie jony pochodzące od słabego elektrolitu z wodą w sposób odwracalny (np. <code>CH₃COO⁻ + H₂O ⇄ CH₃COOH + OH⁻</code> → odczyn zasadowy, pH > 7). W nowej Formule 2023 obowiązuje ponadto <strong>iloczyn rozpuszczalności Kso</strong> (AB: S²; AB₂/A₂B: 4S³) i efekt wspólnego jonu.</p>",
           keyTakeaways: [
             "Stałe dysocjacji Ka, Kb, Kw, iloczyn rozpuszczalności Kso oraz stała Kc zależą WYŁĄCZNIE od temperatury.",
             "Przy miareczkowaniu słabego kwasu mocną zasadą punkt równoważnikowy ma pH > 7 (wybierz fenoloftaleinę!), a w połowie drogi [HA] = [A⁻], więc pH = pKa.",
@@ -1096,7 +1096,7 @@ const MATURA_CHEMIA_COURSE = defineMaturaCourse({
         {
           id: "chem-m5-l1",
           title:
-            "Mechanizmy SR, AE, SE (efekt kierujący w arenie) i stereoizomeria optyczna (2023+)",
+            "Mechanizmy SR, AE, SE (efekt kierujący w arenie) i stereoizomeria optyczna (2023)",
           duration: "30 min",
           isFreePreview: false,
           relatedTheoryPath:
@@ -1105,7 +1105,7 @@ const MATURA_CHEMIA_COURSE = defineMaturaCourse({
             "Substytucja rodnikowa, addycja według Markownikowa, kierowanie orto/para vs meta w pierścieniu benzenowym oraz projekcje Fischera, enancjomery i forma mezo.",
           figureId: "fig-chem-izomeria-i-mechanizmy-organiczne",
           contentHtml:
-            "<p>Wybór mechanizmu w chemii organicznej zależy od warunków: światło UV (<strong>hν</strong>) inicjuje <strong>substytucję rodnikową (SR)</strong> przy atomach C(sp³) o jak najwyższej rzędowości (<em>C III° > II° > I°</em>). W obecności kwasów Lewisa (<strong>FeCl₃/FeBr₃</strong>) pierścień aromatyczny ulega <strong>substytucji elektrofilowej (SE)</strong> — grupy alkilowe, −OH, −NH₂ i halogeny kierują w położenia <em>orto/para</em>, natomiast grupy −NO₂, −COOH, −CHO i −SO₃H kierują w <em>meta</em>.</p><p>W <strong>Formule 2023+</strong> pamiętaj o centrum chiralności <strong>C*</strong> (4 różne podstawniki): mieszanina równomolowa pary niepokrywających się odbić lustrzanych (<strong>enancjomerów</strong>) to nieczynny optycznie racemat, a izomer z 2+ centrami C* i wewnętrzną płaszczyzną symetrii to achiralna <strong>forma mezo</strong>.</p>",
+            "<p>Wybór mechanizmu w chemii organicznej zależy od warunków: światło UV (<strong>hν</strong>) inicjuje <strong>substytucję rodnikową (SR)</strong> przy atomach C(sp³) o jak najwyższej rzędowości (<em>C III° > II° > I°</em>). W obecności kwasów Lewisa (<strong>FeCl₃/FeBr₃</strong>) pierścień aromatyczny ulega <strong>substytucji elektrofilowej (SE)</strong> — grupy alkilowe, −OH, −NH₂ i halogeny kierują w położenia <em>orto/para</em>, natomiast grupy −NO₂, −COOH, −CHO i −SO₃H kierują w <em>meta</em>.</p><p>W <strong>Formule 2023</strong> pamiętaj o centrum chiralności <strong>C*</strong> (4 różne podstawniki): mieszanina równomolowa pary niepokrywających się odbić lustrzanych (<strong>enancjomerów</strong>) to nieczynny optycznie racemat, a izomer z 2+ centrami C* i wewnętrzną płaszczyzną symetrii to achiralna <strong>forma mezo</strong>.</p>",
           keyTakeaways: [
             "Reguła Markownikowa: w addycji HX/H₂O atom wodoru przyłącza się do węgla wiązania C=C bogatszego w wodór.",
             "Toluen + Cl₂ / hν → chlorek benzylu (łańcuch boczny, SR); Toluen + Cl₂ / FeCl₃ → mieszanina o- i p-chlorotoluenu (pierścień, SE).",

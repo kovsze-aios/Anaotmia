@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -10,6 +11,7 @@ import {
 } from "react";
 import {
   AlertTriangle,
+  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
@@ -25,6 +27,7 @@ import type {
   CkeExamSheet,
   CkeExamTask,
   CkePdfOverlayAnnotation,
+  CkeRelatedChapter,
   CkeSubTask,
   CkeTaskMedia,
 } from "@/types/curriculum";
@@ -38,7 +41,7 @@ import { CkeStatusBadge } from "./CkeFormulaControls";
 
 /**
  * Inside each chapter: NOIR callout box showing official CKE section code,
- * requirement IDs, Formula 2015 vs 2023+ differences, and common CKE exam traps.
+ * requirement IDs, Formuła 2015 vs Formuła 2023 differences, and common CKE exam traps.
  */
 export function CkeChapterCallout({ metadata }: { metadata?: CkeMetadata }) {
   if (!metadata) return null;
@@ -79,7 +82,7 @@ export function CkeChapterCallout({ metadata }: { metadata?: CkeMetadata }) {
       {metadata.diffs2015vs2023 && (
         <div className="mb-3 rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300">
           <span className="font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-100">
-            Różnice Formuła 2015 vs 2023+:{" "}
+            Różnice Formuła 2015 vs Formuła 2023:{" "}
           </span>
           {metadata.diffs2015vs2023}
         </div>
@@ -423,15 +426,55 @@ export function CkeLemoSolutionPlayer({
   );
 }
 
+function RelatedChapterPill({ chapter }: { chapter?: CkeRelatedChapter }) {
+  if (!chapter) return null;
+  return (
+    <div className="mt-2.5">
+      <Link
+        href={chapter.href}
+        className="focus-ring inline-flex max-w-full items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-800 transition-colors hover:border-zinc-500 hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-700/90 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-white"
+      >
+        <BookOpen className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
+        <span className="min-w-0 break-words leading-snug">
+          Powtórz w podręczniku: {chapter.title} →
+        </span>
+      </Link>
+    </div>
+  );
+}
+
+function resolveRelatedChapterForAnnotation(
+  ann: CkePdfOverlayAnnotation,
+  tasks: CkeExamTask[],
+): CkeRelatedChapter | undefined {
+  if (ann.relatedChapter) return ann.relatedChapter;
+  const subNum = ann.subTaskNumber?.trim();
+  const taskDigits = ann.taskNumber.match(/\d+/)?.[0] ?? ann.taskNumber.trim();
+  for (const task of tasks) {
+    if (subNum) {
+      const sub = task.subTasks?.find((s) => s.subTaskNumber.trim() === subNum);
+      if (sub?.relatedChapter) return sub.relatedChapter;
+    }
+    const td = task.taskNumber.match(/\d+/)?.[0] ?? task.taskNumber.trim();
+    if (task.taskNumber.trim() === ann.taskNumber.trim() || td === taskDigits) {
+      if (task.relatedChapter) return task.relatedChapter;
+    }
+  }
+  return undefined;
+}
+
 function SubTaskBlock({
   subTask,
+  fallbackChapter,
 }: {
   subTask: CkeSubTask;
+  fallbackChapter?: CkeRelatedChapter;
 }) {
   const steps = useMemo(
     () => buildDefaultAnimatedSteps(subTask),
     [subTask],
   );
+  const relatedChapter = subTask.relatedChapter ?? fallbackChapter;
 
   return (
     <div className="rounded-lg border border-zinc-800/90 bg-zinc-900/55 p-4">
@@ -463,6 +506,8 @@ function SubTaskBlock({
         officialAnswerKey={subTask.officialAnswerKey}
         officialKeyCropUrl={subTask.officialKeyCropUrl}
       />
+
+      <RelatedChapterPill chapter={relatedChapter} />
     </div>
   );
 }
@@ -534,7 +579,11 @@ export function ExamTaskCard({
       {hasMultipleSubTasks ? (
         <div className="mt-4 space-y-3">
           {subTasks.map((st) => (
-            <SubTaskBlock key={st.subTaskNumber} subTask={st} />
+            <SubTaskBlock
+              key={st.subTaskNumber}
+              subTask={st}
+              fallbackChapter={task.relatedChapter}
+            />
           ))}
         </div>
       ) : singleSub ? (
@@ -558,6 +607,7 @@ export function ExamTaskCard({
             officialAnswerKey={singleSub.officialAnswerKey}
             officialKeyCropUrl={singleSub.officialKeyCropUrl}
           />
+          <RelatedChapterPill chapter={singleSub.relatedChapter ?? task.relatedChapter} />
         </div>
       ) : (
         <div className="mt-3">
@@ -569,6 +619,7 @@ export function ExamTaskCard({
             officialAnswerKey={task.officialAnswerKey}
             officialKeyCropUrl={task.officialKeyCropUrl}
           />
+          <RelatedChapterPill chapter={task.relatedChapter} />
         </div>
       )}
     </article>
@@ -641,6 +692,7 @@ export function CkeSolvedPdfPageOverlay({
   pageImageUrl,
   annotations,
   pageTasks,
+  sheetTasks = pageTasks,
   solvedMode,
   onToggleSolved,
   onPrevPage,
@@ -656,6 +708,7 @@ export function CkeSolvedPdfPageOverlay({
   pageImageUrl?: string;
   annotations: CkePdfOverlayAnnotation[];
   pageTasks: CkeExamTask[];
+  sheetTasks?: CkeExamTask[];
   solvedMode: boolean;
   onToggleSolved?: (solved: boolean) => void;
   onPrevPage?: () => void;
@@ -697,6 +750,9 @@ export function CkeSolvedPdfPageOverlay({
         const existing = grouped.find(
           (g) => (g.subTaskNumber ?? g.taskNumber).trim() === key,
         );
+        if (existing && !existing.relatedChapter && ann.relatedChapter) {
+          existing.relatedChapter = ann.relatedChapter;
+        }
         if (
           existing &&
           displayAns &&
@@ -1033,38 +1089,45 @@ export function CkeSolvedPdfPageOverlay({
             />
           </summary>
           <div className="space-y-2.5 border-t border-zinc-200 p-3.5 dark:border-zinc-800/80">
-            {deduplicatedAnnotations.map((ann) => (
-              <div
-                key={`margin-${ann.id}`}
-                className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 text-xs dark:border-zinc-800/90 dark:bg-zinc-900/50"
-              >
-                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="font-bold text-zinc-900 dark:text-zinc-100">
-                    Zadanie {ann.subTaskNumber ?? ann.taskNumber}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    {ann.operationalVerb && (
-                      <span className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold uppercase text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
-                        {ann.operationalVerb}
-                      </span>
-                    )}
-                    {ann.pointsLabel && (
-                      <span className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
-                        {ann.pointsLabel}
-                      </span>
-                    )}
+            {deduplicatedAnnotations.map((ann) => {
+              const relatedChapter = resolveRelatedChapterForAnnotation(
+                ann,
+                sheetTasks,
+              );
+              return (
+                <div
+                  key={`margin-${ann.id}`}
+                  className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 text-xs dark:border-zinc-800/90 dark:bg-zinc-900/50"
+                >
+                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                      Zadanie {ann.subTaskNumber ?? ann.taskNumber}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {ann.operationalVerb && (
+                        <span className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold uppercase text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+                          {ann.operationalVerb}
+                        </span>
+                      )}
+                      {ann.pointsLabel && (
+                        <span className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+                          {ann.pointsLabel}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
-                <p className="whitespace-pre-line font-medium leading-relaxed text-zinc-900 dark:text-zinc-100">
-                  {ann.combinedAnswers.join(" • ")}
-                </p>
-                {ann.marginNote && (
-                  <p className="mt-1.5 border-t border-zinc-200 pt-1.5 text-[11px] leading-relaxed text-zinc-600 dark:border-zinc-800/80 dark:text-zinc-400">
-                    {ann.marginNote}
+                  <p className="whitespace-pre-line font-medium leading-relaxed text-zinc-900 dark:text-zinc-100">
+                    {ann.combinedAnswers.join(" • ")}
                   </p>
-                )}
-              </div>
-            ))}
+                  {ann.marginNote && (
+                    <p className="mt-1.5 border-t border-zinc-200 pt-1.5 text-[11px] leading-relaxed text-zinc-600 dark:border-zinc-800/80 dark:text-zinc-400">
+                      {ann.marginNote}
+                    </p>
+                  )}
+                  <RelatedChapterPill chapter={relatedChapter} />
+                </div>
+              );
+            })}
           </div>
         </details>
       )}
@@ -1240,7 +1303,7 @@ export function CkeSolvedPdfSheetViewer({
             •
           </span>
           <span className="rounded border border-zinc-200 bg-white px-2 py-0.5 font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-            Formuła {sheet.formula === "2023" ? "2023+" : "2015"}
+            {sheet.formula === "2023" ? "Formuła 2023 (Nowa matura)" : "Formuła 2015"}
           </span>
           <span aria-hidden="true" className="text-zinc-400 dark:text-zinc-600">
             •
@@ -1272,6 +1335,7 @@ export function CkeSolvedPdfSheetViewer({
               pageImageUrl={pageImg}
               annotations={annotations}
               pageTasks={tasksOnPage}
+              sheetTasks={activeTaskList}
               solvedMode={solvedMode}
               onToggleSolved={setSolvedMode}
               onPrevPage={() => goToPage((p) => Math.max(1, p - 1))}
@@ -1290,7 +1354,7 @@ export function CkeSolvedPdfSheetViewer({
 
 /**
  * Divided Matura section repository rendered below theory chapters and in Matura views:
- * - Selector between Formula 2023+ (2015+) and Formula 2015
+ * - Selector between Formuła 2023 (Nowa matura) and Formuła 2015
  * - Grouped into:
  *   1) Arkusze CKE z poprzednich lat (2015–2024)
  *   2) Arkusze Próbne (CKE / Diagnostyczne)
@@ -1344,7 +1408,7 @@ export function CkeExamSheetsRepositoryView({
       aria-label="Repozytorium Arkuszy Maturalnych CKE"
       className="my-4 space-y-6 rounded-xl border border-zinc-200 bg-white p-4 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950/95 dark:text-zinc-100 sm:p-5"
     >
-      {/* Top Header & Formula 2023+ (2015+) / Formula 2015 Selector */}
+      {/* Top Header & Formuła 2023 (Nowa matura) / Formuła 2015 Selector */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-4 dark:border-zinc-800">
         <div className="inline-flex rounded-lg border border-zinc-200 bg-zinc-100 p-1 text-xs dark:border-zinc-800 dark:bg-zinc-900">
           <button
@@ -1357,7 +1421,7 @@ export function CkeExamSheetsRepositoryView({
                 : "border-transparent text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
             }`}
           >
-            Formuła 2023+ (2015+)
+            Formuła 2023 (Nowa matura)
           </button>
           <button
             type="button"

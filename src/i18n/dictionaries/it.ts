@@ -93,7 +93,8 @@ const it: Dictionary = {
     viewFront: "Vista frontale",
     viewSide: "Vista laterale",
     viewBack: "Vista posteriore",
-    viewLetters: ["¾", "F", "L", "P"],
+    viewTop: "Vista dall'alto",
+    viewLetters: ["¾", "F", "L", "P", "A"],
     autoRotate: "Rotazione automatica",
     rotateModel: "Ruota il modello",
     pauseRotation: "Metti in pausa la rotazione",
@@ -150,7 +151,7 @@ const it: Dictionary = {
 
   subjects: {
     academicSubtitle: "Manuale accademico",
-    maturaSubtitle: "Conoscenza completa + Matura 2015 / 2023+",
+    maturaSubtitle: "Conoscenza completa + Formuła 2015 / Formuła 2023",
     oerSubtitle: "Biblioteca Universitaria OER",
     anatomy: "Anatomia",
     anatomyBody: "8 ambiti anatomici — dall'osteologia agli organi di senso.",

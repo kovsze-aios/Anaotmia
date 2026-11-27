@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
+import { getTheoryDomains, getTheorySectionWithDomain } from "@/server";
 import {
   BIOLOGY_CKE_TASKS,
   CHEMISTRY_CKE_TASKS,
+  PDF_OVERLAYS_BY_SHEET,
   buildDefaultAnimatedSteps,
   filterCkeTasks,
   getCkeExamSheets,
   getCkeTasksForChapter,
+  getPdfOverlaysForPage,
 } from "./index";
 
 describe("1:1 Full CKE Exam Corpus, Media & Animated Walkthroughs", () => {
@@ -105,5 +108,75 @@ describe("1:1 Full CKE Exam Corpus, Media & Animated Walkthroughs", () => {
     });
     expect(fallbackSteps).toHaveLength(4);
     expect(fallbackSteps[3].phase).toBe("klucz-cke");
+  });
+
+  it("deep-links every Biology and Chemistry CKE task, subtask, and PDF overlay to a real textbook chapter (0 broken links)", () => {
+    const bioSlugs = new Set(
+      getTheoryDomains("biologia").flatMap((d) => d.sections.map((s) => s.id)),
+    );
+    const chemSlugs = new Set(
+      getTheoryDomains("chemia").flatMap((d) => d.sections.map((s) => s.id)),
+    );
+
+    expect(bioSlugs.size).toBeGreaterThan(500);
+    expect(chemSlugs.size).toBeGreaterThan(150);
+
+    for (const task of BIOLOGY_CKE_TASKS) {
+      expect(task.relatedChapter, `Missing relatedChapter on ${task.id}`).toBeDefined();
+      expect(task.relatedChapter!.subject).toBe("biologia");
+      expect(bioSlugs.has(task.relatedChapter!.slug)).toBe(true);
+      expect(task.relatedChapter!.href).toBe(`/theory/biologia/${task.relatedChapter!.slug}`);
+      for (const sub of task.subTasks ?? []) {
+        expect(sub.relatedChapter, `Missing relatedChapter on ${task.id} ${sub.subTaskNumber}`).toBeDefined();
+        expect(bioSlugs.has(sub.relatedChapter!.slug)).toBe(true);
+        expect(sub.relatedChapter!.href).toBe(`/theory/biologia/${sub.relatedChapter!.slug}`);
+      }
+    }
+
+    for (const task of CHEMISTRY_CKE_TASKS) {
+      expect(task.relatedChapter, `Missing relatedChapter on ${task.id}`).toBeDefined();
+      expect(task.relatedChapter!.subject).toBe("chemia");
+      expect(chemSlugs.has(task.relatedChapter!.slug)).toBe(true);
+      expect(task.relatedChapter!.href).toBe(`/theory/chemia/${task.relatedChapter!.slug}`);
+      for (const sub of task.subTasks ?? []) {
+        expect(sub.relatedChapter, `Missing relatedChapter on ${task.id} ${sub.subTaskNumber}`).toBeDefined();
+        expect(chemSlugs.has(sub.relatedChapter!.slug)).toBe(true);
+        expect(sub.relatedChapter!.href).toBe(`/theory/chemia/${sub.relatedChapter!.slug}`);
+      }
+    }
+
+    for (const [sheetId, pages] of Object.entries(PDF_OVERLAYS_BY_SHEET)) {
+      const subject = sheetId.startsWith("biologia-")
+        ? "biologia"
+        : sheetId.startsWith("chemia-")
+          ? "chemia"
+          : null;
+      if (!subject) continue;
+      const valid = subject === "biologia" ? bioSlugs : chemSlugs;
+      for (const anns of Object.values(pages)) {
+        for (const ann of anns) {
+          expect(ann.relatedChapter, `Missing relatedChapter on overlay ${ann.id}`).toBeDefined();
+          expect(valid.has(ann.relatedChapter!.slug)).toBe(true);
+          expect(getTheorySectionWithDomain(subject, ann.relatedChapter!.slug)).toBeTruthy();
+        }
+      }
+    }
+
+    // Supplemental Bio/Chem sheets also resolve via getPdfOverlaysForPage
+    for (const sheet of [
+      ...getCkeExamSheets("biologia"),
+      ...getCkeExamSheets("chemia"),
+    ]) {
+      const subject = sheet.subject === "chemia" ? "chemia" : "biologia";
+      const valid = subject === "biologia" ? bioSlugs : chemSlugs;
+      for (const t of sheet.tasks) {
+        const overlay = getPdfOverlaysForPage(sheet.id, t.pdfPageNumber ?? 1, sheet.tasks);
+        for (const ann of overlay) {
+          if (ann.relatedChapter) {
+            expect(valid.has(ann.relatedChapter.slug)).toBe(true);
+          }
+        }
+      }
+    }
   });
 });

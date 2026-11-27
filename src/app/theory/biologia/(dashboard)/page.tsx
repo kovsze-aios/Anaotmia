@@ -13,7 +13,7 @@ export default function TeoriaBiologiaPage() {
     <TheorySubjectLanding
       basePath="/theory/biologia"
       heading="Biologia — Podręcznik i Arkusze CKE"
-      intro="Jedno źródło prawdy: kompletny podręcznik biologii podzielony na działy wraz z sekcją Matura zawierającą oryginalne arkusze CKE 1:1 (Formuła 2023+ oraz Formuła 2015)."
+      intro="Jedno źródło prawdy: kompletny podręcznik biologii podzielony na działy wraz z sekcją Matura zawierającą oryginalne arkusze CKE 1:1 (Formuła 2023 (Nowa matura) oraz Formuła 2015)."
       domainsLabel="Materiał podzielony na główne działy biologii:"
       domains={getNavDomains("biologia")}
     />

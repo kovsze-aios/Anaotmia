@@ -8,7 +8,7 @@ import {
 import { matchesFormulaFilter } from "@/components/matura/CkeFormulaControls";
 
 describe("Matura CKE Textbooks & Curriculum Matrices", () => {
-  it("exposes Biology Matura 2023+ and 2015 with all 11 CKE domains (Działy I–XI)", () => {
+  it("exposes Biology Formuła 2023 (Nowa matura) and Formuła 2015 with all 11 CKE domains (Działy I–XI)", () => {
     expect(biologiaMatura2023Theory.length).toBe(11);
     expect(biologiaMatura2015Theory.length).toBe(11);
 
@@ -27,7 +27,7 @@ describe("Matura CKE Textbooks & Curriculum Matrices", () => {
     }
   });
 
-  it("exposes Chemistry Matura 2023+ and 2015 with all 13 CKE domains (Działy I–XIII)", () => {
+  it("exposes Chemistry Formuła 2023 (Nowa matura) and Formuła 2015 with all 13 CKE domains (Działy I–XIII)", () => {
     expect(chemiaMatura2023Theory.length).toBe(13);
     expect(chemiaMatura2015Theory.length).toBe(13);
 

@@ -12,6 +12,7 @@ export type { Dictionary } from "./dictionaries";
 export {
   translateAnatomyName,
   anatomySearchHaystack,
+  foldAnatomySearchText,
   hasAnatomyTranslation,
 } from "./anatomyNames";
 export {

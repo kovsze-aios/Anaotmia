@@ -16,14 +16,15 @@ describe("findAnatomyTerms", () => {
    * times in the anatomy corpus and never once in the nominative.
    */
   it("finds inflected forms, which is how the corpus actually reads", () => {
-    expect(surfaces("Podstawa czaszki jest nierówna.")).toEqual(["czaszki"]);
-    expect(names("Podstawa czaszki jest nierówna.")).toEqual(["skull"]);
+    expect(surfaces("Kształt czaszki jest owalny.")).toEqual(["czaszki"]);
+    expect(names("Kształt czaszki jest owalny.")).toEqual(["skull"]);
     expect(surfaces("Badanie wątroby i śledziony.")).toEqual(["wątroby", "śledziony"]);
   });
 
   it("matches multi-word terms whole rather than by their first word", () => {
     expect(surfaces("Rdzeń kręgowy biegnie w kanale.")).toEqual(["Rdzeń kręgowy"]);
     expect(names("Żyła główna górna uchodzi do serca.")).toEqual(["superior vena cava"]);
+    expect(names("Podstawa czaszki jest nierówna.")).toEqual(["basicranium"]);
   });
 
   /**

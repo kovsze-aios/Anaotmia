@@ -17,7 +17,7 @@ export interface CkeRequirementMapping {
   formulas: ("2015" | "2023" | "academic")[];
   ckeSectionCode?: string; // e.g., "Dział III: Energia i metabolizm"
   ckeRequirementIds?: string[]; // Official CKE point codes, e.g., ["III.2.a", "III.4"]
-  diffs2015vs2023?: string; // Explicit note on what changed between F2015 and F2023+
+  diffs2015vs2023?: string; // Explicit note on what changed between F2015 and Formuła 2023
   examTraps?: string[]; // Common CKE mistakes & operational verb rules
 }
 
@@ -46,6 +46,13 @@ export interface CkeAnimatedStep {
   calloutBoxCoords?: [number, number, number, number];
 }
 
+export interface CkeRelatedChapter {
+  subject: "biologia" | "chemia";
+  slug: string;
+  title: string;
+  href: string;
+}
+
 export interface CkeSubTask {
   subTaskNumber: string;
   points: number;
@@ -59,6 +66,7 @@ export interface CkeSubTask {
   officialAnswerKey: string;
   officialKeyCropUrl?: string;
   animatedSteps: CkeAnimatedStep[];
+  relatedChapter?: CkeRelatedChapter;
 }
 
 export interface CkeExamTask {
@@ -86,6 +94,7 @@ export interface CkeExamTask {
   };
   officialKeyCropUrl?: string;
   animatedSteps?: CkeAnimatedStep[];
+  relatedChapter?: CkeRelatedChapter;
 }
 
 export interface CkePdfOverlayAnnotation {
@@ -104,6 +113,7 @@ export interface CkePdfOverlayAnnotation {
   marginNote?: string;
   markedOptions?: string[];
   truthChoices?: ("P" | "F")[];
+  relatedChapter?: CkeRelatedChapter;
 }
 
 export interface CkeExamSheet {

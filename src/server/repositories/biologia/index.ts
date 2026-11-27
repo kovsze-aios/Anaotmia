@@ -2,7 +2,7 @@ import type { MaturaSubject } from "../../models";
 
 export const biologia: MaturaSubject = {
   id: "biologia",
-  title: "Biologia — Matura CKE 2015+",
+  title: "Biologia — Formuła 2023 i Formuła 2015",
   shortTitle: "Biologia",
   icon: "🧬",
   records: [
