@@ -5,11 +5,13 @@ import {
   Beaker,
   BookOpen,
   Box,
+  Calculator,
   Dna,
   FileText,
   FlaskConical,
   GraduationCap,
   Home,
+  Laptop,
   Leaf,
 } from "lucide-react";
 import { CkeStatusBadge } from "@/components/matura/CkeFormulaControls";
@@ -112,8 +114,8 @@ export default function MaturaPage() {
       <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2">
         <Link href="/theory/biologia-matura-2023" className="matura-card min-w-0">
           <div className="mb-4 flex items-center justify-between gap-3">
-            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400">
-              <Dna className="size-5 text-current" aria-hidden="true" />
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm ring-1 ring-inset ring-white/15">
+              <Dna className="size-5 text-white" aria-hidden="true" />
             </span>
             <CkeStatusBadge status="2023-only" compact />
           </div>
@@ -126,8 +128,8 @@ export default function MaturaPage() {
 
         <Link href="/theory/biologia-matura-2015" className="matura-card min-w-0">
           <div className="mb-4 flex items-center justify-between gap-3">
-            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400">
-              <Leaf className="size-5 text-current" aria-hidden="true" />
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-green-700 text-white shadow-sm ring-1 ring-inset ring-white/15">
+              <Leaf className="size-5 text-white" aria-hidden="true" />
             </span>
             <CkeStatusBadge status="2015-only" compact />
           </div>
@@ -140,8 +142,8 @@ export default function MaturaPage() {
 
         <Link href="/theory/chemia-matura-2023" className="matura-card min-w-0">
           <div className="mb-4 flex items-center justify-between gap-3">
-            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-200/80 bg-blue-50 text-blue-600 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-400">
-              <Atom className="size-5 text-current" aria-hidden="true" />
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm ring-1 ring-inset ring-white/15">
+              <Atom className="size-5 text-white" aria-hidden="true" />
             </span>
             <CkeStatusBadge status="2023-only" compact />
           </div>
@@ -154,8 +156,8 @@ export default function MaturaPage() {
 
         <Link href="/theory/chemia-matura-2015" className="matura-card min-w-0">
           <div className="mb-4 flex items-center justify-between gap-3">
-            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-200/80 bg-blue-50 text-blue-600 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-400">
-              <Beaker className="size-5 text-current" aria-hidden="true" />
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-sky-700 text-white shadow-sm ring-1 ring-inset ring-white/15">
+              <Beaker className="size-5 text-white" aria-hidden="true" />
             </span>
             <CkeStatusBadge status="2015-only" compact />
           </div>
@@ -170,11 +172,14 @@ export default function MaturaPage() {
       <h2 className="mb-4 text-sm font-semibold tracking-wider uppercase text-slate-500 dark:text-zinc-400">
         2. Autentyczne Arkusze Egzaminacyjne CKE 1:1 (2015–2024)
       </h2>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2">
         <Link href="/matura/biologia" className="matura-card min-w-0">
-          <div className="mb-4">
-            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400">
-              <FileText className="size-5 text-current" aria-hidden="true" />
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm ring-1 ring-inset ring-white/15">
+              <FileText className="size-5 text-white" aria-hidden="true" />
+            </span>
+            <span className="whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+              10 arkuszy 1:1
             </span>
           </div>
           <h3 className="matura-card__title">Arkusze CKE — Biologia</h3>
@@ -185,9 +190,12 @@ export default function MaturaPage() {
         </Link>
 
         <Link href="/matura/chemia" className="matura-card min-w-0">
-          <div className="mb-4">
-            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-200/80 bg-blue-50 text-blue-600 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-400">
-              <FlaskConical className="size-5 text-current" aria-hidden="true" />
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm ring-1 ring-inset ring-white/15">
+              <FlaskConical className="size-5 text-white" aria-hidden="true" />
+            </span>
+            <span className="whitespace-nowrap rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-800 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300">
+              10 arkuszy 1:1
             </span>
           </div>
           <h3 className="matura-card__title">Arkusze CKE — Chemia</h3>
@@ -195,6 +203,59 @@ export default function MaturaPage() {
             Kompletne 60-punktowe arkusze CKE (2023–2024) oraz roczniki 2015–2022: wykresy, wzory strukturalne, brudnopis stechiometryczny, widok Split-View 1:1 i animowany klucz CKE.
           </p>
           <span className="matura-card__cta">Przejdź do arkuszy 1:1 →</span>
+        </Link>
+      </div>
+
+      <h2 className="mb-4 text-sm font-semibold tracking-wider uppercase text-slate-500 dark:text-zinc-400">
+        3. Pozostałe przedmioty maturalne — W przygotowaniu
+      </h2>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <Link href="/matura/fizyka" className="matura-card min-w-0">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-white shadow-sm ring-1 ring-inset ring-white/15">
+              <Atom className="size-5 text-white" aria-hidden="true" />
+            </span>
+            <span className="whitespace-nowrap rounded-full border border-amber-300/80 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-300">
+              Wkrótce
+            </span>
+          </div>
+          <h3 className="matura-card__title">Fizyka — Poziom Rozszerzony</h3>
+          <p className="matura-card__desc">
+            Skany arkuszy CKE 1:1 są w przygotowaniu. Darmowy podręcznik OER Fizyka jest już dostępny.
+          </p>
+          <span className="matura-card__cta">Status i podręcznik OER →</span>
+        </Link>
+
+        <Link href="/matura/matematyka" className="matura-card min-w-0">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-700 text-white shadow-sm ring-1 ring-inset ring-white/15">
+              <Calculator className="size-5 text-white" aria-hidden="true" />
+            </span>
+            <span className="whitespace-nowrap rounded-full border border-amber-300/80 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-300">
+              Wkrótce
+            </span>
+          </div>
+          <h3 className="matura-card__title">Matematyka — PP i PR</h3>
+          <p className="matura-card__desc">
+            Skany arkuszy CKE 1:1 są w przygotowaniu. Darmowy podręcznik OER Matematyka jest już dostępny.
+          </p>
+          <span className="matura-card__cta">Status i podręcznik OER →</span>
+        </Link>
+
+        <Link href="/matura/informatyka" className="matura-card min-w-0">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-600 to-slate-700 text-white shadow-sm ring-1 ring-inset ring-white/15">
+              <Laptop className="size-5 text-white" aria-hidden="true" />
+            </span>
+            <span className="whitespace-nowrap rounded-full border border-amber-300/80 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-300">
+              Wkrótce
+            </span>
+          </div>
+          <h3 className="matura-card__title">Informatyka — Poziom Rozszerzony</h3>
+          <p className="matura-card__desc">
+            Skany arkuszy CKE 1:1 są w przygotowaniu. Darmowy podręcznik OER Informatyka jest już dostępny.
+          </p>
+          <span className="matura-card__cta">Status i podręcznik OER →</span>
         </Link>
       </div>
     </div>

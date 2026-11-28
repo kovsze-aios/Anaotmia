@@ -797,6 +797,7 @@ export function CkeSolvedPdfPageOverlay({
     if (pageImageUrl) {
       return (
         <div
+          style={{ containerType: "inline-size" }}
           className={`@container relative aspect-[960/1358] w-full overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 ${
             isZoom ? "min-w-[720px] sm:min-w-[920px]" : ""
           }`}
@@ -823,15 +824,22 @@ export function CkeSolvedPdfPageOverlay({
                 Boolean(ann.truthChoices && ann.truthChoices.length > 1) &&
                 ann.boxType === "true-false";
 
-              const boxArea = Math.max(4, ann.widthPct * Math.max(1.2, ann.heightPct));
               const computedCqw = isPureCheck
-                ? Math.min(2.0, Math.max(1.05, ann.heightPct * 0.58))
+                ? Math.min(2.7, Math.max(2.2, ann.heightPct * 0.72))
                 : isShortToken
-                  ? Math.min(1.9, Math.max(1.0, Math.min(ann.heightPct * 0.56, ann.widthPct * 0.28)))
+                  ? Math.min(2.55, Math.max(2.1, Math.min(ann.heightPct * 0.68, ann.widthPct * 0.36)))
                   : ann.boxType === "table-fill"
-                    ? Math.min(1.38, Math.max(0.74, Math.sqrt(boxArea / Math.max(12, trimmed.length * 1.35)) * 0.5))
-                    : Math.min(1.48, Math.max(0.76, Math.sqrt(boxArea / Math.max(18, trimmed.length * 1.45)) * 0.53));
-              const fontSizeCss = `clamp(${isShortToken ? 8.5 : 7.5}px, ${computedCqw.toFixed(2)}cqw, ${isShortToken ? 20 : 15.5}px)`;
+                    ? trimmed.length <= 18
+                      ? 2.18
+                      : trimmed.length <= 36
+                        ? 2.02
+                        : 1.9
+                    : trimmed.length <= 45
+                      ? 2.15
+                      : trimmed.length <= 110
+                        ? 2.0
+                        : 1.9;
+              const fontSizeCss = `${computedCqw.toFixed(2)}cqw`;
 
               return (
                 <div
@@ -844,11 +852,13 @@ export function CkeSolvedPdfPageOverlay({
                     fontSize: fontSizeCss,
                   }}
                   aria-label={`Odpowiedź do zadania ${ann.subTaskNumber ?? ann.taskNumber}: ${ann.answerText}`}
-                  className={`pointer-events-none absolute z-10 flex select-none overflow-hidden bg-transparent font-[family-name:var(--font-handwriting)] text-[#1b365d] mix-blend-multiply ${
+                  className={`pointer-events-none absolute z-10 flex select-none overflow-visible bg-transparent font-[family-name:var(--font-handwriting)] text-[#1b365d] mix-blend-multiply ${
                     isShortToken
                       ? "items-center justify-center text-center font-bold leading-none"
                       : ann.boxType === "table-fill"
-                        ? "-rotate-[0.3deg] items-center justify-start px-[0.4%] text-left font-semibold leading-[1.06]"
+                        ? trimmed.length <= 24
+                          ? "-rotate-[0.25deg] items-center justify-center px-[0.4%] text-center font-semibold leading-[1.08]"
+                          : "-rotate-[0.25deg] items-center justify-start px-[0.4%] text-left font-semibold leading-[1.08]"
                         : isMultiRowTf
                           ? "flex-col items-end justify-around pr-[2%] font-bold leading-none"
                           : "-rotate-[0.25deg] items-start justify-start px-[0.35%] pt-[0.1%] text-left font-semibold leading-[1.15]"

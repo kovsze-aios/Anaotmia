@@ -151,9 +151,9 @@ const pl: Dictionary = {
 
 
   subjects: {
-    academicSubtitle: "Podręcznik akademicki",
-    maturaSubtitle: "Pełna Wiedza • Formuła 2023 i Formuła 2015",
-    oerSubtitle: "Biblioteka Akademicka OER",
+    academicSubtitle: "Studia medyczne",
+    maturaSubtitle: "Formuła 2023 i 2015",
+    oerSubtitle: "Biblioteka OER",
     anatomy: "Anatomia",
     anatomyBody: "8 działów anatomicznych — od osteologii po narządy zmysłów.",
     anatomyEmphasis: "Pełen zakres egzaminu z anatomii.",
@@ -186,16 +186,16 @@ const pl: Dictionary = {
     informaticsEmphasis: "Think Python & Bioinformatics Algorithms.",
     chooseSubject: "Wybierz przedmiot",
     chooseSubjectHint: "Kliknij kartę przedmiotu, aby przejść do interaktywnego podręcznika z pytaniami Active Recall.",
-    subjectCta: "Przejdź do przedmiotu →",
+    subjectCta: "Otwórz podręcznik",
     examSheets: "Arkusze maturalne",
-    examSheetsHint: "Autentyczne arkusze CKE (2015–2025) z kluczem odpowiedzi.",
-    examSheetsCta: "Przejdź do arkuszy →",
+    examSheetsHint: "Autentyczne arkusze CKE (2015–2024) z kluczem odpowiedzi.",
+    examSheetsCta: "Otwórz arkusze 1:1",
   },
 
   domains: {
     heading: "Działy egzaminu — Anatomia",
     hint: "Lub wybierz bezpośrednio interesujący Cię dział anatomiczny.",
-    cta: "Przejdź do działu →",
+    cta: "Przejdź do działu",
     osteology: "Osteologia i Artrologia",
     osteologyBody: "Kości, stawy i więzadła — budowa szkieletu, klasyfikacja stawów, mechanika ruchu.",
     myology: "Miologia",

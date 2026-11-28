@@ -83,6 +83,18 @@ describe("1:1 Full CKE Exam Corpus, Media & Animated Walkthroughs", () => {
 
     expect(bio2024?.pageImageUrls?.length).toBeGreaterThanOrEqual(28);
     expect(chem2024?.pageImageUrls?.length).toBeGreaterThanOrEqual(28);
+
+    for (const sh of [...bioSheets, ...chemSheets]) {
+      expect(sh.pageImageUrls?.length ?? 0).toBeGreaterThan(0);
+    }
+    expect(getCkeExamSheets("fizyka")).toEqual([]);
+    expect(getCkeExamSheets("matematyka")).toEqual([]);
+
+    const bio2024Page4 = PDF_OVERLAYS_BY_SHEET["biologia-2024-maj-f2023"]?.["4"] ?? [];
+    const bio2024Sub12 = bio2024Page4
+      .filter((a) => a.subTaskNumber === "1.2")
+      .map((a) => a.answerText);
+    expect(bio2024Sub12).toEqual(["D", "B", "C"]);
   });
 
   it("supports chapter-level matching, subtask search, and default lemo-opuscar steps fallback", () => {

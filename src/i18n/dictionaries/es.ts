@@ -150,9 +150,9 @@ const es: Dictionary = {
 
 
   subjects: {
-    academicSubtitle: "Manual académico",
-    maturaSubtitle: "Conocimiento total + Formuła 2015 / Formuła 2023",
-    oerSubtitle: "Biblioteca Universitaria OER",
+    academicSubtitle: "Manual médico",
+    maturaSubtitle: "Formuła 2023 & 2015",
+    oerSubtitle: "Biblioteca OER",
     anatomy: "Anatomía",
     anatomyBody: "8 áreas anatómicas: de la osteología a los órganos de los sentidos.",
     anatomyEmphasis: "Todo el temario del examen de anatomía.",
@@ -185,16 +185,16 @@ const es: Dictionary = {
     informaticsEmphasis: "Think Python & Bioinformatics Algorithms.",
     chooseSubject: "Elige una asignatura",
     chooseSubjectHint: "Abre una asignatura para acceder al manual interactivo con preguntas de Active Recall.",
-    subjectCta: "Ir a la asignatura →",
+    subjectCta: "Abrir manual",
     examSheets: "Exámenes oficiales",
     examSheetsHint: "Exámenes CKE auténticos (2015–2024) con soluciones.",
-    examSheetsCta: "Ir a los exámenes →",
+    examSheetsCta: "Abrir exámenes",
   },
 
   domains: {
     heading: "Áreas del examen — Anatomía",
     hint: "O ve directamente al área anatómica que necesites.",
-    cta: "Ir al área →",
+    cta: "Ir al área",
     osteology: "Osteología y artrología",
     osteologyBody: "Huesos, articulaciones y ligamentos: estructura del esqueleto, clasificación articular y mecánica del movimiento.",
     myology: "Miología",

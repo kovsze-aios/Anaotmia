@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { useI18n } from "@/i18n";
 import {
@@ -31,16 +30,25 @@ export function Topics() {
       <div className="topics__subjectboxes">
         {SUBJECT_CARDS.map((card) => {
           const accent = getSubjectAccentClasses(String(card.key));
+          const ctaLabel = t.subjects.subjectCta.replace(/\s*→+\s*$/, "");
           return (
-            <Link key={card.key} href={card.href} className="subject-card group focus-ring p-5 sm:p-6">
-              <div className="mb-4 flex items-center justify-between gap-3">
+            <Link
+              key={card.key}
+              href={card.href}
+              className="subject-card group focus-ring p-5 pt-6 sm:p-6 sm:pt-7"
+            >
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-0 top-0 h-1 ${accent.barClass}`}
+              />
+              <div className="mb-4 flex items-center justify-between gap-2.5">
                 <span
-                  className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl border ${accent.squircleClass}`}
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${accent.squircleClass}`}
                 >
-                  <MonochromeIcon icon={card.icon} className="size-5 text-current" />
+                  <MonochromeIcon icon={card.icon} className="size-5 text-white" />
                 </span>
                 <span
-                  className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${accent.pillClass}`}
+                  className={`inline-flex max-w-[68%] items-center truncate whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${accent.pillClass}`}
                 >
                   {t.subjects[card.subtitleKey]}
                 </span>
@@ -51,8 +59,13 @@ export function Topics() {
                 <strong>{t.subjects[card.emphasisKey]}</strong>
               </div>
               <div className="subject-card__cta inline-flex items-center gap-1.5">
-                <span>{t.subjects.subjectCta}</span>
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <span>{ctaLabel}</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
               </div>
             </Link>
           );
@@ -64,28 +77,37 @@ export function Topics() {
       <p className="topics__subtitle">{t.domains.hint}</p>
       <div className="topics__topicboxes">
         {ANATOMY_DOMAINS.map((topic) => {
-          const accent = getSubjectAccentClasses("anatomy");
+          const domainCta = t.domains.cta.replace(/\s*→+\s*$/, "");
           return (
             <Link
               key={topic.key}
               href="/theory/anatomia"
-              className="topicbox group focus-ring p-5 sm:p-6"
+              className="topicbox group focus-ring p-5 pt-6 sm:p-6 sm:pt-7"
             >
-              <div className="mb-4 flex items-center justify-between gap-3">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-red-600 dark:bg-red-500"
+              />
+              <div className="mb-4 flex items-center justify-between gap-2.5">
                 <span
-                  className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl border ${accent.squircleClass}`}
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${topic.tileClass}`}
                 >
-                  <MonochromeIcon icon={topic.icon} className="size-5 text-current" />
+                  <MonochromeIcon icon={topic.icon} className="size-5 text-white" />
                 </span>
-                <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                <span className="whitespace-nowrap rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-red-800 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-300">
                   {t.subjects.anatomy}
                 </span>
               </div>
               <div className="topicbox__title">{t.domains[topic.key]}</div>
               <div className="topicbox__description">{t.domains[topic.bodyKey]}</div>
               <div className="topicbox__cta inline-flex items-center gap-1.5">
-                <span>{t.domains.cta}</span>
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <span>{domainCta}</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
               </div>
             </Link>
           );

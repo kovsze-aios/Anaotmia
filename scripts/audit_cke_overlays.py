@@ -55,15 +55,49 @@ ALLOWED_RANGES = (
 RUBRIC_LEAK_RE = re.compile(
     r"(?:Zasady\s+oceniania|Wymagania\s+(?:ogólne|szczegółowe)|Schemat\s+punktowania|"
     r"Dopuszcza\s+się|Należy\s+uznać|Nie\s+uznaje\s+się|kolejność\s+nie\s+ma\s+znaczenia|"
-    r"poprawne\s+opisanie\s+(?:słupków|osi)|Uwaga[!:])",
+    r"poprawne\s+opisanie\s+(?:słupków|osi)|odpowiedź\s+dopuszczalna|Uwaga[!:])",
     re.IGNORECASE,
 )
-LUB_ALBO_RE = re.compile(r"\b(?:LUB|ALBO)\b")
+LUB_ALBO_RE = re.compile(r"\b(?:LUB|ALBO)\b", re.IGNORECASE)
 RAW_CHEM_RE = re.compile(
     r"\b(?:H2O|CO2|SO2|SO3|NH3|CH4|CH3|CH2|H2SO4|HNO3|H3PO4|Na2CO3|NaHCO3|"
     r"C2H5|C6H5|PBr3|H3PO3|CaC2)\b|->|<=>"
 )
 HTML_ENTITY_RE = re.compile(r"&(?:[a-zA-Z][a-zA-Z0-9]{1,8}|#\d{2,5}|#x[0-9a-fA-F]{2,4});")
+
+
+def _has_rubric_lub_albo(text: str) -> bool:
+    scrubbed = fab._PROSE_LUB_PAT.sub(" ", text)
+    return bool(LUB_ALBO_RE.search(scrubbed))
+
+
+def _has_repeated_line_labels(ans: str, box_type: str = "") -> bool:
+    # Skip harmless math ratios, Punnett crosses, slash-underline selectors, and single calculation grids
+    if re.search(r"\b\d+\s*:\s*\d+|\s:\s", ans) and "Struktura" not in ans:
+        return False
+    if re.search(r"\bZestaw\b[\s\S]*/", ans):
+        return False
+    if box_type == "calculation-grid":
+        return False
+    # Multi-step open chemistry/reaction derivation steps inside one white box (not separate dotted prompts)
+    if re.search(
+        r"(?:Przereagowało:|Liczba\s+moli|Masa\s+(?:wprowadzonego|molowa)|Skład\s+(?:mieszaniny|wyjściowego)|"
+        r"Równanie\s+(?:procesu|reakcji\s+(?:utleniania|redukcji|addycji))|Sumaryczne\s+równanie|"
+        r"Doświadczenie\s+[AB]:|Iloczyn\s+rozpuszczalności)",
+        ans,
+        re.IGNORECASE,
+    ):
+        return False
+    labels = re.findall(
+        r"(?<![0-9])(?:^|\s)(?:\d+\.\s*)?([A-ZŻŹĆĄŚĘŁÓŃ][A-ZŻŹĆĄŚĘŁÓŃa-zżźćąśęłóń0-9, ()–-]{2,42}?)\s*:(?!\s*\d+\s*:)",
+        ans,
+    )
+    cleaned_lbls = [
+        lbl.strip()
+        for lbl in labels
+        if lbl.strip().lower() not in {"odpowiedź", "rozwiązanie", "wzór", "ocena", "uzasadnienie", "uwagi"}
+    ]
+    return len(cleaned_lbls) >= 2
 
 
 def find_bad_glyphs(text: str) -> list[str]:
@@ -101,6 +135,8 @@ def main() -> int:
         "html_entities": [],
         "printed_collisions": [],
         "vertical_inversions": [],
+        "repeated_line_labels": [],
+        "overlay_collisions": [],
     }
 
     # 1. Check .webp page assets for all manifest sheets
@@ -216,12 +252,15 @@ def main() -> int:
                             errors["bad_glyphs"].append(f"{aid}.{lbl}: {bg[:4]}")
                         if RUBRIC_LEAK_RE.search(txt):
                             errors["rubric_leaks"].append(f"{aid}.{lbl}: {txt[:90]}")
-                        if LUB_ALBO_RE.search(txt):
+                        if _has_rubric_lub_albo(txt):
                             errors["lub_albo_leaks"].append(f"{aid}.{lbl}: {txt[:90]}")
                         if RAW_CHEM_RE.search(txt):
                             errors["raw_chem"].append(f"{aid}.{lbl}: {txt[:90]}")
                         if HTML_ENTITY_RE.search(txt):
                             errors["html_entities"].append(f"{aid}.{lbl}: {txt[:90]}")
+
+                    if _has_repeated_line_labels(ans, ann.get("boxType", "")):
+                        errors["repeated_line_labels"].append(f"{aid}: {ans[:90]}")
 
                     if words:
                         ax0, ay0 = ann["xPct"], ann["yPct"]
@@ -238,6 +277,17 @@ def main() -> int:
                             errors["vertical_inversions"].append(
                                 f"{aid} sub={subn} ann_y=({ay0:.1f},{ay1:.1f}) < hdr_y={hy:.1f}"
                             )
+
+                for i in range(len(anns)):
+                    a = anns[i]
+                    ax0, ay0 = a["xPct"], a["yPct"]
+                    ax1, ay1 = ax0 + a["widthPct"], ay0 + a["heightPct"]
+                    for j in range(i + 1, len(anns)):
+                        b = anns[j]
+                        bx0, by0 = b["xPct"], b["yPct"]
+                        bx1, by1 = bx0 + b["widthPct"], by0 + b["heightPct"]
+                        if min(ax1, bx1) - max(ax0, bx0) > 0.15 and min(ay1, by1) - max(ay0, by0) > 0.15:
+                            errors["overlay_collisions"].append(f"{a.get('id')} <-> {b.get('id')}")
     finally:
         for d in pdf_cache.values():
             if d is not None:

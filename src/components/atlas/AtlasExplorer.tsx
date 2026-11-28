@@ -7,8 +7,10 @@ import {
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Crosshair,
   Eye,
   EyeOff,
@@ -175,6 +177,8 @@ export default function AtlasExplorer({
   const [query, setQuery] = useState("");
   const [chosen, setChosen] = useState<AtlasConcept | null>(null);
   const [clippingOpen, setClippingOpen] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
+  const [mobileInspectorExpanded, setMobileInspectorExpanded] = useState(false);
   const [szpilkiRevealed, setSzpilkiRevealed] = useState(false);
   const [szpilkiAnswer, setSzpilkiAnswer] = useState("");
   const [szpilkiStats, setSzpilkiStats] = useState({ correct: 0, total: 0 });
@@ -330,6 +334,8 @@ export default function AtlasExplorer({
     setChosen(c);
     setSzpilkiRevealed(false);
     setSzpilkiAnswer("");
+    setMobileToolsOpen(false);
+    setMobileInspectorExpanded(false);
     setState((s) => ({
       ...s,
       ...revealSystemsAndUnpeel(s, c.elements),
@@ -378,6 +384,8 @@ export default function AtlasExplorer({
     const ent = getAnatomicalEntity(p.name);
     setChosen({ id: p.conceptId, name: p.name, elements: [id] });
     setSzpilkiRevealed(false);
+    setMobileToolsOpen(false);
+    setMobileInspectorExpanded(false);
     setState((s) => ({
       ...s,
       ...revealSystemsAndUnpeel(s, [id]),
@@ -704,6 +712,8 @@ export default function AtlasExplorer({
     setDetails(false);
     setPanel(null);
     setClippingOpen(false);
+    setMobileToolsOpen(false);
+    setMobileInspectorExpanded(false);
     setQuery("");
     setSzpilkiRevealed(false);
     setSzpilkiAnswer("");
@@ -711,6 +721,7 @@ export default function AtlasExplorer({
 
   const openPanel = (next: "layers" | "search") => {
     setDetails(false);
+    setMobileToolsOpen(false);
     setPanel((p) => (p === next ? null : next));
   };
 
@@ -748,167 +759,274 @@ export default function AtlasExplorer({
       )}
       <div className="atlas-vignette" />
 
-      <header className="atlas-identity">
-        <div className="atlas-eyebrow">
-          <span className="atlas-status-dot" /> {t.atlas.eyebrow}
-        </div>
-        <h1>
-          {t.nav.atlas}
-          <Badge variant="outline" className="atlas-edition">
-            3D HD
-          </Badge>
-        </h1>
-        <div className="atlas-identity-meta">
-          {atlas ? n(atlas.parts.length) : n(2234)} {t.atlas.structures}{" "}
-          <span>·</span> BodyParts3D
-        </div>
-      </header>
+      <div className="atlas-hud-top">
+        <div className="atlas-hud-top__row1">
+          <header className="atlas-identity">
+            <div className="atlas-eyebrow">
+              <span className="atlas-status-dot" /> <span>{t.atlas.eyebrow}</span>
+            </div>
+            <h1>
+              <span className="atlas-status-dot atlas-identity__mobile-dot" aria-hidden="true" />
+              <span>{t.nav.atlas}</span>
+              <Badge variant="outline" className="atlas-edition">
+                3D HD
+              </Badge>
+            </h1>
+            <div className="atlas-identity-meta">
+              {atlas ? n(atlas.parts.length) : n(2234)} {t.atlas.structures}{" "}
+              <span>·</span> BodyParts3D
+            </div>
+          </header>
 
-      {/* Quick Regional Camera Presets Bar (Desktop & Mobile Horizontal Scroll) */}
-      <nav
-        className="atlas-region-bar atlas-glass"
-        aria-label={isPl ? "Zbliżenia regionalne" : "Regional camera views"}
-      >
-        <span className="atlas-region-bar__label">
-          <Crosshair size={13} />
-          <span>{isPl ? "Zbliżenie:" : "Focus:"}</span>
-        </span>
-        <div className="atlas-region-bar__scroll">
-          {REGION_PRESETS.map((r) => {
-            const active = activeRegion === r.id && !state.isolate;
-            return (
-              <button
-                key={r.id}
-                type="button"
-                className={`atlas-region-pill ${active ? "active" : ""}`}
-                onClick={() => selectRegion(r.id)}
-                title={isPl ? r.labelPl : r.labelEn}
+          <nav className="atlas-top-actions" aria-label={t.atlas.panelsLabel}>
+            <Button
+              variant="ghost"
+              className={`atlas-desktop-tool ${state.showPins !== false ? "active" : ""}`}
+              onClick={() =>
+                setState((s) => ({ ...s, showPins: s.showPins === false }))
+              }
+              title={isPl ? "Pokaż/ukryj podpisy 3D struktur" : "Toggle 3D callout pins"}
+            >
+              <Tag size={15} />
+              <span>
+                {isPl
+                  ? `Podpisy 3D: ${state.showPins !== false ? "WŁ" : "WYŁ"}`
+                  : `Pins 3D: ${state.showPins !== false ? "ON" : "OFF"}`}
+              </span>
+            </Button>
+            <Button
+              variant="ghost"
+              className={`atlas-desktop-tool ${state.mode === "peel" ? "active atlas-mode-peel-btn" : ""}`}
+              onClick={() =>
+                setState((s) => ({
+                  ...s,
+                  mode: s.mode === "peel" ? "inspect" : "peel",
+                }))
+              }
+              title={
+                isPl
+                  ? "Tryb Sekcji (Skalpel): Kliknij w dowolny mięsień lub tkankę, aby odsłonić głębszą warstwę [P]"
+                  : "Dissection Mode: Click any muscle or tissue to peel it away and reveal deeper layers [P]"
+              }
+            >
+              <Scissors size={16} />
+              <span>{isPl ? "Tryb odsłaniania" : "Peel Mode"}</span>
+              <kbd>P</kbd>
+            </Button>
+            <Button
+              variant="ghost"
+              className={`atlas-desktop-tool ${state.xray ? "active atlas-mode-xray-btn" : ""}`}
+              onClick={() => setState((s) => ({ ...s, xray: !s.xray }))}
+              title={
+                isPl
+                  ? "Prześwietlenie X-Ray: Otaczające warstwy stają się półprzezroczyste [X]"
+                  : "X-Ray Ghosting: Surrounding layers become translucent [X]"
+              }
+            >
+              <Eye size={16} />
+              <span>{isPl ? "Tryb X-Ray" : "X-Ray"}</span>
+              <kbd>X</kbd>
+            </Button>
+            <Button
+              variant="ghost"
+              className={`atlas-desktop-tool ${clippingOpen || state.clipping?.enabled ? "active" : ""}`}
+              onClick={() => {
+                setClippingOpen((o) => !o);
+                setState((s) => ({
+                  ...s,
+                  clipping: {
+                    enabled: !clippingOpen || Boolean(s.clipping?.enabled),
+                    x: s.clipping?.x ?? 1,
+                    y: s.clipping?.y ?? 1,
+                    z: s.clipping?.z ?? 1,
+                  },
+                }));
+              }}
+              title={isPl ? "Przekroje anatomiczne X/Y/Z w czasie rzeczywistym" : "Real-time X/Y/Z Clipping Planes"}
+            >
+              <SlidersHorizontal size={15} />
+              <span>{isPl ? "Przekroje X/Y/Z" : "Slice X/Y/Z"}</span>
+            </Button>
+            <Button
+              variant="ghost"
+              className={`atlas-desktop-tool ${state.szpilkiMode ? "active atlas-mode-szpilki-btn" : ""}`}
+              onClick={toggleSzpilkiMode}
+              title={isPl ? "Egzamin Praktyczny: Tryb Szpilek (nazwij strukturę po łacinie i polsku)" : "Practical Pin Exam Mode"}
+            >
+              <MapPin size={15} />
+              <span>{isPl ? "Tryb Szpilek (Egzamin)" : "Pin Exam"}</span>
+            </Button>
+
+            <Button
+              variant="ghost"
+              className={`atlas-search-trigger ${panel === "search" ? "active" : ""}`}
+              onClick={() => openPanel("search")}
+              aria-label={t.atlas.findStructureAria}
+            >
+              <Search size={16} />
+              <span className="atlas-search-trigger__label">
+                {isPl ? "Szukaj" : t.atlas.findStructure}
+              </span>
+              <kbd>/</kbd>
+            </Button>
+
+            <Button
+              variant="ghost"
+              className={`atlas-mobile-tools-btn ${mobileToolsOpen ? "active" : ""}`}
+              aria-expanded={mobileToolsOpen}
+              aria-label={isPl ? "Narzędzia sekcji i widoku" : "Dissection & view tools"}
+              onClick={() => {
+                setPanel(null);
+                setMobileToolsOpen((o) => !o);
+              }}
+            >
+              <SlidersHorizontal size={15} />
+              <span>{isPl ? "Narzędzia" : "Tools"}</span>
+            </Button>
+
+            {!embedded && (
+              <Link href="/theory" className="atlas-theory-link atlas-desktop-tool focus-ring">
+                <BookOpen size={18} />
+                <span>{t.nav.textbook}</span>
+              </Link>
+            )}
+            <Button
+              variant="ghost"
+              className="atlas-icon-button"
+              aria-label={t.atlas.about}
+              onClick={() => {
+                setDetails(false);
+                setPanel(null);
+                setMobileToolsOpen(false);
+                setAbout(true);
+              }}
+            >
+              <Info size={17} />
+            </Button>
+            {onExit && (
+              <Button
+                variant="ghost"
+                className="atlas-icon-button"
+                aria-label={t.atlas.close}
+                onClick={onExit}
               >
-                {r.id === "hand" && <Hand size={12} />}
-                <span>{isPl ? r.shortPl : r.shortEn}</span>
-              </button>
-            );
-          })}
+                <X size={17} />
+              </Button>
+            )}
+          </nav>
         </div>
-      </nav>
 
-      <nav className="atlas-top-actions" aria-label={t.atlas.panelsLabel}>
-        <Button
-          variant="ghost"
-          className={state.showPins !== false ? "active" : ""}
-          onClick={() =>
-            setState((s) => ({ ...s, showPins: s.showPins === false }))
-          }
-          title={isPl ? "Pokaż/ukryj podpisy 3D struktur" : "Toggle 3D callout pins"}
+        {/* Collapsible Secondary Tools Drawer on <1100px (Mobile & 150% Desktop Zoom) */}
+        {mobileToolsOpen && (
+          <div className="atlas-mobile-tools-popover atlas-glass">
+            <button
+              type="button"
+              className={`atlas-dissect-btn ${state.showPins !== false ? "active" : ""}`}
+              onClick={() => {
+                setState((s) => ({ ...s, showPins: s.showPins === false }));
+                setMobileToolsOpen(false);
+              }}
+            >
+              <Tag size={14} />
+              <span>{isPl ? `Podpisy 3D (${state.showPins !== false ? "WŁ" : "WYŁ"})` : "3D Pins"}</span>
+            </button>
+            <button
+              type="button"
+              className={`atlas-dissect-btn ${state.mode === "peel" ? "active" : ""}`}
+              onClick={() => {
+                setState((s) => ({
+                  ...s,
+                  mode: s.mode === "peel" ? "inspect" : "peel",
+                }));
+                setMobileToolsOpen(false);
+              }}
+            >
+              <Scissors size={14} />
+              <span>{isPl ? "Tryb odsłaniania" : "Peel Mode"}</span>
+            </button>
+            <button
+              type="button"
+              className={`atlas-dissect-btn ${state.xray ? "active" : ""}`}
+              onClick={() => {
+                setState((s) => ({ ...s, xray: !s.xray }));
+                setMobileToolsOpen(false);
+              }}
+            >
+              <Eye size={14} />
+              <span>{isPl ? "Tryb X-Ray" : "X-Ray"}</span>
+            </button>
+            <button
+              type="button"
+              className={`atlas-dissect-btn ${clippingOpen || state.clipping?.enabled ? "active" : ""}`}
+              onClick={() => {
+                setClippingOpen((o) => !o);
+                setState((s) => ({
+                  ...s,
+                  clipping: {
+                    enabled: !clippingOpen || Boolean(s.clipping?.enabled),
+                    x: s.clipping?.x ?? 1,
+                    y: s.clipping?.y ?? 1,
+                    z: s.clipping?.z ?? 1,
+                  },
+                }));
+                setMobileToolsOpen(false);
+              }}
+            >
+              <SlidersHorizontal size={14} />
+              <span>{isPl ? "Przekroje X/Y/Z" : "Slice X/Y/Z"}</span>
+            </button>
+            <button
+              type="button"
+              className={`atlas-dissect-btn ${state.szpilkiMode ? "active" : ""}`}
+              onClick={() => {
+                toggleSzpilkiMode();
+                setMobileToolsOpen(false);
+              }}
+            >
+              <MapPin size={14} />
+              <span>{isPl ? "Tryb Szpilek" : "Pin Exam"}</span>
+            </button>
+            {!embedded && (
+              <Link
+                href="/theory"
+                className="atlas-dissect-btn focus-ring"
+                onClick={() => setMobileToolsOpen(false)}
+              >
+                <BookOpen size={14} />
+                <span>{t.nav.textbook}</span>
+              </Link>
+            )}
+          </div>
+        )}
+
+        {/* Row 2: Dedicated Horizontally Scrollable Body-Region Zoom Pills */}
+        <nav
+          className="atlas-region-bar atlas-glass"
+          aria-label={isPl ? "Zbliżenia regionalne" : "Regional camera views"}
         >
-          <Tag size={15} />
-          <span>
-            {isPl
-              ? `Podpisy 3D: ${state.showPins !== false ? "WŁ" : "WYŁ"}`
-              : `Pins 3D: ${state.showPins !== false ? "ON" : "OFF"}`}
+          <span className="atlas-region-bar__label">
+            <Crosshair size={13} />
+            <span>{isPl ? "Zbliżenie:" : "Focus:"}</span>
           </span>
-        </Button>
-        <Button
-          variant="ghost"
-          className={state.mode === "peel" ? "active atlas-mode-peel-btn" : ""}
-          onClick={() =>
-            setState((s) => ({
-              ...s,
-              mode: s.mode === "peel" ? "inspect" : "peel",
-            }))
-          }
-          title={
-            isPl
-              ? "Tryb Sekcji (Skalpel): Kliknij w dowolny mięsień lub tkankę, aby odsłonić głębszą warstwę [P]"
-              : "Dissection Mode: Click any muscle or tissue to peel it away and reveal deeper layers [P]"
-          }
-        >
-          <Scissors size={16} />
-          <span>{isPl ? "Tryb odsłaniania" : "Peel Mode"}</span>
-          <kbd>P</kbd>
-        </Button>
-        <Button
-          variant="ghost"
-          className={state.xray ? "active atlas-mode-xray-btn" : ""}
-          onClick={() => setState((s) => ({ ...s, xray: !s.xray }))}
-          title={
-            isPl
-              ? "Prześwietlenie X-Ray: Otaczające warstwy stają się półprzezroczyste [X]"
-              : "X-Ray Ghosting: Surrounding layers become translucent [X]"
-          }
-        >
-          <Eye size={16} />
-          <span>{isPl ? "Tryb X-Ray" : "X-Ray"}</span>
-          <kbd>X</kbd>
-        </Button>
-        <Button
-          variant="ghost"
-          className={clippingOpen || state.clipping?.enabled ? "active" : ""}
-          onClick={() => {
-            setClippingOpen((o) => !o);
-            setState((s) => ({
-              ...s,
-              clipping: {
-                enabled: !clippingOpen || Boolean(s.clipping?.enabled),
-                x: s.clipping?.x ?? 1,
-                y: s.clipping?.y ?? 1,
-                z: s.clipping?.z ?? 1,
-              },
-            }));
-          }}
-          title={isPl ? "Przekroje anatomiczne X/Y/Z w czasie rzeczywistym" : "Real-time X/Y/Z Clipping Planes"}
-        >
-          <SlidersHorizontal size={15} />
-          <span>{isPl ? "Przekroje X/Y/Z" : "Slice X/Y/Z"}</span>
-        </Button>
-        <Button
-          variant="ghost"
-          className={state.szpilkiMode ? "active atlas-mode-szpilki-btn" : ""}
-          onClick={toggleSzpilkiMode}
-          title={isPl ? "Egzamin Praktyczny: Tryb Szpilek (nazwij strukturę po łacinie i polsku)" : "Practical Pin Exam Mode"}
-        >
-          <MapPin size={15} />
-          <span>{isPl ? "Tryb Szpilek (Egzamin)" : "Pin Exam"}</span>
-        </Button>
-        <Button
-          variant="ghost"
-          className={panel === "search" ? "active" : ""}
-          onClick={() => openPanel("search")}
-          aria-label={t.atlas.findStructureAria}
-        >
-          <Search size={18} />
-          <span>{t.atlas.findStructure}</span>
-          <kbd>/</kbd>
-        </Button>
-        {!embedded && (
-          <Link href="/theory" className="atlas-theory-link focus-ring">
-            <BookOpen size={18} />
-            <span>{t.nav.textbook}</span>
-          </Link>
-        )}
-        <Button
-          variant="ghost"
-          className="atlas-icon-button"
-          aria-label={t.atlas.about}
-          onClick={() => {
-            setDetails(false);
-            setPanel(null);
-            setAbout(true);
-          }}
-        >
-          <Info size={18} />
-        </Button>
-        {onExit && (
-          <Button
-            variant="ghost"
-            className="atlas-icon-button"
-            aria-label={t.atlas.close}
-            onClick={onExit}
-          >
-            <X size={18} />
-          </Button>
-        )}
-      </nav>
+          <div className="atlas-region-bar__scroll">
+            {REGION_PRESETS.map((r) => {
+              const active = activeRegion === r.id && !state.isolate;
+              return (
+                <button
+                  key={r.id}
+                  type="button"
+                  className={`atlas-region-pill ${active ? "active" : ""}`}
+                  onClick={() => selectRegion(r.id)}
+                  title={isPl ? r.labelPl : r.labelEn}
+                >
+                  {r.id === "hand" && <Hand size={12} />}
+                  <span>{isPl ? r.shortPl : r.shortEn}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      </div>
 
       {/* Collapsible 3-Axis Anatomical Clipping Planes Bar */}
       {clippingOpen && (
@@ -1079,9 +1197,9 @@ export default function AtlasExplorer({
         </div>
       )}
 
-      {/* Quick Action Bar for Selected Structure (Always accessible on Mobile & Embedded) */}
-      {selectedParts.length > 0 && chosen && (
-        <div className="atlas-selection-bar atlas-glass">
+      {/* Desktop Quick Action Bar when structure is selected and sheet is collapsed */}
+      {selectedParts.length > 0 && chosen && !details && (
+        <div className="atlas-selection-bar atlas-glass atlas-desktop-only">
           <div className="atlas-selection-bar__info">
             <span
               className="atlas-system-dot"
@@ -1384,7 +1502,14 @@ export default function AtlasExplorer({
         </section>
       )}
 
-      <nav className="atlas-view-controls atlas-glass" aria-label={t.atlas.cameraControls}>
+      <nav
+        className={`atlas-view-controls atlas-glass ${
+          selectedParts.length > 0 && mobileInspectorExpanded
+            ? "atlas-rail-hidden-mobile"
+            : ""
+        }`}
+        aria-label={t.atlas.cameraControls}
+      >
         {(["three-quarter", "front", "side", "back", "top"] as View[]).map((v, i) => (
           <Button
             variant="ghost"
@@ -1534,7 +1659,174 @@ export default function AtlasExplorer({
         <span className="atlas-caption-line" />
       </div>
 
-      <div className="atlas-bottom-dock atlas-glass">
+      {/* Compact, Non-Overlapping Mobile Inspector (< 768px) replacing bottom dock while active */}
+      {selectedParts.length > 0 && chosen && (
+        <section
+          className={`atlas-mobile-inspector atlas-glass ${
+            mobileInspectorExpanded ? "is-expanded" : ""
+          }`}
+          aria-label={isPl ? "Wybrana struktura" : "Selected structure"}
+        >
+          <div className="atlas-mobile-inspector__head">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <span
+                  className="atlas-system-dot"
+                  style={{ background: system?.color }}
+                />
+                <h2 className="text-base font-bold leading-snug line-clamp-2 text-[var(--foreground)]">
+                  {translateAnatomyName(chosen.name, locale)}
+                </h2>
+              </div>
+              <p className="mt-0.5 truncate text-xs italic text-[var(--muted-foreground)]">
+                {activeEntity?.nameLat ? `${activeEntity.nameLat} · ` : ""}
+                {chosen.name}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setState((s) => ({ ...s, selected: [], isolate: false }));
+                setDetails(false);
+                setMobileInspectorExpanded(false);
+              }}
+              aria-label={t.atlas.clearSelection}
+              className="focus-ring flex size-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]"
+            >
+              <X size={15} />
+            </button>
+          </div>
+
+          {/* Primary Single-Row Actions (Default state leaves >=60% viewport open) */}
+          <div className="atlas-mobile-inspector__primary-row">
+            <button
+              type="button"
+              className={`atlas-dissect-btn ${state.isolate ? "active" : ""}`}
+              onClick={() =>
+                setState((s) => ({ ...s, isolate: !s.isolate, explode: 0 }))
+              }
+            >
+              <Focus size={14} />
+              <span>
+                {state.isolate
+                  ? isPl
+                    ? "Pokaż całość"
+                    : "Context"
+                  : isPl
+                    ? "Izoluj"
+                    : "Isolate"}
+              </span>
+            </button>
+            <button
+              type="button"
+              className="atlas-dissect-btn"
+              onClick={() => {
+                hideSelected();
+                setMobileInspectorExpanded(false);
+              }}
+            >
+              <EyeOff size={14} />
+              <span>{isPl ? "Ukryj" : "Hide"}</span>
+            </button>
+            <button
+              type="button"
+              aria-expanded={mobileInspectorExpanded}
+              className={`atlas-dissect-btn ${mobileInspectorExpanded ? "active" : ""}`}
+              onClick={() => setMobileInspectorExpanded((e) => !e)}
+            >
+              {mobileInspectorExpanded ? (
+                <>
+                  <ChevronDown size={14} />
+                  <span>{isPl ? "Mniej" : "Less"}</span>
+                </>
+              ) : (
+                <>
+                  <ChevronUp size={14} />
+                  <span>{isPl ? "Więcej" : "More"}</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Expanded State: Full Description & Strict 2-Column Unclipped Action Grid */}
+          {mobileInspectorExpanded && (
+            <div className="atlas-mobile-inspector__body">
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                {selected ? explanation(chosen.name, selected.system, locale) : ""}
+              </p>
+
+              <div className="grid w-full grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  className="atlas-dissect-btn atlas-mobile-grid-btn"
+                  onClick={peelSelectedAndRevealDeeper}
+                >
+                  <Scissors size={14} className="shrink-0" />
+                  <span>{isPl ? "Odsłoń głębiej" : "Peel deeper"}</span>
+                </button>
+                <button
+                  type="button"
+                  className="atlas-dissect-btn atlas-mobile-grid-btn"
+                  onClick={peelOverlyingAroundSelected}
+                >
+                  <Sparkles size={14} className="shrink-0" />
+                  <span>{isPl ? "Odsłoń warstwy wokół" : "Expose around"}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`atlas-dissect-btn atlas-mobile-grid-btn ${state.xray ? "active" : ""}`}
+                  onClick={() =>
+                    setState((s) => ({ ...s, xray: !s.xray, isolate: false }))
+                  }
+                >
+                  <Eye size={14} className="shrink-0" />
+                  <span>{isPl ? "Prześwietl (X-Ray)" : "X-Ray"}</span>
+                </button>
+                <button
+                  type="button"
+                  className="atlas-dissect-btn atlas-mobile-grid-btn"
+                  onClick={() =>
+                    setState((s) => ({
+                      ...s,
+                      isolate: false,
+                      focusTrigger: (s.focusTrigger ?? 0) + 1,
+                    }))
+                  }
+                >
+                  <ZoomIn size={14} className="shrink-0" />
+                  <span>{isPl ? "Przybliż tutaj" : "Zoom here"}</span>
+                </button>
+                <button
+                  type="button"
+                  className="atlas-dissect-btn atlas-mobile-grid-btn"
+                  onClick={showAllStructures}
+                >
+                  <RotateCcw size={14} className="shrink-0" />
+                  <span>{isPl ? "Pokaż wszystko" : "Show all"}</span>
+                </button>
+                <button
+                  type="button"
+                  className="atlas-dissect-btn atlas-mobile-grid-btn"
+                  onClick={() => {
+                    setMobileInspectorExpanded(false);
+                    setState((s) => ({ ...s, selected: [], isolate: false }));
+                    openPanel("layers");
+                  }}
+                >
+                  <Layers3 size={14} className="shrink-0" />
+                  <span>{t.atlas.systems}</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      <div
+        className={`atlas-bottom-dock atlas-glass ${
+          selectedParts.length > 0 && chosen ? "atlas-dock-hidden-mobile" : ""
+        }`}
+      >
         <Button
           variant="ghost"
           className="atlas-mobile-only atlas-dock-layers"

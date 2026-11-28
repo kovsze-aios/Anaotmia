@@ -43,11 +43,12 @@ export function ReaderToc({ spine, position, basePath }: ReaderTocProps) {
   const normalizedSlug = basePath
     .replace(/^\/theory\//, "")
     .replace(/-matura-(?:2015|2023)$/, "");
-  const isMaturaSubject =
-    normalizedSlug === "biologia" ||
-    normalizedSlug === "chemia" ||
+  const hasLiveCkePdfs =
+    normalizedSlug === "biologia" || normalizedSlug === "chemia";
+  const isComingSoonMatura =
     normalizedSlug === "fizyka" ||
-    normalizedSlug === "matematyka";
+    normalizedSlug === "matematyka" ||
+    normalizedSlug === "informatyka";
   const maturaLandingPath = `/theory/${normalizedSlug}`;
 
   /**
@@ -79,19 +80,20 @@ export function ReaderToc({ spine, position, basePath }: ReaderTocProps) {
 
   return (
     <>
-      {/* Floating trigger, pinned to the right edge of the reading view. */}
+      {/* Floating trigger: bottom-left pill below lg (never overlaps mobile card borders) and right-edge tab on lg+. */}
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-label={t.reader.openToc}
         aria-expanded={open}
         className={cn(
-          "fixed right-0 top-1/2 z-40 flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-l-xl border border-r-0 border-zinc-200 bg-white/90 py-4 pl-3 pr-2.5 shadow-lg backdrop-blur transition-colors focus-ring",
-          "hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950/90 dark:hover:bg-zinc-900",
+          "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 flex min-h-11 items-center gap-2 rounded-full border border-slate-200 bg-white/95 px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-lg backdrop-blur transition-colors focus-ring hover:bg-slate-50",
+          "dark:border-zinc-800 dark:bg-zinc-950/95 dark:text-zinc-200 dark:hover:bg-zinc-900",
+          "lg:bottom-auto lg:left-auto lg:right-0 lg:top-1/2 lg:min-w-11 lg:-translate-y-1/2 lg:justify-center lg:rounded-l-xl lg:rounded-r-none lg:border-r-0 lg:py-4 lg:pl-3 lg:pr-2.5",
         )}
       >
-        <List className="size-5 text-zinc-700 dark:text-zinc-300" aria-hidden="true" />
-        <span className="sr-only">{t.reader.toc}</span>
+        <List className="size-4 text-slate-700 dark:text-zinc-300 lg:size-5" aria-hidden="true" />
+        <span className="lg:sr-only">{t.reader.toc}</span>
       </button>
 
       <Sheet open={open} onOpenChange={setOpen}>
@@ -200,27 +202,37 @@ export function ReaderToc({ spine, position, basePath }: ReaderTocProps) {
               );
             })}
 
-            {isMaturaSubject && (
+            {(hasLiveCkePdfs || isComingSoonMatura) && (
               <div className="my-4 border-t border-zinc-200 px-2 pt-4 dark:border-zinc-800">
                 <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
                   Matura
                 </p>
-                <div className="space-y-1">
+                {hasLiveCkePdfs ? (
+                  <div className="space-y-1">
+                    <Link
+                      href={`${maturaLandingPath}?formula=2023#sekcja-matura`}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                    >
+                      Formuła 2023 (Nowa matura)
+                    </Link>
+                    <Link
+                      href={`${maturaLandingPath}?formula=2015#sekcja-matura`}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                    >
+                      Formuła 2015
+                    </Link>
+                  </div>
+                ) : (
                   <Link
-                    href={`${maturaLandingPath}?formula=2023#sekcja-matura`}
+                    href={`${maturaLandingPath}#sekcja-matura`}
                     onClick={() => setOpen(false)}
                     className="block rounded-lg px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
                   >
-                    Formuła 2023 (Nowa matura)
+                    Arkusze CKE — W przygotowaniu
                   </Link>
-                  <Link
-                    href={`${maturaLandingPath}?formula=2015#sekcja-matura`}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
-                  >
-                    Formuła 2015
-                  </Link>
-                </div>
+                )}
               </div>
             )}
           </nav>

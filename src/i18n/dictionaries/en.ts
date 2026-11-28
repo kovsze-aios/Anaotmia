@@ -165,9 +165,9 @@ const en = {
 
 
   subjects: {
-    academicSubtitle: "Academic textbook",
-    maturaSubtitle: "Full 100% + Formuła 2015 / Formuła 2023",
-    oerSubtitle: "OER University Library",
+    academicSubtitle: "Medical textbook",
+    maturaSubtitle: "Formuła 2023 & 2015",
+    oerSubtitle: "Academic OER",
     anatomy: "Anatomy",
     anatomyBody: "8 anatomical domains — from osteology to the sense organs.",
     anatomyEmphasis: "The full scope of the anatomy exam.",
@@ -200,16 +200,16 @@ const en = {
     informaticsEmphasis: "Think Python & Bioinformatics Algorithms.",
     chooseSubject: "Choose a subject",
     chooseSubjectHint: "Open a subject to reach its interactive textbook with Active Recall questions.",
-    subjectCta: "Go to subject →",
+    subjectCta: "Open textbook",
     examSheets: "Exam papers",
     examSheetsHint: "Authentic CKE papers (2015–2024) with answer keys.",
-    examSheetsCta: "Go to papers →",
+    examSheetsCta: "Open CKE papers",
   },
 
   domains: {
     heading: "Exam domains — Anatomy",
     hint: "Or jump straight to the anatomical domain you need.",
-    cta: "Go to domain →",
+    cta: "Go to domain",
     osteology: "Osteology and Arthrology",
     osteologyBody: "Bones, joints and ligaments — skeletal structure, joint classification, mechanics of movement.",
     myology: "Myology",

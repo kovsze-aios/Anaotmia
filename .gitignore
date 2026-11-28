@@ -60,3 +60,4 @@ __pycache__/
 
 # Pipeline checkpoint caches
 scripts/.cache/
+tmp/

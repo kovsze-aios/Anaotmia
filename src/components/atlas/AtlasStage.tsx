@@ -32,8 +32,8 @@ export function AtlasStage() {
   const { t, locale } = useI18n();
   const isPl = locale === "pl";
   const proofChips = isPl
-    ? ["2 234 struktury 3D", "34 arkusze CKE 1:1", "38 rycin wektorowych"]
-    : ["2,234 3D structures", "34 CKE 1:1 exams", "38 vector schematics"];
+    ? ["2 234 struktury 3D", "20 arkuszy CKE 1:1", "38 rycin wektorowych"]
+    : ["2,234 3D structures", "20 CKE 1:1 exams", "38 vector schematics"];
   const highlights = [
     { icon: Layers3, title: t.atlasPoster.systemsTitle, body: t.atlasPoster.systemsBody },
     { icon: MousePointerClick, title: t.atlasPoster.structuresTitle, body: t.atlasPoster.structuresBody },

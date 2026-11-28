@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import type { NavDomain } from "@/server/models";
 import { CkeExamSheetsRepositoryView } from "./matura/CkeExamTasksSection";
+import { MaturaComingSoonCard } from "./matura/MaturaComingSoonCard";
 import { getSubjectAccentClasses } from "./subjectCatalog";
 import { MonochromeIcon } from "./ui/MonochromeIcon";
 
@@ -21,7 +22,8 @@ export interface TheorySubjectLandingProps {
   domains: NavDomain[];
 }
 
-const MATURA_SUBJECTS = new Set(["biologia", "chemia", "fizyka", "matematyka"]);
+const MATURA_SUBJECTS = new Set(["biologia", "chemia", "fizyka", "matematyka", "informatyka"]);
+const LIVE_CKE_SUBJECTS = new Set(["biologia", "chemia"]);
 
 export function TheorySubjectLanding({
   basePath,
@@ -96,11 +98,11 @@ export function TheorySubjectLanding({
                 >
                   <span className="flex min-w-0 flex-1 items-center gap-2.5 font-medium">
                     <span
-                      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-xl border ${subjectAccent.squircleClass}`}
+                      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-xl ${subjectAccent.squircleClass}`}
                     >
                       <MonochromeIcon
                         icon={domain.icon}
-                        className="size-4 shrink-0 text-current"
+                        className="size-4 shrink-0 text-white"
                       />
                     </span>
                     <span className="min-w-0 flex-1 break-words leading-snug">
@@ -161,11 +163,31 @@ export function TheorySubjectLanding({
                 Matura
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">
-                Arkusze CKE z poprzednich lat (2015–2024) oraz arkusze próbne i diagnostyczne z
-                oryginalnymi stronami PDF i naniesionymi rozwiązaniami.
+                {LIVE_CKE_SUBJECTS.has(subjectSlug)
+                  ? "Arkusze CKE z poprzednich lat (2015–2024) z oryginalnymi stronami PDF i naniesionymi rozwiązaniami."
+                  : "Arkusze CKE 1:1 z tego przedmiotu są obecnie w przygotowaniu — poniżej znajdziesz dostępny podręcznik OER."}
               </p>
             </div>
-            <CkeExamSheetsRepositoryView subject={subjectSlug} />
+            {LIVE_CKE_SUBJECTS.has(subjectSlug) ? (
+              <CkeExamSheetsRepositoryView subject={subjectSlug} />
+            ) : (
+              <MaturaComingSoonCard
+                subjectSlug={subjectSlug as "fizyka" | "matematyka" | "informatyka"}
+                subjectTitle={
+                  subjectSlug === "fizyka"
+                    ? "Fizyka"
+                    : subjectSlug === "matematyka"
+                      ? "Matematyka"
+                      : "Informatyka"
+                }
+                levelLabel={
+                  subjectSlug === "matematyka"
+                    ? "Poziom Podstawowy i Rozszerzony • Formuła 2023 i 2015"
+                    : "Poziom Rozszerzony • Formuła 2023 i 2015"
+                }
+                theoryHref={basePath}
+              />
+            )}
           </section>
         </>
       )}

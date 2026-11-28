@@ -12,73 +12,73 @@ export interface SubjectAccent {
 export const SUBJECT_ACCENTS: Record<string, SubjectAccent> = {
   anatomy: {
     squircleClass:
-      "border-teal-200/80 bg-teal-50 text-teal-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400",
+      "bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-sm shadow-red-900/20 ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-teal-200/80 bg-teal-50/80 text-teal-800 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300",
-    barClass: "bg-teal-600 dark:bg-emerald-500",
+      "border-red-200 bg-red-50 text-red-800 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-300",
+    barClass: "bg-red-600 dark:bg-red-500",
   },
   physiology: {
     squircleClass:
-      "border-rose-200/80 bg-rose-50 text-rose-600 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-400",
+      "bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-sm shadow-rose-900/20 ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-rose-200/80 bg-rose-50/80 text-rose-700 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300",
-    barClass: "bg-rose-600 dark:bg-rose-500",
+      "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300",
+    barClass: "bg-rose-500 dark:bg-rose-400",
   },
   biology: {
     squircleClass:
-      "border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400",
+      "bg-gradient-to-br from-emerald-600 to-green-700 text-white shadow-sm shadow-emerald-900/20 ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-emerald-200/80 bg-emerald-50/80 text-emerald-800 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300",
+      "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300",
     barClass: "bg-emerald-600 dark:bg-emerald-500",
   },
   chemistry: {
     squircleClass:
-      "border-blue-200/80 bg-blue-50 text-blue-600 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-400",
+      "bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-sm shadow-blue-900/20 ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-blue-200/80 bg-blue-50/80 text-blue-800 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-300",
+      "border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300",
     barClass: "bg-blue-600 dark:bg-blue-500",
   },
   physics: {
     squircleClass:
-      "border-indigo-200/80 bg-indigo-50 text-indigo-600 dark:border-indigo-500/25 dark:bg-indigo-500/10 dark:text-indigo-400",
+      "bg-gradient-to-br from-indigo-600 to-indigo-700 text-white shadow-sm shadow-indigo-900/20 ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-indigo-200/80 bg-indigo-50/80 text-indigo-800 dark:border-indigo-500/25 dark:bg-indigo-500/10 dark:text-indigo-300",
+      "border-indigo-200 bg-indigo-50 text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300",
     barClass: "bg-indigo-600 dark:bg-indigo-500",
   },
   mathematics: {
     squircleClass:
-      "border-indigo-200/80 bg-indigo-50 text-indigo-600 dark:border-indigo-500/25 dark:bg-indigo-500/10 dark:text-indigo-400",
+      "bg-gradient-to-br from-violet-600 to-indigo-700 text-white shadow-sm shadow-violet-900/20 ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-indigo-200/80 bg-indigo-50/80 text-indigo-800 dark:border-indigo-500/25 dark:bg-indigo-500/10 dark:text-indigo-300",
-    barClass: "bg-indigo-600 dark:bg-indigo-500",
+      "border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-300",
+    barClass: "bg-violet-600 dark:bg-violet-500",
   },
   biochemistry: {
     squircleClass:
-      "border-amber-200/80 bg-amber-50 text-amber-700 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-400",
+      "bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm shadow-amber-900/20 ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-amber-200/80 bg-amber-50/80 text-amber-800 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-300",
-    barClass: "bg-amber-600 dark:bg-amber-500",
+      "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300",
+    barClass: "bg-amber-500 dark:bg-amber-400",
   },
   neurobiology: {
     squircleClass:
-      "border-violet-200/80 bg-violet-50 text-violet-700 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-400",
+      "bg-gradient-to-br from-purple-600 to-fuchsia-700 text-white shadow-sm shadow-purple-900/20 ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-violet-200/80 bg-violet-50/80 text-violet-800 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-300",
-    barClass: "bg-violet-600 dark:bg-violet-500",
+      "border-purple-200 bg-purple-50 text-purple-800 dark:border-purple-500/30 dark:bg-purple-500/15 dark:text-purple-300",
+    barClass: "bg-purple-600 dark:bg-purple-500",
   },
   pharmacology: {
     squircleClass:
-      "border-amber-200/80 bg-amber-50 text-amber-700 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-400",
+      "bg-gradient-to-br from-teal-600 to-cyan-700 text-white shadow-sm shadow-teal-900/20 ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-amber-200/80 bg-amber-50/80 text-amber-800 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-300",
-    barClass: "bg-amber-600 dark:bg-amber-500",
+      "border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300",
+    barClass: "bg-teal-600 dark:bg-teal-500",
   },
   informatics: {
     squircleClass:
-      "border-violet-200/80 bg-violet-50 text-violet-700 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-400",
+      "bg-gradient-to-br from-cyan-600 to-slate-700 text-white shadow-sm shadow-cyan-900/20 ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-violet-200/80 bg-violet-50/80 text-violet-800 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-300",
-    barClass: "bg-violet-600 dark:bg-violet-500",
+      "border-cyan-200 bg-cyan-50 text-cyan-800 dark:border-cyan-500/30 dark:bg-cyan-500/15 dark:text-cyan-300",
+    barClass: "bg-cyan-600 dark:bg-cyan-500",
   },
 };
 
@@ -130,6 +130,8 @@ export const SUBJECT_CARDS: {
   href: string;
   icon: string;
   color: string;
+  domainCount: number;
+  topicCount: number;
 }[] = [
   {
     key: "anatomy",
@@ -138,7 +140,9 @@ export const SUBJECT_CARDS: {
     emphasisKey: "anatomyEmphasis",
     href: "/theory/anatomia",
     icon: "🩺",
-    color: "#3a5062",
+    color: "#dc2626",
+    domainCount: 8,
+    topicCount: 690,
   },
   {
     key: "physiology",
@@ -147,7 +151,9 @@ export const SUBJECT_CARDS: {
     emphasisKey: "physiologyEmphasis",
     href: "/theory/fizjologia",
     icon: "🫀",
-    color: "#e63946",
+    color: "#f43f5e",
+    domainCount: 10,
+    topicCount: 225,
   },
   {
     key: "biology",
@@ -156,7 +162,9 @@ export const SUBJECT_CARDS: {
     emphasisKey: "biologyEmphasis",
     href: "/theory/biologia",
     icon: "🌿",
-    color: "#2e7d32",
+    color: "#059669",
+    domainCount: 4,
+    topicCount: 603,
   },
   {
     key: "chemistry",
@@ -165,7 +173,9 @@ export const SUBJECT_CARDS: {
     emphasisKey: "chemistryEmphasis",
     href: "/theory/chemia",
     icon: "🧪",
-    color: "#6a1b9a",
+    color: "#2563eb",
+    domainCount: 3,
+    topicCount: 193,
   },
   {
     key: "physics",
@@ -174,7 +184,9 @@ export const SUBJECT_CARDS: {
     emphasisKey: "physicsEmphasis",
     href: "/theory/fizyka",
     icon: "⚡",
-    color: "#0284c7",
+    color: "#4f46e5",
+    domainCount: 2,
+    topicCount: 13,
   },
   {
     key: "mathematics",
@@ -183,7 +195,9 @@ export const SUBJECT_CARDS: {
     emphasisKey: "mathematicsEmphasis",
     href: "/theory/matematyka",
     icon: "📐",
-    color: "#d97706",
+    color: "#7c3aed",
+    domainCount: 2,
+    topicCount: 11,
   },
   {
     key: "biochemistry",
@@ -192,7 +206,9 @@ export const SUBJECT_CARDS: {
     emphasisKey: "biochemistryEmphasis",
     href: "/theory/biochemia",
     icon: "🧬",
-    color: "#059669",
+    color: "#f59e0b",
+    domainCount: 1,
+    topicCount: 10,
   },
   {
     key: "neurobiology",
@@ -201,7 +217,9 @@ export const SUBJECT_CARDS: {
     emphasisKey: "neurobiologyEmphasis",
     href: "/theory/neurobiologia",
     icon: "🧠",
-    color: "#db2777",
+    color: "#9333ea",
+    domainCount: 1,
+    topicCount: 10,
   },
   {
     key: "pharmacology",
@@ -210,7 +228,9 @@ export const SUBJECT_CARDS: {
     emphasisKey: "pharmacologyEmphasis",
     href: "/theory/farmakologia",
     icon: "💊",
-    color: "#dc2626",
+    color: "#0d9488",
+    domainCount: 1,
+    topicCount: 10,
   },
   {
     key: "informatics",
@@ -219,7 +239,9 @@ export const SUBJECT_CARDS: {
     emphasisKey: "informaticsEmphasis",
     href: "/theory/informatyka",
     icon: "💻",
-    color: "#4f46e5",
+    color: "#0891b2",
+    domainCount: 1,
+    topicCount: 10,
   },
 ];
 
@@ -229,15 +251,64 @@ export const ANATOMY_DOMAINS: {
   bodyKey: DomainKey;
   icon: string;
   color: string;
+  tileClass: string;
 }[] = [
-  { key: "osteology", bodyKey: "osteologyBody", icon: "🦴", color: "#4a90d9" },
-  { key: "myology", bodyKey: "myologyBody", icon: "💪", color: "#e74c3c" },
-  { key: "nervous", bodyKey: "nervousBody", icon: "🧠", color: "#2ecc71" },
-  { key: "endocrine", bodyKey: "endocrineBody", icon: "🔬", color: "#9b59b6" },
-  { key: "cardioResp", bodyKey: "cardioRespBody", icon: "❤️", color: "#f39c12" },
-  { key: "digestive", bodyKey: "digestiveBody", icon: "🍽️", color: "#1abc9c" },
-  { key: "urogenital", bodyKey: "urogenitalBody", icon: "🫘", color: "#e67e22" },
-  { key: "sensory", bodyKey: "sensoryBody", icon: "👁️", color: "#3498db" },
+  {
+    key: "osteology",
+    bodyKey: "osteologyBody",
+    icon: "🦴",
+    color: "#dc2626",
+    tileClass: "bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-sm ring-1 ring-inset ring-white/15",
+  },
+  {
+    key: "myology",
+    bodyKey: "myologyBody",
+    icon: "💪",
+    color: "#e11d48",
+    tileClass: "bg-gradient-to-br from-rose-600 to-pink-700 text-white shadow-sm ring-1 ring-inset ring-white/15",
+  },
+  {
+    key: "nervous",
+    bodyKey: "nervousBody",
+    icon: "🧠",
+    color: "#9333ea",
+    tileClass: "bg-gradient-to-br from-purple-600 to-fuchsia-700 text-white shadow-sm ring-1 ring-inset ring-white/15",
+  },
+  {
+    key: "endocrine",
+    bodyKey: "endocrineBody",
+    icon: "🔬",
+    color: "#d97706",
+    tileClass: "bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm ring-1 ring-inset ring-white/15",
+  },
+  {
+    key: "cardioResp",
+    bodyKey: "cardioRespBody",
+    icon: "❤️",
+    color: "#dc2626",
+    tileClass: "bg-gradient-to-br from-red-600 to-rose-600 text-white shadow-sm ring-1 ring-inset ring-white/15",
+  },
+  {
+    key: "digestive",
+    bodyKey: "digestiveBody",
+    icon: "🍽️",
+    color: "#0d9488",
+    tileClass: "bg-gradient-to-br from-teal-600 to-cyan-700 text-white shadow-sm ring-1 ring-inset ring-white/15",
+  },
+  {
+    key: "urogenital",
+    bodyKey: "urogenitalBody",
+    icon: "🫘",
+    color: "#ea580c",
+    tileClass: "bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-sm ring-1 ring-inset ring-white/15",
+  },
+  {
+    key: "sensory",
+    bodyKey: "sensoryBody",
+    icon: "👁️",
+    color: "#2563eb",
+    tileClass: "bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-sm ring-1 ring-inset ring-white/15",
+  },
 ];
 
 /** CKE exam-paper cards on the `/theory` index. */

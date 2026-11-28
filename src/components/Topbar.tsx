@@ -6,7 +6,7 @@ import { useState } from "react";
 import { SidebarDrawer } from "./Sidebar";
 import { useTheme } from "@/hooks/useTheme";
 import { GlobalSearch } from "./GlobalSearch";
-import { Sun, Moon, Box, BookOpen, GraduationCap } from "lucide-react";
+import { Sun, Moon, Box, BookOpen, FileText, GraduationCap } from "lucide-react";
 import type { SidebarNavigation } from "@/server/models";
 import { useI18n } from "@/i18n";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -14,13 +14,14 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { dark, toggleTheme } = useTheme();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const pathname = usePathname();
 
-  // The atlas lives at the root (and is mirrored at /atlas); everything textbook-shaped lives under /theory.
   const onAtlas = pathname === "/" || pathname.startsWith("/atlas");
-  const onTheory = pathname.startsWith("/theory") || pathname.startsWith("/matura");
+  const onTheory = pathname.startsWith("/theory");
+  const onMatura = pathname.startsWith("/matura");
   const onCourses = pathname.startsWith("/kursy");
+  const maturaLabel = locale === "pl" ? "Matura CKE" : "CKE Exams";
 
   return (
     <>
@@ -50,7 +51,7 @@ export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
               className={`topbar-nav__link focus-ring ${onAtlas ? "is-active" : ""}`}
               aria-current={onAtlas ? "page" : undefined}
             >
-              <Box className="w-4 h-4" aria-hidden="true" />
+              <Box className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{t.nav.atlas}</span>
             </Link>
             <Link
@@ -58,15 +59,27 @@ export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
               className={`topbar-nav__link focus-ring ${onTheory ? "is-active" : ""}`}
               aria-current={onTheory ? "page" : undefined}
             >
-              <BookOpen className="w-4 h-4" aria-hidden="true" />
+              <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{t.nav.textbook}</span>
             </Link>
             <Link
+              href="/matura"
+              className={`topbar-nav__link focus-ring ${onMatura ? "is-active" : ""}`}
+              aria-current={onMatura ? "page" : undefined}
+            >
+              <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{maturaLabel}</span>
+            </Link>
+            <span
+              aria-hidden="true"
+              className="mx-1 h-4 w-px shrink-0 bg-slate-200 dark:bg-zinc-800"
+            />
+            <Link
               href="/kursy"
-              className={`topbar-nav__link focus-ring ${onCourses ? "is-active" : ""}`}
+              className={`topbar-nav__link topbar-nav__link--courses focus-ring ${onCourses ? "is-active" : ""}`}
               aria-current={onCourses ? "page" : undefined}
             >
-              <GraduationCap className="w-4 h-4" aria-hidden="true" />
+              <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{t.nav.courses}</span>
             </Link>
           </nav>

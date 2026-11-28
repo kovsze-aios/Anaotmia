@@ -150,9 +150,9 @@ const de: Dictionary = {
 
 
   subjects: {
-    academicSubtitle: "Akademisches Lehrbuch",
-    maturaSubtitle: "Vollwissen + Formuła 2015 / Formuła 2023",
-    oerSubtitle: "OER-Universitätsbibliothek",
+    academicSubtitle: "Medizin-Lehrbuch",
+    maturaSubtitle: "Formuła 2023 & 2015",
+    oerSubtitle: "OER-Bibliothek",
     anatomy: "Anatomie",
     anatomyBody: "8 anatomische Bereiche — von der Osteologie bis zu den Sinnesorganen.",
     anatomyEmphasis: "Der gesamte Umfang der Anatomieprüfung.",
@@ -185,16 +185,16 @@ const de: Dictionary = {
     informaticsEmphasis: "Think Python & Bioinformatics Algorithms.",
     chooseSubject: "Fach auswählen",
     chooseSubjectHint: "Öffnen Sie ein Fach, um zum interaktiven Lehrbuch mit Active-Recall-Fragen zu gelangen.",
-    subjectCta: "Zum Fach →",
+    subjectCta: "Lehrbuch öffnen",
     examSheets: "Prüfungsbögen",
     examSheetsHint: "Originale CKE-Bögen (2015–2024) mit Lösungsschlüssel.",
-    examSheetsCta: "Zu den Bögen →",
+    examSheetsCta: "Bögen öffnen",
   },
 
   domains: {
     heading: "Prüfungsbereiche — Anatomie",
     hint: "Oder springen Sie direkt zum gewünschten anatomischen Bereich.",
-    cta: "Zum Bereich →",
+    cta: "Zum Bereich",
     osteology: "Osteologie und Arthrologie",
     osteologyBody: "Knochen, Gelenke und Bänder — Aufbau des Skeletts, Gelenkklassifikation, Bewegungsmechanik.",
     myology: "Myologie",

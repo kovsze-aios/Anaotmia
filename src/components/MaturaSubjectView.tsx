@@ -225,14 +225,14 @@ function MaturaSubjectViewInner({
                 <button
                   key={entry.id}
                   type="button"
-                  className={`matura-sidebar__year-btn focus-ring flex items-center justify-between gap-2 ${
+                  className={`matura-sidebar__year-btn focus-ring !flex flex-col items-start gap-1 ${
                     active ? "matura-sidebar__year-btn--active" : ""
                   }`}
                   onClick={() => selectEntry(entry)}
                 >
-                  <span className="truncate">{entry.label}</span>
+                  <span className="w-full text-[12.5px] leading-snug">{entry.label}</span>
                   <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-mono ${
+                    className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-mono ${
                       entry.kind === "cke-sheet"
                         ? "border border-slate-200 bg-slate-100 text-slate-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
                         : "border border-slate-200 bg-white text-slate-500 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400"

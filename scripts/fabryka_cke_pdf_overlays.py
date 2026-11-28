@@ -50,7 +50,7 @@ TASK_FILES: dict[str, Path] = {
     "chemia": CKE_EXAMS_DIR / "chemia-cke-tasks.json",
 }
 
-DOTTED_LINE_RE = re.compile(r"^[.\u2026_\-\s]{6,}$")
+DOTTED_LINE_RE = re.compile(r"^[.\u2026_\-\s]{5,}$")
 TASK_HEADER_RE = re.compile(r"\bZadanie\s+(\d+(?:\.\d+)?)\b", re.IGNORECASE)
 SUBTASK_INLINE_RE = re.compile(r"^(?:Zadanie\s+)?(\d+\.\d+)\.(?:\s|$)")
 MC_OPTION_RE = re.compile(r"^\s*([A-F1-4])[.)]\s+")
@@ -206,12 +206,16 @@ def strip_rubric_noise(text: str) -> str:
         r"budowy\s+i\s+funkcjonowania\s+organizmu\s+ludzkiego\.?",
         r"stosuje\s+regułę\s+przekory[\s\S]{0,120}?(?:\[\…\]\.?|dynamicznej\.?)",
         r"wymienia\s+najważniejsze\s+(?:choroby|protisty)[\s\S]{0,180}?(?:\)\s*\[\…\]\.?|\)\.)",
-        r"\((?:kolejność\s+(?:nie\s+ma\s+znaczenia|dowolna)|(?:odpowiedź\s+)?wybierz\s+spośród[^)]*|dopuszczalne\s*:[^)]*|dopuszcza\s+się[^)]*|nie\s+wymaga\s+się[^)]*)\)",
+        r"\((?:kolejność\s+(?:nie\s+ma\s+znaczenia|dowolna)|(?:odpowiedź\s+)?wybierz\s+spośród[^)]*|dopuszczalne\s*:[^)]*|dopuszcza\s+się[^)]*|nie\s+wymaga\s+się[^)]*|odpowiedź\s+dopuszczalna[^)]*)\)",
+        r"(?:[;,]\s*)?\bodpowiedź\s+dopuszczalna\s*:?\s*[^.;\n]*",
+        r"[^.;\n]*?(?:niewłaściwa\s+forma\s+zapisu|brak\s+odpowiedzi|błędny\s+wybór|brak\s+zaznaczenia)[^.\n]*\.?",
         r"\b(?:poprawne\s+opisanie\s+(?:słupków|osi|wykresu)|opisanie\s+osi)\s*:\s*",
         r"\.\s*\(\d+[–-]\d+\)\s*",
+        r"\[\s*…?\s*\]",
+        r"(?:(?<=\s)|(?<=\.))organizmy\b[\s\[\]….;,]*(?=\s*$|\n)",
     )
     for pat in inline_patterns:
-        cleaned = re.sub(pat, " ", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(pat, " ", cleaned, flags=re.IGNORECASE | re.MULTILINE)
 
     # 3. Line-by-line filter
     clean_lines: list[str] = []
@@ -532,6 +536,41 @@ def normalize_sci_unicode(text: str) -> str:
     return out
 
 
+_PROSE_LUB_PAT = re.compile(
+    r"(?:„walcz\s+lub\s+uciekaj”|chloroplastach\s+lub\s+mitochondriach|"
+    r"tkankach\s+lub\s+narządach|fosforylacji\s+cyklicznej\s+lub\s+niecyklicznej|"
+    r"pnia\s+lub\s+korzeni|eliminacji\s+laktozy\s+lub\s+uzupełniania\s+laktazy|"
+    r"pokolenia\s+I\s+lub\s+III|reakcjami\s+lub\s+cechami|"
+    r"atomów\s+wodoru\s+lub\s+który\s+ma\s+więcej|równaniem\s+lub\s+wzorem|"
+    r"matrycy\s+RNA\s+lub\s+DNA|białek\s+lub|kationów\s+lub)",
+    re.IGNORECASE,
+)
+
+
+def _strip_line_lub_alternatives(txt: str) -> str:
+    """Strips rubric synonym alternatives (LUB/ALBO, case-insensitive) per line without cutting natural prose phrases."""
+    if not txt:
+        return ""
+    out = re.sub(r"\s*\(\s*(?:LUB|ALBO)\b[^)]*\)", "", txt, flags=re.IGNORECASE)
+    out = re.sub(r"^(?:LUB|ALBO)\b\s*", "", out, flags=re.IGNORECASE).strip()
+
+    prose_spans = [m.span() for m in _PROSE_LUB_PAT.finditer(out)]
+    for m in re.finditer(r"(?:[,;.]?\s*)\b(?:LUB|ALBO)\b", out, flags=re.IGNORECASE):
+        ms, me = m.span()
+        if any(ps <= ms and me <= pe for ps, pe in prose_spans):
+            continue
+        prefix = out[:ms]
+        if prefix.count("(") > prefix.count(")"):
+            continue
+        if prefix.count("„") > prefix.count("”"):
+            continue
+        cand = prefix.rstrip(" ,;:")
+        if cand:
+            return cand.strip()
+    out = re.sub(r"\[\s*…?\s*\]", "", out)
+    return re.sub(r"\s+\borganizmy\b[\s\[\]….;]*$", "", out, flags=re.IGNORECASE).strip()
+
+
 def clean_cell_answer(raw: str | None) -> str:
     """
     Distills a scoring-key table cell into the single clean student answer
@@ -552,10 +591,8 @@ def clean_cell_answer(raw: str | None) -> str:
     # Remove bracketed optional hint like "N (T)" -> "N"
     txt = re.sub(r"^([NT])\s*\([NT]\)$", r"\1", txt)
 
-    # Trim inline "LUB" / "ALBO" synonym alternatives (e.g. "P LUB fosfor" -> "P", "V ALBO 5" -> "V")
-    alt_split = re.split(r"\s+(?:LUB|ALBO)\s+", txt, maxsplit=1)
-    if len(alt_split) == 2 and alt_split[0].strip():
-        txt = alt_split[0].strip()
+    # Trim inline "LUB" / "ALBO" synonym alternatives case-insensitively outside balanced parens
+    txt = _strip_line_lub_alternatives(txt)
 
     if " / " in txt:
         parts = [p.strip() for p in txt.split(" / ") if p.strip()]
@@ -588,7 +625,7 @@ def extract_concise_answer(official_key: str) -> tuple[str, list[str]]:
 
     solution_part = ""
     sol_match = re.search(
-        r"\b(?:Przykładowe\s+poprawne\s+odpowiedzi|Przykładowe\s+rozwiązania|Przykładowe\s+odpowiedzi|Poprawne\s+odpowiedzi|Przykładowe\s+rozwiązanie|Przykładowa\s+odpowiedź|Poprawna\s+odpowiedź|Rozwiązanie)\s*:?\s*([\s\S]+)",
+        r"\b(?:Przykładowe\s+poprawne\s+odpowiedzi|Przykłady\s+poprawnej\s+odpowiedzi|Przykładowe\s+rozwiązania|Przykładowe\s+odpowiedzi|Poprawne\s+odpowiedzi|Przykładowe\s+rozwiązanie|Przykładowa\s+odpowiedź|Poprawna\s+odpowiedź|Rozwiązanie)\s*:?\s*([\s\S]+)",
         cleaned,
         flags=re.IGNORECASE,
     )
@@ -689,6 +726,8 @@ def extract_concise_answer(official_key: str) -> tuple[str, list[str]]:
     lines = []
     for ln in first_solution.splitlines():
         ln_clean = re.sub(r"\s+", " ", ln).strip()
+        if re.fullmatch(r"(?:LUB|ALBO)\.?", ln_clean, flags=re.IGNORECASE):
+            break
         ln_clean = strip_rubric_noise(ln_clean).replace("\n", " ").strip()
         ln_clean = re.sub(r"^[.,;:–-]+\s*", "", ln_clean).strip()
         ln_clean = re.sub(
@@ -697,6 +736,7 @@ def extract_concise_answer(official_key: str) -> tuple[str, list[str]]:
             ln_clean,
             flags=re.IGNORECASE,
         ).strip()
+        ln_clean = _strip_line_lub_alternatives(ln_clean)
         if ln_clean:
             lines.append(ln_clean)
 
@@ -728,17 +768,17 @@ def extract_concise_answer(official_key: str) -> tuple[str, list[str]]:
         flags=re.IGNORECASE,
     ).strip()
     concise = re.sub(
-        r"\((?:kolejność\s+(?:nie\s+ma\s+znaczenia|dowolna)|dopuszczalne[^)]*|wybierz\s+spośród[^)]*|dopuszcza\s+się[^)]*)\)",
+        r"\((?:kolejność\s+(?:nie\s+ma\s+znaczenia|dowolna)|dopuszczalne[^)]*|wybierz\s+spośród[^)]*|dopuszcza\s+się[^)]*|odpowiedź\s+dopuszczalna[^)]*)\)",
         "",
         concise,
         flags=re.IGNORECASE,
     ).strip()
-    concise = re.sub(r"\s*\(\s*(?:LUB|ALBO)\b[^.\n)]*\)?", "", concise).strip()
-    concise = re.sub(r"\s+\b(?:LUB|ALBO)\b[\s\S]*$", "", concise).strip()
-    concise = re.sub(r"^(?:LUB|ALBO)\b\s*", "", concise).strip()
+    concise = re.sub(r"(?:[;,]\s*)?\bodpowiedź\s+dopuszczalna\s*:?\s*[^.;\n]*", "", concise, flags=re.IGNORECASE).strip()
+    concise = _strip_line_lub_alternatives(concise)
     concise = re.sub(r"…\s*([A-Za-z0-9]+)\s*…", r"\1", concise)
     concise = concise.replace("[…]", "")
     concise = re.sub(r"…+|\.{3,}", "", concise).strip(" ,;:")
+    concise = re.sub(r"\s+\borganizmy\s*\.?$", "", concise, flags=re.IGNORECASE).strip()
     concise = re.sub(r"\s{2,}", " ", concise).strip()
 
     # Cap length cleanly at complete sentence/clause boundaries — NEVER append "..."
@@ -776,13 +816,259 @@ def extract_concise_answer(official_key: str) -> tuple[str, list[str]]:
         if lead_choice:
             marked = [lead_choice.group(1)]
 
-    fallback_str = strip_rubric_noise(cleaned).replace("\n", " ")
-    fallback_str = re.sub(r"\s+(?:LUB|ALBO)\s+[^\n.;]+", "", fallback_str)
+    fallback_lines = [
+        _strip_line_lub_alternatives(ln.strip())
+        for ln in strip_rubric_noise(cleaned).splitlines()
+        if ln.strip()
+    ]
+    fallback_str = " ".join(ln for ln in fallback_lines if ln)
     fallback_str = re.sub(r"…{2,}|\.{3,}", "", fallback_str)
     fallback_str = normalize_sci_unicode(re.sub(r"\s+", " ", fallback_str).strip())
     if len(fallback_str) > 240:
         fallback_str = fallback_str[:240].rsplit(" ", 1)[0].rstrip(" ,;:")
     return concise or fallback_str, marked
+
+
+def _norm_label_tokens(txt: str) -> tuple[str, set[str]]:
+    clean = re.sub(r"^(?:\d+[.)]\s*)", "", txt.strip()).rstrip(":").strip().lower()
+    clean = re.sub(r"\s+", " ", clean)
+    words = {
+        w
+        for w in re.findall(r"[a-ząćęłńóśźż0-9-]+", clean)
+        if len(w) >= 2 and w not in {"w", "z", "na", "do", "od", "i", "lub", "oraz", "się", "jest", "które", "który", "której"}
+    }
+    return clean, words
+
+
+def _strip_single_label_prefix(answer: str, label_text: str) -> str:
+    if not answer or not label_text:
+        return answer
+    core = re.sub(r"^(?:\d+[.)]\s*)", "", label_text.strip()).rstrip(":").strip()
+    if not core:
+        return answer
+    for cand in (label_text.strip().rstrip(":").strip(), core):
+        if cand and len(cand) >= 4:
+            pat = re.compile(rf"^\s*(?:\d+[.)]\s*)?{re.escape(cand)}\s*:\s*", re.IGNORECASE)
+            if pat.match(answer):
+                stripped = pat.sub("", answer, count=1).strip()
+                if stripped:
+                    return stripped
+    return answer
+
+
+def extract_per_segment_answers(
+    official_key: str,
+    dot_segments: list[dict[str, Any]],
+) -> list[tuple[dict[str, Any], str]]:
+    """
+    Matches labeled dotted segments on an exam page (e.g. 3 rows of
+    'Struktura I-rzędowa: ......') to per-line student-only answers without repeating labels.
+    """
+    labeled = [s for s in dot_segments if ":" in (s.get("labelText") or "")]
+    if len(dot_segments) < 2 or len(labeled) < 2:
+        return []
+
+    raw = official_key.strip()
+    if not raw:
+        return []
+    sol_match = re.search(
+        r"\b(?:Przykładowe\s+poprawne\s+odpowiedzi|Przykłady\s+poprawnej\s+odpowiedzi|Przykładowe\s+rozwiązania|Przykładowe\s+odpowiedzi|Poprawne\s+odpowiedzi|Przykładowe\s+rozwiązanie|Przykładowa\s+odpowiedź|Poprawna\s+odpowiedź|Rozwiązanie)\s*:?\s*([\s\S]+)",
+        raw,
+        flags=re.IGNORECASE,
+    )
+    sol = sol_match.group(1) if sol_match else raw
+    sol = re.split(
+        r"\n\s*(?:Schemat\s+punktowania|Zasady\s+oceniania|Uwag[ai]\s*:|Nie\s+uznaje\s+się|Dopuszcza\s+się|Załącznik\s+nr)",
+        sol,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0]
+    stripped = strip_rubric_noise(sol)
+    stripped = re.split(r"(?:\n\s*Sposób\s+2\.|\n\s*Rozwiązanie\s+II\b|\n\s*ALBO\b)", stripped, maxsplit=1, flags=re.IGNORECASE)[0]
+    # If solution has multiple alternative bullet examples (e.g. Biologia 2024 14.1), keep first bullet block
+    bullet_chunks = [b.strip() for b in re.split(r"(?:^|\n)\s*[•\uf0a7]\s*", stripped) if b.strip()]
+    if bullet_chunks and sum(1 for s in labeled if s["labelText"].split(":", 1)[0].strip().lower() in bullet_chunks[0].lower()) >= 2:
+        stripped = bullet_chunks[0]
+    clean_lines: list[str] = []
+    for ln in stripped.splitlines():
+        s_ln = re.sub(r"\s+", " ", ln).strip(" •\uf0a7\t")
+        if re.fullmatch(r"(?:LUB|ALBO)\.?", s_ln, flags=re.IGNORECASE):
+            break
+        cleaned_ln = _strip_line_lub_alternatives(s_ln)
+        if cleaned_ln:
+            clean_lines.append(cleaned_ln)
+    joined = "\n".join(clean_lines)
+    joined = re.sub(
+        r"^\s*(?:Przykładowe\s+rozwiązania|Przykłady\s+poprawnej\s+odpowiedzi|Przykładowa\s+odpowiedź|Poprawne\s+rozwiązanie|Rozwiązanie|Odpowiedź)\s*:?\s*",
+        "",
+        joined,
+        flags=re.IGNORECASE,
+    )
+
+    # Step A: Directly locate each segment's printed label in `joined` (handles inline label:ans pairs without newlines)
+    direct_hits: list[tuple[int, int, int, str]] = []  # (start_pos, end_pos, seg_idx, post_colon_prefix)
+    for seg_idx, seg in enumerate(dot_segments):
+        seg_lbl = (seg.get("labelText") or "").strip()
+        if ":" not in seg_lbl:
+            continue
+        pre_colon, post_colon = seg_lbl.split(":", 1)
+        post_colon = post_colon.strip()
+        raw_core = re.sub(r"^(?:\d+[.)]\s*)", "", pre_colon).strip()
+        tokens = [re.escape(t) for t in re.split(r"\s+", raw_core) if t]
+        if not tokens:
+            continue
+
+        # Flexible pattern supporting optional 'reakcji' or ', np.' before colon
+        token_opts = [
+            r"\s+".join(tokens),
+        ]
+        reduced = [t for t in tokens if t.lower() not in {"reakcji", "procesu"}]
+        if reduced and len(reduced) != len(tokens):
+            token_opts.append(r"(?:\s+(?:reakcji|procesu))?\s*".join(reduced))
+        if len(tokens) >= 2:
+            token_opts.append(r"(?:[^\n:]{0,40}?\b)?" + r"\s+".join(tokens[-min(3, len(tokens)):]))
+
+        m_hit = None
+        for tpat in token_opts:
+            pat = re.compile(
+                r"(?:^|[\s•\uf0a7.])(?:\d+[.)]\s*)?" + tpat + r"\s*(?:,\s*np\.?)?\s*:",
+                re.IGNORECASE,
+            )
+            m_hit = pat.search(joined)
+            if m_hit:
+                break
+        if m_hit:
+            s_pos = m_hit.start()
+            if joined[s_pos:s_pos + 1] in " \t\n•\uf0a7.":
+                s_pos += 1
+            direct_hits.append((s_pos, m_hit.end(), seg_idx, post_colon))
+
+    direct_hits.sort(key=lambda x: x[0])
+    unique_hits: list[tuple[int, int, int, str]] = []
+    seen_segs: set[int] = set()
+    for sp, ep, si, pc in direct_hits:
+        if si in seen_segs:
+            continue
+        if unique_hits and sp < unique_hits[-1][1]:
+            continue
+        seen_segs.add(si)
+        unique_hits.append((sp, ep, si, pc))
+
+    def _finalize_seg_ans(raw_val: str, post_colon: str = "") -> str:
+        ans = re.sub(r"\s+", " ", raw_val).strip()
+        ans = re.sub(r"\[\s*…?\s*\]", "", ans).strip()
+        ans = re.sub(r"\((?:odpowiedź\s+dopuszczalna|dopuszcza\s+się|kolejność[^)]*)[^)]*\)", "", ans, flags=re.IGNORECASE).strip()
+        ans = re.sub(r"(?:[;,]\s*)?\bodpowiedź\s+dopuszczalna\b[\s\S]*$", "", ans, flags=re.IGNORECASE).strip()
+        # Strip interleaved dual-column comparison labels (e.g. chemia 2022 8.1)
+        ans = re.sub(r"W\s+części\s+dotyczącej\s+[^:]{2,25}:\s*", "", ans, flags=re.IGNORECASE).strip()
+        ans = _strip_line_lub_alternatives(ans)
+        ans = re.sub(r"\s+\borganizmy\b[\s\[\]….;]*$", "", ans, flags=re.IGNORECASE).strip()
+        if post_colon and len(post_colon) >= 3:
+            pc_pat = re.compile(rf"^{re.escape(post_colon)}\s+", re.IGNORECASE)
+            if pc_pat.match(ans):
+                trimmed_pc = pc_pat.sub("", ans, count=1).strip()
+                if trimmed_pc:
+                    ans = trimmed_pc
+        if " / " in ans and len(ans) <= 36:
+            ans = ans.split(" / ", 1)[0].strip()
+        ans = normalize_sci_unicode(ans.strip(" ,;"))
+        if len(ans) <= 32 and ans.endswith("."):
+            ans = ans[:-1].strip()
+        return ans
+
+    # Special two-row Rozstrzygnięcie: / Uzasadnienie: where key begins directly with verdict before Uzasadnienie:
+    if (
+        len(unique_hits) == 1
+        and len(dot_segments) >= 2
+        and unique_hits[0][2] == 1
+        and "rozstrzyg" in (dot_segments[0].get("labelText") or "").lower()
+        and unique_hits[0][0] > 0
+    ):
+        verdict = _finalize_seg_ans(joined[: unique_hits[0][0]])
+        justif = _finalize_seg_ans(joined[unique_hits[0][1] :])
+        if verdict and justif:
+            return [(dot_segments[0], verdict), (dot_segments[1], justif)]
+
+    if len(unique_hits) >= 2:
+        by_seg: list[tuple[dict[str, Any], str]] = []
+        for idx, (sp, ep, si, pc) in enumerate(unique_hits):
+            later_positions = [h[0] for h in direct_hits if h[0] > ep]
+            nxt_sp = min(later_positions) if later_positions else len(joined)
+            ans = _finalize_seg_ans(joined[ep:nxt_sp], pc)
+            if ans:
+                by_seg.append((dot_segments[si], ans))
+        if len(by_seg) >= 2:
+            return by_seg
+
+    # Step B: Line/sentence colon pairs fallback + keyword scoring
+    chunks = re.split(r"(?:\n+|[•\uf0a7]+|(?<=[.!?])\s+)", joined)
+    pairs: list[tuple[str, str]] = []
+    for ch in chunks:
+        ch = ch.strip()
+        if not ch or ":" not in ch:
+            continue
+        lbl_cand, val_raw = ch.split(":", 1)
+        lbl_cand = lbl_cand.strip()
+        val_raw = val_raw.strip(" \n•\uf0a7;")
+        if lbl_cand.lower() in {"odpowiedź", "rozwiązanie", "stosunek fenotypów", "odpowiedź dopuszczalna"}:
+            continue
+        if val_raw:
+            pairs.append((lbl_cand, val_raw))
+
+    if len(pairs) < 2:
+        return []
+
+    used_pair_idx: set[int] = set()
+    matched_results: list[tuple[dict[str, Any], str]] = []
+    for seg_idx, seg in enumerate(dot_segments):
+        seg_lbl = (seg.get("labelText") or "").strip()
+        if not seg_lbl:
+            continue
+        seg_core, seg_words = _norm_label_tokens(seg_lbl)
+        if not seg_words:
+            continue
+
+        best_idx = -1
+        best_score = 0.0
+        for p_idx, (p_lbl, _) in enumerate(pairs):
+            if p_idx in used_pair_idx:
+                continue
+            p_core, p_words = _norm_label_tokens(p_lbl)
+            if not p_words:
+                continue
+            score = 0.0
+            if seg_core == p_core:
+                score = 100.0
+            elif seg_core in p_core or p_core in seg_core:
+                score = 40.0 + len(seg_words & p_words) * 4.0
+            else:
+                inter = seg_words & p_words
+                if not inter:
+                    continue
+                score = (len(inter) / max(len(seg_words), len(p_words))) * 30.0
+            seg_nums = set(re.findall(r"\b(?:iii|ii|iv|i|\d+)\b", seg_core))
+            p_nums = set(re.findall(r"\b(?:iii|ii|iv|i|\d+)\b", p_core))
+            if seg_nums and p_nums:
+                if seg_nums == p_nums:
+                    score += 25.0
+                else:
+                    score -= 40.0
+            if seg_idx == p_idx and len(pairs) == len(dot_segments):
+                score += 5.0
+            if score > best_score and score >= 15.0:
+                best_score = score
+                best_idx = p_idx
+
+        if best_idx == -1:
+            continue
+        used_pair_idx.add(best_idx)
+        ans = _finalize_seg_ans(pairs[best_idx][1])
+        if ans:
+            matched_results.append((seg, ans))
+
+    if len(matched_results) < 2:
+        return []
+    return matched_results
 
 
 def extract_truth_choices(sub: dict[str, Any], official_key: str, concise_answer: str) -> list[str]:
@@ -811,16 +1097,17 @@ def extract_truth_choices(sub: dict[str, Any], official_key: str, concise_answer
 
 def _trim_clean(txt: str, limit: int) -> str:
     txt = re.sub(
-        r"\s*\b(?:Schemat\s+punktowania|Zasady\s+oceniania|Wymagania\s+(?:ogólne|szczegółowe)|Dopuszcza\s+się|Należy\s+uznać|Nie\s+uznaje\s+się|Za\s+sam\s+wybór|poprawne\s+opisanie\s+(?:słupków|osi)|Uwaga[!:]|VI\.\s*Postawa\s+wobec|\[\…\])[\s\S]*$",
+        r"\s*\b(?:Schemat\s+punktowania|Zasady\s+oceniania|Wymagania\s+(?:ogólne|szczegółowe)|Dopuszcza\s+się|Należy\s+uznać|Nie\s+uznaje\s+się|Za\s+sam\s+wybór|poprawne\s+opisanie\s+(?:słupków|osi)|Uwaga[!:]|VI\.\s*Postawa\s+wobec|odpowiedź\s+dopuszczalna|\[\…\])[\s\S]*$",
         "",
         txt,
         flags=re.IGNORECASE,
     )
-    txt = re.sub(r"\s*\(\s*(?:LUB|ALBO)\b[^.\n)]*\)?", "", txt)
-    txt = re.sub(r"^\s*(?:LUB|ALBO)\b\s*", "", txt)
-    txt = re.sub(r"\s+\b(?:LUB|ALBO)\b[^\n.;]*", "", txt)
+    txt = re.sub(r"[^.;]*?(?:niewłaściwa\s+forma\s+zapisu|brak\s+odpowiedzi|błędny\s+wybór|brak\s+zaznaczenia)[^.]*\.?", "", txt, flags=re.IGNORECASE)
+    txt = _strip_line_lub_alternatives(txt)
+    txt = re.sub(r"\[\s*…?\s*\]", "", txt)
     txt = re.sub(r"…\s*([A-Za-z0-9]+)\s*…", r"\1", txt)
     txt = re.sub(r"…+|\.{3,}", "", txt)
+    txt = re.sub(r"\s+\borganizmy\b[\s\[\]….;]*$", "", txt, flags=re.IGNORECASE)
     txt = re.sub(r"\s+", " ", txt).strip()
     if len(txt) <= limit:
         return txt
@@ -841,11 +1128,20 @@ def extract_margin_note(subtask: dict[str, Any]) -> str:
             plain = re.sub(r"<[^>]+>", " ", st["explanationHtml"])
             plain = re.sub(r"\s+", " ", plain).strip()
             plain = re.sub(r"^Przyczyna\s*→\s*Mechanizm\s*→\s*Skutek\s*\([^)]*\)\s*:?\s*", "", plain)
-            plain = strip_rubric_noise(plain).replace("\n", " ").strip()
+            plain_lines = [_strip_line_lub_alternatives(ln.strip()) for ln in strip_rubric_noise(plain).splitlines() if ln.strip()]
+            plain = " ".join(plain_lines).strip()
             if plain:
                 plain = normalize_sci_unicode(_trim_clean(plain, 210))
                 return (f"[{verb}] " if verb else "") + plain
-    key = strip_rubric_noise(subtask.get("officialAnswerKey") or "").replace("\n", " ").strip()
+    key_lines: list[str] = []
+    for ln in strip_rubric_noise(subtask.get("officialAnswerKey") or "").splitlines():
+        s_ln = ln.strip()
+        if re.fullmatch(r"(?:LUB|ALBO)\.?", s_ln, flags=re.IGNORECASE):
+            break
+        cleaned_ln = _strip_line_lub_alternatives(s_ln)
+        if cleaned_ln:
+            key_lines.append(cleaned_ln)
+    key = " ".join(key_lines).strip()
     key = normalize_sci_unicode(_trim_clean(key, 180))
     return (f"[{verb}] " if verb else "") + key
 
@@ -1136,7 +1432,7 @@ def resolve_collision_free_rect(
     """
     res = _slice_empty_rect(cand, printed, placed, min_w=min_w, min_h=min_h, pad=0.12)
     y_floor = max(5.5, y_bounds[0] - 0.35)
-    y_ceil = min(91.5, max(y_floor + min_h, y_bounds[1]))
+    y_ceil = min(93.6, max(y_floor + min_h, y_bounds[1]))
     if res is None and allow_band_fallback:
         res = _find_whitespace_bands(
             printed,
@@ -1280,7 +1576,7 @@ def scan_pdf_exam_geometry(
                     marker_map[tn] = (ev["y0"], min(ev["y1"], ev["y0"] + 4.0))
 
             # Locate bottom examiner box to prevent anchors falling into scoring grid
-            exam_footer_y = 91.0
+            exam_footer_y = 93.6
             for wd in page_words:
                 if wd["y0"] > 65.0 and wd["txt"].lower() == "wypełnia":
                     exam_footer_y = min(exam_footer_y, wd["y0"] - 0.6)
@@ -1348,25 +1644,151 @@ def scan_pdf_exam_geometry(
                             "heightPct": round(free_mc[3] - free_mc[1], 2),
                         }
 
-                # Group dot_words by horizontal row so inline labels aren't enclosed
+                # Group dot_words into per-line horizontal segments so multi-line prompts split cleanly
                 dot_words = [
                     wd for wd in region_words
                     if DOTTED_LINE_RE.match(wd["txt"])
+                    and (wd["txt"].count(".") + wd["txt"].count("…") + wd["txt"].count("_")) >= 5
                 ]
                 dot_box: dict[str, float] | None = None
+                dot_segments: list[dict[str, Any]] = []
                 if dot_words:
                     dot_rows: list[list[dict[str, Any]]] = []
                     for dw in sorted(dot_words, key=lambda d: (d["y0"], d["x0"])):
-                        if not dot_rows or abs(dw["y0"] - dot_rows[-1][0]["y0"]) > 0.9:
+                        if not dot_rows or abs(dw["y0"] - dot_rows[-1][0]["y0"]) > 0.75:
                             dot_rows.append([dw])
                         else:
                             dot_rows[-1].append(dw)
+
+                    for row in dot_rows:
+                        row.sort(key=lambda d: d["x0"])
+                        groups: list[list[dict[str, Any]]] = []
+                        for dw in row:
+                            if not groups:
+                                groups.append([dw])
+                                continue
+                            prev_dw = groups[-1][-1]
+                            gap_has_text = any(
+                                _is_printed_token(pw["txt"])
+                                and abs(pw["y0"] - dw["y0"]) <= 0.85
+                                and pw["x0"] >= prev_dw["x1"] - 0.15
+                                and pw["x1"] <= dw["x0"] + 0.15
+                                for pw in region_words
+                            )
+                            if gap_has_text or (dw["x0"] - prev_dw["x1"]) > 2.2:
+                                groups.append([dw])
+                            else:
+                                groups[-1].append(dw)
+
+                        for gi, grp in enumerate(groups):
+                            sx0 = min(g["x0"] for g in grp)
+                            sy0 = min(g["y0"] for g in grp)
+                            sx1 = max(g["x1"] for g in grp)
+                            sy1 = max(g["y1"] for g in grp)
+                            prev_seg_x1 = max(g["x1"] for g in groups[gi - 1]) if gi > 0 else 0.0
+                            next_seg_x0 = min(g["x0"] for g in groups[gi + 1]) if gi + 1 < len(groups) else 91.0
+
+                            left_words = sorted(
+                                [
+                                    pw for pw in region_words
+                                    if _is_printed_token(pw["txt"])
+                                    and abs(pw["y0"] - sy0) <= 0.85
+                                    and pw["x0"] >= prev_seg_x1 - 0.2
+                                    and pw["x1"] <= sx0 + 0.35
+                                ],
+                                key=lambda d: d["x0"],
+                            )
+                            label_text = " ".join(pw["txt"] for pw in left_words).strip()
+                            if not label_text and sx0 <= 18.0:
+                                prev_y_barrier = max(
+                                    [m_y1, *(s["y1"] for s in dot_segments if s["y1"] <= sy0 - 0.15)]
+                                )
+                                above_words = sorted(
+                                    [
+                                        pw for pw in region_words
+                                        if _is_printed_token(pw["txt"])
+                                        and pw["y0"] >= max(prev_y_barrier - 0.15, sy0 - 4.2)
+                                        and pw["y1"] <= sy0 - 0.15
+                                    ],
+                                    key=lambda d: (round(d["y0"], 1), d["x0"]),
+                                )
+                                if above_words:
+                                    # Group above_words by visual line and take contiguous label ending with ':'
+                                    arows: list[list[dict[str, Any]]] = []
+                                    for aw in above_words:
+                                        if not arows or abs(aw["y0"] - arows[-1][0]["y0"]) > 0.9:
+                                            arows.append([aw])
+                                        else:
+                                            arows[-1].append(aw)
+                                    picked: list[str] = []
+                                    for arow in reversed(arows):
+                                        arow_txt = " ".join(x["txt"] for x in sorted(arow, key=lambda d: d["x0"])).strip()
+                                        if picked and (arow_txt.endswith(".") or arow_txt.endswith(":")):
+                                            break
+                                        if not picked and not arow_txt.endswith(":"):
+                                            break
+                                        picked.insert(0, arow_txt)
+                                    if picked:
+                                        label_text = " ".join(picked).strip()
+
+                            right_obs = [
+                                pw["x0"]
+                                for pw in region_words
+                                if _is_printed_token(pw["txt"])
+                                and pw["x0"] >= sx1 - 0.2
+                                and not (pw["y1"] <= sy0 - 0.15 or pw["y0"] >= sy1 + 0.15)
+                            ]
+                            max_rx1 = min([90.5, next_seg_x0 - 0.35, *(ro - 0.35 for ro in right_obs)])
+                            tight_box = (
+                                round(max(6.0, sx0), 2),
+                                round(max(m_y0, sy0 - 0.35), 2),
+                                round(min(91.0, sx1), 2),
+                                round(min(region_end_y, sy1 + 0.25), 2),
+                            )
+                            wide_box = (
+                                tight_box[0],
+                                tight_box[1],
+                                round(max(tight_box[2], min(90.5, max_rx1)), 2),
+                                tight_box[3],
+                            )
+                            dot_segments.append(
+                                {
+                                    "x0": sx0,
+                                    "y0": sy0,
+                                    "x1": sx1,
+                                    "y1": sy1,
+                                    "labelText": label_text,
+                                    "tightBox": tight_box,
+                                    "wideBox": wide_box,
+                                }
+                            )
+
+                    # Merge unlabeled continuation dot lines into preceding labeled segment on full-width prompts
+                    merged_segments: list[dict[str, Any]] = []
+                    for seg in dot_segments:
+                        if (
+                            not seg["labelText"]
+                            and merged_segments
+                            and merged_segments[-1]["labelText"].rstrip().endswith(":")
+                            and seg["y0"] - merged_segments[-1]["y1"] <= 3.2
+                        ):
+                            prev_s = merged_segments[-1]
+                            prev_s["y1"] = seg["y1"]
+                            pt = prev_s["tightBox"]
+                            st = seg["tightBox"]
+                            prev_s["tightBox"] = (pt[0], pt[1], min(pt[2], st[2]) if st[2] > pt[0] + 15 else pt[2], st[3])
+                            pw = prev_s["wideBox"]
+                            sw = seg["wideBox"]
+                            prev_s["wideBox"] = (pw[0], pw[1], min(pw[2], sw[2]) if sw[2] > pw[0] + 15 else pw[2], sw[3])
+                        else:
+                            merged_segments.append(seg)
+                    dot_segments = merged_segments
 
                     dx0 = min(dw["x0"] for dw in dot_words)
                     dy0 = max(m_y0, min(dw["y0"] for dw in dot_words) - 0.45)
                     dx1 = max(dw["x1"] for dw in dot_words)
                     dy1 = min(region_end_y, max(dw["y1"] for dw in dot_words) + 0.35)
-                    cand_dot = (max(6.0, dx0), max(5.0, dy0), min(91.0, dx1), min(91.5, dy1))
+                    cand_dot = (max(6.0, dx0), max(5.0, dy0), min(91.0, dx1), min(93.6, dy1))
                     free_dot = resolve_collision_free_rect(
                         cand_dot,
                         printed_rects,
@@ -1441,6 +1863,8 @@ def scan_pdf_exam_geometry(
                     anchor_entry["mcBoxes"] = mc_boxes
                 if dot_box:
                     anchor_entry["dotBox"] = dot_box
+                if dot_segments:
+                    anchor_entry["dotSegments"] = dot_segments
                 anchors[tnum] = anchor_entry
 
             # 2. Sub-cell table detection & mapping via PyMuPDF find_tables()
@@ -1718,7 +2142,19 @@ def build_cell_annotations_from_tables(
 def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[str, Any]]]]:
     overlays: dict[str, dict[str, list[dict[str, Any]]]] = {}
     pdf_cache: dict[tuple[str, int, str], dict[str, Any]] = {}
-    generated_sheet_ids: set[str] = set()
+    existing_rc: dict[tuple[str, str], dict[str, Any]] = {}
+    if OUTPUT_OVERLAYS_FILE.is_file():
+        try:
+            old_ov = json.loads(OUTPUT_OVERLAYS_FILE.read_text(encoding="utf-8"))
+            for sid, pages in old_ov.items():
+                for anns in pages.values():
+                    for a in anns:
+                        rc = a.get("relatedChapter")
+                        stn = str(a.get("subTaskNumber") or "").strip()
+                        if rc and stn and (sid, stn) not in existing_rc:
+                            existing_rc[(sid, stn)] = rc
+        except Exception:
+            pass
 
     for subject, task_path in TASK_FILES.items():
         if not task_path.is_file():
@@ -1731,7 +2167,6 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                 break
             processed += 1
             sheet_id = task.get("sheetId") or f"{subject}-{task['year']}-{task['month']}-f{task['formula']}"
-            generated_sheet_ids.add(sheet_id)
             year = int(task["year"])
             month = task["month"]
 
@@ -1745,7 +2180,9 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
 
             geom = pdf_cache[cache_key]
             has_pdf = bool(geom.get("hasPdf"))
-            default_page = int(task.get("pdfPageNumber") or (4 if has_pdf else 1))
+            if not has_pdf:
+                continue
+            default_page = int(task.get("pdfPageNumber") or 4)
             anchors = geom["anchors"]
             tables_map = geom["tables"]
             word_rects_map = geom["word_rects"]
@@ -1771,6 +2208,7 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                         "officialAnswerKey": task.get("officialAnswerKey", ""),
                         "interactiveTableData": task.get("interactiveTableData"),
                         "animatedSteps": task.get("animatedSteps", []),
+                        "relatedChapter": task.get("relatedChapter"),
                     }
                 ]
 
@@ -1807,6 +2245,11 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                 points_label = f"0–{sub.get('points', task.get('points', 1))} pkt"
                 operational_verb = sub.get("operationalVerb") or task.get("operationalVerb") or ""
                 truth_choices = extract_truth_choices(sub, official_key, concise_answer)
+                related_chapter = (
+                    sub.get("relatedChapter")
+                    or task.get("relatedChapter")
+                    or existing_rc.get((sheet_id, clean_num))
+                )
 
                 cell_anns: list[dict[str, Any]] = []
                 if matched_tables:
@@ -1825,6 +2268,9 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                     )
 
                 if cell_anns:
+                    if related_chapter:
+                        for ca in cell_anns:
+                            ca["relatedChapter"] = related_chapter
                     sheet_pages.setdefault(str(page_no), []).extend(cell_anns)
                     continue
 
@@ -1833,6 +2279,7 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                     box_type = anchor["boxType"]
                     mc_boxes_map = anchor.get("mcBoxes") or {}
                     dot_box_coords = anchor.get("dotBox")
+                    dot_segments = anchor.get("dotSegments") or []
                 else:
                     y_pct = min(76.0, 18.0 + (fallback_slot % 3) * 24.0)
                     fallback_slot += 1
@@ -1849,11 +2296,91 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                     cand_rect = (11.9, y_pct, 88.1, y_pct + 11.5)
                     mc_boxes_map = {}
                     dot_box_coords = None
+                    dot_segments = []
 
                 if truth_choices and box_type == "open-answer":
                     box_type = "true-false"
 
                 page_key = str(page_no)
+                if not truth_choices and len(dot_segments) >= 2:
+                    seg_matches = extract_per_segment_answers(official_key, dot_segments)
+                    if len(seg_matches) >= 2:
+                        if marked_options and marked_options[0] in mc_boxes_map:
+                            mc_letter = marked_options[0]
+                            mc_coords = mc_boxes_map[mc_letter]
+                            mc_cand = (
+                                mc_coords["xPct"],
+                                mc_coords["yPct"],
+                                mc_coords["xPct"] + mc_coords["widthPct"],
+                                mc_coords["yPct"] + mc_coords["heightPct"],
+                            )
+                            free_mc = resolve_collision_free_rect(
+                                mc_cand, page_words, placed_list, y_bounds, min_w=1.8, min_h=1.2
+                            )
+                            if free_mc:
+                                placed_list.append(free_mc)
+                                mc_ann: dict[str, Any] = {
+                                    "id": f"{sheet_id}-p{page_no}-z{clean_num}-mc",
+                                    "taskNumber": task.get("taskNumber", f"Zadanie {clean_num}"),
+                                    "subTaskNumber": clean_num,
+                                    "pageNumber": page_no,
+                                    "boxType": "multiple-choice",
+                                    "xPct": free_mc[0],
+                                    "yPct": free_mc[1],
+                                    "widthPct": round(free_mc[2] - free_mc[0], 2),
+                                    "heightPct": round(free_mc[3] - free_mc[1], 2),
+                                    "pointsLabel": points_label,
+                                    "operationalVerb": operational_verb,
+                                    "answerText": f"✓ {mc_letter}",
+                                    "marginNote": normalize_sci_unicode(margin_note),
+                                    "markedOptions": [mc_letter],
+                                }
+                                if related_chapter:
+                                    mc_ann["relatedChapter"] = related_chapter
+                                sheet_pages.setdefault(page_key, []).append(mc_ann)
+
+                        emitted_segs = 0
+                        for seg_i, (seg_info, seg_ans) in enumerate(seg_matches, 1):
+                            seg_cand = seg_info["tightBox"] if len(seg_ans) <= 10 else seg_info["wideBox"]
+                            free_seg = resolve_collision_free_rect(
+                                seg_cand,
+                                page_words,
+                                placed_list,
+                                (max(y_bounds[0], seg_cand[1] - 0.3), min(y_bounds[1], seg_cand[3] + 0.3)),
+                                min_w=3.2,
+                                min_h=1.1,
+                                allow_band_fallback=False,
+                            )
+                            if not free_seg:
+                                continue
+                            placed_list.append(free_seg)
+                            seg_ann: dict[str, Any] = {
+                                "id": f"{sheet_id}-p{page_no}-z{clean_num}-s{seg_i}",
+                                "taskNumber": task.get("taskNumber", f"Zadanie {clean_num}"),
+                                "subTaskNumber": clean_num,
+                                "pageNumber": page_no,
+                                "boxType": "open-answer",
+                                "xPct": free_seg[0],
+                                "yPct": free_seg[1],
+                                "widthPct": round(free_seg[2] - free_seg[0], 2),
+                                "heightPct": round(free_seg[3] - free_seg[1], 2),
+                                "pointsLabel": points_label,
+                                "operationalVerb": operational_verb,
+                                "answerText": normalize_sci_unicode(seg_ans),
+                                "marginNote": normalize_sci_unicode(margin_note),
+                            }
+                            if related_chapter:
+                                seg_ann["relatedChapter"] = related_chapter
+                            sheet_pages.setdefault(page_key, []).append(seg_ann)
+                            emitted_segs += 1
+                        if emitted_segs >= 2:
+                            continue
+
+                if len(dot_segments) == 1 and dot_segments[0].get("labelText"):
+                    concise_answer = _strip_single_label_prefix(
+                        concise_answer, dot_segments[0]["labelText"]
+                    )
+
                 if (
                     marked_options
                     and marked_options[0] in mc_boxes_map
@@ -1882,24 +2409,25 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                     )
                     if free_mc:
                         placed_list.append(free_mc)
-                        sheet_pages.setdefault(page_key, []).append(
-                            {
-                                "id": f"{sheet_id}-p{page_no}-z{clean_num}-mc",
-                                "taskNumber": task.get("taskNumber", f"Zadanie {clean_num}"),
-                                "subTaskNumber": clean_num,
-                                "pageNumber": page_no,
-                                "boxType": "multiple-choice",
-                                "xPct": free_mc[0],
-                                "yPct": free_mc[1],
-                                "widthPct": round(free_mc[2] - free_mc[0], 2),
-                                "heightPct": round(free_mc[3] - free_mc[1], 2),
-                                "pointsLabel": points_label,
-                                "operationalVerb": operational_verb,
-                                "answerText": f"✓ {mc_letter}",
-                                "marginNote": margin_note,
-                                "markedOptions": [mc_letter],
-                            }
-                        )
+                        mc_only_ann: dict[str, Any] = {
+                            "id": f"{sheet_id}-p{page_no}-z{clean_num}-mc",
+                            "taskNumber": task.get("taskNumber", f"Zadanie {clean_num}"),
+                            "subTaskNumber": clean_num,
+                            "pageNumber": page_no,
+                            "boxType": "multiple-choice",
+                            "xPct": free_mc[0],
+                            "yPct": free_mc[1],
+                            "widthPct": round(free_mc[2] - free_mc[0], 2),
+                            "heightPct": round(free_mc[3] - free_mc[1], 2),
+                            "pointsLabel": points_label,
+                            "operationalVerb": operational_verb,
+                            "answerText": f"✓ {mc_letter}",
+                            "marginNote": normalize_sci_unicode(margin_note),
+                            "markedOptions": [mc_letter],
+                        }
+                        if related_chapter:
+                            mc_only_ann["relatedChapter"] = related_chapter
+                        sheet_pages.setdefault(page_key, []).append(mc_only_ann)
                     free_fill = (
                         resolve_collision_free_rect(dot_cand, page_words, placed_list, y_bounds, min_w=8.0, min_h=1.6)
                         if has_pdf
@@ -1907,23 +2435,24 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                     )
                     if free_fill:
                         placed_list.append(free_fill)
-                        sheet_pages.setdefault(page_key, []).append(
-                            {
-                                "id": f"{sheet_id}-p{page_no}-z{clean_num}-fill",
-                                "taskNumber": task.get("taskNumber", f"Zadanie {clean_num}"),
-                                "subTaskNumber": clean_num,
-                                "pageNumber": page_no,
-                                "boxType": "open-answer",
-                                "xPct": free_fill[0],
-                                "yPct": free_fill[1],
-                                "widthPct": round(free_fill[2] - free_fill[0], 2),
-                                "heightPct": round(free_fill[3] - free_fill[1], 2),
-                                "pointsLabel": points_label,
-                                "operationalVerb": operational_verb,
-                                "answerText": concise_answer,
-                                "marginNote": margin_note,
-                            }
-                        )
+                        fill_ann: dict[str, Any] = {
+                            "id": f"{sheet_id}-p{page_no}-z{clean_num}-fill",
+                            "taskNumber": task.get("taskNumber", f"Zadanie {clean_num}"),
+                            "subTaskNumber": clean_num,
+                            "pageNumber": page_no,
+                            "boxType": "open-answer",
+                            "xPct": free_fill[0],
+                            "yPct": free_fill[1],
+                            "widthPct": round(free_fill[2] - free_fill[0], 2),
+                            "heightPct": round(free_fill[3] - free_fill[1], 2),
+                            "pointsLabel": points_label,
+                            "operationalVerb": operational_verb,
+                            "answerText": concise_answer,
+                            "marginNote": normalize_sci_unicode(margin_note),
+                        }
+                        if related_chapter:
+                            fill_ann["relatedChapter"] = related_chapter
+                        sheet_pages.setdefault(page_key, []).append(fill_ann)
                     continue
 
                 if marked_options and marked_options[0] in mc_boxes_map and len(concise_answer) <= 6:
@@ -1979,24 +2508,10 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                     ann["markedOptions"] = marked_options
                 if truth_choices:
                     ann["truthChoices"] = truth_choices
+                if related_chapter:
+                    ann["relatedChapter"] = related_chapter
 
                 sheet_pages.setdefault(page_key, []).append(ann)
-
-    # Preserve supplemental sheet overlays (Trial / Fizyka / Matematyka) already curated & normalize Unicode
-    if OUTPUT_OVERLAYS_FILE.is_file():
-        try:
-            existing = json.loads(OUTPUT_OVERLAYS_FILE.read_text(encoding="utf-8"))
-            for sid, pages in existing.items():
-                if sid not in generated_sheet_ids and sid not in overlays:
-                    for _, anns in pages.items():
-                        for a in anns:
-                            if "answerText" in a:
-                                a["answerText"] = normalize_sci_unicode(a["answerText"])
-                            if "marginNote" in a:
-                                a["marginNote"] = normalize_sci_unicode(a["marginNote"])
-                    overlays[sid] = pages
-        except Exception:
-            pass
 
     return overlays
 

@@ -166,24 +166,53 @@ export function SidebarDrawer({
         </div>
         <nav className={`mobile-drawer__nav ${HIDE_SCROLLBAR} overscroll-contain`}>
 
-          {/* ─── Top-level sections: the 3D atlas vs. the textbook ─── */}
+          {/* ─── Group 1: Free Reference Library ─── */}
+          <div className="px-4 pt-3 pb-1 text-[10px] font-semibold tracking-widest uppercase text-slate-500 dark:text-zinc-400">
+            BAZA WIEDZY (DARMOWA)
+          </div>
           <Link href="/" className="drawer-link drawer-link--section focus-ring" onClick={onClose}>
-            <Box className="inline-block w-4 h-4 mr-2" aria-hidden="true" /> {t.nav.atlas.toUpperCase()}
+            <Box className="inline-block w-4 h-4 mr-2 text-red-600 dark:text-red-400" aria-hidden="true" /> {t.nav.atlas.toUpperCase()}
           </Link>
           <Link
             href="/theory"
             className="drawer-link drawer-link--section focus-ring"
             onClick={onClose}
           >
-            <BookOpen className="inline-block w-4 h-4 mr-2" aria-hidden="true" /> {t.nav.textbook.toUpperCase()}
+            <BookOpen className="inline-block w-4 h-4 mr-2 text-teal-600 dark:text-emerald-400" aria-hidden="true" /> {t.nav.textbook.toUpperCase()}
           </Link>
           <Link
-            href="/kursy"
+            href="/matura"
             className="drawer-link drawer-link--section focus-ring"
             onClick={onClose}
           >
-            <GraduationCap className="inline-block w-4 h-4 mr-2" aria-hidden="true" /> {t.nav.courses.toUpperCase()}
+            <FileText className="inline-block w-4 h-4 mr-2 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> ARKUSZE MATURALNE CKE
           </Link>
+
+          <div className="mobile-drawer__divider" />
+
+          {/* ─── Group 2: Guided Courses ─── */}
+          <div className="px-4 pt-2 pb-1 text-[10px] font-semibold tracking-widest uppercase text-slate-500 dark:text-zinc-400">
+            KURSY I ŚCIEŻKI NAUKI
+          </div>
+          <div className="px-4 py-1.5">
+            <Link
+              href="/kursy"
+              className="focus-ring flex items-center gap-3 rounded-xl border border-teal-200 bg-teal-50/70 p-2.5 text-slate-900 transition-colors hover:bg-teal-100/70 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-zinc-100"
+              onClick={onClose}
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-teal-600 to-emerald-600 text-white shadow-xs">
+                <GraduationCap className="size-4" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-emerald-300">
+                  {t.nav.courses}
+                </span>
+                <span className="block truncate text-[11px] text-slate-600 dark:text-zinc-400">
+                  Ścieżki maturalne i sportowe krok po kroku
+                </span>
+              </span>
+            </Link>
+          </div>
 
           <div className="mobile-drawer__divider" />
 
@@ -238,7 +267,7 @@ export function SidebarDrawer({
           </AccordionGroup>
 
           <div className="mobile-drawer__divider" />
-          <div className="px-4 py-1.5 text-[11px] font-semibold tracking-widest uppercase text-zinc-400 dark:text-zinc-500">
+          <div className="px-4 py-1.5 text-[11px] font-semibold tracking-widest uppercase text-slate-500 dark:text-zinc-400">
             DZIAŁY AKADEMICKIE OER (STUDIA &amp; EXTRA)
           </div>
 
