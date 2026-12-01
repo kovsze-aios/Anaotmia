@@ -48,7 +48,7 @@ export function ReaderPagination({ position, basePath }: ReaderPaginationProps) 
             rel="prev"
             className={cn(
               CONTROL,
-              "border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] hover:border-teal-600/50 hover:bg-teal-50/40",
+              "border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] hover:border-slate-400 hover:bg-slate-50",
               "dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none dark:hover:border-zinc-600 dark:hover:bg-[#121215]",
             )}
           >
@@ -79,7 +79,7 @@ export function ReaderPagination({ position, basePath }: ReaderPaginationProps) 
             className={cn(
               CONTROL,
               !prev && "sm:col-start-2",
-              "border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] hover:border-teal-600/50 hover:bg-teal-50/40",
+              "border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] hover:border-slate-400 hover:bg-slate-50",
               "dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none dark:hover:border-zinc-600 dark:hover:bg-[#121215]",
             )}
           >

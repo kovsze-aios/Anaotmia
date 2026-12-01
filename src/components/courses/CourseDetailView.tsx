@@ -12,15 +12,26 @@ import {
   Clock,
   ExternalLink,
   FileText,
-  GraduationCap,
   Lock,
   PlayCircle,
   Users,
 } from "lucide-react";
 import type { SportNotesCourse, SportNotesLesson } from "@/data/courses";
 import { getFigureById } from "@/data/textbook-figures";
+import { getSubjectAccentClasses } from "@/components/subjectCatalog";
 import { TextToSpeechPlayer } from "@/components/reader/TextToSpeechPlayer";
 import { TextbookFigureCard } from "@/components/textbook/TextbookFigureCard";
+
+function getCourseAccentKey(course: SportNotesCourse): string {
+  const s = `${course.slug} ${course.categoryLabel}`.toLowerCase();
+  if (s.includes("biol")) return "biologia";
+  if (s.includes("chem")) return "chemia";
+  if (s.includes("fizjolog")) return "fizjologia";
+  if (s.includes("biochem")) return "biochemia";
+  if (s.includes("neuro")) return "neurobiologia";
+  if (s.includes("farmak")) return "farmakologia";
+  return "anatomia";
+}
 
 interface CourseProgressState {
   completedLessonIds: string[];
@@ -37,6 +48,10 @@ function getStorageKey(courseId: string): string {
 }
 
 export function CourseDetailView({ course }: { course: SportNotesCourse }) {
+  const accent = useMemo(
+    () => getSubjectAccentClasses(getCourseAccentKey(course)),
+    [course],
+  );
   const allLessons = useMemo(
     () => course.modules.flatMap((m) => m.lessons),
     [course],
@@ -203,13 +218,15 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
       </nav>
 
       {/* Course Header */}
-      <header className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-8 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
+      <header className="mb-8 rounded-xl border border-slate-200 bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-8 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
         <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200/80 bg-teal-50 px-3 py-0.5 font-semibold uppercase tracking-wider text-teal-800 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300">
-            <GraduationCap className="size-3.5 shrink-0" aria-hidden="true" />
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-0.5 font-semibold uppercase tracking-wider ${accent.pillClass}`}
+          >
+            <span aria-hidden="true">{accent.icon}</span>
             {course.categoryLabel}
           </span>
-          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400">
+          <span className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400">
             {course.level}
           </span>
           <span className="inline-flex items-center gap-1 font-mono text-slate-500 dark:text-zinc-400">
@@ -219,7 +236,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
           {course.supportedFormulas?.map((f) => (
             <span
               key={f}
-              className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] text-slate-700 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300"
+              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] text-slate-700 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300"
             >
               {f === "2023" ? "Formuła 2023 (Nowa matura)" : "Formuła 2015"}
             </span>
@@ -237,7 +254,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
           <div className="mt-5 flex flex-wrap gap-2">
             <Link
               href={course.examSheetHubPath}
-              className="focus-ring inline-flex min-h-[40px] items-center gap-2 rounded-full bg-teal-600 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-700 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+              className="focus-ring inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-slate-900 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
             >
               <FileText className="size-3.5 shrink-0" aria-hidden="true" />
               <span>Otwórz pełne arkusze CKE 1:1</span>
@@ -252,12 +269,12 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
         {/* Left Column: Progress Bar + Interactive Syllabus Accordion + Community */}
         <aside className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
           {/* Course Progress Bar */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
             <div className="mb-2 flex items-center justify-between text-xs">
               <span className="font-semibold text-slate-800 dark:text-zinc-200">
                 Ukończono {completedCount} / {allLessons.length} lekcji
               </span>
-              <span className="font-mono tabular-nums text-teal-700 dark:text-emerald-400">
+              <span className="font-mono tabular-nums text-slate-700 dark:text-zinc-300">
                 {progressPct}%
               </span>
             </div>
@@ -270,8 +287,8 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
               className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-[#121215]"
             >
               <div
-                className="h-full rounded-full bg-teal-600 transition-[width] duration-300 dark:bg-emerald-500"
-                style={{ width: `${progressPct}%` }}
+                className="h-full rounded-full transition-[width] duration-300"
+                style={{ width: `${progressPct}%`, background: accent.color }}
               />
             </div>
           </div>
@@ -317,19 +334,19 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                             onClick={() => setActiveLessonId(lesson.id)}
                             className={`focus-ring flex w-full items-start justify-between gap-3 px-4 py-3 text-left transition-colors ${
                               isActive
-                                ? "border-l-2 border-l-teal-600 bg-teal-50/60 dark:border-l-emerald-500 dark:bg-[#121215]"
+                                ? "border-l-2 border-l-[#3a5062] bg-slate-100/80 dark:border-l-zinc-200 dark:bg-[#141418]"
                                 : "hover:bg-slate-50 dark:hover:bg-zinc-900/50"
                             }`}
                           >
                             <div className="flex min-w-0 items-start gap-2.5">
                               {done ? (
                                 <CheckCircle2
-                                  className="mt-0.5 size-4 shrink-0 text-teal-600 dark:text-emerald-400"
+                                  className="mt-0.5 size-4 shrink-0 text-slate-900 dark:text-zinc-100"
                                   aria-hidden="true"
                                 />
                               ) : lesson.isFreePreview ? (
                                 <PlayCircle
-                                  className="mt-0.5 size-4 shrink-0 text-teal-700 dark:text-emerald-400"
+                                  className="mt-0.5 size-4 shrink-0 text-slate-700 dark:text-zinc-300"
                                   aria-hidden="true"
                                 />
                               ) : (
@@ -347,12 +364,12 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                                     {lesson.duration}
                                   </span>
                                   {lesson.isFreePreview && (
-                                    <span className="rounded-full border border-teal-200/80 bg-teal-50 px-2 py-0 text-[10px] font-semibold uppercase tracking-wider text-teal-800 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300">
+                                    <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0 text-[10px] font-semibold uppercase tracking-wider text-slate-700 dark:border-[#2a2a32] dark:bg-[#16161c] dark:text-zinc-300">
                                       Darmowy podgląd
                                     </span>
                                   )}
                                   {done && (
-                                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0 text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+                                    <span className="rounded-md border border-slate-900 bg-slate-900 px-2 py-0 text-[10px] font-semibold uppercase tracking-wider text-white dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-950">
                                       Opanowano
                                     </span>
                                   )}
@@ -370,9 +387,9 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
           </div>
 
           {/* Community & Resources Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
             <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
-              <Users className="size-4 shrink-0 text-teal-600 dark:text-emerald-400" aria-hidden="true" />
+              <Users className="size-4 shrink-0 text-slate-600 dark:text-zinc-300" aria-hidden="true" />
               Społeczność SportNotes
             </div>
             <p className="text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
@@ -385,14 +402,14 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                 href="https://www.facebook.com/SportNotes"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-teal-600 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-teal-700 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+                className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
               >
                 <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
                 SportNotes na Facebooku
               </a>
               <Link
                 href="/theory"
-                className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-teal-600/50 hover:bg-teal-50/60 hover:text-teal-800 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700"
+                className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-100 hover:text-slate-950 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700"
               >
                 <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
                 Baza wiedzy OER
@@ -407,11 +424,11 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
           className="min-w-0 lg:col-span-7"
         >
           {activeLesson && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
               {/* Lesson Header */}
               <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-[#222227]">
                 <div className="min-w-0 flex-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-700 dark:text-emerald-400">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#3a5062] dark:text-zinc-300">
                     {activeLesson.isFreePreview
                       ? "Krok 1 · Pigułka merytoryczna (Lekcja otwarta)"
                       : "Krok 1 · Pigułka merytoryczna modułu"}
@@ -445,7 +462,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
 
               {/* Key Takeaways */}
               {activeLesson.keyTakeaways.length > 0 && (
-                <div className="mt-6 rounded-xl border border-slate-200 border-l-2 border-l-teal-600 bg-slate-50/70 p-4 dark:border-[#222227] dark:border-l-emerald-500 dark:bg-[#121215]">
+                <div className="mt-6 rounded-xl border border-slate-200 border-l-2 border-l-[#3a5062] bg-slate-50/70 p-4 dark:border-[#222227] dark:border-l-zinc-300 dark:bg-[#121215]">
                   <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-zinc-200">
                     Kluczowe wnioski z lekcji
                   </h3>
@@ -456,7 +473,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                         className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 dark:text-zinc-300"
                       >
                         <CheckCircle2
-                          className="mt-0.5 size-3.5 shrink-0 text-teal-600 dark:text-emerald-400"
+                          className="mt-0.5 size-3.5 shrink-0 text-[#3a5062] dark:text-zinc-300"
                           aria-hidden="true"
                         />
                         <span>{point}</span>
@@ -480,7 +497,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                 </span>
                 <Link
                   href={activeLesson.relatedTheoryPath}
-                  className="focus-ring inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-teal-200/80 bg-white px-3.5 py-1.5 text-xs font-semibold text-teal-800 transition-colors hover:border-teal-500 hover:bg-teal-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-emerald-500/50 dark:hover:text-emerald-300"
+                  className="focus-ring inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:border-slate-500 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-500 dark:hover:text-white"
                 >
                   <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
                   <span>Otwórz pełny rozdział podręcznika →</span>
@@ -516,8 +533,8 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                             </p>
                           </div>
 
-                          <div className="min-w-0 rounded-xl border border-slate-200 border-l-2 border-l-teal-600 bg-teal-50/50 p-3 dark:border-zinc-700 dark:border-l-emerald-500 dark:bg-[#09090B]">
-                            <span className="inline-block rounded-full bg-teal-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white dark:bg-emerald-500 dark:text-zinc-950">
+                          <div className="min-w-0 rounded-xl border border-slate-300 border-l-2 border-l-[#3a5062] bg-slate-50 p-3 dark:border-zinc-700 dark:border-l-zinc-200 dark:bg-[#09090B]">
+                            <span className="inline-block rounded-md bg-slate-900 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white dark:bg-zinc-100 dark:text-zinc-950">
                               1 pkt · Wzorzec CKE
                             </span>
                             <p className="mt-2 break-words text-xs font-medium leading-relaxed text-slate-900 dark:text-zinc-100">
@@ -544,7 +561,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                   <div className="mt-8 border-t border-slate-100 pt-6 dark:border-[#222227]">
                     <div className="mb-3 flex items-center gap-2">
                       <FileText
-                        className="size-4 shrink-0 text-teal-600 dark:text-emerald-400"
+                        className="size-4 shrink-0 text-slate-700 dark:text-zinc-300"
                         aria-hidden="true"
                       />
                       <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-zinc-100">
@@ -557,7 +574,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                         <Link
                           key={sheetLink.href + sheetLink.label}
                           href={sheetLink.href}
-                          className="focus-ring group flex min-w-0 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-600/45 hover:bg-teal-50/40 dark:border-[#222227] dark:bg-[#121215] dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+                          className="focus-ring group flex min-w-0 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-100/70 dark:border-[#222227] dark:bg-[#121215] dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
                         >
                           <div>
                             <p className="break-words text-xs font-bold text-slate-900 dark:text-zinc-100">
@@ -569,7 +586,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                               </p>
                             )}
                           </div>
-                          <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 transition-transform group-hover:translate-x-0.5 dark:text-emerald-400">
+                          <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-800 transition-transform group-hover:translate-x-0.5 dark:text-zinc-200">
                             Otwórz arkusz 1:1
                             <ArrowRight className="size-3 shrink-0" aria-hidden="true" />
                           </span>
@@ -584,7 +601,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <CheckCircle2
-                      className="size-4 shrink-0 text-teal-600 dark:text-emerald-400"
+                      className="size-4 shrink-0 text-slate-700 dark:text-zinc-300"
                       aria-hidden="true"
                     />
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-zinc-100">
@@ -596,10 +613,10 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                     type="button"
                     onClick={() => toggleLessonComplete(activeLesson.id)}
                     aria-pressed={isLessonCompleted}
-                    className={`focus-ring inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`focus-ring inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-4 py-1.5 text-xs font-semibold transition-colors ${
                       isLessonCompleted
-                        ? "border-teal-600 bg-teal-600 text-white dark:border-emerald-500 dark:bg-emerald-500 dark:text-zinc-950"
-                        : "border-slate-300 bg-white text-slate-800 hover:border-teal-600/50 hover:bg-teal-50/60 dark:border-zinc-700 dark:bg-[#121215] dark:text-zinc-100 dark:hover:bg-zinc-800"
+                        ? "border-slate-900 bg-slate-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
+                        : "border-slate-300 bg-white text-slate-800 hover:border-slate-500 hover:bg-slate-50 dark:border-zinc-700 dark:bg-[#121215] dark:text-zinc-100 dark:hover:bg-zinc-800"
                     }`}
                   >
                     <Check className="size-3.5 shrink-0" aria-hidden="true" />
@@ -624,7 +641,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                               onChange={() =>
                                 toggleChecklistItem(activeLesson.id, idx)
                               }
-                              className="mt-0.5 size-4 shrink-0 accent-teal-600 dark:accent-emerald-500"
+                              className="mt-0.5 size-4 shrink-0 accent-slate-800 dark:accent-zinc-200"
                             />
                             <span
                               className={

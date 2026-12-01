@@ -39,12 +39,12 @@ export function DonateButton() {
       rel="noopener noreferrer"
       aria-label={t.footer.donateAria}
       className={
-        "inline-flex h-11 shrink-0 items-center rounded-full border px-5 " +
+        "inline-flex h-11 shrink-0 items-center rounded-lg border px-5 " +
         "text-sm font-medium transition-all duration-200 focus-ring " +
-        "border-slate-200 bg-white text-slate-700 shadow-2xs " +
-        "hover:border-teal-600/50 hover:bg-teal-50/70 hover:text-teal-800 " +
+        "border-slate-300/80 bg-white text-slate-700 shadow-2xs " +
+        "hover:border-slate-400 hover:bg-slate-50 hover:text-slate-950 " +
         "dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-300 dark:shadow-none " +
-        "dark:hover:border-emerald-500/50 dark:hover:bg-[#121215] dark:hover:text-emerald-400"
+        "dark:hover:border-zinc-600 dark:hover:bg-[#141418] dark:hover:text-white"
       }
     >
       {t.footer.donate}

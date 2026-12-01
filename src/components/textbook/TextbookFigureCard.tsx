@@ -1476,7 +1476,7 @@ export function TextbookFigureCard({ figure }: TextbookFigureCardProps) {
                     left: `${hotspot.x}%`,
                     top: `${hotspot.y}%`,
                   }}
-                  className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 flex size-5 items-center justify-center rounded-full border border-teal-600/40 bg-white/95 text-[10px] font-bold text-teal-800 shadow-sm dark:border-emerald-500/40 dark:bg-zinc-900/95 dark:text-emerald-300 sm:size-6 sm:text-[11px]"
+                  className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 flex size-5 items-center justify-center rounded-full border border-slate-400 bg-white/95 text-[10px] font-bold text-slate-900 shadow-sm dark:border-zinc-500 dark:bg-zinc-900/95 dark:text-zinc-100 sm:size-6 sm:text-[11px]"
                 >
                   {idx + 1}
                 </span>

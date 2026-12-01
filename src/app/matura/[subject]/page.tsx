@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookOpen, Box, FileText, FlaskConical, GraduationCap, Home } from "lucide-react";
+import { BookOpen, Box, Home } from "lucide-react";
 import { MaturaComingSoonCard } from "@/components/matura/MaturaComingSoonCard";
 
 type ComingSoonSubject = "fizyka" | "matematyka" | "informatyka";
@@ -82,21 +82,21 @@ export default async function MaturaComingSoonSubjectPage({
         <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
           <Link
             href="/"
-            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-slate-700 transition-colors hover:border-teal-600/50 hover:text-teal-800 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
+            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300/80 bg-white px-3.5 py-1.5 text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
           >
             <Home className="size-3.5 shrink-0" aria-hidden="true" />
             Strona główna
           </Link>
           <Link
             href={cfg.theoryHref}
-            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-slate-700 transition-colors hover:border-teal-600/50 hover:text-teal-800 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
+            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300/80 bg-white px-3.5 py-1.5 text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
           >
             <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
             Podręcznik: {cfg.title}
           </Link>
           <Link
             href="/atlas"
-            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-slate-700 transition-colors hover:border-teal-600/50 hover:text-teal-800 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
+            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300/80 bg-white px-3.5 py-1.5 text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
           >
             <Box className="size-3.5 shrink-0" aria-hidden="true" />
             Atlas 3D Pro
@@ -106,16 +106,16 @@ export default async function MaturaComingSoonSubjectPage({
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Link
             href="/matura/biologia"
-            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/70 px-3.5 py-1.5 font-medium text-emerald-800 transition-colors hover:border-emerald-500 hover:bg-emerald-100/70 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300"
+            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300/80 bg-white px-3.5 py-1.5 font-medium text-slate-800 transition-colors hover:border-[#2e7d32] hover:text-[#1b5e20] dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:text-white"
           >
-            <FileText className="size-3.5 shrink-0" aria-hidden="true" />
+            <span aria-hidden="true">🌿</span>
             Arkusze Biologia (1:1)
           </Link>
           <Link
             href="/matura/chemia"
-            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-blue-200/80 bg-blue-50/70 px-3.5 py-1.5 font-medium text-blue-800 transition-colors hover:border-blue-500 hover:bg-blue-100/70 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-300"
+            className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300/80 bg-white px-3.5 py-1.5 font-medium text-slate-800 transition-colors hover:border-[#6a1b9a] hover:text-[#6a1b9a] dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:text-white"
           >
-            <FlaskConical className="size-3.5 shrink-0" aria-hidden="true" />
+            <span aria-hidden="true">🧪</span>
             Arkusze Chemia (1:1)
           </Link>
         </div>
@@ -143,7 +143,7 @@ export default async function MaturaComingSoonSubjectPage({
 
       <div className="mb-8">
         <h1 className="flex items-center gap-2.5 text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 sm:text-4xl">
-          <GraduationCap className="size-7 shrink-0 text-teal-600 dark:text-emerald-400 sm:size-8" aria-hidden="true" />
+          <span aria-hidden="true">🎓</span>
           <span>Matura CKE — {cfg.title}</span>
         </h1>
         <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-zinc-400">

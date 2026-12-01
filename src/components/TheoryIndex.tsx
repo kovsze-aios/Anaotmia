@@ -45,7 +45,7 @@ export function TheoryIndex() {
         </div>
         <Link
           href="/kursy"
-          className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#3a5062]/25 bg-slate-100 px-4 py-1.5 text-xs font-semibold text-[#2d3e4d] transition-colors hover:bg-slate-200/70 dark:border-emerald-500/35 dark:bg-emerald-500/12 dark:text-emerald-300 dark:hover:bg-emerald-500/22"
+          className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-900 bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
         >
           <span>
             {isPl ? "Szukasz planu krok po kroku? Kursy" : "Guided Courses"}
@@ -65,6 +65,9 @@ export function TheoryIndex() {
             <div className="subject-card__img" style={{ background: card.color }}>
               <span className="subject-card__icon" aria-hidden="true">
                 {card.icon}
+              </span>
+              <span className="pointer-events-none absolute bottom-2.5 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-black/24 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white ring-1 ring-inset ring-white/20">
+                {t.subjects[card.key]}
               </span>
             </div>
             <div className="subject-card__content">
@@ -115,6 +118,9 @@ export function TheoryIndex() {
             >
               <span className="subject-card__icon" aria-hidden="true">
                 {sheet.icon}
+              </span>
+              <span className="pointer-events-none absolute bottom-2.5 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-black/24 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white ring-1 ring-inset ring-white/20">
+                {t.sidebar[sheet.key]}
               </span>
             </div>
             <div className="subject-card__content">

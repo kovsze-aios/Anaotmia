@@ -128,10 +128,71 @@ export function AtlasStage() {
           </div>
         </div>
 
-        <div className="atlas-poster__art" aria-hidden="true">
-          <div className="atlas-poster__orb" />
-          <div className="atlas-poster__grid" />
-          <Box size={132} strokeWidth={0.6} />
+        <div className="atlas-poster__art">
+          <div className="atlas-poster__grid" aria-hidden="true" />
+          <div className="relative z-10 w-full max-w-[430px] rounded-2xl border border-slate-200/90 bg-[#f8fafc] p-4 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.08)] sm:p-5 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
+            <div className="mb-3 flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
+              <span className="font-mono">
+                {isPl ? "MODEL ANATOMICZNY 3D" : "3D ANATOMY MODEL"}
+              </span>
+              <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-slate-700 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300">
+                {isPl ? "15 układów · WebGL" : "15 systems · WebGL"}
+              </span>
+            </div>
+
+            <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-6 dark:border-[#1e1e24] dark:bg-[#050507]">
+              <Box
+                size={68}
+                strokeWidth={1.1}
+                className="text-slate-700 dark:text-zinc-200"
+                aria-hidden="true"
+              />
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
+                {(isPl
+                  ? ["Osteologia", "Miologia", "Układ nerwowy", "Układ krążenia"]
+                  : ["Osteology", "Myology", "Nervous", "Cardiovascular"]
+                ).map((plane) => (
+                  <span
+                    key={plane}
+                    className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-400"
+                  >
+                    {plane}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {(isPl
+                ? [
+                    { label: "Anatomia", icon: "🩺", bg: "#3a5062", href: "/theory/anatomia" },
+                    { label: "Fizjologia", icon: "🫀", bg: "#e63946", href: "/theory/fizjologia" },
+                    { label: "Biologia", icon: "🌿", bg: "#2e7d32", href: "/theory/biologia" },
+                    { label: "Chemia", icon: "🧪", bg: "#6a1b9a", href: "/theory/chemia" },
+                  ]
+                : [
+                    { label: "Anatomy", icon: "🩺", bg: "#3a5062", href: "/theory/anatomia" },
+                    { label: "Physiology", icon: "🫀", bg: "#e63946", href: "/theory/fizjologia" },
+                    { label: "Biology", icon: "🌿", bg: "#2e7d32", href: "/theory/biologia" },
+                    { label: "Chemistry", icon: "🧪", bg: "#6a1b9a", href: "/theory/chemia" },
+                  ]
+              ).map((tile) => (
+                <Link
+                  key={tile.href}
+                  href={tile.href}
+                  style={{ background: tile.bg }}
+                  className="focus-ring flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded-lg border border-black/10 p-1.5 text-center transition-transform duration-150 hover:-translate-y-0.5 sm:aspect-square dark:border-white/15"
+                >
+                  <span className="text-2xl leading-none" aria-hidden="true">
+                    {tile.icon}
+                  </span>
+                  <span className="w-full truncate text-[9px] font-bold uppercase tracking-[0.02em] text-white xl:text-[10px] xl:tracking-wider">
+                    {tile.label}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

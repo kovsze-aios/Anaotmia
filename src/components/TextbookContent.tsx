@@ -150,7 +150,7 @@ function ScrollProgressBar() {
 
   return (
     <div
-      className="pointer-events-none fixed top-0 left-0 z-[60] h-[2px] bg-teal-600 transition-[width] duration-150 dark:bg-emerald-500"
+      className="pointer-events-none fixed top-0 left-0 z-[60] h-[2px] bg-[#3a5062] transition-[width] duration-150 dark:bg-zinc-300"
       style={{ width: `${scrollProgress}%` }}
     />
   );
@@ -323,13 +323,13 @@ export function TextbookContent({
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <h1 className="textbook-article__title !mb-0">{section.title}</h1>
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-2xs dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-300 dark:shadow-none">
-          <Clock className="size-3.5 shrink-0 text-teal-600 dark:text-emerald-400" aria-hidden="true" />
+          <Clock className="size-3.5 shrink-0 text-slate-600 dark:text-zinc-300" aria-hidden="true" />
           Czas czytania: ~{readingTime} min
         </span>
       </div>
 
-      <div className="high-yield-section mb-8 rounded-xl border border-slate-200 border-l-2 border-l-teal-600 bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.03)] sm:p-5 dark:border-[#222227] dark:border-l-emerald-500 dark:bg-[#09090B] dark:shadow-none">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-emerald-400">
+      <div className="high-yield-section mb-8 rounded-xl border border-slate-200 border-l-2 border-l-[#3a5062] bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.03)] sm:p-5 dark:border-[#222227] dark:border-l-zinc-400 dark:bg-[#09090B] dark:shadow-none">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#3a5062] dark:text-zinc-300">
           Szybka Powtórka (High-Yield)
         </h3>
 
@@ -463,7 +463,7 @@ export function TextbookContent({
                 {allSources.map((src, i) => (
                   <details key={i} className="group" open={false}>
                     <summary
-                      className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 font-semibold text-slate-800 transition-colors hover:border-teal-600/40 hover:bg-teal-50/40 list-none [&::-webkit-details-marker]:hidden focus-ring dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-[#121215]"
+                      className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 list-none [&::-webkit-details-marker]:hidden focus-ring dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-[#121215]"
                       tabIndex={0}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
@@ -518,7 +518,7 @@ export function TextbookContent({
           <div className="mt-10 border-t border-slate-200 pt-6 dark:border-[#222227]">
             <Link
               href={`/theory/${baseMaturaSubject}${formulaSuffix}#sekcja-matura`}
-              className="focus-ring group flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-slate-900 shadow-[0_2px_10px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-600/45 hover:shadow-md dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-100 dark:shadow-none dark:hover:border-zinc-700"
+              className="focus-ring group flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-slate-900 shadow-[0_2px_10px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3a5062]/50 hover:shadow-md dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-100 dark:shadow-none dark:hover:border-zinc-700"
             >
               <div>
                 <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
@@ -528,7 +528,7 @@ export function TextbookContent({
                   Pełne arkusze CKE 1:1 z oryginalnymi stronami PDF i kluczem odpowiedzi
                 </p>
               </div>
-              <span className="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-full border border-teal-200/80 bg-teal-50 px-3.5 py-1.5 text-xs font-semibold text-teal-800 transition-transform group-hover:translate-x-0.5 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300">
+              <span className="inline-flex min-h-[36px] shrink-0 items-center whitespace-nowrap rounded-full border border-slate-300 bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-900 transition-transform group-hover:translate-x-0.5 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
                 Przejdź do arkuszy 1:1 →
               </span>
             </Link>

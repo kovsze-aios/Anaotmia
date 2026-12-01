@@ -37,6 +37,9 @@ export function Topics() {
               <span className="subject-card__icon" aria-hidden="true">
                 {card.icon}
               </span>
+              <span className="pointer-events-none absolute bottom-2.5 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-black/24 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white ring-1 ring-inset ring-white/20">
+                {t.subjects[card.key]}
+              </span>
             </div>
             <div className="subject-card__content">
               <div className="subject-card__subtitle">
@@ -86,6 +89,9 @@ export function Topics() {
                 }}
               >
                 {topic.icon}
+              </span>
+              <span className="pointer-events-none absolute bottom-2.5 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-black/24 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white ring-1 ring-inset ring-white/20">
+                {t.domains[topic.key]}
               </span>
             </div>
             <div className="topicbox__content">

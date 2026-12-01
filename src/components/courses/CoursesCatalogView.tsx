@@ -75,18 +75,15 @@ function CourseCard({ course }: { course: SportNotesCourse }) {
             </span>
           )}
         </div>
-        <div
-          className="flex h-[108px] w-full items-center justify-center"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.16), transparent 70%)",
-          }}
-        >
+        <div className="relative flex h-[112px] w-full items-center justify-center">
           <span
-            className="text-[52px] leading-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.22)] transition-transform duration-200 group-hover:scale-105"
+            className="text-[52px] leading-none transition-transform duration-200 group-hover:scale-105"
             aria-hidden="true"
           >
             {accent.icon}
+          </span>
+          <span className="pointer-events-none absolute bottom-2.5 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-black/24 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white ring-1 ring-inset ring-white/20">
+            {course.categoryLabel}
           </span>
         </div>
       </div>
@@ -142,8 +139,8 @@ function CourseCard({ course }: { course: SportNotesCourse }) {
               {course.duration}
             </span>
             {freeCount > 0 && (
-              <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
-                <PlayCircle className="size-3.5 shrink-0" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 font-medium text-slate-700 dark:text-zinc-300">
+                <PlayCircle className="size-3.5 shrink-0 text-slate-500 dark:text-zinc-400" aria-hidden="true" />
                 {freeCount} otwarte lekcje
               </span>
             )}
@@ -236,7 +233,7 @@ export function CoursesCatalogView() {
 
       {/* Hero Section */}
       <header className="mb-8 rounded-xl border border-slate-300/80 bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-8 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-[#3a5062]/25 bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#2d3e4d] dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-slate-700 dark:border-[#2a2a32] dark:bg-[#121216] dark:text-zinc-300">
           <GraduationCap className="size-3.5 shrink-0" aria-hidden="true" />
           SportNotes Training Ecosystem
         </div>
@@ -288,7 +285,7 @@ export function CoursesCatalogView() {
               onClick={() => setSelectedTrack(track.id)}
               className={`focus-ring min-h-[40px] rounded-lg border px-4 py-2 text-xs font-semibold transition-colors ${
                 active
-                  ? "border-[#3a5062] bg-[#3a5062] text-white shadow-xs dark:border-emerald-500 dark:bg-emerald-500 dark:text-zinc-950"
+                  ? "border-slate-900 bg-slate-900 text-white shadow-xs dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
                   : "border-slate-300/80 bg-white text-slate-700 hover:border-slate-400 hover:text-slate-950 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
               }`}
             >

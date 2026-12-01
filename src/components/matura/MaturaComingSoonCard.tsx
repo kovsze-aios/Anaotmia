@@ -69,7 +69,7 @@ export function MaturaComingSoonCard({
 
         <Link
           href="/matura/biologia"
-          className="focus-ring inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-emerald-300/80 bg-emerald-50/80 px-3.5 py-2 text-xs font-semibold text-emerald-900 transition-colors hover:border-[#2e7d32] hover:bg-emerald-100/80 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
+          className="focus-ring inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#2e7d32] hover:bg-slate-50 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-200 dark:hover:border-[#2e7d32] dark:hover:text-white"
         >
           <FileText className="size-3.5 shrink-0" aria-hidden="true" />
           <span>Arkusze Biologia 1:1</span>

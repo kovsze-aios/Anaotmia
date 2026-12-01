@@ -65,13 +65,13 @@ export function AtlasPeekDrawer({
                 {entity ? `${entity.namePl} (${entity.nameLat})` : label}
               </SheetTitle>
               {entity?.system && (
-                <span className="rounded-md border border-emerald-800/70 bg-emerald-950/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                <span className="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-200 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
                   {entity.system}
                 </span>
               )}
               {entity && entity.pins.length > 0 && (
                 <span className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900 px-2 py-0.5 text-[10px] font-medium text-zinc-300">
-                  <MapPin className="size-3 text-emerald-400" />
+                  <MapPin className="size-3 text-zinc-300" />
                   {entity.pins.length} szpilek 3D
                 </span>
               )}

@@ -56,7 +56,7 @@ export function CkeChapterCallout({ metadata }: { metadata?: CkeMetadata }) {
   return (
     <aside
       aria-label="Wymagania CKE i pułapki egzaminacyjne"
-      className="mb-8 rounded-xl border border-slate-200 border-l-2 border-l-teal-600 bg-white p-5 text-slate-900 shadow-sm dark:border-[#222227] dark:border-l-emerald-500 dark:bg-[#09090B] dark:text-zinc-100"
+      className="mb-8 rounded-xl border border-slate-200 border-l-2 border-l-[#3a5062] bg-white p-5 text-slate-900 shadow-sm dark:border-[#222227] dark:border-l-zinc-400 dark:bg-[#09090B] dark:text-zinc-100"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-[#222227]">
         <div className="flex flex-wrap items-center gap-2">
@@ -91,7 +91,7 @@ export function CkeChapterCallout({ metadata }: { metadata?: CkeMetadata }) {
       {traps.length > 0 && (
         <div className="space-y-1.5">
           <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-zinc-200">
-            <AlertTriangle className="size-3.5 text-teal-600 dark:text-emerald-400" aria-hidden="true" />
+            <AlertTriangle className="size-3.5 text-slate-700 dark:text-zinc-300" aria-hidden="true" />
             Pułapki CKE i czasowniki operacyjne:
           </p>
           <ul className="space-y-1 text-xs leading-relaxed text-slate-700 dark:text-zinc-300">
@@ -250,7 +250,7 @@ export function InteractiveTruthTable({
                   key={idx}
                   className={`border-b border-slate-200/80 transition-colors dark:border-[#222227]/80 ${
                     isCorrect
-                      ? "bg-teal-50/70 dark:bg-emerald-950/20"
+                      ? "bg-slate-100/90 dark:bg-[#18181c]"
                       : isWrong
                         ? "bg-rose-50/60 dark:bg-rose-950/20"
                         : "hover:bg-slate-50 dark:hover:bg-[#121215]/70"
@@ -262,7 +262,7 @@ export function InteractiveTruthTable({
                       <span
                         className={`ml-2 inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
                           isCorrect
-                            ? "border-teal-200 bg-teal-50 text-teal-800 dark:border-emerald-800/70 dark:bg-emerald-950/50 dark:text-emerald-300"
+                            ? "border-slate-300 bg-slate-100 text-slate-900 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
                             : "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300"
                         }`}
                       >
@@ -319,7 +319,7 @@ export function InteractiveTruthTable({
           <button
             type="button"
             onClick={() => setChecked(true)}
-            className="rounded-full border border-teal-700/30 bg-teal-600 px-3.5 py-1 text-[11px] font-semibold text-white transition hover:bg-teal-700 dark:border-emerald-500/40 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+            className="rounded-full border border-slate-900 bg-slate-900 px-3.5 py-1 text-[11px] font-semibold text-white transition hover:bg-slate-800 dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
           >
             ✓ Sprawdź tabelę P/F
           </button>
@@ -359,11 +359,11 @@ export function CkeLemoSolutionPlayer({
         type="button"
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
-        className="focus-ring inline-flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-teal-600/40 hover:bg-teal-50/70 hover:text-teal-900 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-200 dark:hover:border-emerald-500/40 dark:hover:bg-zinc-800 dark:hover:text-white"
+        className="focus-ring inline-flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-100 hover:text-slate-950 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-white"
       >
         {expanded ? "Ukryj odpowiedź" : "Zobacz odpowiedź i klucz CKE"}
         <ChevronDown
-          className={`size-3.5 text-teal-600 transition-transform dark:text-emerald-400 ${expanded ? "rotate-180" : ""}`}
+          className={`size-3.5 text-slate-600 transition-transform dark:text-zinc-400 ${expanded ? "rotate-180" : ""}`}
           aria-hidden="true"
         />
       </button>
@@ -372,7 +372,7 @@ export function CkeLemoSolutionPlayer({
         <div className="mt-3 space-y-4 rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-xs leading-relaxed text-slate-700 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300">
           <div className="space-y-2">
             <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-800 dark:text-zinc-200">
-              <CheckCircle2 className="size-3.5 text-teal-600 dark:text-emerald-400" aria-hidden="true" />
+              <CheckCircle2 className="size-3.5 text-slate-800 dark:text-zinc-200" aria-hidden="true" />
               Oficjalne kryteria oceniania CKE:
             </p>
             <p className="whitespace-pre-line rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-900 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-100">
@@ -432,9 +432,9 @@ function RelatedChapterPill({ chapter }: { chapter?: CkeRelatedChapter }) {
     <div className="mt-2.5">
       <Link
         href={chapter.href}
-        className="focus-ring inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-teal-600/50 hover:bg-teal-50/70 hover:text-teal-800 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-200 dark:hover:border-emerald-500/50 dark:hover:bg-emerald-950/30 dark:hover:text-emerald-300"
+        className="focus-ring inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-[#3a5062] hover:bg-slate-100 hover:text-slate-950 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-200 dark:hover:border-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-white"
       >
-        <BookOpen className="size-3.5 shrink-0 text-teal-600 dark:text-emerald-400" aria-hidden="true" />
+        <BookOpen className="size-3.5 shrink-0 text-slate-600 dark:text-zinc-400" aria-hidden="true" />
         <span className="min-w-0 break-words leading-snug">
           Powtórz w podręczniku: {chapter.title} →
         </span>
@@ -553,7 +553,7 @@ export function ExamTaskCard({
             <button
               type="button"
               onClick={() => onOpenPdfPage?.(task.pdfPageNumber!)}
-              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-medium text-slate-700 transition hover:border-teal-600/40 hover:bg-teal-50/70 hover:text-teal-900 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-medium text-slate-700 transition hover:border-slate-400 hover:bg-slate-100 hover:text-slate-950 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
             >
               <FileText className="size-3" aria-hidden="true" />
               Strona {task.pdfPageNumber} arkusza
@@ -665,7 +665,7 @@ export function CkeExamTasksSection({
           id="cke-chapter-tasks-heading"
           className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900 dark:text-zinc-100"
         >
-          <FileText className="size-4 shrink-0 text-teal-600 dark:text-emerald-400" aria-hidden="true" />
+          <FileText className="size-4 shrink-0 text-slate-700 dark:text-zinc-300" aria-hidden="true" />
           Zadania Maturalne CKE z tego tematu
         </h2>
         <span className="rounded-full border border-slate-200 bg-white px-3 py-0.5 text-xs font-medium text-slate-600 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-400">
@@ -1040,7 +1040,7 @@ export function CkeSolvedPdfPageOverlay({
                   : "text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-200"
               }`}
             >
-              <PenLine className="size-3.5 text-teal-600 dark:text-emerald-400" aria-hidden="true" />
+              <PenLine className="size-3.5 text-slate-700 dark:text-zinc-300" aria-hidden="true" />
               Rozwiązany
             </button>
           </div>
@@ -1094,7 +1094,7 @@ export function CkeSolvedPdfPageOverlay({
           <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-xs font-medium text-slate-700 transition-colors hover:text-slate-950 dark:text-zinc-300 dark:hover:text-zinc-100 sm:text-sm">
             <span>Oficjalny klucz i zasady oceniania CKE (pokaż rozwiązanie)</span>
             <ChevronDown
-              className="size-4 shrink-0 text-teal-600 transition-transform group-open:rotate-180 dark:text-emerald-400"
+              className="size-4 shrink-0 text-slate-600 transition-transform group-open:rotate-180 dark:text-zinc-400"
               aria-hidden="true"
             />
           </summary>
@@ -1180,7 +1180,7 @@ export function CkeSolvedPdfPageOverlay({
                         : "text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-200"
                     }`}
                   >
-                    <PenLine className="size-3.5 text-teal-600 dark:text-emerald-400" aria-hidden="true" />
+                    <PenLine className="size-3.5 text-slate-700 dark:text-zinc-300" aria-hidden="true" />
                     Arkusz rozwiązany
                   </button>
                 </div>
@@ -1474,13 +1474,13 @@ export function CkeExamSheetsRepositoryView({
                   onClick={() => setSelectedSheetId(sheet.id)}
                   className={`rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors ${
                     active
-                      ? "border-teal-600 bg-teal-50/70 font-semibold text-slate-950 shadow-sm dark:border-emerald-500 dark:bg-emerald-950/25 dark:text-zinc-100"
+                      ? "border-slate-900 bg-slate-100 font-semibold text-slate-950 shadow-sm dark:border-zinc-400 dark:bg-[#18181b] dark:text-zinc-100"
                       : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:text-slate-950 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
                   }`}
                 >
                   <div className="flex items-center gap-2">
                     <FileText
-                      className={`size-3.5 ${active ? "text-teal-600 dark:text-emerald-400" : "text-slate-500 dark:text-zinc-400"}`}
+                      className={`size-3.5 ${active ? "text-slate-900 dark:text-zinc-100" : "text-slate-500 dark:text-zinc-400"}`}
                       aria-hidden="true"
                     />
                     <span>{sheet.title}</span>
@@ -1511,13 +1511,13 @@ export function CkeExamSheetsRepositoryView({
                   onClick={() => setSelectedSheetId(sheet.id)}
                   className={`rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors ${
                     active
-                      ? "border-teal-600 bg-teal-50/70 font-semibold text-slate-950 shadow-sm dark:border-emerald-500 dark:bg-emerald-950/25 dark:text-zinc-100"
+                      ? "border-slate-900 bg-slate-100 font-semibold text-slate-950 shadow-sm dark:border-zinc-400 dark:bg-[#18181b] dark:text-zinc-100"
                       : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:text-slate-950 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
                   }`}
                 >
                   <div className="flex items-center gap-2">
                     <FileText
-                      className={`size-3.5 ${active ? "text-teal-600 dark:text-emerald-400" : "text-slate-500 dark:text-zinc-400"}`}
+                      className={`size-3.5 ${active ? "text-slate-900 dark:text-zinc-100" : "text-slate-500 dark:text-zinc-400"}`}
                       aria-hidden="true"
                     />
                     <span>{sheet.title}</span>

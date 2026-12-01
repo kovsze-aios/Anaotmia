@@ -155,21 +155,21 @@ export function SidebarDrawer({
             BAZA WIEDZY (DARMOWA)
           </div>
           <Link href="/" className="drawer-link drawer-link--section focus-ring" onClick={onClose}>
-            <Box className="inline-block w-4 h-4 mr-2 text-red-600 dark:text-red-400" aria-hidden="true" /> {t.nav.atlas.toUpperCase()}
+            <Box className="inline-block w-4 h-4 mr-2 text-slate-600 dark:text-zinc-400" aria-hidden="true" /> {t.nav.atlas.toUpperCase()}
           </Link>
           <Link
             href="/theory"
             className="drawer-link drawer-link--section focus-ring"
             onClick={onClose}
           >
-            <BookOpen className="inline-block w-4 h-4 mr-2 text-teal-600 dark:text-emerald-400" aria-hidden="true" /> {t.nav.textbook.toUpperCase()}
+            <BookOpen className="inline-block w-4 h-4 mr-2 text-slate-600 dark:text-zinc-400" aria-hidden="true" /> {t.nav.textbook.toUpperCase()}
           </Link>
           <Link
             href="/matura"
             className="drawer-link drawer-link--section focus-ring"
             onClick={onClose}
           >
-            <FileText className="inline-block w-4 h-4 mr-2 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> ARKUSZE MATURALNE CKE
+            <FileText className="inline-block w-4 h-4 mr-2 text-slate-600 dark:text-zinc-400" aria-hidden="true" /> ARKUSZE MATURALNE CKE
           </Link>
 
           <div className="mobile-drawer__divider" />
@@ -181,14 +181,14 @@ export function SidebarDrawer({
           <div className="px-4 py-1.5">
             <Link
               href="/kursy"
-              className="focus-ring flex items-center gap-3 rounded-xl border border-[#3a5062]/25 bg-slate-100/80 p-2.5 text-slate-900 transition-colors hover:bg-slate-200/70 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-zinc-100"
+              className="focus-ring flex items-center gap-3 rounded-xl border border-slate-300/80 bg-slate-100/80 p-2.5 text-slate-900 transition-colors hover:bg-slate-200/70 dark:border-[#2a2a32] dark:bg-[#121216] dark:text-zinc-100 dark:hover:bg-[#18181d]"
               onClick={onClose}
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#3a5062] text-white shadow-xs dark:bg-emerald-600">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#3a5062] text-white shadow-xs dark:bg-zinc-100 dark:text-zinc-950">
                 <GraduationCap className="size-4" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-xs font-bold uppercase tracking-wider text-[#2d3e4d] dark:text-emerald-300">
+                <span className="block text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-zinc-100">
                   {t.nav.courses}
                 </span>
                 <span className="block truncate text-[11px] text-slate-600 dark:text-zinc-400">

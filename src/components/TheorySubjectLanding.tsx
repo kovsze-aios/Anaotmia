@@ -124,7 +124,7 @@ export function TheorySubjectLanding({
                       <li key={section.id} className="min-w-0 max-w-full">
                         <Link
                           href={`${basePath}/${section.id}`}
-                          className="flex min-w-0 max-w-full items-start gap-2 rounded-lg px-2.5 py-2 text-xs leading-relaxed text-slate-700 transition-colors hover:bg-teal-50/80 hover:text-teal-900 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                          className="flex min-w-0 max-w-full items-start gap-2 rounded-lg px-2.5 py-2 text-xs leading-relaxed text-slate-700 transition-colors hover:bg-slate-200/70 hover:text-slate-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
                         >
                           <span className="shrink-0 font-mono text-slate-400 dark:text-zinc-500">
                             {idx + 1}.

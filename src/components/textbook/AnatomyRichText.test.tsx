@@ -100,7 +100,7 @@ describe("parseChapterHtml", () => {
       const button = findFirst(nodes, "button")!;
       const cls = (button.props as { className?: string }).className ?? "";
       expect(cls).toContain(
-        "text-slate-900 dark:text-zinc-100 underline decoration-slate-400 dark:decoration-zinc-600 decoration-dotted underline-offset-4 hover:decoration-teal-600 dark:hover:decoration-zinc-300 transition-colors cursor-help",
+        "text-slate-900 dark:text-zinc-100 underline decoration-slate-400 dark:decoration-zinc-600 decoration-dotted underline-offset-4 hover:decoration-slate-700 dark:hover:decoration-zinc-300 transition-colors cursor-help",
       );
       expect(cls).not.toContain("emerald");
     });

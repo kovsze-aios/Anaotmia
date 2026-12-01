@@ -99,7 +99,7 @@ export function useCurriculumViewMode(
 }
 
 const MONOCHROME_BADGE_CLASS =
-  "inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase";
+  "inline-flex shrink-0 items-center rounded-lg border px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase";
 
 export function CkeStatusBadge({
   status,
@@ -130,7 +130,7 @@ export function CkeStatusBadge({
 
   const variantClass =
     resolvedTier === "cke-2023-only"
-      ? "border-teal-200/80 bg-teal-50 text-teal-800 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300"
+      ? "border-slate-900 bg-slate-900 text-white dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-950"
       : "border-slate-200 bg-slate-100 text-slate-700 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300";
 
   return <span className={cn(MONOCHROME_BADGE_CLASS, variantClass, className)}>{label}</span>;
@@ -202,7 +202,7 @@ export function CurriculumModeSwitcher({
             className={cn(
               "rounded-full border px-3 py-1.5 font-medium transition-colors focus-ring truncate text-center",
               active
-                ? "border-teal-600/30 bg-white text-teal-800 shadow-xs dark:border-emerald-500/35 dark:bg-zinc-800 dark:text-zinc-100"
+                ? "border-slate-300 bg-white text-slate-950 shadow-xs dark:border-zinc-600 dark:bg-[#1c1c22] dark:text-zinc-100"
                 : "border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-[#121215] dark:hover:text-zinc-200",
             )}
             title={opt.label}
@@ -253,7 +253,7 @@ export function CkeFormulaSwitcher({
             className={cn(
               "flex-1 rounded-full border px-2.5 py-1.5 font-medium transition-colors focus-ring whitespace-nowrap",
               active
-                ? "border-teal-600/30 bg-white text-teal-800 shadow-xs dark:border-emerald-500/35 dark:bg-zinc-800 dark:text-zinc-100"
+                ? "border-slate-300 bg-white text-slate-950 shadow-xs dark:border-zinc-600 dark:bg-[#1c1c22] dark:text-zinc-100"
                 : "border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-[#121215] dark:hover:text-zinc-200",
             )}
           >

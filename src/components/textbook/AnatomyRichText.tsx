@@ -213,7 +213,7 @@ export function AnatomyRichText({
                 {entity?.nameLat ?? preview.match.latin}
               </div>
             </div>
-            <span className="shrink-0 rounded-full border border-teal-200/80 bg-teal-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-teal-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+            <span className="shrink-0 rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
               {entity?.system ?? "Anatomia"}
             </span>
           </div>
@@ -356,7 +356,7 @@ function linkify(
         title={displayLabel}
         className={
           "anatomy-term text-slate-900 dark:text-zinc-100 underline decoration-slate-400 dark:decoration-zinc-600 decoration-dotted " +
-          "underline-offset-4 hover:decoration-teal-600 dark:hover:decoration-zinc-300 transition-colors cursor-help " +
+          "underline-offset-4 hover:decoration-slate-700 dark:hover:decoration-zinc-300 transition-colors cursor-help " +
           "border-0 bg-transparent p-0 font-inherit focus-ring rounded-xs"
         }
       >
