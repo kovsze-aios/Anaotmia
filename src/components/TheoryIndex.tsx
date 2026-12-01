@@ -1,14 +1,10 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 
 import { useI18n } from "@/i18n";
-import {
-  SUBJECT_CARDS,
-  EXAM_SHEETS,
-  getSubjectAccentClasses,
-} from "./subjectCatalog";
-import { MonochromeIcon } from "./ui/MonochromeIcon";
+import { SUBJECT_CARDS, EXAM_SHEETS } from "./subjectCatalog";
 
 function formatDomainTopicCount(
   domains: number,
@@ -33,53 +29,57 @@ export function TheoryIndex() {
 
   return (
     <div className="topics">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#222227] dark:bg-[#09090B]">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-300/80 bg-white p-5 shadow-xs dark:border-[#222227] dark:bg-[#09090B]">
         <div className="min-w-0">
-          <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300">
+          <span className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300">
             {isPl
               ? "Baza Wiedzy · Darmowe OER"
               : "Free Reference Library"}
           </span>
-          <h2 className="mt-2 !mb-1 !text-left !font-semibold !tracking-tight">{t.nav.textbook}</h2>
-          <p className="topics__subtitle !mb-0 !text-left">{t.subjects.chooseSubjectHint}</p>
+          <h2 className="mt-2 !mb-1 !text-left !font-semibold !tracking-tight">
+            {t.nav.textbook}
+          </h2>
+          <p className="topics__subtitle !mb-0 !text-left">
+            {t.subjects.chooseSubjectHint}
+          </p>
         </div>
         <Link
           href="/kursy"
-          className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-full border border-teal-600/35 bg-teal-50 px-4 py-1.5 text-xs font-semibold text-teal-800 transition-colors hover:bg-teal-100 dark:border-emerald-500/35 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
+          className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#3a5062]/25 bg-slate-100 px-4 py-1.5 text-xs font-semibold text-[#2d3e4d] transition-colors hover:bg-slate-200/70 dark:border-emerald-500/35 dark:bg-emerald-500/12 dark:text-emerald-300 dark:hover:bg-emerald-500/22"
         >
-          <span>{isPl ? "Szukasz planu krok po kroku? Kursy" : "Guided Courses"}</span>
+          <span>
+            {isPl ? "Szukasz planu krok po kroku? Kursy" : "Guided Courses"}
+          </span>
           <span aria-hidden="true">→</span>
         </Link>
       </div>
 
       <div className="topics__subjectboxes">
-        {SUBJECT_CARDS.map((card) => {
-          const accent = getSubjectAccentClasses(String(card.key));
-          return (
-            <Link
-              key={card.key}
-              href={card.href}
-              className="subject-card group focus-ring p-5 pt-6 sm:p-6 sm:pt-7"
-            >
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-0 top-0 h-1 ${accent.barClass}`}
-              />
-              <div className="mb-4 flex items-center justify-between gap-2.5">
-                <span
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${accent.squircleClass}`}
-                >
-                  <MonochromeIcon icon={card.icon} className="size-5 text-white" />
-                </span>
-                <span
-                  className={`inline-flex max-w-[68%] items-center truncate whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${accent.pillClass}`}
-                >
-                  {t.subjects[card.subtitleKey]}
-                </span>
+        {SUBJECT_CARDS.map((card) => (
+          <Link
+            key={card.key}
+            href={card.href}
+            className="subject-card group focus-ring"
+            style={{ "--card-accent": card.color } as CSSProperties}
+          >
+            <div className="subject-card__img" style={{ background: card.color }}>
+              <span className="subject-card__icon" aria-hidden="true">
+                {card.icon}
+              </span>
+            </div>
+            <div className="subject-card__content">
+              <div className="subject-card__subtitle">
+                {t.subjects[card.subtitleKey]}
               </div>
-              <div className="subject-card__title !mb-1">{t.subjects[card.key]}</div>
-              <div className="mb-3 font-mono text-[11px] font-medium text-slate-500 dark:text-zinc-400">
-                {formatDomainTopicCount(card.domainCount, card.topicCount, locale)}
+              <div className="subject-card__title !mb-1">
+                {t.subjects[card.key]}
+              </div>
+              <div className="mb-2.5 font-mono text-[11px] font-medium text-slate-500 dark:text-zinc-400">
+                {formatDomainTopicCount(
+                  card.domainCount,
+                  card.topicCount,
+                  locale,
+                )}
               </div>
               <div className="subject-card__desc">
                 {t.subjects[card.bodyKey]}{" "}
@@ -94,37 +94,32 @@ export function TheoryIndex() {
                   →
                 </span>
               </div>
-            </Link>
-          );
-        })}
+            </div>
+          </Link>
+        ))}
       </div>
 
       <h2 style={{ marginTop: "56px" }}>{t.subjects.examSheets}</h2>
       <p className="topics__subtitle">{t.subjects.examSheetsHint}</p>
       <div className="topics__subjectboxes">
-        {EXAM_SHEETS.map((sheet) => {
-          const accent = getSubjectAccentClasses(sheet.key);
-          return (
-            <Link
-              key={sheet.href}
-              href={sheet.href}
-              className="subject-card group focus-ring p-5 pt-6 sm:p-6 sm:pt-7"
+        {EXAM_SHEETS.map((sheet) => (
+          <Link
+            key={sheet.href}
+            href={sheet.href}
+            className="subject-card group focus-ring"
+            style={{ "--card-accent": sheet.color } as CSSProperties}
+          >
+            <div
+              className="subject-card__img"
+              style={{ background: sheet.color }}
             >
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-0 top-0 h-1 ${accent.barClass}`}
-              />
-              <div className="mb-4 flex items-center justify-between gap-2.5">
-                <span
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${accent.squircleClass}`}
-                >
-                  <MonochromeIcon icon={sheet.icon} className="size-5 text-white" />
-                </span>
-                <span
-                  className={`inline-flex max-w-[68%] items-center truncate whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${accent.pillClass}`}
-                >
-                  {t.subjects.maturaSubtitle}
-                </span>
+              <span className="subject-card__icon" aria-hidden="true">
+                {sheet.icon}
+              </span>
+            </div>
+            <div className="subject-card__content">
+              <div className="subject-card__subtitle">
+                {t.subjects.maturaSubtitle}
               </div>
               <div className="subject-card__title">{t.sidebar[sheet.key]}</div>
               <div className="subject-card__cta mt-auto inline-flex items-center gap-1.5">
@@ -136,9 +131,9 @@ export function TheoryIndex() {
                   →
                 </span>
               </div>
-            </Link>
-          );
-        })}
+            </div>
+          </Link>
+        ))}
       </div>
     </div>
   );

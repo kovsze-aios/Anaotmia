@@ -123,9 +123,9 @@
   justify-content: center;
   gap: 10px;
   min-height: 46px;
-  padding: 0 26px;
+  padding: 13px 26px;
   border: none;
-  border-radius: 9999px;
+  border-radius: 10px;
   background: var(--primary);
   color: var(--primary-foreground);
   font-size: 15px;
@@ -160,6 +160,10 @@
   display: grid;
   place-items: center;
   min-height: 320px;
+  color: color-mix(in oklab, var(--foreground) 34%, transparent);
+}
+
+.dark .atlas-poster__art {
   color: color-mix(in oklab, var(--foreground) 26%, transparent);
 }
 
@@ -167,7 +171,7 @@
   position: absolute;
   inset: 12% 8%;
   border-radius: 999px;
-  background: radial-gradient(circle at 35% 30%, color-mix(in oklab, #10b981 22%, transparent), transparent 68%);
+  background: radial-gradient(circle at 35% 30%, color-mix(in oklab, #10b981 24%, transparent), transparent 68%);
   filter: blur(14px);
 }
 
@@ -179,6 +183,10 @@
     linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 38px 38px;
   mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 72%);
+  opacity: 0.72;
+}
+
+.dark .atlas-poster__grid {
   opacity: 0.55;
 }
 

@@ -84,7 +84,7 @@ export function AtlasStage() {
             {proofChips.map((chip) => (
               <span
                 key={chip}
-                className="inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-300 dark:shadow-none"
+                className="inline-flex items-center rounded-lg border border-slate-300/80 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-300 dark:shadow-none"
               >
                 {chip}
               </span>
@@ -94,9 +94,7 @@ export function AtlasStage() {
           <ul className="atlas-poster__highlights">
             {highlights.map(({ icon: Icon, title, body }) => (
               <li key={title}>
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl border border-teal-200/80 bg-teal-50 text-teal-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400">
-                  <Icon size={16} aria-hidden="true" />
-                </span>
+                <Icon size={18} aria-hidden="true" />
                 <div>
                   <strong>{title}</strong>
                   <span>{body}</span>
@@ -112,12 +110,12 @@ export function AtlasStage() {
                 className="atlas-poster__cta focus-ring"
                 onClick={() => setLaunched(true)}
               >
-                <Box size={18} aria-hidden="true" />
+                <Box size={20} aria-hidden="true" />
                 {t.atlasPoster.launch}
               </button>
               <Link
                 href="/kursy"
-                className="focus-ring inline-flex min-h-[46px] items-center gap-2 rounded-full border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-800 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-600/60 hover:text-teal-700 dark:border-zinc-700 dark:bg-[#09090B] dark:text-zinc-100 dark:shadow-none dark:hover:border-emerald-500/60 dark:hover:text-emerald-400"
+                className="focus-ring inline-flex min-h-[46px] items-center gap-2 rounded-[10px] border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:text-slate-950 dark:border-[#2a2a32] dark:bg-[#09090B] dark:text-zinc-100 dark:shadow-none dark:hover:border-zinc-600 dark:hover:text-white"
               >
                 <span>{isPl ? "Kursy i Matura CKE" : "Courses & CKE Exams"}</span>
                 <ArrowRight size={15} aria-hidden="true" />

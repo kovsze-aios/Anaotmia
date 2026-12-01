@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -7,7 +8,6 @@ import type { NavDomain } from "@/server/models";
 import { CkeExamSheetsRepositoryView } from "./matura/CkeExamTasksSection";
 import { MaturaComingSoonCard } from "./matura/MaturaComingSoonCard";
 import { getSubjectAccentClasses } from "./subjectCatalog";
-import { MonochromeIcon } from "./ui/MonochromeIcon";
 
 export interface TheorySubjectLandingProps {
   /** Route the chapters live under, e.g. `/theory/biologia`. */
@@ -69,12 +69,15 @@ export function TheorySubjectLanding({
   };
 
   return (
-    <div className="textbook-welcome w-full max-w-full min-w-0 box-border">
+    <div
+      className="textbook-welcome w-full max-w-full min-w-0 box-border"
+      style={{ "--card-accent": subjectAccent.color } as CSSProperties}
+    >
       <h1>{heading}</h1>
       <p>{intro}</p>
 
       <div className="textbook-welcome__exam w-full max-w-full min-w-0 box-border">
-        <h2 className="inline-flex w-fit max-w-full items-center rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+        <h2 className="inline-flex w-fit max-w-full items-center rounded-lg border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
           {scopeHeading}
         </h2>
         <p>{domainsLabel}</p>
@@ -98,19 +101,17 @@ export function TheorySubjectLanding({
                 >
                   <span className="flex min-w-0 flex-1 items-center gap-2.5 font-medium">
                     <span
-                      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-xl ${subjectAccent.squircleClass}`}
+                      className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/90 bg-white text-lg leading-none shadow-2xs dark:border-[#2a2a32] dark:bg-[#18181d]"
+                      aria-hidden="true"
                     >
-                      <MonochromeIcon
-                        icon={domain.icon}
-                        className="size-4 shrink-0 text-white"
-                      />
+                      {domain.icon || subjectAccent.icon}
                     </span>
                     <span className="min-w-0 flex-1 break-words leading-snug">
                       {domain.title}
                     </span>
                   </span>
                   <span className="flex shrink-0 items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400">
-                    <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium tabular-nums text-slate-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+                    <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium tabular-nums text-slate-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
                       {domain.sections.length}
                     </span>
                     <span aria-hidden="true">{isExpanded ? "▾" : "▸"}</span>

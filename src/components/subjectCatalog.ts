@@ -4,6 +4,8 @@ type SubjectKey = keyof Dictionary["subjects"];
 type DomainKey = keyof Dictionary["domains"];
 
 export interface SubjectAccent {
+  color: string;
+  icon: string;
   squircleClass: string;
   pillClass: string;
   barClass: string;
@@ -11,74 +13,112 @@ export interface SubjectAccent {
 
 export const SUBJECT_ACCENTS: Record<string, SubjectAccent> = {
   anatomy: {
+    color: "#3a5062",
+    icon: "🩺",
     squircleClass:
-      "bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-sm shadow-red-900/20 ring-1 ring-inset ring-white/15",
+      "bg-[#3a5062] text-white shadow-sm ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-red-200 bg-red-50 text-red-800 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-300",
-    barClass: "bg-red-600 dark:bg-red-500",
+      "border-slate-300 bg-slate-100 text-slate-800 dark:border-slate-500/35 dark:bg-slate-500/15 dark:text-slate-200",
+    barClass: "bg-[#3a5062] dark:bg-[#5c7d99]",
   },
   physiology: {
+    color: "#e63946",
+    icon: "🫀",
     squircleClass:
-      "bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-sm shadow-rose-900/20 ring-1 ring-inset ring-white/15",
+      "bg-[#e63946] text-white shadow-sm ring-1 ring-inset ring-white/15",
     pillClass:
       "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300",
-    barClass: "bg-rose-500 dark:bg-rose-400",
+    barClass: "bg-[#e63946] dark:bg-rose-500",
   },
   biology: {
+    color: "#2e7d32",
+    icon: "🌿",
     squircleClass:
-      "bg-gradient-to-br from-emerald-600 to-green-700 text-white shadow-sm shadow-emerald-900/20 ring-1 ring-inset ring-white/15",
+      "bg-[#2e7d32] text-white shadow-sm ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300",
-    barClass: "bg-emerald-600 dark:bg-emerald-500",
+      "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300",
+    barClass: "bg-[#2e7d32] dark:bg-emerald-500",
   },
   chemistry: {
+    color: "#6a1b9a",
+    icon: "🧪",
     squircleClass:
-      "bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-sm shadow-blue-900/20 ring-1 ring-inset ring-white/15",
+      "bg-[#6a1b9a] text-white shadow-sm ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300",
-    barClass: "bg-blue-600 dark:bg-blue-500",
+      "border-purple-200 bg-purple-50 text-purple-900 dark:border-purple-500/30 dark:bg-purple-500/15 dark:text-purple-300",
+    barClass: "bg-[#6a1b9a] dark:bg-purple-500",
   },
   physics: {
+    color: "#0284c7",
+    icon: "⚡",
     squircleClass:
-      "bg-gradient-to-br from-indigo-600 to-indigo-700 text-white shadow-sm shadow-indigo-900/20 ring-1 ring-inset ring-white/15",
+      "bg-[#0284c7] text-white shadow-sm ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-indigo-200 bg-indigo-50 text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300",
-    barClass: "bg-indigo-600 dark:bg-indigo-500",
+      "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-300",
+    barClass: "bg-[#0284c7] dark:bg-sky-500",
   },
   mathematics: {
+    color: "#d97706",
+    icon: "📐",
     squircleClass:
-      "bg-gradient-to-br from-violet-600 to-indigo-700 text-white shadow-sm shadow-violet-900/20 ring-1 ring-inset ring-white/15",
+      "bg-[#d97706] text-white shadow-sm ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-300",
-    barClass: "bg-violet-600 dark:bg-violet-500",
+      "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300",
+    barClass: "bg-[#d97706] dark:bg-amber-500",
   },
   biochemistry: {
+    color: "#059669",
+    icon: "🧬",
     squircleClass:
-      "bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm shadow-amber-900/20 ring-1 ring-inset ring-white/15",
+      "bg-[#059669] text-white shadow-sm ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300",
-    barClass: "bg-amber-500 dark:bg-amber-400",
+      "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300",
+    barClass: "bg-[#059669] dark:bg-emerald-500",
   },
   neurobiology: {
+    color: "#db2777",
+    icon: "🧠",
     squircleClass:
-      "bg-gradient-to-br from-purple-600 to-fuchsia-700 text-white shadow-sm shadow-purple-900/20 ring-1 ring-inset ring-white/15",
+      "bg-[#db2777] text-white shadow-sm ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-purple-200 bg-purple-50 text-purple-800 dark:border-purple-500/30 dark:bg-purple-500/15 dark:text-purple-300",
-    barClass: "bg-purple-600 dark:bg-purple-500",
+      "border-pink-200 bg-pink-50 text-pink-900 dark:border-pink-500/30 dark:bg-pink-500/15 dark:text-pink-300",
+    barClass: "bg-[#db2777] dark:bg-pink-500",
   },
   pharmacology: {
+    color: "#dc2626",
+    icon: "💊",
     squircleClass:
-      "bg-gradient-to-br from-teal-600 to-cyan-700 text-white shadow-sm shadow-teal-900/20 ring-1 ring-inset ring-white/15",
+      "bg-[#dc2626] text-white shadow-sm ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-300",
-    barClass: "bg-teal-600 dark:bg-teal-500",
+      "border-red-200 bg-red-50 text-red-900 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-300",
+    barClass: "bg-[#dc2626] dark:bg-red-500",
   },
   informatics: {
+    color: "#4f46e5",
+    icon: "💻",
     squircleClass:
-      "bg-gradient-to-br from-cyan-600 to-slate-700 text-white shadow-sm shadow-cyan-900/20 ring-1 ring-inset ring-white/15",
+      "bg-[#4f46e5] text-white shadow-sm ring-1 ring-inset ring-white/15",
     pillClass:
-      "border-cyan-200 bg-cyan-50 text-cyan-800 dark:border-cyan-500/30 dark:bg-cyan-500/15 dark:text-cyan-300",
-    barClass: "bg-cyan-600 dark:bg-cyan-500",
+      "border-indigo-200 bg-indigo-50 text-indigo-900 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300",
+    barClass: "bg-[#4f46e5] dark:bg-indigo-500",
+  },
+  examSheetsBiology: {
+    color: "#455a64",
+    icon: "📝",
+    squircleClass:
+      "bg-[#455a64] text-white shadow-sm ring-1 ring-inset ring-white/15",
+    pillClass:
+      "border-slate-300 bg-slate-100 text-slate-800 dark:border-slate-500/35 dark:bg-slate-500/15 dark:text-slate-200",
+    barClass: "bg-[#455a64] dark:bg-slate-400",
+  },
+  examSheetsChemistry: {
+    color: "#37474f",
+    icon: "📝",
+    squircleClass:
+      "bg-[#37474f] text-white shadow-sm ring-1 ring-inset ring-white/15",
+    pillClass:
+      "border-slate-300 bg-slate-100 text-slate-800 dark:border-slate-500/35 dark:bg-slate-500/15 dark:text-slate-200",
+    barClass: "bg-[#37474f] dark:bg-slate-400",
   },
 };
 
@@ -89,10 +129,10 @@ const SLUG_TO_ACCENT_KEY: Record<string, string> = {
   physiology: "physiology",
   biologia: "biology",
   biology: "biology",
-  examSheetsBiology: "biology",
+  examSheetsBiology: "examSheetsBiology",
   chemia: "chemistry",
   chemistry: "chemistry",
-  examSheetsChemistry: "chemistry",
+  examSheetsChemistry: "examSheetsChemistry",
   fizyka: "physics",
   physics: "physics",
   matematyka: "mathematics",
@@ -140,7 +180,7 @@ export const SUBJECT_CARDS: {
     emphasisKey: "anatomyEmphasis",
     href: "/theory/anatomia",
     icon: "🩺",
-    color: "#dc2626",
+    color: "#3a5062",
     domainCount: 8,
     topicCount: 690,
   },
@@ -151,7 +191,7 @@ export const SUBJECT_CARDS: {
     emphasisKey: "physiologyEmphasis",
     href: "/theory/fizjologia",
     icon: "🫀",
-    color: "#f43f5e",
+    color: "#e63946",
     domainCount: 10,
     topicCount: 225,
   },
@@ -162,7 +202,7 @@ export const SUBJECT_CARDS: {
     emphasisKey: "biologyEmphasis",
     href: "/theory/biologia",
     icon: "🌿",
-    color: "#059669",
+    color: "#2e7d32",
     domainCount: 4,
     topicCount: 603,
   },
@@ -173,7 +213,7 @@ export const SUBJECT_CARDS: {
     emphasisKey: "chemistryEmphasis",
     href: "/theory/chemia",
     icon: "🧪",
-    color: "#2563eb",
+    color: "#6a1b9a",
     domainCount: 3,
     topicCount: 193,
   },
@@ -184,7 +224,7 @@ export const SUBJECT_CARDS: {
     emphasisKey: "physicsEmphasis",
     href: "/theory/fizyka",
     icon: "⚡",
-    color: "#4f46e5",
+    color: "#0284c7",
     domainCount: 2,
     topicCount: 13,
   },
@@ -195,7 +235,7 @@ export const SUBJECT_CARDS: {
     emphasisKey: "mathematicsEmphasis",
     href: "/theory/matematyka",
     icon: "📐",
-    color: "#7c3aed",
+    color: "#d97706",
     domainCount: 2,
     topicCount: 11,
   },
@@ -206,7 +246,7 @@ export const SUBJECT_CARDS: {
     emphasisKey: "biochemistryEmphasis",
     href: "/theory/biochemia",
     icon: "🧬",
-    color: "#f59e0b",
+    color: "#059669",
     domainCount: 1,
     topicCount: 10,
   },
@@ -217,7 +257,7 @@ export const SUBJECT_CARDS: {
     emphasisKey: "neurobiologyEmphasis",
     href: "/theory/neurobiologia",
     icon: "🧠",
-    color: "#9333ea",
+    color: "#db2777",
     domainCount: 1,
     topicCount: 10,
   },
@@ -228,7 +268,7 @@ export const SUBJECT_CARDS: {
     emphasisKey: "pharmacologyEmphasis",
     href: "/theory/farmakologia",
     icon: "💊",
-    color: "#0d9488",
+    color: "#dc2626",
     domainCount: 1,
     topicCount: 10,
   },
@@ -239,7 +279,7 @@ export const SUBJECT_CARDS: {
     emphasisKey: "informaticsEmphasis",
     href: "/theory/informatyka",
     icon: "💻",
-    color: "#0891b2",
+    color: "#4f46e5",
     domainCount: 1,
     topicCount: 10,
   },
@@ -257,57 +297,57 @@ export const ANATOMY_DOMAINS: {
     key: "osteology",
     bodyKey: "osteologyBody",
     icon: "🦴",
-    color: "#dc2626",
-    tileClass: "bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-sm ring-1 ring-inset ring-white/15",
+    color: "#4a90d9",
+    tileClass: "bg-[#4a90d9] text-white shadow-sm ring-1 ring-inset ring-white/15",
   },
   {
     key: "myology",
     bodyKey: "myologyBody",
     icon: "💪",
-    color: "#e11d48",
-    tileClass: "bg-gradient-to-br from-rose-600 to-pink-700 text-white shadow-sm ring-1 ring-inset ring-white/15",
+    color: "#e74c3c",
+    tileClass: "bg-[#e74c3c] text-white shadow-sm ring-1 ring-inset ring-white/15",
   },
   {
     key: "nervous",
     bodyKey: "nervousBody",
     icon: "🧠",
-    color: "#9333ea",
-    tileClass: "bg-gradient-to-br from-purple-600 to-fuchsia-700 text-white shadow-sm ring-1 ring-inset ring-white/15",
+    color: "#2ecc71",
+    tileClass: "bg-[#2ecc71] text-white shadow-sm ring-1 ring-inset ring-white/15",
   },
   {
     key: "endocrine",
     bodyKey: "endocrineBody",
     icon: "🔬",
-    color: "#d97706",
-    tileClass: "bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm ring-1 ring-inset ring-white/15",
+    color: "#9b59b6",
+    tileClass: "bg-[#9b59b6] text-white shadow-sm ring-1 ring-inset ring-white/15",
   },
   {
     key: "cardioResp",
     bodyKey: "cardioRespBody",
     icon: "❤️",
-    color: "#dc2626",
-    tileClass: "bg-gradient-to-br from-red-600 to-rose-600 text-white shadow-sm ring-1 ring-inset ring-white/15",
+    color: "#f39c12",
+    tileClass: "bg-[#f39c12] text-white shadow-sm ring-1 ring-inset ring-white/15",
   },
   {
     key: "digestive",
     bodyKey: "digestiveBody",
     icon: "🍽️",
-    color: "#0d9488",
-    tileClass: "bg-gradient-to-br from-teal-600 to-cyan-700 text-white shadow-sm ring-1 ring-inset ring-white/15",
+    color: "#1abc9c",
+    tileClass: "bg-[#1abc9c] text-white shadow-sm ring-1 ring-inset ring-white/15",
   },
   {
     key: "urogenital",
     bodyKey: "urogenitalBody",
     icon: "🫘",
-    color: "#ea580c",
-    tileClass: "bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-sm ring-1 ring-inset ring-white/15",
+    color: "#e67e22",
+    tileClass: "bg-[#e67e22] text-white shadow-sm ring-1 ring-inset ring-white/15",
   },
   {
     key: "sensory",
     bodyKey: "sensoryBody",
     icon: "👁️",
-    color: "#2563eb",
-    tileClass: "bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-sm ring-1 ring-inset ring-white/15",
+    color: "#3498db",
+    tileClass: "bg-[#3498db] text-white shadow-sm ring-1 ring-inset ring-white/15",
   },
 ];
 

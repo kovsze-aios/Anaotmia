@@ -312,6 +312,19 @@ async function main() {
           if (!hasComingSoon) failures.push(`[${slug}-${theme}-d100] Missing 'W przygotowaniu' status`);
         }
         await p.screenshot({ path: path.join(SCREENSHOT_DIR, `${slug}-${theme}-desktop100.png`), fullPage: false });
+        if (slug === "home") {
+          await p.locator(".topics__subjectboxes").first().evaluate((el) => el.scrollIntoView({ block: "center" })).catch(() => {});
+          await p.waitForTimeout(200);
+          await p.screenshot({ path: path.join(SCREENSHOT_DIR, `home-cards-${theme}-desktop100.png`), fullPage: false });
+          await p.locator(".topics__topicboxes").first().evaluate((el) => el.scrollIntoView({ block: "center" })).catch(() => {});
+          await p.waitForTimeout(200);
+          await p.screenshot({ path: path.join(SCREENSHOT_DIR, `home-domains-${theme}-desktop100.png`), fullPage: false });
+        }
+        if (slug === "kursy") {
+          await p.locator(".course-card").first().evaluate((el) => el.scrollIntoView({ block: "center" })).catch(() => {});
+          await p.waitForTimeout(200);
+          await p.screenshot({ path: path.join(SCREENSHOT_DIR, `kursy-cards-${theme}-desktop100.png`), fullPage: false });
+        }
         await p.close();
       }
 
@@ -329,10 +342,17 @@ async function main() {
 
       // 2. Desktop 150% Zoom simulation (960x600 @ deviceScaleFactor 1.5)
       const ctx150 = await browser.newContext({ viewport: { width: 960, height: 600 }, deviceScaleFactor: 1.5 });
-      const theory150 = await applyThemeAndOpen(ctx150, theme, "/theory");
-      await checkCommonPageDefects(theory150, `theory-${theme}-d150`, failures);
-      await theory150.screenshot({ path: path.join(SCREENSHOT_DIR, `theory-${theme}-desktop150.png`), fullPage: false });
-      await theory150.close();
+      for (const [slug, route] of [
+        ["home", "/"],
+        ["theory", "/theory"],
+        ["kursy", "/kursy"],
+        ["matura", "/matura"],
+      ]) {
+        const p150 = await applyThemeAndOpen(ctx150, theme, route);
+        await checkCommonPageDefects(p150, `${slug}-${theme}-d150`, failures);
+        await p150.screenshot({ path: path.join(SCREENSHOT_DIR, `${slug}-${theme}-desktop150.png`), fullPage: false });
+        await p150.close();
+      }
 
       const bioP150 = await applyThemeAndOpen(ctx150, theme, "/matura/biologia?arkusz=biologia-2024-maj-f2023");
       await openBio2024Page4(bioP150);
@@ -390,6 +410,11 @@ async function main() {
           }
         }
         await mp.screenshot({ path: path.join(SCREENSHOT_DIR, `${slug}-${theme}-mobile.png`), fullPage: false });
+        if (slug === "home") {
+          await mp.locator(".topics h2").first().evaluate((el) => el.scrollIntoView({ block: "start" })).catch(() => {});
+          await mp.waitForTimeout(200);
+          await mp.screenshot({ path: path.join(SCREENSHOT_DIR, `home-cards-${theme}-mobile.png`), fullPage: false });
+        }
         await mp.close();
       }
 

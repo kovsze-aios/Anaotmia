@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -191,15 +192,20 @@ function MaturaSubjectViewInner({
       : `Matura ${selectedEntry.year} (${selectedEntry.month})`
     : `Arkusze CKE`;
 
+  const subjectAccentColor = subjectKey === "chemia" ? "#6a1b9a" : "#2e7d32";
+
   return (
-    <div className="matura-layout overflow-x-clip">
+    <div
+      className="matura-layout overflow-x-clip"
+      style={{ "--card-accent": subjectAccentColor } as CSSProperties}
+    >
       {/* Sidebar */}
       <aside className={`matura-sidebar ${HIDE_SCROLLBAR} overscroll-contain`}>
         <div className="matura-sidebar__header flex-col items-stretch gap-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Link
               href="/"
-              className="focus-ring inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-teal-600/50 hover:text-teal-800 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+              className="focus-ring inline-flex items-center gap-1 rounded-lg border border-slate-300/80 bg-white px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
               title="Wróć na stronę główną platformy"
             >
               <Home className="size-3.5" aria-hidden="true" />
@@ -207,7 +213,7 @@ function MaturaSubjectViewInner({
             </Link>
             <Link
               href="/matura"
-              className="focus-ring rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-teal-600/50 hover:text-teal-800 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+              className="focus-ring rounded-lg border border-slate-300/80 bg-white px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
             >
               ← Matura
             </Link>
@@ -232,7 +238,7 @@ function MaturaSubjectViewInner({
                 >
                   <span className="w-full text-[12.5px] leading-snug">{entry.label}</span>
                   <span
-                    className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-mono ${
+                    className={`whitespace-nowrap rounded-md px-2 py-0.5 text-[10px] font-mono ${
                       entry.kind === "cke-sheet"
                         ? "border border-slate-200 bg-slate-100 text-slate-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
                         : "border border-slate-200 bg-white text-slate-500 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400"
@@ -298,14 +304,14 @@ function MaturaSubjectViewInner({
           <div className="flex flex-col gap-1.5 border-t border-slate-200 pt-3 dark:border-[#222227]">
             <Link
               href={`/theory/${subjectKey}-matura-2023`}
-              className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700 transition-colors hover:border-teal-600/50 hover:text-teal-800 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+              className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-slate-300/80 bg-white px-3 py-1.5 text-xs text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
             >
               <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
               <span>Podręcznik {subjectName} — Formuła 2023</span>
             </Link>
             <Link
               href="/atlas"
-              className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700 transition-colors hover:border-teal-600/50 hover:text-teal-800 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+              className="focus-ring inline-flex items-center gap-1.5 rounded-lg border border-slate-300/80 bg-white px-3 py-1.5 text-xs text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
             >
               <Box className="size-3.5 shrink-0" aria-hidden="true" />
               <span>Interaktywny Atlas 3D Pro</span>
