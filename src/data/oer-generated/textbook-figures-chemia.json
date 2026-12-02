@@ -587,5 +587,304 @@
         "flowArrow": [78, 24, 68, 60]
       }
     ]
+  },
+  {
+    "id": "fig-chem-iloczyn-rozpuszczalnosci-kso",
+    "subject": "chemia",
+    "chapterIds": [
+      "chem2-czesc-2-iloczyn-rozpuszczalnosci-kso-i-reakcje-straceniowe",
+      "chem2-czesc-8-miareczkowanie-alkacymetryczne-wskazniki-ph-i-krzywe-zobojetniania"
+    ],
+    "titlePl": "Iloczyn rozpuszczalności Kₛₒ, warunek strącania osadu Iⱼ ＞ Kₛₒ i efekt wspólnego jonu",
+    "titleLat": "Productum solubilitatis (Kso)",
+    "caption": "Zależność rozpuszczalności molowej S od typu soli (AB, AB₂, AB₃) oraz kryterium wytrącenia osadu przy porównaniu chwilowego iloczynu jonowego Iⱼ z Kₛₒ.",
+    "renderMode": "cleanroom-svg-schematic",
+    "svgSchematicSpec": {
+      "viewBox": "0 0 100 100",
+      "theme": "solubility-product-kso",
+      "elementsSummary": "Schemat równowagi heterogenicznej AgCl(s) ⇌ Ag+(aq) + Cl-(aq) wraz z panelem porównania kryterium strącania Ij vs Kso i wzorami dla typów AB, AB2, AB3."
+    },
+    "licenseAttribution": "Schemat wektorowy SportNotes (Clean-Room OER na podstawie CKE Chemia ZR — CC BY 4.0)",
+    "hotspots": [
+      {
+        "id": "hs-kso-osad",
+        "labelPl": "Równowaga osad ⇌ roztwór nasycony",
+        "labelLat": "AgCl(s) ⇌ Ag⁺ + Cl⁻",
+        "x": 27,
+        "y": 68,
+        "description": "Nadmiar stałego osadu na dnie naczynia ustala dynamiczną równowagę rozpuszczania i krystalizacji. Aktywność fazy stałej jest stała i nie wchodzi do wzoru na Kₛₒ."
+      },
+      {
+        "id": "hs-kso-warunek",
+        "labelPl": "Kryterium strącenia osadu (Iⱼ ＞ Kₛₒ)",
+        "labelLat": "Q_ip ＞ Kso",
+        "x": 72,
+        "y": 40,
+        "description": "Po zmieszaniu roztworów oblicza się stężenia jonów w nowej całkowitej objętości V₁ + V₂; osad wytrąca się wyłącznie wtedy, gdy iloczyn stężeń jonów przekracza Kₛₒ."
+      },
+      {
+        "id": "hs-kso-stechiom",
+        "labelPl": "Przeliczanie Kₛₒ ↔ S zależnie od typu soli",
+        "labelLat": "AB: S², AB₂: 4S³",
+        "x": 72,
+        "y": 71,
+        "description": "Nie wolno porównywać Kₛₒ różnych typów soli (np. AgCl vs Ag₂CrO₄) bez uprzedniego obliczenia rozpuszczalności molowej S."
+      },
+      {
+        "id": "hs-kso-wspolny",
+        "labelPl": "Efekt wspólnego jonu (zmniejszenie rozpuszczalności S)",
+        "labelLat": "Reguła przekory",
+        "x": 27,
+        "y": 43,
+        "description": "Dodatek dobrze rozpuszczalnego elektrolitu zawierającego wspólny jon (np. NaCl lub AgNO₃) zwiększa jego stężenie i przesuwa równowagę w stronę osadu, zmniejszając rozpuszczalność molową S."
+      }
+    ],
+    "animationSteps": [
+      {
+        "stepNumber": 1,
+        "title": "Krok 1: Równowaga dynamiczna fazy stałej i jonów w roztworze",
+        "explanationHtml": "<p>W roztworze nasyconym szybkość przechodzenia jonów do roztworu zrównuje się z szybkością ich osadzania na krysztale.</p>",
+        "activeHotspotIds": ["hs-kso-osad"],
+        "flowArrow": [23, 62, 23, 48]
+      },
+      {
+        "stepNumber": 2,
+        "title": "Krok 2: Sprawdzenie warunku strącenia osadu Iⱼ ＞ Kₛₒ",
+        "explanationHtml": "<p>Dodanie elektrolitu o wspólnym jonie podnosi chwilowy iloczyn Iⱼ ponad stałą Kₛₒ i przesuwa równowagę w lewo.</p>",
+        "activeHotspotIds": ["hs-kso-warunek"],
+        "flowArrow": [34, 46, 56, 40]
+      },
+      {
+        "stepNumber": 3,
+        "title": "Krok 3: Wyznaczenie rozpuszczalności molowej S ze stechiometrii",
+        "explanationHtml": "<p>Dopiero wyznaczona rozpuszczalność molowa S w mol/dm³ pozwala rzetelnie porównać trwałość osadów różnego typu.</p>",
+        "activeHotspotIds": ["hs-kso-stechiom"]
+      }
+    ]
+  },
+  {
+    "id": "fig-chem-barwy-manganu-i-chromu-redoks",
+    "subject": "chemia",
+    "chapterIds": [
+      "chem2-czesc-9-reakcje-redoks-stopnie-utlenienia-dysproporcjonowanie-i-bilans",
+      "chem2-czesc-12-pierwiastki-bloku-d-mangan-chrom-zelazo-miedz-i-zwiazki-kompleksowe"
+    ],
+    "titlePl": "Redukcja manganianu(VII) w trzech środowiskach pH oraz równowaga CrO₄²⁻ / Cr₂O₇²⁻",
+    "titleLat": "Status oxidationis Mn et Cr",
+    "caption": "Zależność produktów i barw redukcji MnO₄⁻ od odczynu roztworu (kwasowy → Mn²⁺, obojętny → MnO₂↓, silnie zasadowy → MnO₄²⁻) wraz z równowagą chromianów(VI).",
+    "renderMode": "cleanroom-svg-schematic",
+    "svgSchematicSpec": {
+      "viewBox": "0 0 100 100",
+      "theme": "redox-mn-cr-ph",
+      "elementsSummary": "Diagram rozgałęzień redukcji MnO4- dla środowisk H+, pH≈7 i stęż. OH- z barwami i stopniami utlenienia oraz dolny pasek równowagi Cr(VI)/Cr(III)."
+    },
+    "licenseAttribution": "Schemat wektorowy SportNotes (Clean-Room OER na podstawie CKE Chemia ZR — CC BY 4.0)",
+    "hotspots": [
+      {
+        "id": "hs-mn-kwas",
+        "labelPl": "Środowisko kwasowe (MnO₄⁻ → Mn²⁺)",
+        "labelLat": "+VII → +II (5e⁻)",
+        "x": 70,
+        "y": 21,
+        "description": "Fioletowy roztwór całkowicie się odbarwia (stężone roztwory Mn²⁺ są bardzo bladoróżowe). W bilansie półreakcji wykorzystuje się H⁺ i H₂O."
+      },
+      {
+        "id": "hs-mn-oboj",
+        "labelPl": "Środowisko obojętne / słabo zasadowe (MnO₂↓)",
+        "labelLat": "+VII → +IV (3e⁻)",
+        "x": 70,
+        "y": 47,
+        "description": "Wytrąca się brunatny osad tlenku manganu(IV). To klasyczna próba odróżniająca reakcje redukcji alkenów (próba Baeyera) i siarczynów w środowisku obojętnym."
+      },
+      {
+        "id": "hs-mn-zasad",
+        "labelPl": "Środowisko silnie zasadowe (MnO₄²⁻)",
+        "labelLat": "+VII → +VI (1e⁻)",
+        "x": 70,
+        "y": 72,
+        "description": "Powstaje szmaragdowozielony roztwór manganianu(VI), trwały tylko przy wysokim stężeniu OH⁻."
+      },
+      {
+        "id": "hs-cr-rownowaga",
+        "labelPl": "Równowaga chromian(VI) ⇌ dichromian(VI) bez zmiany st. utl.",
+        "labelLat": "CrO₄²⁻ ⇌ Cr₂O₇²⁻",
+        "x": 50,
+        "y": 90,
+        "description": "Zakwaszenie żółtego CrO₄²⁻ tworzy pomarańczowy Cr₂O₇²⁻ (oba +VI), który w środowisku kwasowym redukuje się do zielonych jonów Cr³⁺."
+      }
+    ],
+    "animationSteps": [
+      {
+        "stepNumber": 1,
+        "title": "Krok 1: Silne utlenianie w środowisku kwasowym (+5e⁻)",
+        "explanationHtml": "<p>Obecność jonów H⁺ umożliwia pełną redukcję manganu(VII) aż do bezbarwnych jonów Mn²⁺.</p>",
+        "activeHotspotIds": ["hs-mn-kwas"],
+        "flowArrow": [30, 42, 48, 23]
+      },
+      {
+        "stepNumber": 2,
+        "title": "Krok 2: Wytrącanie MnO₂ przy pH ≈ 7 (+3e⁻)",
+        "explanationHtml": "<p>W środowisku obojętnym redukcja zatrzymuje się na brunatnym osadzie MnO₂.</p>",
+        "activeHotspotIds": ["hs-mn-oboj"],
+        "flowArrow": [30, 48, 48, 48]
+      },
+      {
+        "stepNumber": 3,
+        "title": "Krok 3: Redukcja jednoelektronowa w stężonym NaOH (+1e⁻)",
+        "explanationHtml": "<p>W silnej zasadzie roztwór zmienia barwę z fioletowej na zieloną (anion MnO₄²⁻).</p>",
+        "activeHotspotIds": ["hs-mn-zasad"],
+        "flowArrow": [30, 54, 48, 73]
+      }
+    ]
+  },
+  {
+    "id": "fig-chem-szlak-syntez-organicznych",
+    "subject": "chemia",
+    "chapterIds": [
+      "chem3-czesc-10-fluorowcopochodne-weglowodorow-substytucja-nukleofilowa-sn-i-eliminacja-zaitsewa",
+      "chem3-czesc-13-aldehydy-i-ketony-addycja-nukleofilowa-tollens-trommer-i-jodoform",
+      "chem4-czesc-1-estry-estryfikacja-fischera-izotop-18o-i-hydroliza-kwasowa-oraz-zasadowa"
+    ],
+    "titlePl": "Maturalny szlak przekształceń organicznych: SR / AE / eliminacja Zajcewa → alkohol → aldehyd → kwas → ester",
+    "titleLat": "Synthesium organicum",
+    "caption": "Mapa przejść między klasami związków organicznych z zaznaczeniem roli rozpuszczalnika (NaOH/H₂O vs KOH/etanol) oraz prób analitycznych CKE.",
+    "renderMode": "cleanroom-svg-schematic",
+    "svgSchematicSpec": {
+      "viewBox": "0 0 100 100",
+      "theme": "organic-synthesis-pathway",
+      "elementsSummary": "Sieć przemian od alkanu i halogenopochodnej do alkoholu, alkenu (Zajcew/Markownikow), aldehydu, kwasu karboksylowego i estru z warunkami reakcji."
+    },
+    "licenseAttribution": "Schemat wektorowy SportNotes (Clean-Room OER na podstawie CKE Chemia ZR — CC BY 4.0)",
+    "hotspots": [
+      {
+        "id": "hs-org-rozpuszczalnik",
+        "labelPl": "Rola rozpuszczalnika: NaOH(aq) vs KOH/EtOH",
+        "labelLat": "SN vs Eliminacja E",
+        "x": 24,
+        "y": 54,
+        "description": "Wodne środowisko NaOH sprzyja substytucji nukleofilowej do alkoholu; gorący etanolowy roztwór KOH wymusza eliminację HX zgodnie z regułą Zajcewa do alkenu."
+      },
+      {
+        "id": "hs-org-utlenianie",
+        "labelPl": "Kontrolowane utlenianie alkoholu I° (CuO vs Cr₂O₇²⁻)",
+        "labelLat": "R–CH₂OH → R–CHO → R–COOH",
+        "x": 66,
+        "y": 29,
+        "description": "Tlenek miedzi(II) na gorąco utlenia alkohole pierwszorzędowe selektywnie do aldehydów; zakwaszony dichromian(VI) przeprowadza utlenienie aż do kwasu karboksylowego."
+      },
+      {
+        "id": "hs-org-ester",
+        "labelPl": "Estryfikacja Fischera i zmydlanie estrów",
+        "labelLat": "H⁺ (równowaga) vs OH⁻ (100%)",
+        "x": 73,
+        "y": 60,
+        "description": "Kondensacja kwasu karboksylowego z alkoholem wobec stęż. H₂SO₄ jest odwracalna, podczas gdy hydroliza zasadowa estru biegnie praktycznie nieodwracalnie."
+      },
+      {
+        "id": "hs-org-proby",
+        "labelPl": "Próby analityczne (Tollens, Trommer, Cu(OH)₂)",
+        "labelLat": "Analiza grup funkcyjnych",
+        "x": 50,
+        "y": 82,
+        "description": "Próba Tollensa i Trommera na gorąco odróżnia aldehydy (oraz HCOOH) od ketonów; glicerol roztwarza Cu(OH)₂ już na zimno do szafirowego kompleksu."
+      }
+    ],
+    "animationSteps": [
+      {
+        "stepNumber": 1,
+        "title": "Krok 1: Hydroliza lub eliminacja halogenopochodnej",
+        "explanationHtml": "<p>Zależnie od rozpuszczalnika halogenoalkan tworzy alkohol (woda) lub alken według reguły Zajcewa (alkoholowy KOH).</p>",
+        "activeHotspotIds": ["hs-org-rozpuszczalnik"],
+        "flowArrow": [16.5, 35, 16.5, 54]
+      },
+      {
+        "stepNumber": 2,
+        "title": "Krok 2: Stopniowe utlenianie do aldehydu i kwasu karboksylowego",
+        "explanationHtml": "<p>Węgiel karbinolowy alkoholu I° podnosi swój stopień utlenienia kolejno w grupie aldehydowej i karboksylowej.</p>",
+        "activeHotspotIds": ["hs-org-utlenianie"],
+        "flowArrow": [50, 28.5, 80, 28.5]
+      },
+      {
+        "stepNumber": 3,
+        "title": "Krok 3: Estryfikacja z udziałem kwasu i alkoholu",
+        "explanationHtml": "<p>W cząsteczce wody podczas estryfikacji łączy się grupa –OH kwasu oraz atom –H grupy hydroksylowej alkoholu.</p>",
+        "activeHotspotIds": ["hs-org-ester"],
+        "flowArrow": [87, 35, 87, 54]
+      }
+    ]
+  },
+  {
+    "id": "fig-chem-cyklizacja-glukozy-haworth-i-pi",
+    "subject": "chemia",
+    "chapterIds": [
+      "chem4-czesc-7-aminokwasy-jon-obojnaczy-punkt-izoelektryczny-pi-i-elektroforeza",
+      "chem4-czesc-9-monosacharydy-aldozy-ketozy-wzory-hawortha-mutarotacja-i-epimeryzacja",
+      "chem4-czesc-10-disacharydy-polisacharydy-i-polimery-cukry-redukujace-skrobia-celuloza-nylon-i-pet"
+    ],
+    "titlePl": "Anomery α/β D-glukopiranozy (wzór Hawortha) oraz równowaga form jonowych aminokwasu przy pI",
+    "titleLat": "D-glucopyranosa et zwitterion",
+    "caption": "Położenie anomerowej grupy –OH przy C1 względem –CH₂OH przy C5 (α trans vs β cis) oraz migracja elektroforetyczna aminokwasu w funkcji pH względem pI.",
+    "renderMode": "cleanroom-svg-schematic",
+    "svgSchematicSpec": {
+      "viewBox": "0 0 100 100",
+      "theme": "saccharides-haworth-zwitterion",
+      "elementsSummary": "Górny panel: pierścień piranozowy D-glukozy z zaznaczonymi pozycjami α i β przy C1 oraz grupą -CH2OH przy C5. Dolny panel: kation, jon obojnaczy i anion aminokwasu."
+    },
+    "licenseAttribution": "Schemat wektorowy SportNotes (Clean-Room OER na podstawie CKE Chemia ZR — CC BY 4.0)",
+    "hotspots": [
+      {
+        "id": "hs-haworth-c1",
+        "labelPl": "Anomery α i β przy węglu anomerowym C1",
+        "labelLat": "Hemiacetal C1",
+        "x": 64,
+        "y": 34,
+        "description": "Dla D-glukopiranozy grupa –OH przy C1 skierowana w dół oznacza anomer α (36% w równowadze), a skierowana w górę (cis do –CH₂OH) — trwalszy anomer β (64%)."
+      },
+      {
+        "id": "hs-aminokwas-pi",
+        "labelPl": "Jon obojnaczy przy punkcie izoelektrycznym (pH = pI)",
+        "labelLat": "⁺H₃N–CH(R)–COO⁻",
+        "x": 50,
+        "y": 75,
+        "description": "Ładunek wypadkowy wynosi zero — aminokwas nie przemieszcza się w polu elektrycznym i ma najmniejszą rozpuszczalność w wodzie."
+      },
+      {
+        "id": "hs-aminokwas-migracja",
+        "labelPl": "Kierunek migracji w elektroforezie (pH ≠ pI)",
+        "labelLat": "pH ＜ pI vs pH ＞ pI",
+        "x": 77,
+        "y": 75,
+        "description": "Przy pH poniżej pI dominuje kation (ruch do ujemnej katody), natomiast przy pH powyżej pI dominuje anion (ruch do dodatniej anody)."
+      },
+      {
+        "id": "hs-aminokwas-kation",
+        "labelPl": "Forma kationowa przy pH ＜ pI (wędruje ku katodzie −)",
+        "labelLat": "⁺H₃N–CH(R)–COOH",
+        "x": 23,
+        "y": 75,
+        "description": "W roztworze bardziej kwaśnym niż punkt pI proton przyłącza się do grupy karboksylanowej, nadając aminokwasowi ładunek dodatni."
+      }
+    ],
+    "animationSteps": [
+      {
+        "stepNumber": 1,
+        "title": "Krok 1: Równowaga anomerów α i β (mutarotacja)",
+        "explanationHtml": "<p>W roztworze wodnym otwarcie hemiacetalu przy C1 pozwala na swobodną przemianę anomeru α w β.</p>",
+        "activeHotspotIds": ["hs-haworth-c1"]
+      },
+      {
+        "stepNumber": 2,
+        "title": "Krok 2: Stan obojnaczy aminokwasu w buforze pH = pI",
+        "explanationHtml": "<p>W punkcie izoelektrycznym pI przeważa obojnacza forma dipolarna nieprzesuwająca się ku żadnej elektrodzie.</p>",
+        "activeHotspotIds": ["hs-aminokwas-pi"]
+      },
+      {
+        "stepNumber": 3,
+        "title": "Krok 3: Rozdział mieszaniny aminokwasów przy pH ≠ pI",
+        "explanationHtml": "<p>Dobór pH buforu pomiędzy pI dwóch aminokwasów rozdziela je w przeciwnych kierunkach pola elektrycznego.</p>",
+        "activeHotspotIds": ["hs-aminokwas-migracja"],
+        "flowArrow": [23, 75, 77, 75]
+      }
+    ]
   }
 ]

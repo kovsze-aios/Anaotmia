@@ -746,7 +746,11 @@ export default function AtlasExplorer({
           dark={dark}
           labels={sceneLabels}
           pins={activePins}
-          state={{ ...state, inspectorOpen: details && selectedParts.length > 0 }}
+          state={{
+            ...state,
+            inspectorOpen: details && selectedParts.length > 0,
+            inspectorExpanded: mobileInspectorExpanded,
+          }}
           onSelect={choosePart}
           onPeelPart={peelPart}
           onSelectPin={selectPin}
@@ -1514,6 +1518,7 @@ export default function AtlasExplorer({
           <Button
             variant="ghost"
             key={v}
+            data-view={v}
             className={state.view === v ? "active" : ""}
             aria-pressed={state.view === v}
             disabled={state.explode > 0.8 && v !== "front"}

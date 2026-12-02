@@ -47,9 +47,15 @@ const oerEntries = chemiaOerJson as unknown as ChapterEntry[];
  */
 const chapters = generated as unknown as Record<string, ChapterEntry[] | undefined>;
 
-/** Pierwsze ~300 znaków tekstu strony, ucięte na granicy słowa. */
+/** Pierwsze ~300 znaków tekstu strony (bez niedomkniętych bloków $$ / \ce{}), ucięte na granicy słowa. */
 function excerpt(html: string, limit = 300): string {
-  const text = html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const withoutDisplayBlocks = html.replace(/\$\$[\s\S]*?\$\$/g, " ");
+  const text = withoutDisplayBlocks
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\\ce\{([^}]*)\}/g, "$1")
+    .replace(/\$([^$\n]*)\$/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
   if (text.length <= limit) return text;
   const cut = text.lastIndexOf(" ", limit);
   return text.slice(0, cut > 0 ? cut : limit) + "…";
@@ -79,49 +85,60 @@ function mapToSection(item: ChapterEntry): TextbookSection {
   });
 }
 
-/** Sources the pipeline has actually produced. */
-const generatedParts: TextbookDomain[] = CZESCI.map((czesc) => ({
-  id: czesc.id,
-  title: czesc.title,
-  shortTitle: czesc.shortTitle,
-  icon: czesc.icon,
-  sections: disambiguateSectionTitles(
-    (chapters[`${czesc.tag}Chapters`] ?? []).map(mapToSection),
-  ),
-})).filter((domain) => domain.sections.length > 0);
-
-const PHYSICAL_ORGANIC_DOMAINS: Array<{
+const CHEMIA_DOMAIN_META: Array<{
   id: string;
   title: string;
   shortTitle: string;
   icon: string;
 }> = [
   {
-    id: "chemia-fizyczna-roztwory-i-elektrochemia",
-    title: "Chemia fizyczna: roztwory wodne, równowagi jonowe i elektrochemia",
-    shortTitle: "Roztwory, Kso i elektrochemia",
+    id: "to-jest-chemia-1-budowa-materii-wiazania-i-systematyka",
+    title: "Chemia 1 — Budowa materii, wiązania i systematyka",
+    shortTitle: "Chemia 1: Budowa i systematyka",
+    icon: "⚛️",
+  },
+  {
+    id: "to-jest-chemia-2-kinetyka-roztwory-redoks-i-pierwiastki",
+    title: "Chemia 2 — Kinetyka, roztwory, redoks i pierwiastki",
+    shortTitle: "Chemia 2: Kinetyka, roztwory i redoks",
     icon: "🧪",
   },
   {
-    id: "chemia-organiczna-i-polimery",
-    title: "Chemia organiczna: węglowodory, pochodne funkcyjne i polimery",
-    shortTitle: "Chemia organiczna i polimery",
-    icon: "⚗️",
+    id: "to-jest-chemia-3-weglowodory-i-pochodne-tlenowe",
+    title: "Chemia 3 — Węglowodory i pochodne tlenowe",
+    shortTitle: "Chemia 3: Węglowodory i tlenowe",
+    icon: "🔥",
+  },
+  {
+    id: "to-jest-chemia-4-estry-zwiazki-azotowe-bialka-i-cukry",
+    title: "Chemia 4 — Estry, związki azotowe, białka i cukry",
+    shortTitle: "Chemia 4: Estry, białka i cukry",
+    icon: "🧬",
   },
 ];
 
-const oerChemiaDomains: TextbookDomain[] = PHYSICAL_ORGANIC_DOMAINS.map((meta) => ({
-  id: meta.id,
-  title: meta.title,
-  shortTitle: meta.shortTitle,
-  icon: meta.icon,
-  sections: disambiguateSectionTitles(
-    oerEntries.filter((entry) => entry.domainId === meta.id).map(mapToSection),
-  ),
-})).filter((domain) => domain.sections.length > 0);
+const chem1All = chapters[`${CZESCI[0].tag}Chapters`] ?? [];
+const chem1Vol1Chapters = chem1All.slice(0, 103);
+const chem1Vol2Chapters = chem1All.slice(103);
+
+const legacyAppendByDomain: Record<string, ChapterEntry[]> = {
+  "to-jest-chemia-1-budowa-materii-wiazania-i-systematyka": chem1Vol1Chapters,
+  "to-jest-chemia-2-kinetyka-roztwory-redoks-i-pierwiastki": chem1Vol2Chapters,
+};
 
 /**
- * Chemistry corpus: Bielański Vol. 1 plus vetted physical, equilibrium,
- * electrochemistry and organic chemistry OER modules (all section IDs preserve `chemN-czesc-`).
+ * 4-domain Chemistry corpus modeled on "To jest chemia 1 & 2" (ZR) + CKE Matura:
+ * flagship KaTeX-enabled chapters lead each domain, followed by Bielański archival sections
+ * partitioned between Domain 1 (structure/bonding) and Domain 2 (thermodynamics/kinetics/equilibria).
  */
-export const chemiaDomains: TextbookDomain[] = [...generatedParts, ...oerChemiaDomains];
+export const chemiaDomains: TextbookDomain[] = CHEMIA_DOMAIN_META.map((meta) => {
+  const leadOer = oerEntries.filter((entry) => entry.domainId === meta.id);
+  const archival = legacyAppendByDomain[meta.id] ?? [];
+  return {
+    id: meta.id,
+    title: meta.title,
+    shortTitle: meta.shortTitle,
+    icon: meta.icon,
+    sections: disambiguateSectionTitles([...leadOer, ...archival].map(mapToSection)),
+  };
+}).filter((domain) => domain.sections.length > 0);

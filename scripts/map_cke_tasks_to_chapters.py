@@ -153,29 +153,33 @@ def load_subject_chapters(subject: str) -> list[dict]:
         all_chapters = []
         barrel_text = (dzial_dir / "chem1.ts").read_text(encoding="utf-8")
         ids = re.findall(r'\{\s*id:\s*"([^"]+)"', barrel_text)
-        chem1_chapters: list[dict] = []
-        for slug in ids:
-            ch_path = dzial_dir / f"{slug}.ts"
-            data = extract_json_object_after_equals(ch_path.read_text(encoding="utf-8"))
-            chem1_chapters.append(
-                build_chapter_record(
-                    subject, slug, "bielanski-podstawy-chemii-nieorganicznej-1", data, is_oer=False
-                )
-            )
-        all_chapters.extend(disambiguate_titles(chem1_chapters))
+        archival_by_domain = {
+            "to-jest-chemia-1-budowa-materii-wiazania-i-systematyka": ids[:103],
+            "to-jest-chemia-2-kinetyka-roztwory-redoks-i-pierwiastki": ids[103:],
+        }
 
         for domain_id in (
-            "chemia-fizyczna-roztwory-i-elektrochemia",
-            "chemia-organiczna-i-polimery",
+            "to-jest-chemia-1-budowa-materii-wiazania-i-systematyka",
+            "to-jest-chemia-2-kinetyka-roztwory-redoks-i-pierwiastki",
+            "to-jest-chemia-3-weglowodory-i-pochodne-tlenowe",
+            "to-jest-chemia-4-estry-zwiazki-azotowe-bialka-i-cukry",
         ):
-            oer_domain_chapters = [
+            domain_chapters = [
                 build_chapter_record(
                     subject, entry["id"], domain_id, entry["data"], is_oer=True
                 )
                 for entry in oer_entries
                 if entry.get("domainId") == domain_id
             ]
-            all_chapters.extend(disambiguate_titles(oer_domain_chapters))
+            for slug in archival_by_domain.get(domain_id, []):
+                ch_path = dzial_dir / f"{slug}.ts"
+                data = extract_json_object_after_equals(ch_path.read_text(encoding="utf-8"))
+                domain_chapters.append(
+                    build_chapter_record(
+                        subject, slug, domain_id, data, is_oer=False
+                    )
+                )
+            all_chapters.extend(disambiguate_titles(domain_chapters))
         return all_chapters
 
     raise ValueError(f"Unsupported subject: {subject}")
@@ -223,12 +227,19 @@ BIO_SECTION_DOMAIN_BOOSTS: dict[str, set[str]] = {
 }
 
 CHEM_SECTION_DOMAIN_BOOSTS: dict[str, set[str]] = {
-    "matura-chem-dzial-vi": {"chemia-fizyczna-roztwory-i-elektrochemia", "bielanski-podstawy-chemii-nieorganicznej-1"},
-    "matura-chem-dzial-vii": {"chemia-fizyczna-roztwory-i-elektrochemia", "bielanski-podstawy-chemii-nieorganicznej-1"},
-    "matura-chem-dzial-ix": {"chemia-organiczna-i-polimery"},
-    "matura-chem-dzial-x": {"chemia-organiczna-i-polimery"},
-    "matura-chem-dzial-xi": {"chemia-organiczna-i-polimery"},
-    "matura-chem-dzial-xii": {"chemia-organiczna-i-polimery"},
+    "matura-chem-dzial-i": {"to-jest-chemia-1-budowa-materii-wiazania-i-systematyka"},
+    "matura-chem-dzial-ii": {"to-jest-chemia-1-budowa-materii-wiazania-i-systematyka"},
+    "matura-chem-dzial-iii": {"to-jest-chemia-1-budowa-materii-wiazania-i-systematyka"},
+    "matura-chem-dzial-iv": {"to-jest-chemia-1-budowa-materii-wiazania-i-systematyka"},
+    "matura-chem-dzial-v": {"to-jest-chemia-2-kinetyka-roztwory-redoks-i-pierwiastki"},
+    "matura-chem-dzial-vi": {"to-jest-chemia-2-kinetyka-roztwory-redoks-i-pierwiastki"},
+    "matura-chem-dzial-vii": {"to-jest-chemia-2-kinetyka-roztwory-redoks-i-pierwiastki"},
+    "matura-chem-dzial-viii": {"to-jest-chemia-2-kinetyka-roztwory-redoks-i-pierwiastki"},
+    "matura-chem-dzial-ix": {"to-jest-chemia-3-weglowodory-i-pochodne-tlenowe"},
+    "matura-chem-dzial-x": {"to-jest-chemia-3-weglowodory-i-pochodne-tlenowe", "to-jest-chemia-4-estry-zwiazki-azotowe-bialka-i-cukry"},
+    "matura-chem-dzial-xi": {"to-jest-chemia-4-estry-zwiazki-azotowe-bialka-i-cukry"},
+    "matura-chem-dzial-xii": {"to-jest-chemia-4-estry-zwiazki-azotowe-bialka-i-cukry"},
+    "matura-chem-dzial-xiii": {"to-jest-chemia-2-kinetyka-roztwory-redoks-i-pierwiastki"},
 }
 
 # Exact phrase overrides/boosts so classic CKE topics always land on the spot-on chapter
@@ -254,21 +265,46 @@ BIO_PHRASE_BOOSTS: list[tuple[re.Pattern[str], str, float]] = [
 ]
 
 CHEM_PHRASE_BOOSTS: list[tuple[re.Pattern[str], str, float]] = [
-    (re.compile(r"\b(enancjomer|diastereoizomer|mezo|fischer|chiraln|asymetryczn|czynnosci optycz|izomeria optyczn|konfiguracja d|l)"), "stereoizomeria", 36.0),
-    (re.compile(r"\b(tollens|trommer|fehling|lucasa|aldehyd|keton|alkohol|fenol|etanol|metanal|propanon|grupa karbonylow)"), "alkohole-fenole-aldehydy", 34.0),
-    (re.compile(r"\b(ester|estry|estryfikacj|zmydlan|tluszcz|mydl|kwas karboksylow|kwas octowy|etanowy|benzoesowy|oleinowy)"), "kwasy-karboksylowe-estry", 34.0),
-    (re.compile(r"\b(aminokwas|peptyd|bialk|biuret|ksantoprotein|punkt izoelektrycz|glukoz|fruktoz|sacharoz|skrobi|celuloz|haworth|polimer|polikondensacj|aminy|amid)"), "aminy-aminokwasy-cukry", 34.0),
-    (re.compile(r"\b(alkan|alken|alkin|benzen|toluen|aromatycz|wodoroweg|weglowodor|markownikow|nitrowan|bromowan|addycj|substytucj|etylen|eten|etyn|butan|propen|cyklo)"), "weglowodory-hybrydyzacja", 34.0),
-    (re.compile(r"\b(kso|iloczyn rozpuszczalnosci|wytrac|osad|efekt wspolnego jonu|agi|agcl|baso4|pbi2|caf2|mgoh2)"), "iloczyn-rozpuszczalnosci", 34.0),
-    (re.compile(r"\b(bufor|hydroliz|ostwald|bronsted|ph\b|poh\b|kwasy|zasad|miareczkow|wodorotlenek|dysocjacj|stopien dysocjacji|stala dysocjacji|ka\b|kb\b|soli)"), "roztwory-wodne-ph-hydroliza", 26.0),
-    (re.compile(r"\b(ogniw|elektroliz|katod|anod|potencjal standardow|sem\b|szereg napieciow|korozj|daniella|faraday|redoks|utlenian|redukcj|bilans)"), "elektrochemia-szereg-napieciowy", 30.0),
-    (re.compile(r"\b(hess|entalpi|termochemi|cieplo spalania|cieplo tworzenia|egzoterm|endoterm|deltaho)"), "entalp", 20.0),
-    (re.compile(r"\b(chatelier|rownowag|kc\b|kp\b|stala rownowagi|szybkosc reakcji|energia aktywacji|katalizator|kinetyk)"), "rownowag", 18.0),
-    (re.compile(r"\b(konfiguracj|orbital|liczby kwantowe|pauli|hund|podpowlok|okresow|elektroujemn|promien atomowy|energia jonizacji)"), "konfiguracj", 16.0),
-    (re.compile(r"\b(wiazani|hybrydyzacj|sp3|sp2|sp\b|ksztalt czasteczki|dipol|wodorowe|jonowe|kowalencyjne|lewis)"), "wiazan", 16.0),
-    (re.compile(r"\b(izotop|promieniotworcz|rozpad|alfa|beta|okres poltrwania|nuklid|jadro atomowe)"), "izotop", 18.0),
-    (re.compile(r"\b(amfoterycz|al2o3|cr2o3|znoh2|mangan|kmno4|chrom|dichromian|kompleks|blok d|miedz|zelazo)"), "amfoter", 15.0),
-    (re.compile(r"\b(stechiometr|mol\b|mole|masa molowa|clapeyron|pv=nrt|gaz|stezenie procentowe|stezenie molowe|wydajnosc)"), "stechiometr", 16.0),
+    (re.compile(r"\b(enancjomer|diastereoizomer|mezo|fischer|chiraln|asymetryczn|czynnosci optycz|izomeria optyczn|konfiguracja d|racemat)"), "izomeria-optyczna", 38.0),
+    (re.compile(r"\b(glukoz|fruktoz|galaktoz|aldoz|ketoz|haworth|piranoz|furanoz|mutarotac|epimer|anomer)"), "monosacharydy", 36.0),
+    (re.compile(r"\b(sacharoz|maltoz|laktoz|skrobi|amyloza|celuloz|glikogen|polimer|polikondensacj|nylon|pet\b|polilaktyd|pvc)"), "disacharydy", 36.0),
+    (re.compile(r"\b(aminokwas|jon obojnaczy|punkt izoelektrycz|pi\b|elektroforez|zwitterion|glicyn|alanin|cystein)"), "aminokwasy", 36.0),
+    (re.compile(r"\b(peptyd|dipeptyd|tripeptyd|bialk|biuret|ksantoprotein|wysalan|denaturac|mostek disiarczkow|struktura pierwszorzed)"), "peptydy-i-bialka", 36.0),
+    (re.compile(r"\b(hydroksykwas|ketokwas|mlekowy|winowy|cytrynowy|salicylowy|aspiryna|acetylosalicylowy|laktyd)"), "hydroksykwasy", 36.0),
+    (re.compile(r"\b(ester|estry|estryfikacj|izotop 18o|18o|hydroliza estru|octan etylu|mrowczan)"), "estry-estryfikacja", 36.0),
+    (re.compile(r"\b(tluszcz|zmydlan|mydl|wyzsze kwasy|palmitynowy|stearynowy|oleinowy|twarda woda|utwardzanie|trigliceryd)"), "tluszcze", 36.0),
+    (re.compile(r"\b(amina|aminy|metyloamina|anilina|alkiloamoni|zasadowosc amin)"), "aminy-zasadowosc", 36.0),
+    (re.compile(r"\b(amid|amidy|mocznik|wiazanie amidowe|etanoamid)"), "amidy-mocznik", 36.0),
+    (re.compile(r"\b(tollens|trommer|fehling|jodoform|aldehyd|keton|grupa karbonylow|etanal|metanal|propanon|aceton)"), "aldehydy-i-ketony", 36.0),
+    (re.compile(r"\b(fenol|tribromofenol|fenolan|fecl3)"), "fenole", 36.0),
+    (re.compile(r"\b(lucas|cuoh2|glicerol|glikol|polihydroksylow|etanol|metanol|odwadnianie alkohol|dehydratacj)"), "alkohole-monohydroksylowe", 36.0),
+    (re.compile(r"\b(kwas karboksylow|efekt indukcyjny|kwas octowy|etanowy|mrowkowy|hcooh|szczawiowy|maleinowy|fumarowy|benzoesowy)"), "kwasy-karboksylowe", 36.0),
+    (re.compile(r"\b(fluorowcopochodn|halogenoalkan|substytucja nukleofilowa|sn1|sn2|zajcew|eliminacja hx|freon|chloroetan|bromo)"), "fluorowcopochodne", 36.0),
+    (re.compile(r"\b(benzen|toluen|aren|friedel|nitrowan|substytucja elektrofilowa|orto|para|meta|styren)"), "areny-benzen", 36.0),
+    (re.compile(r"\b(alkin|etyn|acetylen|kuczerew|dien|butadien|izopren|kauczuk|acetylenek)"), "alkiny", 36.0),
+    (re.compile(r"\b(alken|eten|propen|buten|markownikow|baeyer|cis-trans|izomeria e|z\b|addycja bromu)"), "alkeny", 36.0),
+    (re.compile(r"\b(alkan|cykloalkan|metan|etan|propan|kraking|liczba oktanowa|substytucja rodnikowa|wurtz)"), "alkany-i-cykloalkany", 34.0),
+    (re.compile(r"\b(kso|iloczyn rozpuszczalnosci|wytrac|osad|efekt wspolnego jonu|agi|agcl|baso4|pbi2|caf2|mgoh2)"), "iloczyn-rozpuszczalnosci", 36.0),
+    (re.compile(r"\b(miareczkow|biuret|titrant|punkt rownowaznikow|punkt polzoboj|fenoloftalein|oranz metylowy)"), "miareczkowanie", 36.0),
+    (re.compile(r"\b(bufor|henderson|hydroliz|ostwald|bronsted|ph\b|poh\b|kwasy|zasad|dysocjacj|stopien dysocjacji|stala dysocjacji|ka\b|kb\b)"), "roztwory-wodne-ph-hydroliza", 30.0),
+    (re.compile(r"\b(elektroliz|faraday|anoda aktywna|rafinacj|solanka)"), "elektroliza", 36.0),
+    (re.compile(r"\b(ogniw|katod|anod|potencjal standardow|sem\b|szereg napieciow|korozj|daniella|protektor)"), "elektrochemia-szereg-napieciowy", 34.0),
+    (re.compile(r"\b(mangan|kmno4|mno4|chrom|dichromian|cr2o7|cro4|blok d|kompleks|zelazo|miedz|kscn)"), "pierwiastki-bloku-d", 34.0),
+    (re.compile(r"\b(dysproporcjonow|komproporcjonow|bilans|stopien utlenienia|reduktor|utleniacz|nadtlenek)"), "reakcje-redoks", 32.0),
+    (re.compile(r"\b(hess|entalpi|termochemi|cieplo spalania|cieplo tworzenia|egzoterm|endoterm|kalorymetr)"), "termochemia", 32.0),
+    (re.compile(r"\b(szybkosc reakcji|rownanie kinetyczne|rzad reakcji|van t hoff|energia aktywacji|katalizator|kinetyk)"), "kinetyka", 32.0),
+    (re.compile(r"\b(chatelier|rownowag|kc\b|kp\b|stala rownowagi|regula przekory)"), "rownowaga-chemiczna", 32.0),
+    (re.compile(r"\b(rozpuszczalnosc|stezenie procentowe|stezenie molowe|krystalizacj|koloid|tyndall|regula krzyza)"), "roztwory-rozpuszczalnosc", 30.0),
+    (re.compile(r"\b(litowc|berylowc|azotowc|tlenowc|fluorowc|pasywacj|hno3|h2so4|woda wapienna|barium|halogeny)"), "pierwiastki-bloku-s-i-p", 28.0),
+    (re.compile(r"\b(amfoterycz|al2o3|cr2o3|znoh2|beo|hydroksokompleks|tlenek kwasowy|tlenek zasadowy|wodorek)"), "amfoterycznosc", 34.0),
+    (re.compile(r"\b(wodorosol|azotk|weglik|cac2|al4c3|mg3n2|regula paulinga|kwasy tlenowe)"), "kwasy-tlenowe-beztlenowe-sole", 32.0),
+    (re.compile(r"\b(stechiometr|mol\b|mole|masa molowa|clapeyron|pv=nrt|wydajnosc|reagent limituj|hydrat)"), "stechiometria", 30.0),
+    (re.compile(r"\b(konfiguracj|orbital|liczby kwantowe|pauli|hund|podpowlok|promocja|elektrony walencyjn)"), "budowa-atomu", 30.0),
+    (re.compile(r"\b(izotop|promieniotworcz|rozpad|alfa|beta|okres poltrwania|nuklid|masa atomowa)"), "izotopy", 32.0),
+    (re.compile(r"\b(okresow|elektroujemn|promien atomowy|energia jonizacji|szereg izoelektronowy)"), "uklad-okresowy", 30.0),
+    (re.compile(r"\b(hybrydyzacj|vsepr|sp3|sp2|sp\b|ksztalt czasteczki|moment dipolowy|polarnosc)"), "hybrydyzacja-vsepr", 30.0),
+    (re.compile(r"\b(wiazanie wodorowe|van der waals|dyspersyj|londona|siec krystaliczn|krysztal)"), "oddzialywania-miedzyczasteczkowe", 30.0),
+    (re.compile(r"\b(wiazan|koordynacyjn|lewis|jonowe|kowalencyjne|metaliczn|sigma|pi\b)"), "wiazania-jonowe", 26.0),
 ]
 
 

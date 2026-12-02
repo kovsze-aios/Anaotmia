@@ -21,6 +21,10 @@ import { getFigureById } from "@/data/textbook-figures";
 import { getSubjectAccentClasses } from "@/components/subjectCatalog";
 import { TextToSpeechPlayer } from "@/components/reader/TextToSpeechPlayer";
 import { TextbookFigureCard } from "@/components/textbook/TextbookFigureCard";
+import {
+  ChemistryRichHtml,
+  ChemistryRichText,
+} from "@/components/textbook/ChemicalEquationBlock";
 
 function getCourseAccentKey(course: SportNotesCourse): string {
   const s = `${course.slug} ${course.categoryLabel}`.toLowerCase();
@@ -455,9 +459,9 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
               />
 
               {/* Step 1: Lesson Prose */}
-              <div
+              <ChemistryRichHtml
+                html={activeLesson.contentHtml}
                 className="prose prose-sm max-w-none leading-relaxed prose-slate text-slate-800 dark:prose-invert dark:text-zinc-200"
-                dangerouslySetInnerHTML={{ __html: activeLesson.contentHtml }}
               />
 
               {/* Key Takeaways */}
@@ -476,7 +480,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                           className="mt-0.5 size-3.5 shrink-0 text-[#3a5062] dark:text-zinc-300"
                           aria-hidden="true"
                         />
-                        <span>{point}</span>
+                        <ChemistryRichText text={point} />
                       </li>
                     ))}
                   </ul>
@@ -529,7 +533,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                               0 pkt · Typowy błąd
                             </span>
                             <p className="mt-2 break-words text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
-                              {trap.mistake}
+                              <ChemistryRichText text={trap.mistake} />
                             </p>
                           </div>
 
@@ -537,9 +541,9 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                             <span className="inline-block rounded-md bg-slate-900 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white dark:bg-zinc-100 dark:text-zinc-950">
                               1 pkt · Wzorzec CKE
                             </span>
-                            <p className="mt-2 break-words text-xs font-medium leading-relaxed text-slate-900 dark:text-zinc-100">
-                              {trap.modelAnswer}
-                            </p>
+                            <div className="mt-2 break-words text-xs font-medium leading-relaxed text-slate-900 dark:text-zinc-100">
+                              <ChemistryRichText text={trap.modelAnswer} allowAutoEquationBlocks />
+                            </div>
                           </div>
                         </div>
 
@@ -547,7 +551,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                           <strong className="font-semibold text-slate-800 dark:text-zinc-200">
                             Dlaczego klucz ucina punkt:
                           </strong>{" "}
-                          {trap.whyZeroPoints}
+                          <ChemistryRichText text={trap.whyZeroPoints} />
                         </p>
                       </div>
                     ))}
@@ -650,7 +654,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                                   : undefined
                               }
                             >
-                              {item}
+                              <ChemistryRichText text={item} />
                             </span>
                           </label>
                         </li>

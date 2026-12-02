@@ -145,7 +145,15 @@ const SPEAKABLE = /[0-9a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/;
 export function htmlToSpeechText(html: string): string {
   if (!html) return "";
 
-  return stripLatinTerms(html)
+  const chemCleaned = stripLatinTerms(html)
+    .replace(/\$\$(?:\[[^\]|]+(?:\|[^\]]+)?\])?/g, " ")
+    .replace(/\$\$/g, " ")
+    .replace(/\$/g, "")
+    .replace(/\\(?:ce|pu|text|overset|underset)\{([^}]*)\}/g, "$1")
+    .replace(/<=>/g, " w równowadze z ")
+    .replace(/->/g, " daje ");
+
+  return chemCleaned
     .replace(BLOCK_TAG, "\n")
     .replace(ANY_TAG, "")
     .replace(ENTITY, (match) => ENTITIES[match] ?? match)

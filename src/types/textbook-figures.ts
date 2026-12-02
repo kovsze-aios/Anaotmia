@@ -61,6 +61,10 @@ export type SvgSchematicTheme =
   | "autonomic-cranial-nerves"
   | "starling-capillary-buffer"
   | "hr-diagram-stars"
+  | "solubility-product-kso"
+  | "redox-mn-cr-ph"
+  | "organic-synthesis-pathway"
+  | "saccharides-haworth-zwitterion"
   | "generic";
 
 export interface TextbookFigure {

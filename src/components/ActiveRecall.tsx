@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChemistryRichText } from "./textbook/ChemicalEquationBlock";
 
 interface ActiveRecallProps {
   question: string;
@@ -26,7 +27,7 @@ export function ActiveRecall({ question, answer, examRef }: ActiveRecallProps) {
           </span>
         );
       }
-      return <span key={i}>{part}</span>;
+      return <ChemistryRichText key={i} text={part} />;
     });
   };
 
@@ -65,7 +66,9 @@ export function ActiveRecall({ question, answer, examRef }: ActiveRecallProps) {
           <div className={`active-recall-new__answer-label ${answerLabelClass}`}>
             ▸ Klucz odpowiedzi
           </div>
-          <p className={`active-recall-new__answer-text ${answerTextClass}`}>{answer}</p>
+          <div className={`active-recall-new__answer-text ${answerTextClass}`}>
+            <ChemistryRichText text={answer} allowAutoEquationBlocks />
+          </div>
           {examRef && (
             <div className={`active-recall-new__examref ${examRefClass}`}>
               Źródło: {examRef}

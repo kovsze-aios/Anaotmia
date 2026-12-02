@@ -86,6 +86,10 @@ async function applyThemeAndOpen(context, theme, routePath) {
       await document.fonts.ready;
     }
   }, theme);
+  // Hide Next.js dev-only overlay badge in QA screenshots/clicks so bottom-left controls (Spis treści, Izoluj) remain clickable
+  await page.addStyleTag({
+    content: "nextjs-portal { display: none !important; pointer-events: none !important; }",
+  }).catch(() => {});
   await page.waitForTimeout(350);
   return page;
 }
@@ -262,6 +266,76 @@ async function openAtlasExplorer(page) {
   await page.waitForTimeout(800);
 }
 
+async function waitForAtlasReady(page, timeoutMs = 45000) {
+  await page.waitForFunction(() => Boolean(window.__atlasDebug?.()?.ready), null, { timeout: timeoutMs });
+}
+
+async function waitForAtlasSettled(page, timeoutMs = 6000) {
+  await page.waitForFunction(
+    () => {
+      const s = window.__atlasDebug?.();
+      return Boolean(s && s.ready && !s.animating);
+    },
+    null,
+    { timeout: timeoutMs },
+  ).catch(() => {});
+  await page.waitForTimeout(160);
+  return page.evaluate(() => window.__atlasDebug?.() ?? null);
+}
+
+function assertMobileIsolationBounds(snap, label, failures) {
+  if (!snap) {
+    failures.push(`[${label}] window.__atlasDebug() returned null`);
+    return;
+  }
+  const maxDim = Math.max(snap.width, snap.height);
+  if (
+    !snap.isolate ||
+    !snap.visible ||
+    snap.minX < 8 ||
+    snap.maxX > 382 ||
+    snap.minY < snap.topHudBottomPx - 2 ||
+    snap.maxY > snap.bottomInspectorTopPx + 2 ||
+    maxDim < 40
+  ) {
+    failures.push(`[${label}] Isolation framing out of safe bounds: ${JSON.stringify(snap)}`);
+  }
+}
+
+async function auditTheoryChemia(page, label, failures) {
+  const res = await page.evaluate(() => {
+    const text = document.body.innerText || "";
+    const missing = ["Chemia 1", "Chemia 2", "Chemia 3", "Chemia 4"].filter((t) => !text.includes(t));
+    return { missing };
+  });
+  if (res.missing.length > 0) {
+    failures.push(`[${label}] /theory/chemia missing domain titles: ${res.missing.join(", ")}`);
+  }
+}
+
+async function auditChemistryChapter(page, label, failures) {
+  const res = await page.evaluate(() => {
+    const blocks = document.querySelectorAll(".chem-equation-block").length;
+    const katex = document.querySelectorAll(".katex").length;
+    const errors = document.querySelectorAll(".katex-error").length;
+    return { blocks, katex, errors };
+  });
+  if (res.blocks < 1) failures.push(`[${label}] Expected >=1 .chem-equation-block, got ${res.blocks}`);
+  if (res.katex < 3) failures.push(`[${label}] Expected >=3 .katex nodes, got ${res.katex}`);
+  if (res.errors > 0) failures.push(`[${label}] Found ${res.errors} .katex-error nodes`);
+}
+
+const CHEM_AUDIT_CHAPTERS = [
+  [
+    "chemia-d2",
+    "/theory/chemia/chem2-czesc-12-pierwiastki-bloku-d-mangan-chrom-zelazo-miedz-i-zwiazki-kompleksowe",
+  ],
+  [
+    "chemia-d4",
+    "/theory/chemia/chem4-czesc-1-estry-estryfikacja-fischera-izotop-18o-i-hydroliza-kwasowa-oraz-zasadowa",
+  ],
+];
+
 async function main() {
   ensureCleanDir(SCREENSHOT_DIR);
 
@@ -304,12 +378,16 @@ async function main() {
         ["matura", "/matura"],
         ["matura-fizyka", "/matura/fizyka"],
         ["theory-biologia", "/theory/biologia"],
+        ["theory-chemia", "/theory/chemia"],
       ]) {
         const p = await applyThemeAndOpen(ctx100, theme, route);
         await checkCommonPageDefects(p, `${slug}-${theme}-d100`, failures);
         if (slug === "matura-fizyka") {
           const hasComingSoon = await p.locator("text=W przygotowaniu").first().isVisible().catch(() => false);
           if (!hasComingSoon) failures.push(`[${slug}-${theme}-d100] Missing 'W przygotowaniu' status`);
+        }
+        if (slug === "theory-chemia") {
+          await auditTheoryChemia(p, `${slug}-${theme}-d100`, failures);
         }
         await p.screenshot({ path: path.join(SCREENSHOT_DIR, `${slug}-${theme}-desktop100.png`), fullPage: false });
         if (slug === "home") {
@@ -326,6 +404,17 @@ async function main() {
           await p.screenshot({ path: path.join(SCREENSHOT_DIR, `kursy-cards-${theme}-desktop100.png`), fullPage: false });
         }
         await p.close();
+      }
+
+      // Desktop 100% Chemistry KaTeX chapters
+      for (const [chemSlug, chemRoute] of CHEM_AUDIT_CHAPTERS) {
+        const cp = await applyThemeAndOpen(ctx100, theme, chemRoute);
+        await checkCommonPageDefects(cp, `${chemSlug}-${theme}-d100`, failures);
+        await auditChemistryChapter(cp, `${chemSlug}-${theme}-d100`, failures);
+        await cp.locator(".chem-equation-block").first().evaluate((el) => el.scrollIntoView({ block: "center" })).catch(() => {});
+        await cp.waitForTimeout(200);
+        await cp.screenshot({ path: path.join(SCREENSHOT_DIR, `${chemSlug}-${theme}-desktop100.png`), fullPage: false });
+        await cp.close();
       }
 
       // Desktop 100% CKE Biologia 2024 page 4
@@ -345,13 +434,27 @@ async function main() {
       for (const [slug, route] of [
         ["home", "/"],
         ["theory", "/theory"],
+        ["theory-chemia", "/theory/chemia"],
         ["kursy", "/kursy"],
         ["matura", "/matura"],
       ]) {
         const p150 = await applyThemeAndOpen(ctx150, theme, route);
         await checkCommonPageDefects(p150, `${slug}-${theme}-d150`, failures);
+        if (slug === "theory-chemia") {
+          await auditTheoryChemia(p150, `${slug}-${theme}-d150`, failures);
+        }
         await p150.screenshot({ path: path.join(SCREENSHOT_DIR, `${slug}-${theme}-desktop150.png`), fullPage: false });
         await p150.close();
+      }
+
+      for (const [chemSlug, chemRoute] of CHEM_AUDIT_CHAPTERS) {
+        const cp150 = await applyThemeAndOpen(ctx150, theme, chemRoute);
+        await checkCommonPageDefects(cp150, `${chemSlug}-${theme}-d150`, failures);
+        await auditChemistryChapter(cp150, `${chemSlug}-${theme}-d150`, failures);
+        await cp150.locator(".chem-equation-block").first().evaluate((el) => el.scrollIntoView({ block: "center" })).catch(() => {});
+        await cp150.waitForTimeout(200);
+        await cp150.screenshot({ path: path.join(SCREENSHOT_DIR, `${chemSlug}-${theme}-desktop150.png`), fullPage: false });
+        await cp150.close();
       }
 
       const bioP150 = await applyThemeAndOpen(ctx150, theme, "/matura/biologia?arkusz=biologia-2024-maj-f2023");
@@ -383,6 +486,7 @@ async function main() {
       for (const [slug, route] of [
         ["home", "/"],
         ["theory", "/theory"],
+        ["theory-chemia", "/theory/chemia"],
         ["kursy", "/kursy"],
         ["matura", "/matura"],
         ["theory-fizyka", "/theory/fizyka#sekcja-matura"],
@@ -390,6 +494,9 @@ async function main() {
       ]) {
         const mp = await applyThemeAndOpen(ctxMob, theme, route);
         await checkCommonPageDefects(mp, `${slug}-${theme}-mob`, failures);
+        if (slug === "theory-chemia") {
+          await auditTheoryChemia(mp, `${slug}-${theme}-mob`, failures);
+        }
         if (slug === "theory-fizyka") {
           const coming = mp.locator("#sekcja-matura");
           await coming.scrollIntoViewIfNeeded().catch(() => {});
@@ -418,6 +525,17 @@ async function main() {
         await mp.close();
       }
 
+      // Mobile Chemistry KaTeX chapters
+      for (const [chemSlug, chemRoute] of CHEM_AUDIT_CHAPTERS) {
+        const cm = await applyThemeAndOpen(ctxMob, theme, chemRoute);
+        await checkCommonPageDefects(cm, `${chemSlug}-${theme}-mob`, failures);
+        await auditChemistryChapter(cm, `${chemSlug}-${theme}-mob`, failures);
+        await cm.locator(".chem-equation-block").first().evaluate((el) => el.scrollIntoView({ block: "center" })).catch(() => {});
+        await cm.waitForTimeout(200);
+        await cm.screenshot({ path: path.join(SCREENSHOT_DIR, `${chemSlug}-${theme}-mobile.png`), fullPage: false });
+        await cm.close();
+      }
+
       // Mobile CKE Biologia 2024 page 4
       const bioMob = await applyThemeAndOpen(ctxMob, theme, "/matura/biologia?arkusz=biologia-2024-maj-f2023");
       await openBio2024Page4(bioMob);
@@ -429,9 +547,10 @@ async function main() {
       await bioMob.screenshot({ path: path.join(SCREENSHOT_DIR, `bio2024-p4-${theme}-mobile.png`), fullPage: false });
       await bioMob.close();
 
-      // Mobile Atlas HUD + Tools Popover + Compact/Expanded Mobile Inspector
+      // Mobile Atlas HUD + Tools Popover + Compact/Expanded Mobile Inspector + 3-Structure Isolation Framing
       const atlasMob = await applyThemeAndOpen(ctxMob, theme, "/atlas");
       await openAtlasExplorer(atlasMob);
+      await waitForAtlasReady(atlasMob);
       await checkCommonPageDefects(atlasMob, `atlas-${theme}-mob`, failures);
       await auditAtlasLayout(atlasMob, `atlas-${theme}-mob`, failures);
       await atlasMob.screenshot({ path: path.join(SCREENSHOT_DIR, `atlas-${theme}-mobile.png`), fullPage: false });
@@ -447,29 +566,73 @@ async function main() {
         await atlasMob.waitForTimeout(200);
       }
 
-      // Trigger structure selection via Search ('Szukaj') inside Atlas (NOT Topbar GlobalSearch)
-      const searchBtn = atlasMob.locator("button[aria-label*='Szukaj'], button:has-text('Szukaj')").first();
-      if (await searchBtn.isVisible().catch(() => false)) {
-        await searchBtn.click();
-        await atlasMob.waitForSelector(".atlas-search-panel input", { timeout: 6000 }).catch(() => {});
-        const searchInput = atlasMob.locator(".atlas-search-panel input").first();
-        if (await searchInput.isVisible().catch(() => false)) {
-          await searchInput.fill("Serce");
-          await atlasMob.waitForSelector(".atlas-search-results [data-slot='combobox-item'], [data-slot='combobox-item']", { timeout: 8000 }).catch(() => {});
-          const firstItem = atlasMob.locator(".atlas-search-results [data-slot='combobox-item'], [data-slot='combobox-item']").first();
-          if (await firstItem.isVisible().catch(() => false)) {
-            await firstItem.click();
-            await atlasMob.waitForTimeout(450);
-            await auditAtlasLayout(atlasMob, `atlas-inspector-compact-${theme}-mob`, failures);
-            await atlasMob.screenshot({ path: path.join(SCREENSHOT_DIR, `atlas-inspector-compact-${theme}-mobile.png`), fullPage: false });
+      // Isolate 3 distinct anatomical structures via Atlas Search & verify mobile safe viewport bounds
+      for (const [isoSlug, queryText] of [
+        ["miesien-piersiowy", "Mięsień piersiowy większy"],
+        ["kosc-udowa", "Kość udowa"],
+        ["serce", "Serce"],
+      ]) {
+        const lessBtn = atlasMob.locator(".atlas-mobile-inspector button:has-text('Mniej')").first();
+        if (await lessBtn.isVisible().catch(() => false)) {
+          await lessBtn.click();
+          await atlasMob.waitForTimeout(200);
+        }
 
-            const moreBtn = atlasMob.locator(".atlas-mobile-inspector button:has-text('Więcej')").first();
-            if (await moreBtn.isVisible().catch(() => false)) {
-              await moreBtn.click();
-              await atlasMob.waitForTimeout(300);
-              await auditAtlasLayout(atlasMob, `atlas-inspector-expanded-${theme}-mob`, failures);
-              await atlasMob.screenshot({ path: path.join(SCREENSHOT_DIR, `atlas-inspector-expanded-${theme}-mobile.png`), fullPage: false });
-            }
+        const searchBtn = atlasMob.locator("button[aria-label*='Szukaj'], button:has-text('Szukaj')").first();
+        await searchBtn.click();
+        await atlasMob.waitForSelector(".atlas-search-panel input", { timeout: 6000 });
+        const searchInput = atlasMob.locator(".atlas-search-panel input").first();
+        await searchInput.fill(queryText);
+        await atlasMob.waitForSelector(".atlas-search-results [data-slot='combobox-item'], [data-slot='combobox-item']", { timeout: 8000 });
+        const firstItem = atlasMob.locator(".atlas-search-results [data-slot='combobox-item'], [data-slot='combobox-item']").first();
+        await firstItem.click();
+        await atlasMob.waitForSelector(".atlas-mobile-inspector", { timeout: 6000 });
+        await atlasMob.waitForTimeout(200);
+
+        const preSnap = await atlasMob.evaluate(() => window.__atlasDebug?.() ?? null);
+        if (!preSnap?.isolate) {
+          const isoBtn = atlasMob.locator(".atlas-mobile-inspector button:has-text('Izoluj')").first();
+          await isoBtn.click();
+        }
+        await atlasMob.waitForTimeout(220);
+        const snap = await waitForAtlasSettled(atlasMob);
+        assertMobileIsolationBounds(snap, `atlas-isolate-${isoSlug}-${theme}-mob`, failures);
+        await auditAtlasLayout(atlasMob, `atlas-isolate-${isoSlug}-${theme}-mob`, failures);
+        await atlasMob.screenshot({
+          path: path.join(SCREENSHOT_DIR, `atlas-isolate-mobile-${isoSlug}-${theme}.png`),
+          fullPage: false,
+        });
+
+        if (isoSlug === "serce") {
+          for (const viewKey of ["side", "top"]) {
+            const viewBtn = atlasMob.locator(`.atlas-view-controls button[data-view='${viewKey}']`).first();
+            await viewBtn.click();
+            await atlasMob.waitForTimeout(220);
+            const vSnap = await waitForAtlasSettled(atlasMob);
+            assertMobileIsolationBounds(vSnap, `atlas-isolate-${isoSlug}-${viewKey}-${theme}-mob`, failures);
+            await atlasMob.screenshot({
+              path: path.join(SCREENSHOT_DIR, `atlas-isolate-mobile-${viewKey}-${theme}.png`),
+              fullPage: false,
+            });
+          }
+
+          await atlasMob.locator(".atlas-view-controls button[data-view='three-quarter']").first().click();
+          await atlasMob.waitForTimeout(220);
+          await waitForAtlasSettled(atlasMob);
+          await atlasMob.screenshot({
+            path: path.join(SCREENSHOT_DIR, `atlas-inspector-compact-${theme}-mobile.png`),
+            fullPage: false,
+          });
+
+          const moreBtn = atlasMob.locator(".atlas-mobile-inspector button:has-text('Więcej')").first();
+          if (await moreBtn.isVisible().catch(() => false)) {
+            await moreBtn.click();
+            await atlasMob.waitForTimeout(300);
+            await auditAtlasLayout(atlasMob, `atlas-inspector-expanded-${theme}-mob`, failures);
+            await atlasMob.screenshot({
+              path: path.join(SCREENSHOT_DIR, `atlas-inspector-expanded-${theme}-mobile.png`),
+              fullPage: false,
+            });
           }
         }
       }

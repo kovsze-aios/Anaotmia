@@ -169,6 +169,7 @@ export interface ClippingState {
 
 export interface SceneState {
   inspectorOpen?: boolean;
+  inspectorExpanded?: boolean;
   explode: number;
   /** 0 = all layers intact, 1 = superficial layers peeled to deep core. */
   peelDepth?: number;

@@ -38,6 +38,10 @@ import {
   getPdfOverlaysForPage,
 } from "@/data/cke-exams";
 import { CkeStatusBadge } from "./CkeFormulaControls";
+import {
+  ChemistryRichHtml,
+  ChemistryRichText,
+} from "@/components/textbook/ChemicalEquationBlock";
 
 /**
  * Inside each chapter: NOIR callout box showing official CKE section code,
@@ -375,9 +379,9 @@ export function CkeLemoSolutionPlayer({
               <CheckCircle2 className="size-3.5 text-slate-800 dark:text-zinc-200" aria-hidden="true" />
               Oficjalne kryteria oceniania CKE:
             </p>
-            <p className="whitespace-pre-line rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-900 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-100">
-              {officialAnswerKey}
-            </p>
+            <div className="whitespace-pre-line rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-900 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-100">
+              <ChemistryRichText text={officialAnswerKey} allowAutoEquationBlocks />
+            </div>
             {officialKeyCropUrl && (
               <div className="rounded-xl border border-slate-200 bg-white p-2 dark:border-[#222227]">
                 <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
@@ -411,9 +415,9 @@ export function CkeLemoSolutionPlayer({
                     <h4 className="mb-1.5 text-xs font-semibold text-slate-900 dark:text-zinc-100">
                       {step.title}
                     </h4>
-                    <div
+                    <ChemistryRichHtml
+                      html={step.explanationHtml}
                       className="prose prose-xs dark:prose-invert max-w-none leading-relaxed text-slate-700 dark:text-zinc-300"
-                      dangerouslySetInnerHTML={{ __html: step.explanationHtml }}
                     />
                   </li>
                 ))}
@@ -492,9 +496,9 @@ function SubTaskBlock({
         </span>
       </div>
 
-      <div
+      <ChemistryRichHtml
+        html={subTask.promptHtml}
         className="prose prose-sm dark:prose-invert max-w-none leading-relaxed text-slate-800 dark:text-zinc-200"
-        dangerouslySetInnerHTML={{ __html: subTask.promptHtml }}
       />
 
       {subTask.interactiveTableData && (
@@ -566,9 +570,9 @@ export function ExamTaskCard({
       </div>
 
       {showParentPrompt && (
-        <div
+        <ChemistryRichHtml
+          html={task.promptHtml}
           className="prose prose-sm dark:prose-invert max-w-none leading-relaxed text-slate-800 dark:text-zinc-200"
-          dangerouslySetInnerHTML={{ __html: task.promptHtml }}
         />
       )}
 
@@ -589,14 +593,14 @@ export function ExamTaskCard({
       ) : singleSub ? (
         <div className="mt-3">
           {!showParentPrompt ? (
-            <div
+            <ChemistryRichHtml
+              html={singleSub.promptHtml}
               className="prose prose-sm dark:prose-invert max-w-none leading-relaxed text-slate-800 dark:text-zinc-200"
-              dangerouslySetInnerHTML={{ __html: singleSub.promptHtml }}
             />
           ) : (
-            <div
+            <ChemistryRichHtml
+              html={singleSub.promptHtml}
               className="prose prose-sm dark:prose-invert mt-2 max-w-none rounded-xl border border-slate-200 bg-slate-50/80 p-3 leading-relaxed text-slate-800 dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-200"
-              dangerouslySetInnerHTML={{ __html: singleSub.promptHtml }}
             />
           )}
           {singleSub.interactiveTableData && (
@@ -1126,13 +1130,16 @@ export function CkeSolvedPdfPageOverlay({
                       )}
                     </div>
                   </div>
-                  <p className="whitespace-pre-line font-medium leading-relaxed text-slate-900 dark:text-zinc-100">
-                    {ann.combinedAnswers.join(" • ")}
-                  </p>
+                  <div className="whitespace-pre-line font-medium leading-relaxed text-slate-900 dark:text-zinc-100">
+                    <ChemistryRichText
+                      text={ann.combinedAnswers.join(" • ")}
+                      allowAutoEquationBlocks
+                    />
+                  </div>
                   {ann.marginNote && (
-                    <p className="mt-1.5 border-t border-slate-200 pt-1.5 text-[11px] leading-relaxed text-slate-600 dark:border-[#222227] dark:text-zinc-400">
-                      {ann.marginNote}
-                    </p>
+                    <div className="mt-1.5 border-t border-slate-200 pt-1.5 text-[11px] leading-relaxed text-slate-600 dark:border-[#222227] dark:text-zinc-400">
+                      <ChemistryRichText text={ann.marginNote} />
+                    </div>
                   )}
                   <RelatedChapterPill chapter={relatedChapter} />
                 </div>

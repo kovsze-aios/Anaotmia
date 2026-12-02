@@ -10,6 +10,7 @@ import type { TextbookSection, ContentBlock } from "@/server/models";
 import type { TextbookFigure } from "@/types/textbook-figures";
 import { formatOcrText, getSectionWordCount, uniqueId } from "@/lib/textbookFormatting";
 import { AnatomicalTextLinker, AnatomyRichText } from "./textbook/AnatomyRichText";
+import { ChemistryRichHtml, ChemistryRichText } from "./textbook/ChemicalEquationBlock";
 import { TextbookFigureCard } from "./textbook/TextbookFigureCard";
 import { getFiguresForChapter } from "@/data/textbook-figures";
 
@@ -337,9 +338,17 @@ export function TextbookContent({
           <div className="mb-6 prose prose-sm md:prose-base prose-slate dark:prose-invert max-w-none text-justify">
             {section.summary.split('\n').map((line, idx) => {
               if (line.trim().startsWith('-')) {
-                return <li key={idx} className="ml-4 list-disc">{line.replace(/^-\s*/, '')}</li>;
+                return (
+                  <li key={idx} className="ml-4 list-disc">
+                    <ChemistryRichText text={line.replace(/^-\s*/, '')} />
+                  </li>
+                );
               }
-              return <p key={idx}>{line}</p>;
+              return (
+                <p key={idx}>
+                  <ChemistryRichText text={line} allowAutoEquationBlocks />
+                </p>
+              );
             })}
           </div>
         )}
@@ -391,10 +400,10 @@ export function TextbookContent({
                         className="prose prose-sm md:prose-base prose-zinc dark:prose-invert max-w-none text-justify leading-relaxed"
                       />
                     ) : (
-                      <div
+                      <ChemistryRichHtml
                         key={`html-${segIdx}`}
+                        html={seg.html}
                         className="prose prose-sm md:prose-base prose-zinc dark:prose-invert max-w-none text-justify leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: seg.html }}
                       />
                     ),
                   )}

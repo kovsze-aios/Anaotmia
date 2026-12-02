@@ -20,8 +20,8 @@ describe("chemia repository", () => {
    * still carrying contents-page dot leaders, both of which reached the
    * sidebar and the table of contents.
    */
-  it("exposes only generated Bielański domains", () => {
-    expect(chemiaDomains.length).toBeGreaterThan(0);
+  it("exposes 4 balanced Chemistry domains with valid chemN-czesc- section IDs", () => {
+    expect(chemiaDomains).toHaveLength(4);
     for (const domain of chemiaDomains) {
       expect(domain.sections.length, domain.id).toBeGreaterThan(0);
       for (const section of domain.sections) {

@@ -1381,6 +1381,139 @@ function SchematicArtwork({
         </g>
       )}
 
+      {/* 39. Iloczyn rozpuszczalności Kso i wytrącanie osadu */}
+      {theme === "solubility-product-kso" && (
+        <g>
+          {/* Kryształ soli i równowaga po lewej */}
+          <rect x="8" y="20" width="38" height="62" rx="2.5" fill="var(--fig-panel)" stroke="var(--fig-line)" strokeWidth="0.8" />
+          <text x="27" y="27" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.5" fontWeight="700">Osad ⇌ Jony (aq)</text>
+          {/* Krystaliczny blok osadu na dnie zlewki */}
+          <rect x="13" y="64" width="28" height="12" rx="1.5" fill="var(--fig-surface)" stroke="var(--fig-stroke)" strokeWidth="0.8" />
+          <text x="27" y="71.2" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.3">AgCl(s), BaSO₄(s)</text>
+          {/* Rozproszone jony w roztworze */}
+          <circle cx="19" cy="40" r="3.4" fill="var(--fig-surface)" stroke="var(--fig-ink)" strokeWidth="0.7" />
+          <text x="19" y="40.9" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.1">Ag⁺</text>
+          <circle cx="34" cy="46" r="3.6" fill="var(--fig-surface)" stroke="var(--fig-stroke)" strokeWidth="0.7" />
+          <text x="34" y="46.9" textAnchor="middle" fill="var(--fig-stroke)" fontSize="2.1">Cl⁻</text>
+          {/* Strzałki równowagi */}
+          <line x1="23" y1="62" x2="23" y2="51" stroke="var(--fig-ink)" strokeWidth="0.9" />
+          <line x1="30" y1="51" x2="30" y2="62" stroke="var(--fig-sub)" strokeWidth="0.9" />
+
+          {/* Wykres Ij vs Kso po prawej */}
+          <rect x="52" y="20" width="40" height="62" rx="2.5" fill="var(--fig-surface)" stroke="var(--fig-rule)" strokeWidth="0.75" />
+          <text x="72" y="27" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.5" fontWeight="700">Kryterium Iⱼ vs Kₛₒ</text>
+          <rect x="56" y="34" width="32" height="13" rx="1.5" fill="var(--fig-panel)" stroke="var(--fig-stroke)" strokeWidth="0.7" />
+          <text x="72" y="39.5" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.3" fontWeight="700">Iⱼ ＞ Kₛₒ → OSAD</text>
+          <text x="72" y="44" textAnchor="middle" fill="var(--fig-sub)" fontSize="2">roztwór przesycony</text>
+          <rect x="56" y="51" width="32" height="12" rx="1.5" fill="var(--fig-panel)" stroke="var(--fig-line)" strokeWidth="0.6" />
+          <text x="72" y="57.8" textAnchor="middle" fill="var(--fig-stroke)" fontSize="2.2">Iⱼ ≤ Kₛₒ → brak osadu</text>
+          <text x="72" y="71" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.2">AB: S² | AB₂: 4S³ | AB₃: 27S⁴</text>
+          <text x="72" y="77" textAnchor="middle" fill="var(--fig-sub)" fontSize="2">Efekt wspólnego jonu: S↓</text>
+        </g>
+      )}
+
+      {/* 40. Barwy związków Mn i Cr w reakcjach redoks oraz równowagi pH */}
+      {theme === "redox-mn-cr-ph" && (
+        <g>
+          {/* Lewy boks startowy: MnO4- */}
+          <rect x="8" y="37" width="22" height="22" rx="3" fill="var(--fig-panel)" stroke="var(--fig-ink)" strokeWidth="1" />
+          <text x="19" y="46" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.8" fontWeight="700">MnO₄⁻ (+VII)</text>
+          <text x="19" y="52.5" textAnchor="middle" fill="var(--fig-stroke)" fontSize="2.2">Fioletowy r-r</text>
+
+          {/* 3 ścieżki pH dla Mn */}
+          <line x1="30" y1="42" x2="48" y2="23" stroke="var(--fig-ink)" strokeWidth="0.9" />
+          <line x1="30" y1="48" x2="48" y2="48" stroke="var(--fig-line)" strokeWidth="0.9" />
+          <line x1="30" y1="54" x2="48" y2="73" stroke="var(--fig-sub)" strokeWidth="0.9" />
+
+          <rect x="49" y="13" width="43" height="17" rx="2" fill="var(--fig-panel)" stroke="var(--fig-line)" strokeWidth="0.7" />
+          <text x="70.5" y="20" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.4" fontWeight="700">H⁺ (+5e⁻) → Mn²⁺ (+II)</text>
+          <text x="70.5" y="25.5" textAnchor="middle" fill="var(--fig-sub)" fontSize="2.1">Bezbarwny / jasnoróżowy</text>
+
+          <rect x="49" y="39" width="43" height="17" rx="2" fill="var(--fig-panel)" stroke="var(--fig-line)" strokeWidth="0.7" />
+          <text x="70.5" y="46" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.4" fontWeight="700">pH ≈ 7 (+3e⁻) → MnO₂↓ (+IV)</text>
+          <text x="70.5" y="51.5" textAnchor="middle" fill="var(--fig-sub)" fontSize="2.1">Brunatny osad</text>
+
+          <rect x="49" y="64" width="43" height="17" rx="2" fill="var(--fig-panel)" stroke="var(--fig-line)" strokeWidth="0.7" />
+          <text x="70.5" y="71" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.4" fontWeight="700">stęż. OH⁻ (+1e⁻) → MnO₄²⁻ (+VI)</text>
+          <text x="70.5" y="76.5" textAnchor="middle" fill="var(--fig-sub)" fontSize="2.1">Roztwór zielony</text>
+
+          {/* Dolny pasek Chromu */}
+          <rect x="8" y="86" width="84" height="9" rx="1.5" fill="var(--fig-surface)" stroke="var(--fig-grid)" strokeWidth="0.6" />
+          <text x="50" y="91.8" textAnchor="middle" fill="var(--fig-stroke)" fontSize="2.2">CrO₄²⁻ (żółty) + H⁺ ⇌ Cr₂O₇²⁻ (pomar.) → redukcja do Cr³⁺ (zielony)</text>
+        </g>
+      )}
+
+      {/* 41. Szlak syntez organicznych CKE */}
+      {theme === "organic-synthesis-pathway" && (
+        <g>
+          {/* Górny ciąg główny: Alkan -> R-Br -> Alkohol I -> Aldehyd -> Kwas -> Ester */}
+          <rect x="8" y="22" width="17" height="13" rx="2" fill="var(--fig-panel)" stroke="var(--fig-line)" strokeWidth="0.75" />
+          <text x="16.5" y="29.8" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.4">R–H / R–Br</text>
+
+          <line x1="25" y1="28.5" x2="33" y2="28.5" stroke="var(--fig-ink)" strokeWidth="0.9" />
+          <text x="29" y="20" textAnchor="middle" fill="var(--fig-sub)" fontSize="1.9">NaOH/H₂O</text>
+
+          <rect x="33" y="22" width="17" height="13" rx="2" fill="var(--fig-panel)" stroke="var(--fig-stroke)" strokeWidth="0.8" />
+          <text x="41.5" y="29.8" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.4">R–CH₂OH</text>
+
+          <line x1="50" y1="28.5" x2="58" y2="28.5" stroke="var(--fig-ink)" strokeWidth="0.9" />
+          <text x="54" y="20" textAnchor="middle" fill="var(--fig-sub)" fontSize="1.9">CuO, T</text>
+
+          <rect x="58" y="22" width="16" height="13" rx="2" fill="var(--fig-panel)" stroke="var(--fig-stroke)" strokeWidth="0.8" />
+          <text x="66" y="29.8" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.4">R–CHO</text>
+
+          <line x1="74" y1="28.5" x2="80" y2="28.5" stroke="var(--fig-ink)" strokeWidth="0.9" />
+          <rect x="80" y="22" width="14" height="13" rx="2" fill="var(--fig-panel)" stroke="var(--fig-ink)" strokeWidth="0.9" />
+          <text x="87" y="29.8" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.4">R–COOH</text>
+
+          {/* Gałąź dolna: eliminacja i estryfikacja */}
+          <line x1="16.5" y1="35" x2="16.5" y2="54" stroke="var(--fig-sub)" strokeWidth="0.9" strokeDasharray="2 1" />
+          <rect x="8" y="54" width="32" height="14" rx="2" fill="var(--fig-surface)" stroke="var(--fig-line)" strokeWidth="0.7" />
+          <text x="24" y="60.5" textAnchor="middle" fill="var(--fig-stroke)" fontSize="2.3">KOH / EtOH → Alken (Zajcew)</text>
+          <text x="24" y="65" textAnchor="middle" fill="var(--fig-sub)" fontSize="2">+ HBr → haloalkan (Markownikow)</text>
+
+          <line x1="87" y1="35" x2="87" y2="54" stroke="var(--fig-ink)" strokeWidth="0.9" />
+          <line x1="41.5" y1="35" x2="66" y2="54" stroke="var(--fig-ink)" strokeWidth="0.9" />
+          <rect x="54" y="54" width="38" height="14" rx="2" fill="var(--fig-panel)" stroke="var(--fig-ink)" strokeWidth="0.8" />
+          <text x="73" y="60.5" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.4" fontWeight="700">Ester R–COO–R&apos;</text>
+          <text x="73" y="65" textAnchor="middle" fill="var(--fig-sub)" fontSize="2">H⁺ (⇌) vs NaOH (zmydlanie 100%)</text>
+
+          <text x="50" y="83" textAnchor="middle" fill="var(--fig-stroke)" fontSize="2.3">Tollens/Trommer (+): tylko R–CHO i HCOOH | Cu(OH)₂ zimno: polihydroksyalkohole</text>
+        </g>
+      )}
+
+      {/* 42. Cyklizacja glukozy (Haworth α/β) i jon obojnaczy przy pI */}
+      {theme === "saccharides-haworth-zwitterion" && (
+        <g>
+          {/* Górny panel: Pierścień piranozowy Hawortha */}
+          <polygon points="18,34 32,24 54,24 64,34 54,46 32,46" fill="var(--fig-panel)" stroke="var(--fig-ink)" strokeWidth="1" />
+          <circle cx="54" cy="24" r="3" fill="var(--fig-surface)" stroke="var(--fig-stroke)" strokeWidth="0.7" />
+          <text x="54" y="24.9" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.2">O</text>
+          <text x="68" y="34" fill="var(--fig-ink)" fontSize="2.4" fontWeight="700">C1 (anomer)</text>
+          <line x1="64" y1="34" x2="64" y2="47" stroke="var(--fig-ink)" strokeWidth="0.9" />
+          <text x="75" y="47" fill="var(--fig-stroke)" fontSize="2.2">α: –OH w dół</text>
+          <line x1="64" y1="34" x2="64" y2="21" stroke="var(--fig-sub)" strokeWidth="0.9" strokeDasharray="1.5 1" />
+          <text x="75" y="21" fill="var(--fig-sub)" fontSize="2.2">β: –OH w górę</text>
+          <text x="15" y="21" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.2">C6: –CH₂OH</text>
+          <line x1="18" y1="34" x2="18" y2="24" stroke="var(--fig-ink)" strokeWidth="0.9" />
+
+          {/* Dolny panel: Aminokwas i pI */}
+          <rect x="8" y="56" width="84" height="32" rx="2.5" fill="var(--fig-surface)" stroke="var(--fig-rule)" strokeWidth="0.75" />
+          <text x="50" y="63" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.5" fontWeight="700">Równowaga jonowa aminokwasu względem pI</text>
+          <rect x="12" y="68" width="22" height="14" rx="1.5" fill="var(--fig-panel)" stroke="var(--fig-line)" strokeWidth="0.6" />
+          <text x="23" y="74.2" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.2">Kation (+)</text>
+          <text x="23" y="79" textAnchor="middle" fill="var(--fig-sub)" fontSize="2">pH ＜ pI → katoda</text>
+
+          <rect x="39" y="68" width="22" height="14" rx="1.5" fill="var(--fig-panel)" stroke="var(--fig-ink)" strokeWidth="0.9" />
+          <text x="50" y="74.2" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.2" fontWeight="700">Jon obojnaczy</text>
+          <text x="50" y="79" textAnchor="middle" fill="var(--fig-stroke)" fontSize="2">pH = pI (stop)</text>
+
+          <rect x="66" y="68" width="22" height="14" rx="1.5" fill="var(--fig-panel)" stroke="var(--fig-line)" strokeWidth="0.6" />
+          <text x="77" y="74.2" textAnchor="middle" fill="var(--fig-ink)" fontSize="2.2">Anion (−)</text>
+          <text x="77" y="79" textAnchor="middle" fill="var(--fig-sub)" fontSize="2">pH ＞ pI → anoda</text>
+        </g>
+      )}
+
       {/* Generic fallback geometric circle */}
       {theme === "generic" && (
         <circle

@@ -3665,3 +3665,13 @@ main hr {
     min-width: 0;
   }
 }
+
+/* ===== Chemistry KaTeX / mhchem inside scrollable blocks ===== */
+.chem-eq-scroll .katex-display {
+  margin: 0.15rem 0 !important;
+  text-align: left !important;
+}
+
+.chem-eq-scroll .katex-display > .katex {
+  text-align: left !important;
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Caveat } from "next/font/google";
 import localFont from "next/font/local";
 import { I18nProvider } from "@/i18n";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://sportnotes.pl";

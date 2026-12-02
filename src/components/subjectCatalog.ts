@@ -214,8 +214,8 @@ export const SUBJECT_CARDS: {
     href: "/theory/chemia",
     icon: "🧪",
     color: "#6a1b9a",
-    domainCount: 3,
-    topicCount: 193,
+    domainCount: 4,
+    topicCount: 231,
   },
   {
     key: "physics",

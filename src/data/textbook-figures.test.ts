@@ -13,13 +13,13 @@ import {
 } from "./textbook-figures";
 
 describe("Interactive Textbook Figures Engine", () => {
-  it("provides the 38 cross-subject figures across Anatomy, Physiology, Biology, Chemistry, Physics, and OER departments", () => {
+  it("provides the 42 cross-subject figures across Anatomy, Physiology, Biology, Chemistry, Physics, and OER departments", () => {
     expect(ANATOMIA_TEXTBOOK_FIGURES).toHaveLength(8);
     expect(FIZJOLOGIA_TEXTBOOK_FIGURES).toHaveLength(5);
     expect(BIOLOGIA_TEXTBOOK_FIGURES).toHaveLength(7);
-    expect(CHEMIA_TEXTBOOK_FIGURES).toHaveLength(7);
+    expect(CHEMIA_TEXTBOOK_FIGURES).toHaveLength(11);
     expect(OER_TEXTBOOK_FIGURES).toHaveLength(11);
-    expect(ALL_TEXTBOOK_FIGURES).toHaveLength(38);
+    expect(ALL_TEXTBOOK_FIGURES).toHaveLength(42);
 
     const osteonFigs = getFiguresForChapter({
       subject: "anatomia",
