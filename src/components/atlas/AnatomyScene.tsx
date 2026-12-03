@@ -729,7 +729,7 @@ export default function AnatomyScene({
             1,
           ),
         );
-        g.boundingBox = bounds[i].clone();
+        g.computeBoundingBox();
         g.computeBoundingSphere();
         const pick = new T.Mesh(g);
         pick.matrixAutoUpdate = false;
@@ -822,14 +822,13 @@ export default function AnatomyScene({
     };
 
     /**
-     * Exact world-space bounding box across visible meshes in `selectedIds`.
+     * Exact world-space bounding box across actually loaded/visible isolated meshes.
      * Updates scene matrices first and enforces minimum non-zero extents so tiny
      * nerves/ligaments never clip camera.near or produce NaN projections.
      */
     const computeIsolatedWorldBox = (selectedIds: string[]) => {
       scene.updateMatrixWorld(true);
       const box = new T.Box3();
-      const meshBox = new T.Box3();
       const offsetVec = new T.Vector3();
       const selectedSet = new Set(selectedIds);
       atlas.parts.forEach((p, i) => {
@@ -838,15 +837,13 @@ export default function AnatomyScene({
         const mesh = pickers[i];
         if (mesh) {
           mesh.position.copy(offsetVec);
-          mesh.updateMatrix();
-          mesh.updateMatrixWorld(true);
-          meshBox.setFromObject(mesh);
-          if (!meshBox.isEmpty()) {
-            box.union(meshBox);
-            return;
-          }
+          mesh.rotation.set(0, 0, 0);
+          mesh.scale.set(1, 1, 1);
+          mesh.updateWorldMatrix(true, true);
+          box.expandByObject(mesh);
+        } else {
+          box.union(bounds[i].clone().translate(offsetVec));
         }
-        box.union(bounds[i].clone().translate(offsetVec));
       });
       if (box.isEmpty()) return null;
       const center = box.getCenter(new T.Vector3());
@@ -872,14 +869,15 @@ export default function AnatomyScene({
     };
 
     const measureSafeViewport = (s: SceneState) => {
-      const w = Math.max(1, el.clientWidth);
-      const h = Math.max(1, el.clientHeight);
+      const canvasWidth = Math.max(1, el.clientWidth);
+      const canvasHeight = Math.max(1, el.clientHeight);
       const canvasRect = renderer.domElement.getBoundingClientRect();
-      const mobile = w < 768;
-      const landscape = w > h && h <= 600;
+      const studioRoot = (el.closest(".atlas-studio") as HTMLElement | null) ?? document;
+      const mobile = canvasWidth < 768;
+      const landscape = canvasWidth > canvasHeight && canvasHeight <= 600;
 
       const visibleRect = (selector: string) => {
-        const node = document.querySelector<HTMLElement>(selector);
+        const node = studioRoot.querySelector<HTMLElement>(selector);
         if (!node) return null;
         const cs = window.getComputedStyle(node);
         if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") {
@@ -906,7 +904,11 @@ export default function AnatomyScene({
           topCandidates.length > 0
             ? Math.max(...topCandidates.map((r) => r.bottom))
             : 104;
-        const topHudBottomPx = T.MathUtils.clamp(rawTopHudBottom, 64, h * 0.42);
+        const topHudBottomPx = T.MathUtils.clamp(
+          rawTopHudBottom,
+          64,
+          canvasHeight * 0.42,
+        );
 
         const bottomCandidates = [
           visibleRect(".atlas-mobile-inspector"),
@@ -915,60 +917,71 @@ export default function AnatomyScene({
         const rawBottomTop =
           bottomCandidates.length > 0
             ? Math.min(...bottomCandidates.map((r) => r.top))
-            : h - 140;
+            : canvasHeight - 140;
         const bottomInspectorTopPx = T.MathUtils.clamp(
           rawBottomTop,
-          topHudBottomPx + 140,
-          h - 16,
+          topHudBottomPx + 160,
+          canvasHeight - 12,
         );
 
         const viewRail = visibleRect(".atlas-view-controls");
-        const left = 16;
+        const left = 12;
         const right = viewRail
-          ? Math.max(w * 0.68, Math.min(w - 16, viewRail.left - 10))
-          : w - 16;
-        const padY = 14;
-        const top = topHudBottomPx + padY;
-        const bottom = Math.max(top + 120, bottomInspectorTopPx - padY);
+          ? Math.max(canvasWidth * 0.68, Math.min(canvasWidth - 12, viewRail.left - 8))
+          : canvasWidth - 12;
+        const top = topHudBottomPx + 12;
+        const bottom = Math.max(top + 120, bottomInspectorTopPx - 12);
+        const safeHeightPx = Math.max(160, bottom - top);
+        const safeWidthPx = Math.max(120, right - left);
 
         return {
-          w,
-          h,
+          w: canvasWidth,
+          h: canvasHeight,
           left,
           right,
           top,
           bottom,
+          safeWidthPx,
+          safeHeightPx,
+          safeCenterX: (left + right) / 2,
+          safeCenterY: (top + bottom) / 2,
           topHudBottomPx,
           bottomInspectorTopPx,
         };
       }
 
       let left = 24;
-      let right = w - 24;
-      let top = landscape ? 88 : 112;
-      let bottom = landscape ? h - 118 : h - 156;
+      let right = canvasWidth - 24;
+      const top = landscape ? 88 : 112;
+      const bottom = landscape ? canvasHeight - 118 : canvasHeight - 156;
       const viewRail = visibleRect(".atlas-view-controls");
       if (s.inspectorOpen) {
         const detail = visibleRect(".atlas-detail-sheet");
         if (landscape) {
-          right = detail ? Math.min(right, detail.left - 16) : w - 335;
+          right = detail ? Math.min(right, detail.left - 16) : canvasWidth - 335;
         } else {
-          right = detail ? Math.min(right, detail.left - 18) : w - 370;
+          right = detail ? Math.min(right, detail.left - 18) : canvasWidth - 370;
           const layers = visibleRect(".atlas-layers-panel");
-          left = layers ? Math.max(left, layers.right + 18) : w > 1100 ? 285 : 25;
+          left = layers ? Math.max(left, layers.right + 18) : canvasWidth > 1100 ? 285 : 25;
         }
       } else if (viewRail) {
         right = Math.min(right, viewRail.left - 14);
       }
+      const clampedRight = Math.max(left + 140, right);
+      const clampedBottom = Math.max(top + 120, bottom);
       return {
-        w,
-        h,
+        w: canvasWidth,
+        h: canvasHeight,
         left,
-        right: Math.max(left + 140, right),
+        right: clampedRight,
         top,
-        bottom: Math.max(top + 120, bottom),
+        bottom: clampedBottom,
+        safeWidthPx: Math.max(140, clampedRight - left),
+        safeHeightPx: Math.max(120, clampedBottom - top),
+        safeCenterX: (left + clampedRight) / 2,
+        safeCenterY: (top + clampedBottom) / 2,
         topHudBottomPx: top,
-        bottomInspectorTopPx: bottom,
+        bottomInspectorTopPx: clampedBottom,
       };
     };
 
@@ -980,49 +993,43 @@ export default function AnatomyScene({
       const box = computeIsolatedWorldBox(selectedIds);
       if (!box) return;
       const center = box.getCenter(new T.Vector3());
-      const { w, h, left, right, top, bottom } = measureSafeViewport(
-        latest.current,
-      );
-      const safeW = Math.max(120, right - left);
-      const safeH = Math.max(110, bottom - top);
+      const {
+        w: canvasWidth,
+        h: canvasHeight,
+        safeWidthPx,
+        safeHeightPx,
+        safeCenterX,
+        safeCenterY,
+      } = measureSafeViewport(latest.current);
 
-      // Center camera optical target inside the unobstructed canvas sub-window
-      camera.setViewOffset(
-        w,
-        h,
-        w / 2 - (left + right) / 2,
-        h / 2 - (top + bottom) / 2,
-        w,
-        h,
-      );
+      // Clear any stale frustum offset — framing uses pure symmetric projection + bounded cameraUp shift.
+      camera.clearViewOffset();
 
-      const isoDir = resolveViewDirection(
+      const viewDir = resolveViewDirection(
         viewMode,
-        new T.Vector3(0.2, 0.1, 1),
-        center.x < -0.05 ? -1 : 1,
-        0.15,
+        new T.Vector3(center.x < -0.04 ? -0.34 : 0.34, 0.1, 1),
+        center.x < -0.04 ? -1 : 1,
+        0.14,
       );
       const worldUp =
-        Math.abs(isoDir.y) > 0.96
+        Math.abs(viewDir.y) > 0.95
           ? new T.Vector3(0, 0, -1)
           : new T.Vector3(0, 1, 0);
       const camRight = new T.Vector3()
-        .crossVectors(worldUp, isoDir)
+        .crossVectors(worldUp, viewDir)
         .normalize();
-      const camUp = new T.Vector3().crossVectors(isoDir, camRight).normalize();
+      const camUp = new T.Vector3().crossVectors(viewDir, camRight).normalize();
 
-      const vFov = T.MathUtils.degToRad(camera.fov);
-      const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
-      const tanV = Math.tan(vFov / 2);
-      const tanH = Math.tan(hFov / 2);
-      const safeRatioH = Math.max(0.22, safeH / h);
-      const safeRatioW = Math.max(0.25, safeW / w);
-      const paddingFactor = camera.aspect < 0.75 ? 1.5 : 1.35;
+      const vFovRad = T.MathUtils.degToRad(camera.fov);
+      const tanHalfV = Math.tan(vFovRad / 2);
+      const hFovRad = 2 * Math.atan(tanHalfV * camera.aspect);
+      const tanHalfH = Math.tan(hFovRad / 2);
+      const safeVFrac = Math.max(0.22, safeHeightPx / canvasHeight);
+      const safeHFrac = Math.max(0.25, safeWidthPx / canvasWidth);
 
-      let halfW = 0.02;
-      let halfH = 0.02;
-      let halfD = 0.02;
-      let reqDist = 0.09;
+      let maxHalfW = 0.02;
+      let maxHalfH = 0.02;
+      let maxHalfD = 0.02;
       const corner = new T.Vector3();
 
       for (let c = 0; c < 8; c++) {
@@ -1031,29 +1038,49 @@ export default function AnatomyScene({
           (c & 2 ? box.max.y : box.min.y) - center.y,
           (c & 4 ? box.max.z : box.min.z) - center.z,
         );
-        const rx = Math.abs(corner.dot(camRight));
-        const uy = Math.abs(corner.dot(camUp));
-        const dz = corner.dot(isoDir);
-        halfW = Math.max(halfW, rx);
-        halfH = Math.max(halfH, uy);
-        halfD = Math.max(halfD, Math.abs(dz));
-
-        const cornerDistV = (uy * paddingFactor) / (tanV * safeRatioH) + dz;
-        const cornerDistH = (rx * paddingFactor) / (tanH * safeRatioW) + dz;
-        reqDist = Math.max(reqDist, cornerDistV, cornerDistH, dz + 0.045);
+        maxHalfW = Math.max(maxHalfW, Math.abs(corner.dot(camRight)));
+        maxHalfH = Math.max(maxHalfH, Math.abs(corner.dot(camUp)));
+        maxHalfD = Math.max(maxHalfD, Math.abs(corner.dot(viewDir)));
       }
 
-      const distForHeight = (halfH * paddingFactor) / (tanV * safeRatioH);
-      const distForWidth = (halfW * paddingFactor) / (tanH * safeRatioW);
-      const distance = Math.max(
-        reqDist,
-        Math.max(distForHeight, distForWidth) + halfD,
-        0.09,
+      const extX = Math.max(0.045, maxHalfW * 2);
+      const extY = Math.max(0.045, maxHalfH * 2);
+      const extZ = Math.max(0.045, maxHalfD * 2);
+
+      const distV = (extY / 2) / (tanHalfV * safeVFrac);
+      const distH = (extX / 2) / (tanHalfH * safeHFrac);
+      const dist = Math.max(0.09, Math.max(distV, distH) * 1.38 + extZ / 2);
+
+      camera.near = Math.min(0.01, Math.max(0.001, dist * 0.05));
+      camera.far = Math.max(100, dist * 25);
+      camera.updateProjectionMatrix();
+
+      // Apply bounded world-space shift along camUp/camRight so worldBox center lands at safeCenterX/Y.
+      const pixelDeltaUp = canvasHeight / 2 - safeCenterY;
+      const visibleWorldHeightAtDist = 2 * dist * tanHalfV;
+      const shiftFractionY = T.MathUtils.clamp(
+        pixelDeltaUp / canvasHeight,
+        -0.22,
+        0.22,
       );
 
-      controls.maxDistance = Math.max(40, distance * 2);
-      const pos = center.clone().addScaledVector(isoDir, distance);
-      setCameraGoal(center, pos, instant, true);
+      const pixelDeltaRight = safeCenterX - canvasWidth / 2;
+      const visibleWorldWidthAtDist = 2 * dist * tanHalfH;
+      const shiftFractionX = T.MathUtils.clamp(
+        pixelDeltaRight / canvasWidth,
+        -0.12,
+        0.12,
+      );
+
+      const framedTarget = center
+        .clone()
+        .addScaledVector(camUp, -shiftFractionY * visibleWorldHeightAtDist)
+        .addScaledVector(camRight, -shiftFractionX * visibleWorldWidthAtDist);
+
+      controls.enableDamping = false;
+      controls.maxDistance = Math.max(40, dist * 4);
+      const pos = framedTarget.clone().addScaledVector(viewDir, dist);
+      setCameraGoal(framedTarget, pos, instant, true);
     };
 
     const fit = (view: string, extent = 0, regionId = "whole", instant = false) => {
@@ -1162,6 +1189,7 @@ export default function AnatomyScene({
         renderer.setSize(el.clientWidth, el.clientHeight);
         frameIsolated(latest.current.selected, latest.current.view, true);
       } else {
+        camera.near = 0.004;
         camera.clearViewOffset();
         camera.updateProjectionMatrix();
         renderer.setSize(el.clientWidth, el.clientHeight);
@@ -1613,6 +1641,8 @@ export default function AnatomyScene({
           ":" +
           Boolean(s.inspectorExpanded) +
           ":" +
+          loaded +
+          ":" +
           ready +
           ":" +
           camera.aspect.toFixed(3)
@@ -1621,6 +1651,7 @@ export default function AnatomyScene({
         if (s.isolate) {
           frameIsolated(s.selected, s.view, false);
         } else if (lastIsolate) {
+          camera.near = 0.004;
           camera.clearViewOffset();
           camera.updateProjectionMatrix();
           fit(s.view, amount, currentRegion, false);
@@ -1791,6 +1822,109 @@ export default function AnatomyScene({
     };
     animate();
 
+    const getIsolatedScreenBounds = () => {
+      scene.updateMatrixWorld(true);
+      camera.updateMatrixWorld(true);
+      camera.updateProjectionMatrix();
+      const s = latest.current;
+      const safe = measureSafeViewport(s);
+      const canvasRect = renderer.domElement.getBoundingClientRect();
+      const topHudBottomPx = canvasRect.top + safe.topHudBottomPx;
+      const bottomInspectorTopPx = canvasRect.top + safe.bottomInspectorTopPx;
+
+      const box =
+        s.selected.length > 0 ? computeIsolatedWorldBox(s.selected) : bodyBox.clone();
+      if (!box) {
+        return {
+          minX: 0,
+          maxX: 0,
+          minY: 0,
+          maxY: 0,
+          width: 0,
+          height: 0,
+          centerX: 0,
+          centerY: 0,
+          visible: false,
+          ready,
+          animating: cameraAnimating,
+          isolate: Boolean(s.isolate),
+          view: s.view,
+          topHudBottomPx: Number(topHudBottomPx.toFixed(1)),
+          bottomInspectorTopPx: Number(bottomInspectorTopPx.toFixed(1)),
+        };
+      }
+
+      const tmpV = new T.Vector3();
+      const viewV = new T.Vector3();
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      let projectedCount = 0;
+      let allBehind = true;
+
+      for (let c = 0; c < 8; c++) {
+        tmpV.set(
+          c & 1 ? box.max.x : box.min.x,
+          c & 2 ? box.max.y : box.min.y,
+          c & 4 ? box.max.z : box.min.z,
+        );
+        viewV.copy(tmpV).applyMatrix4(camera.matrixWorldInverse);
+        if (viewV.z >= -camera.near) continue;
+        allBehind = false;
+        tmpV.project(camera);
+        const sx = canvasRect.left + ((tmpV.x + 1) * 0.5) * canvasRect.width;
+        const sy = canvasRect.top + ((1 - tmpV.y) * 0.5) * canvasRect.height;
+        minX = Math.min(minX, sx);
+        maxX = Math.max(maxX, sx);
+        minY = Math.min(minY, sy);
+        maxY = Math.max(maxY, sy);
+        projectedCount++;
+      }
+
+      if (projectedCount === 0 || allBehind) {
+        return {
+          minX: 0,
+          maxX: 0,
+          minY: 0,
+          maxY: 0,
+          width: 0,
+          height: 0,
+          centerX: 0,
+          centerY: 0,
+          visible: false,
+          ready,
+          animating: cameraAnimating,
+          isolate: Boolean(s.isolate),
+          view: s.view,
+          topHudBottomPx: Number(topHudBottomPx.toFixed(1)),
+          bottomInspectorTopPx: Number(bottomInspectorTopPx.toFixed(1)),
+        };
+      }
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const visible = maxX > 0 && minX < vw && maxY > 0 && minY < vh;
+
+      return {
+        minX: Number(minX.toFixed(1)),
+        maxX: Number(maxX.toFixed(1)),
+        minY: Number(minY.toFixed(1)),
+        maxY: Number(maxY.toFixed(1)),
+        width: Number((maxX - minX).toFixed(1)),
+        height: Number((maxY - minY).toFixed(1)),
+        centerX: Number(((minX + maxX) * 0.5).toFixed(1)),
+        centerY: Number(((minY + maxY) * 0.5).toFixed(1)),
+        visible,
+        ready,
+        animating: cameraAnimating,
+        isolate: Boolean(s.isolate),
+        view: s.view,
+        topHudBottomPx: Number(topHudBottomPx.toFixed(1)),
+        bottomInspectorTopPx: Number(bottomInspectorTopPx.toFixed(1)),
+      };
+    };
+
     const getAtlasDebugSnapshot = () => {
       scene.updateMatrixWorld(true);
       camera.updateMatrixWorld(true);
@@ -1878,8 +2012,8 @@ export default function AnatomyScene({
           animating: cameraAnimating,
           isolate: Boolean(s.isolate),
           view: s.view,
-          topHudBottomPx,
-          bottomInspectorTopPx,
+          topHudBottomPx: Number(topHudBottomPx.toFixed(1)),
+          bottomInspectorTopPx: Number(bottomInspectorTopPx.toFixed(1)),
         };
       }
 
@@ -1905,8 +2039,58 @@ export default function AnatomyScene({
       };
     };
 
-    (window as unknown as { __atlasDebug?: () => ReturnType<typeof getAtlasDebugSnapshot> }).__atlasDebug =
-      getAtlasDebugSnapshot;
+    const sampleSafeWindowPixels = () => {
+      renderer.render(scene, camera);
+      const gl = renderer.getContext();
+      const s = latest.current;
+      const safe = measureSafeViewport(s);
+      const canvasRect = renderer.domElement.getBoundingClientRect();
+      const dprX = gl.drawingBufferWidth / Math.max(1, canvasRect.width);
+      const dprY = gl.drawingBufferHeight / Math.max(1, canvasRect.height);
+
+      const xMinCss = Math.max(0, 60 - canvasRect.left);
+      const xMaxCss = Math.min(canvasRect.width, 330 - canvasRect.left);
+      const yMinCss = Math.max(0, safe.topHudBottomPx);
+      const yMaxCss = Math.min(canvasRect.height, safe.bottomInspectorTopPx);
+
+      const x0 = Math.max(0, Math.floor(xMinCss * dprX));
+      const x1 = Math.min(gl.drawingBufferWidth, Math.ceil(xMaxCss * dprX));
+      const yBottom = Math.max(0, Math.floor((canvasRect.height - yMaxCss) * dprY));
+      const yTop = Math.min(gl.drawingBufferHeight, Math.ceil((canvasRect.height - yMinCss) * dprY));
+      const wPx = Math.max(1, x1 - x0);
+      const hPx = Math.max(1, yTop - yBottom);
+      const buf = new Uint8Array(wPx * hPx * 4);
+      gl.readPixels(x0, yBottom, wPx, hPx, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+
+      const clearStr = PALETTE[darkRef.current ? "dark" : "light"].clear;
+      const clearNum = Number.parseInt(clearStr.slice(1), 16);
+      const bgR = (clearNum >> 16) & 255;
+      const bgG = (clearNum >> 8) & 255;
+      const bgB = clearNum & 255;
+
+      let nonBgPixels = 0;
+      const totalPixels = wPx * hPx;
+      for (let i = 0; i < buf.length; i += 4) {
+        const diff =
+          Math.abs(buf[i] - bgR) +
+          Math.abs(buf[i + 1] - bgG) +
+          Math.abs(buf[i + 2] - bgB);
+        if (diff > 24) nonBgPixels++;
+      }
+      const nonBgCssPixels = Math.round(nonBgPixels / Math.max(1, dprX * dprY));
+      return {
+        nonBgPixels,
+        nonBgCssPixels,
+        totalPixels,
+        ratio: Number((nonBgPixels / Math.max(1, totalPixels)).toFixed(4)),
+      };
+    };
+
+    const debugApi = Object.assign(getAtlasDebugSnapshot, {
+      getIsolatedScreenBounds,
+      sampleSafeWindowPixels,
+    });
+    (window as unknown as { __atlasDebug?: typeof debugApi }).__atlasDebug = debugApi;
 
     const contextLost = (e: Event) => {
       e.preventDefault();
@@ -1918,7 +2102,7 @@ export default function AnatomyScene({
       disposed = true;
       theme.current = null;
       const win = window as unknown as { __atlasDebug?: unknown };
-      if (win.__atlasDebug === getAtlasDebugSnapshot) {
+      if (win.__atlasDebug === debugApi) {
         delete win.__atlasDebug;
       }
       abort.abort();

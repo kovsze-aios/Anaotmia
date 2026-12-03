@@ -74,6 +74,7 @@ import {
   SYSTEMS,
   explanation,
   hasOrganExplanation,
+  splitAnatomyCardLabel,
   type RegionId,
   type SceneState,
   type View,
@@ -737,6 +738,14 @@ export default function AtlasExplorer({
   const peelDepthPct = Math.round((state.peelDepth ?? 0) * 100);
   const explodePct = Math.round(state.explode * 100);
   const opacityPct = Math.round((state.opacity ?? 1) * 100);
+  const cardLabel = chosen
+    ? splitAnatomyCardLabel(
+        chosen.name,
+        translateAnatomyName(chosen.name, locale),
+        locale,
+        activeEntity?.nameLat,
+      )
+    : null;
 
   return (
     <div className="atlas-studio">
@@ -1644,7 +1653,11 @@ export default function AtlasExplorer({
         </Button>
       </nav>
 
-      <div className="atlas-scene-caption">
+      <div
+        className={`atlas-scene-caption ${
+          selectedParts.length > 0 && chosen ? "atlas-caption-hidden-mobile" : ""
+        }`}
+      >
         <span className="atlas-caption-line" />
         <span>
           {state.isolate
@@ -1680,13 +1693,14 @@ export default function AtlasExplorer({
                   style={{ background: system?.color }}
                 />
                 <h2 className="text-base font-bold leading-snug line-clamp-2 text-[var(--foreground)]">
-                  {translateAnatomyName(chosen.name, locale)}
+                  {cardLabel?.title}
                 </h2>
               </div>
-              <p className="mt-0.5 truncate text-xs italic text-[var(--muted-foreground)]">
-                {activeEntity?.nameLat ? `${activeEntity.nameLat} · ` : ""}
-                {chosen.name}
-              </p>
+              {cardLabel?.latin && (
+                <p className="mt-0.5 truncate text-xs italic text-[var(--muted-foreground)]">
+                  {cardLabel.latin}
+                </p>
+              )}
             </div>
             <button
               type="button"

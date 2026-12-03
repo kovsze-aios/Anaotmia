@@ -363,3 +363,35 @@ export function explanation(name: string, system: SystemId, locale: Locale) {
     ""
   );
 }
+
+/**
+ * Splits a rendered anatomical structure label into primary title + italicized
+ * Latin nomenclature without leaking the raw English BodyParts3D string in Polish mode.
+ */
+export function splitAnatomyCardLabel(
+  englishName: string,
+  translatedLabel: string,
+  locale: Locale,
+  fallbackLatin?: string,
+): { title: string; latin: string | null } {
+  const match = /^(.+?)\s*\(([^()]+)\)\s*$/.exec(translatedLabel);
+  const extractedLatin = match?.[2]?.trim() || fallbackLatin?.trim() || null;
+
+  if (locale === "pl") {
+    if (translatedLabel !== englishName && match) {
+      return {
+        title: match[1].trim(),
+        latin: extractedLatin,
+      };
+    }
+    return {
+      title: translatedLabel,
+      latin: fallbackLatin?.trim() || null,
+    };
+  }
+
+  return {
+    title: englishName,
+    latin: extractedLatin,
+  };
+}

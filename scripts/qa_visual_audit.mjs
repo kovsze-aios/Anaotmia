@@ -271,6 +271,7 @@ async function waitForAtlasReady(page, timeoutMs = 45000) {
 }
 
 async function waitForAtlasSettled(page, timeoutMs = 6000) {
+  await page.waitForTimeout(850);
   await page.waitForFunction(
     () => {
       const s = window.__atlasDebug?.();
@@ -280,25 +281,41 @@ async function waitForAtlasSettled(page, timeoutMs = 6000) {
     { timeout: timeoutMs },
   ).catch(() => {});
   await page.waitForTimeout(160);
-  return page.evaluate(() => window.__atlasDebug?.() ?? null);
+  return page.evaluate(() => {
+    const fn = window.__atlasDebug;
+    if (!fn) return null;
+    const bounds = typeof fn.getIsolatedScreenBounds === "function" ? fn.getIsolatedScreenBounds() : fn();
+    const pixels = typeof fn.sampleSafeWindowPixels === "function" ? fn.sampleSafeWindowPixels() : null;
+    return { bounds, pixels };
+  });
 }
 
-function assertMobileIsolationBounds(snap, label, failures) {
+function assertMobileIsolationBounds(
+  result,
+  label,
+  failures,
+  { minWidth = 40, minHeight = 80, minPixels = 1500 } = {},
+) {
+  const snap = result?.bounds;
+  const pixels = result?.pixels;
   if (!snap) {
-    failures.push(`[${label}] window.__atlasDebug() returned null`);
+    failures.push(`[${label}] window.__atlasDebug.getIsolatedScreenBounds() returned null`);
     return;
   }
-  const maxDim = Math.max(snap.width, snap.height);
   if (
     !snap.isolate ||
     !snap.visible ||
     snap.minX < 8 ||
     snap.maxX > 382 ||
-    snap.minY < snap.topHudBottomPx - 2 ||
-    snap.maxY > snap.bottomInspectorTopPx + 2 ||
-    maxDim < 40
+    snap.minY < snap.topHudBottomPx ||
+    snap.maxY > snap.bottomInspectorTopPx ||
+    snap.width < minWidth ||
+    snap.height < minHeight
   ) {
     failures.push(`[${label}] Isolation framing out of safe bounds: ${JSON.stringify(snap)}`);
+  }
+  if (!pixels || pixels.nonBgPixels < minPixels) {
+    failures.push(`[${label}] Safe window pixel sanity failed (<${minPixels}): ${JSON.stringify(pixels)}`);
   }
 }
 
@@ -566,11 +583,11 @@ async function main() {
         await atlasMob.waitForTimeout(200);
       }
 
-      // Isolate 3 distinct anatomical structures via Atlas Search & verify mobile safe viewport bounds
-      for (const [isoSlug, queryText] of [
-        ["miesien-piersiowy", "Mięsień piersiowy większy"],
-        ["kosc-udowa", "Kość udowa"],
-        ["serce", "Serce"],
+      // Isolate 3 distinct anatomical structures spanning opposite ends of the body & verify mobile safe viewport bounds
+      for (const [isoSlug, queryText, itemText] of [
+        ["vastus", "obszerny boczny", "Lewy mięsień obszerny boczny"],
+        ["chest", "piersiowy większy", "Lewy mięsień piersiowy większy"],
+        ["head", "mostkowo-obojczykowo-sutkowy", "Lewy mięsień mostkowo-obojczykowo-sutkowy"],
       ]) {
         const lessBtn = atlasMob.locator(".atlas-mobile-inspector button:has-text('Mniej')").first();
         if (await lessBtn.isVisible().catch(() => false)) {
@@ -583,9 +600,9 @@ async function main() {
         await atlasMob.waitForSelector(".atlas-search-panel input", { timeout: 6000 });
         const searchInput = atlasMob.locator(".atlas-search-panel input").first();
         await searchInput.fill(queryText);
-        await atlasMob.waitForSelector(".atlas-search-results [data-slot='combobox-item'], [data-slot='combobox-item']", { timeout: 8000 });
-        const firstItem = atlasMob.locator(".atlas-search-results [data-slot='combobox-item'], [data-slot='combobox-item']").first();
-        await firstItem.click();
+        const targetItemSelector = `[data-slot='combobox-item']:has-text('${itemText}')`;
+        await atlasMob.waitForSelector(targetItemSelector, { timeout: 8000 });
+        await atlasMob.locator(targetItemSelector).first().click();
         await atlasMob.waitForSelector(".atlas-mobile-inspector", { timeout: 6000 });
         await atlasMob.waitForTimeout(200);
 
@@ -594,22 +611,44 @@ async function main() {
           const isoBtn = atlasMob.locator(".atlas-mobile-inspector button:has-text('Izoluj')").first();
           await isoBtn.click();
         }
-        await atlasMob.waitForTimeout(220);
-        const snap = await waitForAtlasSettled(atlasMob);
-        assertMobileIsolationBounds(snap, `atlas-isolate-${isoSlug}-${theme}-mob`, failures);
+        const res = await waitForAtlasSettled(atlasMob);
+        assertMobileIsolationBounds(res, `atlas-isolate-${isoSlug}-${theme}-mob`, failures);
         await auditAtlasLayout(atlasMob, `atlas-isolate-${isoSlug}-${theme}-mob`, failures);
+
+        if (isoSlug === "vastus") {
+          const inspText = await atlasMob.locator(".atlas-mobile-inspector").innerText();
+          if (inspText.toLowerCase().includes("left vastus lateralis")) {
+            failures.push(`[vastus-${theme}-mob] English subtitle leak in mobile inspector: ${inspText}`);
+          }
+          if (!inspText.includes("Lewy mięsień obszerny boczny") || !inspText.includes("Musculus vastus lateralis")) {
+            failures.push(`[vastus-${theme}-mob] Expected Polish title + Latin subtitle, got: ${inspText}`);
+          }
+          const captionVisible = await atlasMob.locator(".atlas-scene-caption").isVisible().catch(() => false);
+          if (captionVisible) {
+            failures.push(`[vastus-${theme}-mob] Duplicate .atlas-scene-caption is still visible above mobile inspector`);
+          }
+        }
+
         await atlasMob.screenshot({
           path: path.join(SCREENSHOT_DIR, `atlas-isolate-mobile-${isoSlug}-${theme}.png`),
           fullPage: false,
         });
+        if (theme === "dark") {
+          await atlasMob.screenshot({
+            path: path.join(SCREENSHOT_DIR, `atlas-isolate-${isoSlug}-mobile.png`),
+            fullPage: false,
+          });
+        }
 
-        if (isoSlug === "serce") {
+        if (isoSlug === "chest") {
           for (const viewKey of ["side", "top"]) {
             const viewBtn = atlasMob.locator(`.atlas-view-controls button[data-view='${viewKey}']`).first();
             await viewBtn.click();
-            await atlasMob.waitForTimeout(220);
-            const vSnap = await waitForAtlasSettled(atlasMob);
-            assertMobileIsolationBounds(vSnap, `atlas-isolate-${isoSlug}-${viewKey}-${theme}-mob`, failures);
+            const vRes = await waitForAtlasSettled(atlasMob);
+            assertMobileIsolationBounds(vRes, `atlas-isolate-${isoSlug}-${viewKey}-${theme}-mob`, failures, {
+              minWidth: 40,
+              minHeight: 40,
+            });
             await atlasMob.screenshot({
               path: path.join(SCREENSHOT_DIR, `atlas-isolate-mobile-${viewKey}-${theme}.png`),
               fullPage: false,
@@ -617,7 +656,6 @@ async function main() {
           }
 
           await atlasMob.locator(".atlas-view-controls button[data-view='three-quarter']").first().click();
-          await atlasMob.waitForTimeout(220);
           await waitForAtlasSettled(atlasMob);
           await atlasMob.screenshot({
             path: path.join(SCREENSHOT_DIR, `atlas-inspector-compact-${theme}-mobile.png`),

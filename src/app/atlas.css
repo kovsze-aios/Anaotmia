@@ -1399,7 +1399,8 @@
   }
 
   .atlas-bottom-dock.atlas-dock-hidden-mobile,
-  .atlas-view-controls.atlas-rail-hidden-mobile {
+  .atlas-view-controls.atlas-rail-hidden-mobile,
+  .atlas-scene-caption.atlas-caption-hidden-mobile {
     display: none !important;
   }
 
