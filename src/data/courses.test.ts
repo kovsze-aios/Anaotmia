@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { SPORTNOTES_COURSES, getCourseBySlug } from "./courses";
+import { normalizeCkeTrap } from "@/types/courses";
 import { getFigureById } from "./textbook-figures";
 import { getTheorySectionWithDomain, type TheorySubject } from "@/server";
 
@@ -13,8 +14,48 @@ const MANIFEST_PATH = path.resolve(
   "cke-sheets-manifest.json",
 );
 
+const COURSES_DATA_FILES = [
+  path.resolve(process.cwd(), "src", "data", "courses.ts"),
+  path.resolve(process.cwd(), "src", "data", "courses", "biologia-matura.ts"),
+  path.resolve(
+    process.cwd(),
+    "src",
+    "data",
+    "courses",
+    "biologia-matura",
+    "moduly-1-2.ts",
+  ),
+  path.resolve(
+    process.cwd(),
+    "src",
+    "data",
+    "courses",
+    "biologia-matura",
+    "moduly-3-4.ts",
+  ),
+  path.resolve(
+    process.cwd(),
+    "src",
+    "data",
+    "courses",
+    "biologia-matura",
+    "moduly-5-6.ts",
+  ),
+  path.resolve(
+    process.cwd(),
+    "src",
+    "data",
+    "courses",
+    "biologia-matura",
+    "moduly-7-8.ts",
+  ),
+];
+
+const RAW_HTML_ENTITY_REGEX =
+  /&(?:[a-zA-Z][a-zA-Z0-9]{1,12}|#[0-9]{2,6}|#x[0-9a-fA-F]{2,6});/g;
+
 describe("SportNotes Courses & Flagship Matura Blueprint", () => {
-  it("exposes dedicated Biologia PR and Chemia PR flagship courses under matura-cke track", () => {
+  it("exposes complete 8-module / 32-lesson Biologia PR course and 5-module Chemia PR under matura-cke track", () => {
     const bio = getCourseBySlug("matura-biologia-rozszerzona");
     const chem = getCourseBySlug("matura-chemia-rozszerzona");
 
@@ -22,8 +63,25 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
     expect(chem).toBeDefined();
     expect(bio?.track).toBe("matura-cke");
     expect(chem?.track).toBe("matura-cke");
-    expect(bio?.modules).toHaveLength(5);
+    expect(bio?.modules).toHaveLength(8);
+    expect(
+      bio?.modules.reduce((sum, m) => sum + m.lessons.length, 0),
+    ).toBe(32);
     expect(chem?.modules).toHaveLength(5);
+
+    const mod1 = bio?.modules.find((m) => m.id === "bio-mod-1");
+    expect(mod1?.isFreePreview).toBe(true);
+    expect(mod1?.lessons).toHaveLength(4);
+    for (const lesson of mod1?.lessons ?? []) {
+      expect(lesson.isFreePreview, `${lesson.id} free preview`).toBe(true);
+    }
+
+    for (const mod of (bio?.modules ?? []).slice(1)) {
+      expect(mod.lessons).toHaveLength(4);
+      for (const lesson of mod.lessons) {
+        expect(lesson.isFreePreview, `${lesson.id} non-preview`).toBe(false);
+      }
+    }
   });
 
   it("keeps Sport & Health courses cleanly separated under sport-zdrowie track", () => {
@@ -33,7 +91,117 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
     expect(sportCourses).toHaveLength(3);
   });
 
-  it("equips every Matura lesson with >= 2 CKE traps, >= 1 CKE 1:1 practice link, and recall checklist", () => {
+  it("validates every single one of the 32 Biology PR lessons for rich content, drills, traps, audio script, and deep-links", () => {
+    const bio = getCourseBySlug("matura-biologia-rozszerzona");
+    expect(bio).toBeDefined();
+
+    const manifest = JSON.parse(
+      fs.readFileSync(MANIFEST_PATH, "utf-8"),
+    ) as Record<string, unknown>;
+
+    for (const mod of bio?.modules ?? []) {
+      for (const lesson of mod.lessons) {
+        expect(
+          lesson.estimatedMinutes,
+          `${lesson.id} estimatedMinutes`,
+        ).toBeGreaterThanOrEqual(8);
+        expect(
+          lesson.estimatedMinutes,
+          `${lesson.id} estimatedMinutes upper bound`,
+        ).toBeLessThanOrEqual(25);
+        expect(
+          lesson.examWeightLabel?.trim().length ?? 0,
+          `${lesson.id} examWeightLabel`,
+        ).toBeGreaterThan(5);
+
+        expect(
+          lesson.coreExplanation?.length ?? 0,
+          `${lesson.id} coreExplanation paragraphs`,
+        ).toBeGreaterThanOrEqual(3);
+        for (const para of lesson.coreExplanation ?? []) {
+          expect(para.trim().length).toBeGreaterThan(40);
+          expect(para.trim()).not.toMatch(/^(?:w tej lekcji|zapraszamy)/i);
+        }
+
+        expect(lesson.summary.trim()).not.toMatch(/^(?:w tej lekcji|zapraszamy)/i);
+        expect(lesson.summary.trim().length).toBeGreaterThan(30);
+
+        const audioWords = (lesson.audioSummaryScript ?? "")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        expect(
+          audioWords.length,
+          `${lesson.id} audioSummaryScript word count`,
+        ).toBeGreaterThanOrEqual(50);
+
+        expect(
+          lesson.ckeTraps?.length ?? 0,
+          `${lesson.id} ckeTraps count`,
+        ).toBeGreaterThanOrEqual(2);
+        for (const rawTrap of lesson.ckeTraps ?? []) {
+          const trap = normalizeCkeTrap(rawTrap);
+          expect(trap.wrongAnswer.trim().length, `${lesson.id} wrongAnswer`).toBeGreaterThan(15);
+          expect(trap.correctAnswer.trim().length, `${lesson.id} correctAnswer`).toBeGreaterThan(20);
+          expect(trap.examinerReason.trim().length, `${lesson.id} examinerReason`).toBeGreaterThan(15);
+        }
+
+        const drills = lesson.interactiveDrills ?? [];
+        expect(
+          drills.length,
+          `${lesson.id} interactiveDrills count`,
+        ).toBeGreaterThanOrEqual(2);
+        const openDrills = drills.filter((d) => d.type === "open-rubric");
+        expect(
+          openDrills.length,
+          `${lesson.id} requires >= 1 open-rubric drill`,
+        ).toBeGreaterThanOrEqual(1);
+        for (const openDrill of openDrills) {
+          if (openDrill.type === "open-rubric") {
+            expect(
+              openDrill.rubricChecklist.length,
+              `${lesson.id} rubricChecklist`,
+            ).toBeGreaterThanOrEqual(3);
+            expect(openDrill.modelAnswer.trim().length).toBeGreaterThan(25);
+          }
+        }
+
+        expect(
+          lesson.realCkePracticeLinks?.length ?? 0,
+          `${lesson.id} realCkePracticeLinks`,
+        ).toBeGreaterThanOrEqual(1);
+        for (const link of lesson.realCkePracticeLinks ?? []) {
+          const url = new URL(link.href, "https://sportnotes.pl");
+          const arkuszId = url.searchParams.get("arkusz");
+          expect(arkuszId, `${lesson.id} arkusz param`).toBeTruthy();
+          expect(
+            Object.prototype.hasOwnProperty.call(manifest, arkuszId!),
+            `Missing CKE sheet in manifest: ${arkuszId}`,
+          ).toBe(true);
+        }
+
+        expect(lesson.relatedChapter?.href).toBe(lesson.relatedTheoryPath);
+        const match = lesson.relatedTheoryPath.match(
+          /^\/theory\/biologia\/([^/?#]+)$/,
+        );
+        expect(match, `${lesson.id} relatedTheoryPath format`).toBeTruthy();
+        const resolved = getTheorySectionWithDomain("biologia", match![1]);
+        expect(
+          resolved,
+          `Broken Biology chapter ${lesson.relatedTheoryPath} in ${lesson.id}`,
+        ).toBeDefined();
+
+        if (mod.id === "bio-mod-6" || mod.id === "bio-mod-7") {
+          expect(
+            lesson.atlasDeepLink?.href,
+            `${lesson.id} must link to /atlas`,
+          ).toBe("/atlas");
+        }
+      }
+    }
+  });
+
+  it("equips every Matura course lesson with >= 2 CKE traps and valid practice links", () => {
     const maturaCourses = SPORTNOTES_COURSES.filter(
       (c) => c.track === "matura-cke",
     );
@@ -48,16 +216,15 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
             lesson.ckeTraps?.length ?? 0,
             `${lesson.id} traps`,
           ).toBeGreaterThanOrEqual(2);
-          expect(
-            lesson.ckePractice?.length ?? 0,
-            `${lesson.id} ckePractice`,
-          ).toBeGreaterThanOrEqual(1);
-          expect(
-            lesson.recallChecklist?.length ?? 0,
-            `${lesson.id} recallChecklist`,
-          ).toBeGreaterThanOrEqual(3);
 
-          for (const link of lesson.ckePractice ?? []) {
+          const practiceLinks =
+            lesson.realCkePracticeLinks ?? lesson.ckePractice ?? [];
+          expect(
+            practiceLinks.length,
+            `${lesson.id} cke practice links`,
+          ).toBeGreaterThanOrEqual(1);
+
+          for (const link of practiceLinks) {
             const url = new URL(link.href, "https://sportnotes.pl");
             const arkuszId = url.searchParams.get("arkusz");
             expect(arkuszId, `${lesson.id} arkusz param`).toBeTruthy();
@@ -65,6 +232,13 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
               Object.prototype.hasOwnProperty.call(manifest, arkuszId!),
               `Missing CKE sheet in manifest: ${arkuszId}`,
             ).toBe(true);
+          }
+
+          if (!lesson.interactiveDrills?.length) {
+            expect(
+              lesson.recallChecklist?.length ?? 0,
+              `${lesson.id} recallChecklist`,
+            ).toBeGreaterThanOrEqual(3);
           }
         }
       }
@@ -98,6 +272,16 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
           }
         }
       }
+    }
+  });
+
+  it("contains zero raw HTML entities across all course source modules", () => {
+    for (const filePath of COURSES_DATA_FILES) {
+      const content = fs.readFileSync(filePath, "utf-8");
+      const matches = content.match(RAW_HTML_ENTITY_REGEX) ?? [];
+      expect(matches, `Unexpected raw HTML entities in ${filePath}`).toEqual(
+        [],
+      );
     }
   });
 });

@@ -334,10 +334,10 @@ export function CoursesCatalogView() {
               <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
                 Rozszerzalny model kursów maturalnych:
               </strong>{" "}
-              ten sam schemat 4-etapowej pętli nauki (Pigułka + Rycina · Pułapki
-              0 vs 1 pkt · Arkusz CKE 1:1 · Checklista Active Recall) zostanie
-              wkrótce rozszerzony na kolejne przedmioty egzaminacyjne: Matematykę
-              PR, Fizykę PR oraz Geografię PR.
+              ten sam schemat interaktywnej pętli egzaminacyjnej (Esencja CKE +
+              Rycina · Pułapki 0 vs 1 pkt · Trening CKE i Audio · Arkusze 1:1)
+              zostanie wkrótce rozszerzony na kolejne przedmioty egzaminacyjne:
+              Matematykę PR, Fizykę PR oraz Geografię PR.
             </p>
           </div>
         </section>

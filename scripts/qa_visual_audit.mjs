@@ -342,6 +342,123 @@ async function auditChemistryChapter(page, label, failures) {
   if (res.errors > 0) failures.push(`[${label}] Found ${res.errors} .katex-error nodes`);
 }
 
+async function auditBiologyCoursePage(context, label, theme, viewportTag, failures) {
+  const page = await applyThemeAndOpen(context, theme, "/kursy/matura-biologia-rozszerzona");
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+
+  await checkCommonPageDefects(page, `${label}-initial`, failures);
+
+  const readinessText = await page.locator("[data-testid='course-readiness-bar']").innerText();
+  if (!readinessText.includes("/ 32 lekcji") || !readinessText.includes("Wszystkie (32)")) {
+    failures.push(`[${label}] Readiness bar missing 32-lesson state: ${readinessText}`);
+  }
+
+  // Toggle 'Do powtórki' bookmark on initial lesson (Lesson 1)
+  const bookmarkBtn = page.locator("[data-testid='lesson-bookmark-btn']").first();
+  await bookmarkBtn.click();
+  await page.waitForTimeout(150);
+  const bookmarkedTabText = await page.locator("[data-testid='syllabus-filter-bookmarked']").innerText();
+  if (!bookmarkedTabText.includes("Do powtórki (1)")) {
+    failures.push(`[${label}] Expected 'Do powtórki (1)' after bookmarking, got '${bookmarkedTabText}'`);
+  }
+
+  // Expand Module 6 and open Lesson 21 (Układ ruchu — includes figure SVG + Atlas link + CKE traps + drills + audio)
+  const mod6Toggle = page.locator("[data-testid='module-toggle-bio-mod-6']").first();
+  await mod6Toggle.scrollIntoViewIfNeeded();
+  const expanded = await mod6Toggle.getAttribute("aria-expanded");
+  if (expanded !== "true") {
+    await mod6Toggle.click();
+    await page.waitForTimeout(180);
+  }
+  const l21Btn = page.locator("[data-testid='lesson-nav-bio-m6-l1']").first();
+  await l21Btn.scrollIntoViewIfNeeded();
+  await l21Btn.click();
+  await page.waitForTimeout(300);
+
+  const lessonState = await page.evaluate(() => {
+    const panel = document.querySelector("#active-lesson-panel");
+    const txt = (panel?.textContent || "").trim();
+    const zeroTraps = panel?.querySelectorAll("[data-testid='cke-trap-zero']").length ?? 0;
+    const oneTraps = panel?.querySelectorAll("[data-testid='cke-trap-one']").length ?? 0;
+    const figureSvg = panel?.querySelectorAll("figure svg").length ?? 0;
+    const audioBtn = Boolean(panel?.querySelector("[data-testid='course-audio-play-btn']"));
+    const hasTheoryLink = Boolean(panel?.querySelector("a[href^='/theory/biologia/']"));
+    const hasCkeLink = Boolean(panel?.querySelector("a[href^='/matura/biologia?arkusz=']"));
+    const hasAtlasLink = Boolean(panel?.querySelector("a[href='/atlas']"));
+    return {
+      hasHeading: txt.includes("Układ ruchu"),
+      zeroTraps,
+      oneTraps,
+      figureSvg,
+      audioBtn,
+      hasTheoryLink,
+      hasCkeLink,
+      hasAtlasLink,
+    };
+  });
+
+  if (!lessonState.hasHeading) failures.push(`[${label}] Active lesson did not switch to Lesson 21`);
+  if (lessonState.zeroTraps < 2 || lessonState.oneTraps < 2) {
+    failures.push(`[${label}] Expected >=2 0pkt vs 1pkt traps, got ${JSON.stringify(lessonState)}`);
+  }
+  if (lessonState.figureSvg < 1) failures.push(`[${label}] Missing inline SVG figure in Lesson 21`);
+  if (!lessonState.audioBtn) failures.push(`[${label}] Missing 60-sec Zofia audio play button`);
+  if (!lessonState.hasTheoryLink || !lessonState.hasCkeLink || !lessonState.hasAtlasLink) {
+    failures.push(`[${label}] Missing deep-links in Lesson 21: ${JSON.stringify(lessonState)}`);
+  }
+
+  // Capture main lesson + figure + 0 vs 1 pkt view
+  await page.locator("[data-testid='cke-trap-zero']").first().scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(200);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `kursy-bio-lesson-${theme}-${viewportTag}.png`),
+    fullPage: false,
+  });
+
+  // Interact with Prawda/Fałsz drill + Open-rubric drill + CKE checklist
+  const tfTrueBtn = page.locator("[data-testid='drill-tf-true']").first();
+  await tfTrueBtn.scrollIntoViewIfNeeded();
+  await tfTrueBtn.click();
+  await page.waitForTimeout(150);
+
+  const openArea = page.locator("[data-testid='drill-open-textarea']").first();
+  await openArea.scrollIntoViewIfNeeded();
+  await openArea.fill("Jony Ca2+ wiążą się z troponiną na aktynie i odsłaniają miejsca wiązania dla główek miozyny.");
+  const revealBtn = page.locator("[data-testid='drill-open-reveal']").first();
+  await revealBtn.click();
+  await page.waitForTimeout(180);
+
+  const check0 = page.locator("[data-testid='drill-rubric-check-0']").first();
+  await check0.click();
+  await page.waitForTimeout(150);
+
+  const drillResult = await page.evaluate(() => {
+    const panelText = document.querySelector("#active-lesson-panel")?.innerText || "";
+    return {
+      hasTfFeedback: /Poprawna ocena CKE/i.test(panelText),
+      hasRubricModel: /Wzorzec odpowiedzi CKE/i.test(panelText),
+      hasRubricScore: /Trafione elementy klucza:\s*1\s*\//i.test(panelText),
+    };
+  });
+  if (!drillResult.hasTfFeedback || !drillResult.hasRubricModel || !drillResult.hasRubricScore) {
+    failures.push(`[${label}] Interactive drill verification failed: ${JSON.stringify(drillResult)}`);
+  }
+
+  await checkCommonPageDefects(page, `${label}-after-drills`, failures);
+  await page.locator("[data-testid='drill-open-reveal']").first().scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(150);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `kursy-bio-drills-${theme}-${viewportTag}.png`),
+    fullPage: false,
+  });
+
+  if (pageErrors.length > 0) {
+    failures.push(`[${label}] Uncaught pageerror(s): ${pageErrors.join(" | ")}`);
+  }
+  await page.close();
+}
+
 const CHEM_AUDIT_CHAPTERS = [
   [
     "chemia-d2",
@@ -444,6 +561,8 @@ async function main() {
       await bioP100.waitForTimeout(200);
       await bioP100.screenshot({ path: path.join(SCREENSHOT_DIR, `bio2024-p4-${theme}-desktop100.png`), fullPage: false });
       await bioP100.close();
+
+      await auditBiologyCoursePage(ctx100, `kursy-bio-${theme}-d100`, theme, "desktop", failures);
       await ctx100.close();
 
       // 2. Desktop 150% Zoom simulation (960x600 @ deviceScaleFactor 1.5)
@@ -564,6 +683,8 @@ async function main() {
       await bioMob.screenshot({ path: path.join(SCREENSHOT_DIR, `bio2024-p4-${theme}-mobile.png`), fullPage: false });
       await bioMob.close();
 
+      await auditBiologyCoursePage(ctxMob, `kursy-bio-${theme}-mob`, theme, "mobile", failures);
+
       // Mobile Atlas HUD + Tools Popover + Compact/Expanded Mobile Inspector + 3-Structure Isolation Framing
       const atlasMob = await applyThemeAndOpen(ctxMob, theme, "/atlas");
       await openAtlasExplorer(atlasMob);
@@ -676,6 +797,18 @@ async function main() {
       }
       await atlasMob.close();
       await ctxMob.close();
+
+      // 3b. Narrow 360x800 horizontal overflow gate for Biology PR course
+      const ctx360 = await browser.newContext({
+        viewport: { width: 360, height: 800 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true,
+      });
+      const bio360 = await applyThemeAndOpen(ctx360, theme, "/kursy/matura-biologia-rozszerzona");
+      await checkCommonPageDefects(bio360, `kursy-bio-${theme}-360px`, failures);
+      await bio360.close();
+      await ctx360.close();
     }
   } finally {
     if (browser) await browser.close().catch(() => {});
