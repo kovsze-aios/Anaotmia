@@ -321,97 +321,84 @@ export function TextbookContent({
     <article className="textbook-article relative min-w-0 pt-4">
       <ScrollProgressBar />
 
-      <div className="mb-6 flex flex-wrap items-center gap-3">
+      <div className="mb-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
         <h1 className="textbook-article__title !mb-0">{section.title}</h1>
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-2xs dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-300 dark:shadow-none">
           <Clock className="size-3.5 shrink-0 text-slate-600 dark:text-zinc-300" aria-hidden="true" />
           Czas czytania: ~{readingTime} min
         </span>
-      </div>
-
-      <div className="high-yield-section mb-8 rounded-xl border border-slate-200 border-l-2 border-l-[#3a5062] bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.03)] sm:p-5 dark:border-[#222227] dark:border-l-zinc-400 dark:bg-[#09090B] dark:shadow-none">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#3a5062] dark:text-zinc-300">
-          Szybka Powtórka (High-Yield)
-        </h3>
-
-        {section.summary && (
-          <div className="mb-6 prose prose-sm md:prose-base prose-slate dark:prose-invert max-w-none text-justify">
-            {section.summary.split('\n').map((line, idx) => {
-              if (line.trim().startsWith('-')) {
-                return (
-                  <li key={idx} className="ml-4 list-disc">
-                    <ChemistryRichText text={line.replace(/^-\s*/, '')} />
-                  </li>
-                );
-              }
-              return (
-                <p key={idx}>
-                  <ChemistryRichText text={line} allowAutoEquationBlocks />
-                </p>
-              );
-            })}
-          </div>
-        )}
-
         {section.recallQuestions.length > 0 && (
-          <div className="flex flex-col gap-2">
-            {section.recallQuestions.map((q) => (
-              <ActiveRecall
-                key={q.id}
-                question={q.question}
-                answer={q.answer}
-                examRef={q.examRef}
-              />
-            ))}
-          </div>
+          <a
+            href="#active-recall"
+            className="focus-ring inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-[#3a5062] transition-colors hover:border-slate-400 hover:bg-white dark:border-[#222227] dark:bg-[#121215] dark:text-zinc-200 dark:hover:border-zinc-700"
+          >
+            Przejdź do Active Recall ↓
+          </a>
         )}
       </div>
 
-      {section.pages && section.pages.length > 0 && (
-        <div className="structured-pages-section mb-8 flex flex-col gap-8">
-          {section.toc && section.toc.length > 0 && (
-            <TableOfContents
-              items={section.toc.map((t) => ({ id: t.anchorId, title: t.title, level: 3 }))}
-            />
-          )}
+      {section.toc && section.toc.length > 0 && (
+        <div className="mb-6">
+          <TableOfContents
+            items={section.toc.map((t) => ({ id: t.anchorId, title: t.title, level: 3 }))}
+          />
+        </div>
+      )}
+
+      {section.pages && section.pages.length > 0 ? (
+        <div
+          data-testid="continuous-chapter-body"
+          className="structured-pages-section mb-10 space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] sm:p-8 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none"
+        >
           {section.pages.map((page, pageIndex) => {
             const pageFigures = figuresByPageIndex.get(pageIndex) ?? [];
             const segments = interleaveFiguresInHtml(page.htmlContent, pageFigures);
 
             return (
-              <section
-                key={pageIndex}
-                className="page-card rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-7 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none"
-              >
-                <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:border-[#222227] dark:text-zinc-500">
-                  <span>Strona {page.pageNumber}</span>
-                  <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300">
-                    Microlearning
-                  </span>
-                </div>
-                <div className="space-y-4">
-                  {segments.map((seg, segIdx) =>
-                    seg.kind === "figure" ? (
-                      <TextbookFigureCard key={seg.figure.id} figure={seg.figure} />
-                    ) : linkAnatomy ? (
-                      <AnatomyRichText
-                        key={`html-${segIdx}`}
-                        html={seg.html}
-                        className="prose prose-sm md:prose-base prose-zinc dark:prose-invert max-w-none text-justify leading-relaxed"
-                      />
-                    ) : (
-                      <ChemistryRichHtml
-                        key={`html-${segIdx}`}
-                        html={seg.html}
-                        className="prose prose-sm md:prose-base prose-zinc dark:prose-invert max-w-none text-justify leading-relaxed"
-                      />
-                    ),
-                  )}
-                </div>
-              </section>
+              <div key={pageIndex} className="space-y-4">
+                {segments.map((seg, segIdx) =>
+                  seg.kind === "figure" ? (
+                    <TextbookFigureCard key={seg.figure.id} figure={seg.figure} />
+                  ) : linkAnatomy ? (
+                    <AnatomyRichText
+                      key={`html-${segIdx}`}
+                      html={seg.html}
+                      className="prose prose-sm md:prose-base prose-zinc dark:prose-invert max-w-none text-justify leading-relaxed"
+                    />
+                  ) : (
+                    <ChemistryRichHtml
+                      key={`html-${segIdx}`}
+                      html={seg.html}
+                      className="prose prose-sm md:prose-base prose-zinc dark:prose-invert max-w-none text-justify leading-relaxed"
+                    />
+                  ),
+                )}
+              </div>
             );
           })}
         </div>
+      ) : (
+        section.summary &&
+        (!section.content || section.content.length === 0) && (
+          <div className="mb-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] sm:p-7 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
+            <div className="prose prose-sm md:prose-base prose-slate dark:prose-invert max-w-none text-justify">
+              {section.summary.split('\n').map((line, idx) => {
+                if (line.trim().startsWith('-')) {
+                  return (
+                    <li key={idx} className="ml-4 list-disc">
+                      <ChemistryRichText text={line.replace(/^-\s*/, '')} />
+                    </li>
+                  );
+                }
+                return (
+                  <p key={idx}>
+                    <ChemistryRichText text={line} allowAutoEquationBlocks />
+                  </p>
+                );
+              })}
+            </div>
+          </div>
+        )
       )}
 
       {(() => {
@@ -511,6 +498,31 @@ export function TextbookContent({
           </div>
         );
       })()}
+
+      {section.recallQuestions.length > 0 && (
+        <section
+          id="active-recall"
+          aria-labelledby="active-recall-heading"
+          className="scroll-mt-24 mt-10 border-t border-slate-200 pt-7 dark:border-[#222227]"
+        >
+          <h2
+            id="active-recall-heading"
+            className="mb-4 text-base font-bold tracking-tight text-slate-900 sm:text-lg dark:text-zinc-100"
+          >
+            Sprawdź się — Active Recall
+          </h2>
+          <div className="flex flex-col gap-2.5">
+            {section.recallQuestions.map((q) => (
+              <ActiveRecall
+                key={q.id}
+                question={q.question}
+                answer={q.answer}
+                examRef={q.examRef}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {(() => {
         const baseMaturaSubject = subject?.replace(/-matura-(?:2015|2023)$/, "");

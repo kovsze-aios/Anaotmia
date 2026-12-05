@@ -17,7 +17,7 @@ import { absoluteUrl, chapterDescription } from "@/lib/seo";
 /**
  * The reading view, for every subject.
  *
- * There used to be two of these. Anatomy had the paginated microlearning view,
+ * There used to be two of these. Anatomy had a card-based reader view,
  * the right-hand table-of-contents drawer, sequential pagination and the
  * read-aloud player; physiology, biology and chemistry had a plainer page with
  * prev/next links and nothing else, and their landing pages loaded chapters

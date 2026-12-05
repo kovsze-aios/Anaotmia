@@ -102,6 +102,7 @@ export interface CkePdfOverlayAnnotation {
   taskNumber: string;
   subTaskNumber?: string;
   pageNumber: number;
+  kind?: "text" | "pen-underline" | "pen-circle";
   boxType: "open-answer" | "true-false" | "multiple-choice" | "calculation-grid" | "table-fill" | "margin-callout";
   xPct: number;
   yPct: number;

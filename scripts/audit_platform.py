@@ -116,6 +116,8 @@ def main() -> int:
                         continue
                     text_rects.append((fitz.Rect(wd[0], wd[1], wd[2], wd[3]), txt))
                 for ann in anns:
+                    if ann.get("kind") in ("pen-underline", "pen-circle"):
+                        continue
                     checked_boxes += 1
                     r = fitz.Rect(
                         ann["xPct"] / 100.0 * pw,

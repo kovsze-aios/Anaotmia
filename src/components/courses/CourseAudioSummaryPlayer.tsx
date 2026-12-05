@@ -12,7 +12,8 @@ import {
 import { ChemistryRichText } from "@/components/textbook/ChemicalEquationBlock";
 
 const DEFAULT_VOICE: NeuralVoiceId = "pl-PL-ZofiaNeural";
-const DEFAULT_RATE: SpeechPlaybackRate = 1;
+const SPEED_OPTIONS: SpeechPlaybackRate[] = [1, 1.25, 1.5];
+const SPEECH_WATCHDOG_MS = 2000;
 
 type PlayerStatus = "idle" | "loading" | "playing";
 
@@ -23,6 +24,14 @@ export interface CourseAudioSummaryPlayerProps {
   audioUrl?: string;
 }
 
+function formatAudioClock(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const rounded = Math.floor(seconds);
+  const mins = Math.floor(rounded / 60);
+  const secs = rounded % 60;
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
+
 export function CourseAudioSummaryPlayer({
   lessonId,
   title,
@@ -31,47 +40,51 @@ export function CourseAudioSummaryPlayer({
 }: CourseAudioSummaryPlayerProps) {
   const [mounted, setMounted] = useState(false);
   const [status, setStatus] = useState<PlayerStatus>("idle");
+  const [playbackRate, setPlaybackRate] = useState<SpeechPlaybackRate>(1);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
 
   const chunks = useMemo(() => {
     const cleanBody = htmlToSpeechText(scriptText);
     const combined = title ? `${title}.\n${cleanBody}` : cleanBody;
-    return chunkForSpeech(combined);
+    return chunkForSpeech(combined, 160);
   }, [title, scriptText]);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
-  const blobCacheRef = useRef<Map<string, string>>(new Map());
   const sessionIdRef = useRef(0);
+  const speechWatchdogRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const modeRef = useRef<"none" | "audio" | "speech">("none");
 
-  const clearAudioCache = useCallback(() => {
-    for (const url of blobCacheRef.current.values()) {
-      URL.revokeObjectURL(url);
+  const clearSpeechWatchdog = useCallback(() => {
+    if (speechWatchdogRef.current !== null) {
+      clearTimeout(speechWatchdogRef.current);
+      speechWatchdogRef.current = null;
     }
-    blobCacheRef.current.clear();
   }, []);
 
   const stopPlayback = useCallback(() => {
     sessionIdRef.current += 1;
+    modeRef.current = "none";
+    clearSpeechWatchdog();
 
-    if (abortRef.current) {
-      abortRef.current.abort();
-      abortRef.current = null;
-    }
-
-    if (audioRef.current) {
-      audioRef.current.onended = null;
-      audioRef.current.onerror = null;
-      audioRef.current.pause();
-      audioRef.current.removeAttribute("src");
-      audioRef.current.load();
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      try {
+        audio.currentTime = 0;
+      } catch {
+        // Ignore seek errors before metadata is ready
+      }
     }
 
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
 
+    setCurrentTime(0);
     setStatus("idle");
-  }, []);
+  }, [clearSpeechWatchdog]);
 
   useEffect(() => {
     setMounted(true);
@@ -80,67 +93,51 @@ export function CourseAudioSummaryPlayer({
     }
     return () => {
       stopPlayback();
-      clearAudioCache();
     };
-  }, [stopPlayback, clearAudioCache]);
+  }, [stopPlayback]);
 
-  // Stop & clear cached audio blobs cleanly when switching lessons.
+  // Reset playback state cleanly whenever user switches lessons.
   useEffect(() => {
     stopPlayback();
-    clearAudioCache();
-  }, [lessonId, stopPlayback, clearAudioCache]);
+    setDuration(0);
+    setFallbackNotice(null);
+  }, [lessonId, audioUrl, stopPlayback]);
 
-  const fetchNeuralChunkUrl = useCallback(
-    async (idx: number, signal?: AbortSignal): Promise<string> => {
-      const cacheKey = `${lessonId}:${idx}:${DEFAULT_VOICE}:${DEFAULT_RATE}`;
-      const cached = blobCacheRef.current.get(cacheKey);
-      if (cached) return cached;
-
-      const response = await fetch("/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          text: chunks[idx],
-          voice: DEFAULT_VOICE,
-          rate: DEFAULT_RATE,
-        }),
-        signal,
-      });
-
-      if (!response.ok) {
-        throw new Error(`TTS HTTP ${response.status}`);
-      }
-
-      const blob = await response.blob();
-      if (blob.size === 0) {
-        throw new Error("Empty TTS audio blob");
-      }
-
-      const objectUrl = URL.createObjectURL(blob);
-      blobCacheRef.current.set(cacheKey, objectUrl);
-      return objectUrl;
-    },
-    [chunks, lessonId],
-  );
+  // Keep live audio speed synchronized when user toggles 1x / 1.25x / 1.5x.
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.playbackRate = playbackRate;
+    }
+  }, [playbackRate]);
 
   const speakBrowserFrom = useCallback(
-    (idx: number, sessionId: number) => {
+    (idx: number, sessionId: number, rate: SpeechPlaybackRate) => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-        if (sessionId === sessionIdRef.current) setStatus("idle");
+        if (sessionId === sessionIdRef.current) {
+          setStatus("idle");
+          setFallbackNotice(
+            "Brak obsługi syntezy mowy na tym urządzeniu — przeczytaj skrót poniżej.",
+          );
+        }
         return;
       }
 
       if (sessionId !== sessionIdRef.current) return;
       if (idx >= chunks.length) {
+        clearSpeechWatchdog();
+        modeRef.current = "none";
         setStatus("idle");
         return;
       }
 
-      setStatus("playing");
+      modeRef.current = "speech";
+      setStatus("loading");
+      clearSpeechWatchdog();
 
+      let started = false;
       const utterance = new SpeechSynthesisUtterance(chunks[idx]);
       utterance.lang = "pl-PL";
-      utterance.rate = DEFAULT_RATE;
+      utterance.rate = rate;
 
       const availableVoices = window.speechSynthesis.getVoices();
       const chosen = pickBestPolishVoice(availableVoices, DEFAULT_VOICE);
@@ -149,100 +146,50 @@ export function CourseAudioSummaryPlayer({
         utterance.lang = chosen.lang || "pl-PL";
       }
 
+      utterance.onstart = () => {
+        if (sessionId !== sessionIdRef.current) return;
+        started = true;
+        clearSpeechWatchdog();
+        setFallbackNotice(null);
+        setStatus("playing");
+      };
+
       utterance.onend = () => {
         if (sessionId !== sessionIdRef.current) return;
-        speakBrowserFrom(idx + 1, sessionId);
+        clearSpeechWatchdog();
+        speakBrowserFrom(idx + 1, sessionId, rate);
       };
 
       utterance.onerror = () => {
         if (sessionId !== sessionIdRef.current) return;
+        clearSpeechWatchdog();
+        modeRef.current = "none";
         setStatus("idle");
+        setFallbackNotice(
+          "Odtwarzanie audio wymaga ponownego dotknięcia lub wyłączenia trybu cichego na iOS.",
+        );
       };
 
-      window.speechSynthesis.speak(utterance);
-    },
-    [chunks],
-  );
-
-  const speakNeuralFrom = useCallback(
-    async (idx: number, sessionId: number) => {
-      if (sessionId !== sessionIdRef.current) return;
-      if (idx >= chunks.length) {
+      try {
+        window.speechSynthesis.speak(utterance);
+      } catch {
+        clearSpeechWatchdog();
+        modeRef.current = "none";
         setStatus("idle");
         return;
       }
 
-      setStatus("loading");
-
-      const controller = new AbortController();
-      abortRef.current = controller;
-
-      try {
-        const resolvedUrl = await fetchNeuralChunkUrl(idx, controller.signal);
-        if (sessionId !== sessionIdRef.current) return;
-
-        if (idx + 1 < chunks.length) {
-          void fetchNeuralChunkUrl(idx + 1).catch(() => undefined);
-        }
-
-        const audio = audioRef.current ?? new Audio();
-        audioRef.current = audio;
-        audio.src = resolvedUrl;
-        audio.playbackRate = DEFAULT_RATE;
-
-        audio.onended = () => {
-          if (sessionId !== sessionIdRef.current) return;
-          void speakNeuralFrom(idx + 1, sessionId);
-        };
-
-        audio.onerror = () => {
-          if (sessionId !== sessionIdRef.current) return;
-          speakBrowserFrom(idx, sessionId);
-        };
-
-        await audio.play();
-        if (sessionId === sessionIdRef.current) {
-          setStatus("playing");
-        }
-      } catch {
-        if (controller.signal.aborted || sessionId !== sessionIdRef.current) {
-          return;
-        }
-        speakBrowserFrom(idx, sessionId);
-      }
+      speechWatchdogRef.current = setTimeout(() => {
+        if (sessionId !== sessionIdRef.current || started) return;
+        window.speechSynthesis.cancel();
+        modeRef.current = "none";
+        setStatus("idle");
+        setFallbackNotice(
+          "Przeglądarka zablokowała syntezę mowy w tle — dotknij ponownie lub sprawdź dźwięk.",
+        );
+      }, SPEECH_WATCHDOG_MS);
     },
-    [chunks.length, fetchNeuralChunkUrl, speakBrowserFrom],
-  );
-
-  const playDirectAudioUrl = useCallback(
-    async (url: string, sessionId: number) => {
-      setStatus("loading");
-      try {
-        const audio = audioRef.current ?? new Audio();
-        audioRef.current = audio;
-        audio.src = url;
-        audio.playbackRate = DEFAULT_RATE;
-
-        audio.onended = () => {
-          if (sessionId === sessionIdRef.current) setStatus("idle");
-        };
-        audio.onerror = () => {
-          if (sessionId === sessionIdRef.current) {
-            void speakNeuralFrom(0, sessionId);
-          }
-        };
-
-        await audio.play();
-        if (sessionId === sessionIdRef.current) {
-          setStatus("playing");
-        }
-      } catch {
-        if (sessionId === sessionIdRef.current) {
-          void speakNeuralFrom(0, sessionId);
-        }
-      }
-    },
-    [speakNeuralFrom],
+    [chunks, clearSpeechWatchdog],
   );
 
   const handleTogglePlay = () => {
@@ -250,25 +197,120 @@ export function CourseAudioSummaryPlayer({
       stopPlayback();
       return;
     }
+
     if (chunks.length === 0 && !audioUrl) return;
-    stopPlayback();
+
+    setFallbackNotice(null);
     const nextSession = sessionIdRef.current + 1;
     sessionIdRef.current = nextSession;
-    if (audioUrl) {
-      void playDirectAudioUrl(audioUrl, nextSession);
-    } else if (typeof navigator !== "undefined" && !navigator.onLine) {
-      speakBrowserFrom(0, nextSession);
-    } else {
-      void speakNeuralFrom(0, nextSession);
+
+    const audio = audioRef.current;
+    if (audioUrl && audio) {
+      modeRef.current = "audio";
+      setStatus("loading");
+      audio.playbackRate = playbackRate;
+      if (audio.getAttribute("src") !== audioUrl) {
+        audio.setAttribute("src", audioUrl);
+      }
+
+      try {
+        // Trigger play synchronously inside user click gesture for iOS Safari.
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            if (sessionIdRef.current !== nextSession) return;
+            modeRef.current = "none";
+            if (chunks.length > 0) {
+              speakBrowserFrom(0, nextSession, playbackRate);
+            } else {
+              setStatus("idle");
+            }
+          });
+        }
+      } catch {
+        modeRef.current = "none";
+        if (chunks.length > 0) {
+          speakBrowserFrom(0, nextSession, playbackRate);
+        } else {
+          setStatus("idle");
+        }
+      }
+      return;
     }
+
+    speakBrowserFrom(0, nextSession, playbackRate);
+  };
+
+  const handleCycleSpeed = () => {
+    const idx = SPEED_OPTIONS.indexOf(playbackRate);
+    const nextRate = SPEED_OPTIONS[(idx + 1) % SPEED_OPTIONS.length];
+    setPlaybackRate(nextRate);
+  };
+
+  const handleSeek = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const nextTime = Number.parseFloat(event.target.value);
+    if (!Number.isFinite(nextTime) || !audioRef.current) return;
+    audioRef.current.currentTime = nextTime;
+    setCurrentTime(nextTime);
   };
 
   if (!scriptText.trim()) return null;
 
   const isActive = status !== "idle";
+  const progressPct =
+    duration > 0 ? Math.min(100, Math.round((currentTime / duration) * 100)) : 0;
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 dark:border-[#222227] dark:bg-[#121215]">
+      {/* Persistent audio element kept mounted so iOS Safari allows synchronous play() in onClick */}
+      <audio
+        ref={audioRef}
+        playsInline
+        preload="metadata"
+        src={audioUrl || undefined}
+        className="sr-only"
+        onLoadedMetadata={(e) => {
+          const el = e.currentTarget;
+          if (Number.isFinite(el.duration) && el.duration > 0) {
+            setDuration(el.duration);
+          }
+        }}
+        onDurationChange={(e) => {
+          const el = e.currentTarget;
+          if (Number.isFinite(el.duration) && el.duration > 0) {
+            setDuration(el.duration);
+          }
+        }}
+        onTimeUpdate={(e) => {
+          if (modeRef.current === "audio") {
+            setCurrentTime(e.currentTarget.currentTime);
+          }
+        }}
+        onPlaying={() => {
+          if (modeRef.current === "audio") {
+            setFallbackNotice(null);
+            setStatus("playing");
+          }
+        }}
+        onEnded={() => {
+          if (modeRef.current === "audio") {
+            modeRef.current = "none";
+            setCurrentTime(0);
+            setStatus("idle");
+          }
+        }}
+        onError={() => {
+          if (modeRef.current !== "audio") return;
+          const activeSession = sessionIdRef.current;
+          modeRef.current = "none";
+          if (chunks.length > 0) {
+            speakBrowserFrom(0, activeSession, playbackRate);
+          } else {
+            setStatus("idle");
+          }
+        }}
+      />
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 flex items-center gap-2.5">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 dark:border-zinc-800 dark:bg-[#09090B] dark:text-zinc-200">
@@ -284,32 +326,71 @@ export function CourseAudioSummaryPlayer({
           </div>
         </div>
 
-        <button
-          type="button"
-          data-testid="course-audio-play-btn"
-          disabled={!mounted}
-          onClick={handleTogglePlay}
-          aria-pressed={isActive}
-          className="focus-ring inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
-        >
-          {status === "loading" ? (
-            <>
-              <Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
-              <span>Ładowanie głosu...</span>
-            </>
-          ) : status === "playing" ? (
-            <>
-              <Square className="size-3 shrink-0 fill-current" aria-hidden="true" />
-              <span>Zatrzymaj audio</span>
-            </>
-          ) : (
-            <>
-              <Play className="size-3.5 shrink-0 fill-current" aria-hidden="true" />
-              <span>Odtwórz podsumowanie</span>
-            </>
-          )}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-testid="course-audio-speed-btn"
+            onClick={handleCycleSpeed}
+            aria-label={`Tempo odtwarzania audio: ${playbackRate}x`}
+            className="focus-ring inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white px-2.5 py-2 font-mono text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-zinc-800 dark:bg-[#09090B] dark:text-zinc-200 dark:hover:border-zinc-600"
+          >
+            {String(playbackRate).replace(".", ",")}×
+          </button>
+
+          <button
+            type="button"
+            data-testid="course-audio-play-btn"
+            disabled={!mounted}
+            onClick={handleTogglePlay}
+            aria-pressed={isActive}
+            className="focus-ring inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
+          >
+            {status === "loading" ? (
+              <>
+                <Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
+                <span>Ładowanie głosu...</span>
+              </>
+            ) : status === "playing" ? (
+              <>
+                <Square className="size-3 shrink-0 fill-current" aria-hidden="true" />
+                <span>Zatrzymaj audio</span>
+              </>
+            ) : (
+              <>
+                <Play className="size-3.5 shrink-0 fill-current" aria-hidden="true" />
+                <span>Odtwórz podsumowanie</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
+
+      {audioUrl && duration > 0 && (
+        <div className="mt-3 flex items-center gap-3">
+          <input
+            type="range"
+            min={0}
+            max={duration}
+            step={0.25}
+            value={Math.min(currentTime, duration)}
+            onChange={handleSeek}
+            aria-label="Postęp podsumowania audio"
+            style={{
+              background: `linear-gradient(to right, currentColor ${progressPct}%, rgba(148,163,184,0.35) ${progressPct}%)`,
+            }}
+            className="h-1.5 w-full cursor-pointer accent-slate-900 dark:accent-zinc-100"
+          />
+          <span className="shrink-0 font-mono text-[11px] tabular-nums text-slate-600 dark:text-zinc-400">
+            {formatAudioClock(currentTime)} / {formatAudioClock(duration)}
+          </span>
+        </div>
+      )}
+
+      {fallbackNotice && (
+        <p className="mt-2.5 rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-1.5 text-[11px] text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+          {fallbackNotice}
+        </p>
+      )}
 
       <div className="mt-3 rounded-lg border border-slate-200/80 bg-white p-3.5 text-xs leading-relaxed text-slate-700 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-300">
         <ChemistryRichText text={scriptText} />

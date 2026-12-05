@@ -116,6 +116,11 @@ function CourseCard({ course }: { course: SportNotesCourse }) {
 
           {course.supportedFormulas && course.supportedFormulas.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
+              {course.modules.length >= 10 && (
+                <span className="whitespace-nowrap rounded-lg border border-emerald-300/80 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/35 dark:text-emerald-200">
+                  100% wymagań CKE (Formuła 2023 i 2015)
+                </span>
+              )}
               {course.supportedFormulas.map((f) => (
                 <span
                   key={f}

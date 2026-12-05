@@ -819,6 +819,78 @@ export function CkeSolvedPdfPageOverlay({
 
           {solvedMode &&
             annotations.map((ann) => {
+              if (ann.kind === "pen-underline") {
+                return (
+                  <div
+                    key={ann.id}
+                    data-overlay-kind="pen-underline"
+                    style={{
+                      left: `${ann.xPct}%`,
+                      top: `${ann.yPct}%`,
+                      width: `${ann.widthPct}%`,
+                      height: `${ann.heightPct}%`,
+                    }}
+                    aria-label={`Podkreślona odpowiedź do zadania ${ann.subTaskNumber ?? ann.taskNumber}: ${ann.answerText}`}
+                    className="pointer-events-none absolute z-10 overflow-visible select-none mix-blend-multiply"
+                  >
+                    <svg
+                      viewBox="0 0 100 18"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      className="h-full w-full overflow-visible"
+                    >
+                      <path
+                        d="M 1 9 Q 32 13 66 8 T 99 10"
+                        fill="none"
+                        stroke="#1b365d"
+                        strokeWidth="3.2"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M 3 12 Q 40 10 96 11"
+                        fill="none"
+                        stroke="#1b365d"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        opacity="0.45"
+                      />
+                    </svg>
+                  </div>
+                );
+              }
+
+              if (ann.kind === "pen-circle") {
+                return (
+                  <div
+                    key={ann.id}
+                    data-overlay-kind="pen-circle"
+                    style={{
+                      left: `${ann.xPct}%`,
+                      top: `${ann.yPct}%`,
+                      width: `${ann.widthPct}%`,
+                      height: `${ann.heightPct}%`,
+                    }}
+                    aria-label={`Zakreślona odpowiedź do zadania ${ann.subTaskNumber ?? ann.taskNumber}: ${ann.answerText}`}
+                    className="pointer-events-none absolute z-10 overflow-visible select-none mix-blend-multiply"
+                  >
+                    <svg
+                      viewBox="0 0 60 60"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      className="h-full w-full overflow-visible"
+                    >
+                      <path
+                        d="M 44 10 C 22 4 4 16 6 32 C 8 48 26 56 44 50 C 56 44 57 22 42 12 C 36 8 28 7 22 10"
+                        fill="none"
+                        stroke="#1b365d"
+                        strokeWidth="3.6"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </div>
+                );
+              }
+
               const trimmed = ann.answerText.trim();
               const isPureCheck = trimmed === "✓";
               const isShortToken =

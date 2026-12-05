@@ -64,6 +64,20 @@ RAW_CHEM_RE = re.compile(
     r"C2H5|C6H5|PBr3|H3PO3|CaC2)\b|->|<=>"
 )
 HTML_ENTITY_RE = re.compile(r"&(?:[a-zA-Z][a-zA-Z0-9]{1,8}|#\d{2,5}|#x[0-9a-fA-F]{2,4});")
+BRACKET_CHOICE_RE = re.compile(r"\(([^()]{1,68}\s*/\s*[^()]{1,68})\)")
+UNIT_SLASH_RE = re.compile(
+    r"^(?:mg/l|mg/dl|mg/ml|g/l|g/cm|kg/m|mol/dm|mol/l|kj/mol|j/mol|cm3/min|cm³/min|"
+    r"dm3/mol|dm³/mol|°c/min|m/s|km/h|p\s*/\s*f)$",
+    re.IGNORECASE,
+)
+
+
+def _has_unresolved_bracket_choice(text: str) -> bool:
+    for m in BRACKET_CHOICE_RE.finditer(text):
+        inside = m.group(1).strip()
+        if inside and not UNIT_SLASH_RE.match(inside):
+            return True
+    return False
 
 
 def _has_rubric_lub_albo(text: str) -> bool:
@@ -137,6 +151,9 @@ def main() -> int:
         "vertical_inversions": [],
         "repeated_line_labels": [],
         "overlay_collisions": [],
+        "UNRESOLVED_BRACKET_CHOICE": [],
+        "PROMPT_ECHO_OVERFLOW": [],
+        "invalid_pen_geometry": [],
     }
 
     # 1. Check .webp page assets for all manifest sheets
@@ -239,6 +256,7 @@ def main() -> int:
 
                 for ann in anns:
                     aid = ann.get("id", f"{sid}-p{pno}")
+                    kind = ann.get("kind") or "text"
                     ans = ann.get("answerText", "")
                     note = ann.get("marginNote", "")
 
@@ -246,6 +264,20 @@ def main() -> int:
                         errors["empty_overlays"].append(aid)
                     if "..." in ans or "…" in ans or "..." in note or "…" in note:
                         errors["truncations"].append(f"{aid}: {ans[-40:]!r} | {note[-40:]!r}")
+                    if kind not in ("pen-underline", "pen-circle") and _has_unresolved_bracket_choice(ans):
+                        errors["UNRESOLVED_BRACKET_CHOICE"].append(f"{aid}: {ans[:90]}")
+                    if (
+                        kind not in ("pen-underline", "pen-circle")
+                        and (
+                            len(ans) > 650
+                            or re.search(
+                                r"\b(?:Wybierz|Podkreśl|Zaznacz)\s+(?:właściw[eą]|poprawn[eą]|odpowiedź)\b",
+                                ans,
+                                re.IGNORECASE,
+                            )
+                        )
+                    ):
+                        errors["PROMPT_ECHO_OVERFLOW"].append(f"{aid}: len={len(ans)} {ans[:90]}")
                     for lbl, txt in (("answerText", ans), ("marginNote", note)):
                         bg = find_bad_glyphs(txt)
                         if bg:
@@ -262,18 +294,30 @@ def main() -> int:
                     if _has_repeated_line_labels(ans, ann.get("boxType", "")):
                         errors["repeated_line_labels"].append(f"{aid}: {ans[:90]}")
 
+                    if kind == "pen-underline":
+                        if ann.get("heightPct", 99) > 1.8:
+                            errors["invalid_pen_geometry"].append(
+                                f"{aid}: pen-underline heightPct={ann.get('heightPct')}"
+                            )
+                    elif kind == "pen-circle":
+                        if ann.get("widthPct", 99) > 7.0 or ann.get("heightPct", 99) > 5.0:
+                            errors["invalid_pen_geometry"].append(
+                                f"{aid}: pen-circle size={ann.get('widthPct')}x{ann.get('heightPct')}"
+                            )
+
                     if words:
                         ax0, ay0 = ann["xPct"], ann["yPct"]
                         ax1, ay1 = ax0 + ann["widthPct"], ay0 + ann["heightPct"]
-                        for wx0, wy0, wx1, wy1, wt in words:
-                            if not (ax1 <= wx0 or ax0 >= wx1 or ay1 <= wy0 or ay0 >= wy1):
-                                errors["printed_collisions"].append(
-                                    f"{aid} overlaps {wt!r} at ({wx0:.1f},{wy0:.1f})"
-                                )
-                                break
+                        if kind not in ("pen-underline", "pen-circle"):
+                            for wx0, wy0, wx1, wy1, wt in words:
+                                if not (ax1 <= wx0 or ax0 >= wx1 or ay1 <= wy0 or ay0 >= wy1):
+                                    errors["printed_collisions"].append(
+                                        f"{aid} overlaps {wt!r} at ({wx0:.1f},{wy0:.1f})"
+                                    )
+                                    break
                         subn = str(ann.get("subTaskNumber") or "").strip()
                         hy = hdrs.get(subn)
-                        if hy is not None and ay1 < hy - 0.8:
+                        if hy is not None and ay1 < hy - 0.8 and kind not in ("pen-underline", "pen-circle"):
                             errors["vertical_inversions"].append(
                                 f"{aid} sub={subn} ann_y=({ay0:.1f},{ay1:.1f}) < hdr_y={hy:.1f}"
                             )

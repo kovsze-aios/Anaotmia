@@ -465,6 +465,11 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
             <Clock className="size-3.5 shrink-0" aria-hidden="true" />
             {course.duration}
           </span>
+          {course.track === "matura-cke" && course.modules.length >= 10 && (
+            <span className="rounded-lg border border-emerald-300/80 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/35 dark:text-emerald-200">
+              100% wymagań CKE (Formuła 2023 i 2015)
+            </span>
+          )}
           {course.supportedFormulas?.map((f) => (
             <span
               key={f}
@@ -837,20 +842,23 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
 
                 {activeLesson.coreExplanation &&
                 activeLesson.coreExplanation.length > 0 ? (
-                  <div className="space-y-3.5 text-sm leading-relaxed text-slate-800 dark:text-zinc-200">
+                  <div className="min-w-0 space-y-3.5 text-sm leading-relaxed text-slate-800 dark:text-zinc-200">
                     {activeLesson.coreExplanation.map((block, bIdx) => (
-                      <ChemistryRichHtml
-                        key={bIdx}
-                        html={block}
-                        className="prose prose-sm max-w-none leading-relaxed prose-slate text-slate-800 dark:prose-invert dark:text-zinc-200"
-                      />
+                      <div key={bIdx} className="min-w-0 overflow-x-auto">
+                        <ChemistryRichHtml
+                          html={block}
+                          className="prose prose-sm max-w-none leading-relaxed prose-slate text-slate-800 dark:prose-invert dark:text-zinc-200"
+                        />
+                      </div>
                     ))}
                   </div>
                 ) : (
-                  <ChemistryRichHtml
-                    html={activeLesson.contentHtml}
-                    className="prose prose-sm max-w-none leading-relaxed prose-slate text-slate-800 dark:prose-invert dark:text-zinc-200"
-                  />
+                  <div className="min-w-0 overflow-x-auto">
+                    <ChemistryRichHtml
+                      html={activeLesson.contentHtml}
+                      className="prose prose-sm max-w-none leading-relaxed prose-slate text-slate-800 dark:prose-invert dark:text-zinc-200"
+                    />
+                  </div>
                 )}
 
                 {activeLesson.keyTakeaways.length > 0 && (

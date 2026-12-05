@@ -134,16 +134,66 @@ async function checkCommonPageDefects(page, label, failures) {
   }
 }
 
-async function openBio2024Page4(page) {
-  for (let step = 0; step < 3; step += 1) {
+async function openBio2024Page(page, targetPage) {
+  for (let step = 0; step < 10; step += 1) {
     const pageText = await page.locator("text=/Strona\\s+\\d+\\s*\\//").first().textContent().catch(() => "");
-    if (pageText && /Strona\s+4\s*\//.test(pageText)) break;
+    const re = new RegExp(`Strona\\s+${targetPage}\\s*\\/`);
+    if (pageText && re.test(pageText)) break;
     const nextBtn = page.getByRole("button", { name: /^Następna/i }).first();
     await nextBtn.click();
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(240);
   }
+}
+
+async function openBio2024Page4(page) {
+  await openBio2024Page(page, 4);
   await page.waitForSelector("[aria-label*='Odpowiedź do zadania 1.2']", { timeout: 10000 });
   await page.waitForTimeout(250);
+}
+
+async function auditBio2024Page6(page, label, failures) {
+  await openBio2024Page(page, 6);
+  await page.waitForSelector("[data-overlay-kind='pen-underline']", { timeout: 10000 });
+  await page.waitForTimeout(200);
+  const res = await page.evaluate(() => {
+    const underlines = Array.from(document.querySelectorAll("[data-overlay-kind='pen-underline']")).map((el) => ({
+      aria: el.getAttribute("aria-label") || "",
+      svgPaths: el.querySelectorAll("svg path").length,
+    }));
+    const z32 = underlines.filter((u) => u.aria.includes("3.2"));
+    const bodyText = document.body.innerText || "";
+    const rawBracketEcho = /\(\s*AMP\s*\/\s*ATP\s*\)|\(\s*wzrasta\s*\/\s*spada\s*\)/i.test(bodyText);
+    return { total: underlines.length, z32Count: z32.length, rawBracketEcho, svgs: z32.every((x) => x.svgPaths >= 1) };
+  });
+  if (res.z32Count < 3 || !res.svgs) {
+    failures.push(`[${label}] Expected >=3 SVG pen-underline marks on Bio 2024 p.6 Zad 3.2, got ${JSON.stringify(res)}`);
+  }
+  if (res.rawBracketEcho) {
+    failures.push(`[${label}] Unresolved bracket sentence still rendered on Bio 2024 p.6`);
+  }
+}
+
+async function auditBio2024Page7(page, label, failures) {
+  await openBio2024Page(page, 7);
+  await page.waitForSelector("[data-overlay-kind='pen-circle']", { timeout: 10000 });
+  await page.waitForTimeout(200);
+  const res = await page.evaluate(() => {
+    const circles = Array.from(document.querySelectorAll("[data-overlay-kind='pen-circle']")).map((el) => ({
+      aria: el.getAttribute("aria-label") || "",
+      svgPaths: el.querySelectorAll("svg path").length,
+    }));
+    const z4 = circles.filter((c) => c.aria.includes("zadania 4:"));
+    const marginA2 = Array.from(document.querySelectorAll("[aria-label^='Odpowiedź do zadania 4']")).some(
+      (el) => (el.textContent || "").trim() === "A2",
+    );
+    return { z4Count: z4.length, svgs: z4.every((x) => x.svgPaths >= 1), marginA2 };
+  });
+  if (res.z4Count < 2 || !res.svgs) {
+    failures.push(`[${label}] Expected >=2 SVG pen-circle marks on Bio 2024 p.7 Zad 4, got ${JSON.stringify(res)}`);
+  }
+  if (res.marginA2) {
+    failures.push(`[${label}] Residual left-margin A2 text overlay found on Bio 2024 p.7`);
+  }
 }
 
 async function auditBio2024Page4(page, label, failures, minEffectivePx = 13.0, minCssPx = 6.5) {
@@ -330,6 +380,32 @@ async function auditTheoryChemia(page, label, failures) {
   }
 }
 
+async function auditContinuousReader(page, label, failures) {
+  const res = await page.evaluate(() => {
+    const text = document.body.innerText || "";
+    const microMatches = (text.match(/mikro?learning|microlearning/gi) || []).length;
+    const pageCards = document.querySelectorAll(".page-card").length;
+    const bodyEl = document.querySelector("[data-testid='continuous-chapter-body']");
+    const recallEl = document.querySelector("#active-recall");
+    const anchorEl = document.querySelector("a[href='#active-recall']");
+    const bodyRect = bodyEl ? bodyEl.getBoundingClientRect() : null;
+    const recallRect = recallEl ? recallEl.getBoundingClientRect() : null;
+    return {
+      microMatches,
+      pageCards,
+      hasBody: Boolean(bodyEl),
+      hasRecall: Boolean(recallEl),
+      hasAnchor: Boolean(anchorEl),
+      recallBelowBody: Boolean(bodyRect && recallRect && recallRect.top > bodyRect.top + 150),
+    };
+  });
+  if (res.microMatches > 0) failures.push(`[${label}] Found visible microlearning text (${res.microMatches})`);
+  if (res.pageCards > 0) failures.push(`[${label}] Found chopped .page-card boxes (${res.pageCards})`);
+  if (!res.hasBody || !res.hasRecall || !res.hasAnchor || !res.recallBelowBody) {
+    failures.push(`[${label}] Continuous reader / bottom Active Recall check failed: ${JSON.stringify(res)}`);
+  }
+}
+
 async function auditChemistryChapter(page, label, failures) {
   const res = await page.evaluate(() => {
     const blocks = document.querySelectorAll(".chem-equation-block").length;
@@ -340,6 +416,22 @@ async function auditChemistryChapter(page, label, failures) {
   if (res.blocks < 1) failures.push(`[${label}] Expected >=1 .chem-equation-block, got ${res.blocks}`);
   if (res.katex < 3) failures.push(`[${label}] Expected >=3 .katex nodes, got ${res.katex}`);
   if (res.errors > 0) failures.push(`[${label}] Found ${res.errors} .katex-error nodes`);
+  await auditContinuousReader(page, label, failures);
+}
+
+async function verifyActiveLessonAudioFetch(page, label, failures) {
+  const audioSrc = await page.evaluate(() => {
+    const audio = document.querySelector("#active-lesson-panel audio");
+    return audio ? audio.getAttribute("src") : null;
+  });
+  if (!audioSrc || !audioSrc.endsWith(".mp3")) {
+    failures.push(`[${label}] Missing <audio src="...mp3"> on course lesson, got ${audioSrc}`);
+    return;
+  }
+  const resp = await page.request.get(`${BASE_URL}${audioSrc}`);
+  if (resp.status() !== 200) {
+    failures.push(`[${label}] Audio file ${audioSrc} returned HTTP ${resp.status()}`);
+  }
 }
 
 async function auditBiologyCoursePage(context, label, theme, viewportTag, failures) {
@@ -350,9 +442,12 @@ async function auditBiologyCoursePage(context, label, theme, viewportTag, failur
   await checkCommonPageDefects(page, `${label}-initial`, failures);
 
   const readinessText = await page.locator("[data-testid='course-readiness-bar']").innerText();
-  if (!readinessText.includes("/ 32 lekcji") || !readinessText.includes("Wszystkie (32)")) {
-    failures.push(`[${label}] Readiness bar missing 32-lesson state: ${readinessText}`);
+  if (!readinessText.includes("/ 40 lekcji") || !readinessText.includes("Wszystkie (40)")) {
+    failures.push(`[${label}] Readiness bar missing 40-lesson state: ${readinessText}`);
   }
+  const has100Badge = await page.locator("text=100% wymagań CKE").first().isVisible().catch(() => false);
+  if (!has100Badge) failures.push(`[${label}] Missing '100% wymagań CKE' badge on Biology PR course`);
+  await verifyActiveLessonAudioFetch(page, `${label}-audio`, failures);
 
   // Toggle 'Do powtórki' bookmark on initial lesson (Lesson 1)
   const bookmarkBtn = page.locator("[data-testid='lesson-bookmark-btn']").first();
@@ -459,6 +554,58 @@ async function auditBiologyCoursePage(context, label, theme, viewportTag, failur
   await page.close();
 }
 
+async function auditChemistryCoursePage(context, label, theme, viewportTag, failures) {
+  const page = await applyThemeAndOpen(context, theme, "/kursy/matura-chemia-rozszerzona");
+  const pageErrors = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+
+  await checkCommonPageDefects(page, `${label}-initial`, failures);
+
+  const modCount = await page.locator("[data-testid^='module-toggle-chem-mod-']").count();
+  const readinessText = await page.locator("[data-testid='course-readiness-bar']").innerText();
+  if (modCount !== 10 || !readinessText.includes("/ 40 lekcji") || !readinessText.includes("Wszystkie (40)")) {
+    failures.push(`[${label}] Chemistry PR expected 10/40, got mods=${modCount} bar=${readinessText}`);
+  }
+  const has100Badge = await page.locator("text=100% wymagań CKE").first().isVisible().catch(() => false);
+  if (!has100Badge) failures.push(`[${label}] Missing '100% wymagań CKE' badge on Chemistry PR course`);
+
+  // Open Module 4 Lesson 1 (Termochemia + SVG figure + KaTeX)
+  const mod4Toggle = page.locator("[data-testid='module-toggle-chem-mod-4']").first();
+  await mod4Toggle.scrollIntoViewIfNeeded();
+  if ((await mod4Toggle.getAttribute("aria-expanded")) !== "true") {
+    await mod4Toggle.click();
+    await page.waitForTimeout(180);
+  }
+  await page.locator("[data-testid='lesson-nav-chem-m4-l1']").first().click();
+  await page.waitForTimeout(300);
+
+  const chemState = await page.evaluate(() => {
+    const panel = document.querySelector("#active-lesson-panel");
+    const katexCount = panel?.querySelectorAll(".katex").length ?? 0;
+    const katexErrors = panel?.querySelectorAll(".katex-error").length ?? 0;
+    const zeroTraps = panel?.querySelectorAll("[data-testid='cke-trap-zero']").length ?? 0;
+    const figureSvg = panel?.querySelectorAll("figure svg").length ?? 0;
+    return { katexCount, katexErrors, zeroTraps, figureSvg };
+  });
+  if (chemState.katexCount < 2 || chemState.katexErrors > 0 || chemState.zeroTraps < 2 || chemState.figureSvg < 1) {
+    failures.push(`[${label}] Chemistry lesson state check failed: ${JSON.stringify(chemState)}`);
+  }
+  await verifyActiveLessonAudioFetch(page, `${label}-audio`, failures);
+  await checkCommonPageDefects(page, `${label}-m4l1`, failures);
+
+  await page.locator(".chem-equation-block").first().scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(200);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `kursy-chem-lesson-${theme}-${viewportTag}.png`),
+    fullPage: false,
+  });
+
+  if (pageErrors.length > 0) {
+    failures.push(`[${label}] Uncaught pageerror(s): ${pageErrors.join(" | ")}`);
+  }
+  await page.close();
+}
+
 const CHEM_AUDIT_CHAPTERS = [
   [
     "chemia-d2",
@@ -551,8 +698,8 @@ async function main() {
         await cp.close();
       }
 
-      // Desktop 100% CKE Biologia 2024 page 4
-      const bioP100 = await applyThemeAndOpen(ctx100, theme, "/matura/biologia?arkusz=biologia-2024-maj-f2023");
+      // Desktop 100% CKE Biologia 2024 page 4, page 6 (pen-underline), page 7 (pen-circle)
+      const bioP100 = await applyThemeAndOpen(ctx100, theme, "/matura/biologia?arkusz=biologia-2024-maj-f2023&rok=2024");
       await openBio2024Page4(bioP100);
       await checkCommonPageDefects(bioP100, `bio2024-p4-${theme}-d100`, failures);
       await auditBio2024Page4(bioP100, `bio2024-p4-${theme}-d100`, failures, 13.0, 13.0);
@@ -560,9 +707,27 @@ async function main() {
       await sheetCanvas.scrollIntoViewIfNeeded().catch(() => {});
       await bioP100.waitForTimeout(200);
       await bioP100.screenshot({ path: path.join(SCREENSHOT_DIR, `bio2024-p4-${theme}-desktop100.png`), fullPage: false });
+
+      await auditBio2024Page6(bioP100, `bio2024-p6-${theme}-d100`, failures);
+      await bioP100.locator("[data-overlay-kind='pen-underline']").first().scrollIntoViewIfNeeded().catch(() => {});
+      await bioP100.waitForTimeout(200);
+      await bioP100.screenshot({ path: path.join(SCREENSHOT_DIR, `bio2024-p6-${theme}-desktop100.png`), fullPage: false });
+
+      await auditBio2024Page7(bioP100, `bio2024-p7-${theme}-d100`, failures);
+      await bioP100.locator("[data-overlay-kind='pen-circle']").first().scrollIntoViewIfNeeded().catch(() => {});
+      await bioP100.waitForTimeout(200);
+      await bioP100.screenshot({ path: path.join(SCREENSHOT_DIR, `bio2024-p7-${theme}-desktop100.png`), fullPage: false });
       await bioP100.close();
 
+      // Continuous reader Bio check (desktop)
+      const rb100 = await applyThemeAndOpen(ctx100, theme, "/theory/biologia/bio1-czesc-17-aminokwasy-budowa-wlasciwosci-i-klasyfikacja");
+      await checkCommonPageDefects(rb100, `reader-bio-${theme}-d100`, failures);
+      await auditContinuousReader(rb100, `reader-bio-${theme}-d100`, failures);
+      await rb100.screenshot({ path: path.join(SCREENSHOT_DIR, `reader-bio-${theme}-desktop100.png`), fullPage: false });
+      await rb100.close();
+
       await auditBiologyCoursePage(ctx100, `kursy-bio-${theme}-d100`, theme, "desktop", failures);
+      await auditChemistryCoursePage(ctx100, `kursy-chem-${theme}-d100`, theme, "desktop", failures);
       await ctx100.close();
 
       // 2. Desktop 150% Zoom simulation (960x600 @ deviceScaleFactor 1.5)
@@ -641,6 +806,7 @@ async function main() {
           if (!hasComing) failures.push(`[theory-fizyka-${theme}-mob] Missing Coming Soon in #sekcja-matura`);
         }
         if (slug === "reader-bio") {
+          await auditContinuousReader(mp, `${slug}-${theme}-mob`, failures);
           // Verify ReaderToc bottom-left floating button exists without overlapping cards on horizontal edges
           const tocPos = await mp.evaluate(() => {
             const btn = document.querySelector("button[aria-label*='Spis treści'], button[aria-label*='Table of contents']");
@@ -672,8 +838,8 @@ async function main() {
         await cm.close();
       }
 
-      // Mobile CKE Biologia 2024 page 4
-      const bioMob = await applyThemeAndOpen(ctxMob, theme, "/matura/biologia?arkusz=biologia-2024-maj-f2023");
+      // Mobile CKE Biologia 2024 page 4, 6, 7
+      const bioMob = await applyThemeAndOpen(ctxMob, theme, "/matura/biologia?arkusz=biologia-2024-maj-f2023&rok=2024");
       await openBio2024Page4(bioMob);
       await checkCommonPageDefects(bioMob, `bio2024-p4-${theme}-mob`, failures);
       await auditBio2024Page4(bioMob, `bio2024-p4-${theme}-mob`, failures, 13.0, 6.7);
@@ -681,9 +847,20 @@ async function main() {
       await mobCanvas.scrollIntoViewIfNeeded().catch(() => {});
       await bioMob.waitForTimeout(200);
       await bioMob.screenshot({ path: path.join(SCREENSHOT_DIR, `bio2024-p4-${theme}-mobile.png`), fullPage: false });
+
+      await auditBio2024Page6(bioMob, `bio2024-p6-${theme}-mob`, failures);
+      await bioMob.locator("[data-overlay-kind='pen-underline']").first().scrollIntoViewIfNeeded().catch(() => {});
+      await bioMob.waitForTimeout(200);
+      await bioMob.screenshot({ path: path.join(SCREENSHOT_DIR, `bio2024-p6-${theme}-mobile.png`), fullPage: false });
+
+      await auditBio2024Page7(bioMob, `bio2024-p7-${theme}-mob`, failures);
+      await bioMob.locator("[data-overlay-kind='pen-circle']").first().scrollIntoViewIfNeeded().catch(() => {});
+      await bioMob.waitForTimeout(200);
+      await bioMob.screenshot({ path: path.join(SCREENSHOT_DIR, `bio2024-p7-${theme}-mobile.png`), fullPage: false });
       await bioMob.close();
 
       await auditBiologyCoursePage(ctxMob, `kursy-bio-${theme}-mob`, theme, "mobile", failures);
+      await auditChemistryCoursePage(ctxMob, `kursy-chem-${theme}-mob`, theme, "mobile", failures);
 
       // Mobile Atlas HUD + Tools Popover + Compact/Expanded Mobile Inspector + 3-Structure Isolation Framing
       const atlasMob = await applyThemeAndOpen(ctxMob, theme, "/atlas");
@@ -798,7 +975,7 @@ async function main() {
       await atlasMob.close();
       await ctxMob.close();
 
-      // 3b. Narrow 360x800 horizontal overflow gate for Biology PR course
+      // 3b. Narrow 360x800 horizontal overflow gate for Biology & Chemistry PR courses
       const ctx360 = await browser.newContext({
         viewport: { width: 360, height: 800 },
         deviceScaleFactor: 2,
@@ -808,6 +985,9 @@ async function main() {
       const bio360 = await applyThemeAndOpen(ctx360, theme, "/kursy/matura-biologia-rozszerzona");
       await checkCommonPageDefects(bio360, `kursy-bio-${theme}-360px`, failures);
       await bio360.close();
+      const chem360 = await applyThemeAndOpen(ctx360, theme, "/kursy/matura-chemia-rozszerzona");
+      await checkCommonPageDefects(chem360, `kursy-chem-${theme}-360px`, failures);
+      await chem360.close();
       await ctx360.close();
     }
   } finally {

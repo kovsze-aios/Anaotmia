@@ -96,7 +96,7 @@ export function transformInlineChemAndMathHtml(html: string): string {
         const secondEnd = findBalancedBraceEnd(html, firstEnd);
         if (secondEnd !== -1) {
           const expr = html.slice(i, secondEnd);
-          out += `<span class="chem-inline inline-block max-w-full align-middle">${renderLatexToHtml(expr, false)}</span>`;
+          out += `<span class="chem-inline inline-block max-w-full overflow-x-auto align-middle">${renderLatexToHtml(expr, false)}</span>`;
           i = secondEnd;
           continue;
         }
@@ -109,7 +109,7 @@ export function transformInlineChemAndMathHtml(html: string): string {
       const braceEnd = findBalancedBraceEnd(html, braceStart);
       if (braceEnd !== -1) {
         const expr = html.slice(i, braceEnd);
-        out += `<span class="chem-inline inline-block max-w-full align-middle">${renderLatexToHtml(expr, false)}</span>`;
+        out += `<span class="chem-inline inline-block max-w-full overflow-x-auto align-middle">${renderLatexToHtml(expr, false)}</span>`;
         i = braceEnd;
         continue;
       }
@@ -263,7 +263,7 @@ function splitHtmlWithEquationBlocks(html: string): ChemHtmlSegment[] {
 }
 
 /**
- * Renders rich HTML (microlearning textbook pages, course pills, CKE steps)
+ * Renders rich HTML (textbook chapters, course pills, CKE steps)
  * with standalone `<ChemicalEquationBlock />` cards and inline KaTeX/mhchem.
  */
 export function ChemistryRichHtml({

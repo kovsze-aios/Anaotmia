@@ -10,6 +10,7 @@ function makeBioLesson(
     ...input,
     duration: `${input.estimatedMinutes} min`,
     contentHtml: input.coreExplanation.map((p) => `<p>${p}</p>`).join(""),
+    audioUrl: `/audio/courses/course-matura-biologia-pr/${input.id}.mp3`,
   };
 }
 

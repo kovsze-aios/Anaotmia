@@ -1244,6 +1244,231 @@ def _is_printed_token(txt: str) -> bool:
     return bool(s) and not (set(s) <= {".", "_", "…", "-", "–"})
 
 
+_BRACKET_UNIT_SLASH_RE = re.compile(
+    r"^(?:mg/l|mg/dl|mg/ml|g/l|g/cm|kg/m|mol/dm|mol/l|kj/mol|j/mol|cm3/min|"
+    r"dm3/mol|°c/min|m/s|km/h|p\s*/\s*f)$",
+    re.IGNORECASE,
+)
+_BRACKET_TRANS = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻–—−", "01234567890123456789+----")
+_BRACKET_RE = re.compile(r"\(([^()]{1,68}\s*/\s*[^()]{1,68})\)")
+_MC_PAIR_RE = re.compile(r"^(?:([A-F])\s*([1-4])|([1-4])\s*([A-F]))$")
+
+
+def _norm_bracket_opt(txt: str) -> str:
+    t = txt.translate(_BRACKET_TRANS).lower()
+    t = re.sub(r"[\s().,;:!?„”\"']+", "", t)
+    # Put trailing +/- charge consistently at end so "hso-3" and "hso3-" match identically
+    signs = "".join(ch for ch in t if ch in "+-")
+    base = "".join(ch for ch in t if ch not in "+-")
+    return base + signs
+
+
+def _sort_words_visual(raw_words: list[Any]) -> list[tuple[float, float, float, float, str]]:
+    """Groups PDF words by visual baseline center (stable against floating subscripts) then left-to-right."""
+    items = [
+        (float(w[0]), float(w[1]), float(w[2]), float(w[3]), str(w[4]).strip())
+        for w in raw_words
+        if str(w[4]).strip()
+    ]
+    items.sort(key=lambda w: (w[1] + w[3]) * 0.5)
+    lines: list[list[Any]] = []
+    for it in items:
+        ym = (it[1] + it[3]) * 0.5
+        if not lines or abs(ym - lines[-1][0]) > 7.8:
+            lines.append([ym, [it]])
+        else:
+            lines[-1][1].append(it)
+            big = [w for w in lines[-1][1] if (w[3] - w[1]) >= 7.5]
+            if big:
+                lines[-1][0] = sum((w[1] + w[3]) * 0.5 for w in big) / len(big)
+    out: list[tuple[float, float, float, float, str]] = []
+    for _, lw in lines:
+        lw.sort(key=lambda w: w[0])
+        out.extend(lw)
+    return out
+
+
+def _find_bracket_groups_on_words(
+    raw_words: list[Any],
+    pw: float,
+    ph: float,
+) -> list[dict[str, Any]]:
+    words = _sort_words_visual(raw_words)
+    groups: list[dict[str, Any]] = []
+    i = 0
+    n = len(words)
+    while i < n:
+        wtxt = words[i][4]
+        if "(" in wtxt:
+            buf: list[tuple[float, float, float, float, str]] = []
+            depth = 0
+            found_close = False
+            for j in range(i, min(n, i + 30)):
+                t = words[j][4]
+                buf.append(words[j])
+                depth += t.count("(") - t.count(")")
+                if depth <= 0 and ")" in t:
+                    found_close = True
+                    break
+            if found_close:
+                joined = " ".join(x[4] for x in buf)
+                if "/" in joined and "(" in joined and ")" in joined:
+                    inside = joined[joined.find("(") + 1 : joined.rfind(")")]
+                    inside_norm = inside.translate(_BRACKET_TRANS).strip()
+                    if "/" in inside_norm and not _BRACKET_UNIT_SLASH_RE.match(inside_norm):
+                        opts: list[list[tuple[float, float, float, float, str]]] = [[]]
+                        for x0, y0, x1, y1, tok in buf:
+                            parts = re.split(r"(\/)", tok)
+                            for part in parts:
+                                if part == "/":
+                                    opts.append([])
+                                else:
+                                    cleaned = part.strip("().,;:!?„”\"'")
+                                    if cleaned:
+                                        w_tot = max(1.0, len(tok))
+                                        lx = tok.find(cleaned)
+                                        rx = lx + len(cleaned)
+                                        sx0 = x0 + (x1 - x0) * (lx / w_tot)
+                                        sx1 = x0 + (x1 - x0) * (rx / w_tot)
+                                        opts[-1].append((sx0, y0, sx1, y1, cleaned))
+                        opts_clean = [o for o in opts if o]
+                        if len(opts_clean) >= 2 and all(len(" ".join(x[4] for x in o)) <= 68 for o in opts_clean):
+                            opt_objs: list[dict[str, Any]] = []
+                            for o in opts_clean:
+                                otxt = " ".join(x[4] for x in o)
+                                line_segs: list[list[tuple[float, float, float, float, str]]] = []
+                                for tok_box in o:
+                                    t_ym = (tok_box[1] + tok_box[3]) * 0.5
+                                    if not line_segs or abs(t_ym - (line_segs[-1][0][1] + line_segs[-1][0][3]) * 0.5) > 7.8:
+                                        line_segs.append([tok_box])
+                                    else:
+                                        line_segs[-1].append(tok_box)
+                                pct_rects = [
+                                    (
+                                        round(min(tb[0] for tb in seg) / pw * 100.0, 2),
+                                        round(min(tb[1] for tb in seg) / ph * 100.0, 2),
+                                        round(max(tb[2] for tb in seg) / pw * 100.0, 2),
+                                        round(max(tb[3] for tb in seg) / ph * 100.0, 2),
+                                    )
+                                    for seg in line_segs
+                                ]
+                                opt_objs.append(
+                                    {
+                                        "text": otxt,
+                                        "norm": _norm_bracket_opt(otxt),
+                                        "tokens": o,
+                                        "pctRects": pct_rects,
+                                    }
+                                )
+                            gkey = "/".join(o["norm"] for o in opt_objs)
+                            groups.append(
+                                {
+                                    "options": opt_objs,
+                                    "groupKey": gkey,
+                                    "y0Pct": round(min(o["pctRects"][0][1] for o in opt_objs), 2),
+                                    "y1Pct": round(max(o["pctRects"][-1][3] for o in opt_objs), 2),
+                                }
+                            )
+                        i = i + len(buf)
+                        continue
+        i += 1
+    return groups
+
+
+def extract_scoring_bracket_choices(scoring_pdf: Path | None) -> dict[str, list[dict[str, Any]]]:
+    """
+    Extracts underlined / un-struck / bold chosen words inside `(opt1 / opt2)` groups
+    directly from official CKE scoring key PDFs using drawings + font bold flags.
+    """
+    by_key: dict[str, list[dict[str, Any]]] = {}
+    if not scoring_pdf or not scoring_pdf.is_file():
+        return by_key
+    doc = fitz.open(scoring_pdf)
+    try:
+        for pg in doc:
+            pw = max(1.0, float(pg.rect.width))
+            ph = max(1.0, float(pg.rect.height))
+            draws = [
+                d["rect"]
+                for d in pg.get_drawings()
+                if d.get("rect") and d["rect"].height < 3.8 and d["rect"].width > 4.0
+            ]
+            bold_rects: list[fitz.Rect] = []
+            d = pg.get_text("dict")
+            for b in d["blocks"]:
+                for ln in b.get("lines", []):
+                    for sp in ln.get("spans", []):
+                        if (sp["flags"] & 16) or "bold" in sp["font"].lower():
+                            bold_rects.append(fitz.Rect(sp["bbox"]))
+
+            raw_w = pg.get_text("words")
+            task_markers: list[tuple[float, str]] = []
+            for wi, wd in enumerate(raw_w):
+                wt = str(wd[4]).strip()
+                if wi + 1 < len(raw_w) and wt.lower() == "zadanie":
+                    nm = re.match(r"^(\d+(?:\.\d+)?)\.?$", str(raw_w[wi + 1][4]).strip())
+                    if nm:
+                        task_markers.append(((wd[1] / ph) * 100.0, nm.group(1)))
+
+            for g in _find_bracket_groups_on_words(raw_w, pw, ph):
+                gy = g["y0Pct"]
+                owner_task = ""
+                for ty, tn in task_markers:
+                    if ty <= gy + 1.5:
+                        owner_task = tn
+
+                scores: list[tuple[float, float, float, int, str, str]] = []
+                for idx, opt in enumerate(g["options"]):
+                    ul_hits = st_hits = bold_hits = 0
+                    tok_cnt = max(1, len(opt["tokens"]))
+                    for x0, y0, x1, y1, _ in opt["tokens"]:
+                        tr = fitz.Rect(x0, y0, x1, y1)
+                        if any(
+                            abs(dr.y0 - y1) <= 4.2
+                            and min(dr.x1, x1) - max(dr.x0, x0) >= max(2.0, (x1 - x0) * 0.35)
+                            for dr in draws
+                        ):
+                            ul_hits += 1
+                        if any(
+                            y0 + (y1 - y0) * 0.22 <= dr.y0 <= y1 - (y1 - y0) * 0.22
+                            and min(dr.x1, x1) - max(dr.x0, x0) >= max(2.0, (x1 - x0) * 0.35)
+                            for dr in draws
+                        ):
+                            st_hits += 1
+                        if any(
+                            br.intersects(tr)
+                            and (min(br.x1, x1) - max(br.x0, x0)) >= max(2.0, (x1 - x0) * 0.35)
+                            for br in bold_rects
+                        ):
+                            bold_hits += 1
+                    scores.append((ul_hits / tok_cnt, st_hits / tok_cnt, bold_hits / tok_cnt, idx, opt["norm"], opt["text"]))
+
+                chosen = None
+                ul_pos = [s for s in scores if s[0] >= 0.45]
+                if 0 < len(ul_pos) < len(scores):
+                    chosen = max(ul_pos, key=lambda s: (s[0], s[2]))
+                if not chosen:
+                    non_st = [s for s in scores if s[1] < 0.4]
+                    if 0 < len(non_st) < len(scores):
+                        chosen = max(non_st, key=lambda s: (s[2], -s[1]))
+                if not chosen:
+                    b_pos = [s for s in scores if s[2] >= 0.45]
+                    if 0 < len(b_pos) < len(scores):
+                        chosen = b_pos[0]
+
+                if chosen:
+                    by_key.setdefault(g["groupKey"], []).append(
+                        {
+                            "chosen_norm": chosen[4],
+                            "chosen_text": chosen[5],
+                            "task_hint": owner_task,
+                        }
+                    )
+    finally:
+        doc.close()
+    return by_key
+
+
 def _rects_overlap(
     a: tuple[float, float, float, float],
     b: tuple[float, float, float, float],
@@ -1483,16 +1708,24 @@ def scan_pdf_exam_geometry(
     anchors: dict[str, dict[str, Any]] = {}
     tables_by_task: dict[str, list[dict[str, Any]]] = {}
     word_rects_by_page: dict[int, list[tuple[float, float, float, float]]] = {}
+    page_words_by_page: dict[int, list[dict[str, Any]]] = {}
+    exam_brackets_by_page: dict[int, list[dict[str, Any]]] = {}
+    first_task_y_by_page: dict[int, float] = {}
     task_bands: dict[str, tuple[int, float, float]] = {}
     if not exam_pdf or not exam_pdf.is_file():
         return {
             "anchors": anchors,
             "tables": tables_by_task,
             "word_rects": word_rects_by_page,
+            "page_words": page_words_by_page,
+            "exam_brackets": exam_brackets_by_page,
+            "first_task_y": first_task_y_by_page,
+            "bracket_map": {},
             "task_bands": task_bands,
         }
 
     scoring_tables = extract_scoring_tables(scoring_pdf)
+    bracket_map = extract_scoring_bracket_choices(scoring_pdf)
     doc = fitz.open(exam_pdf)
     try:
         for pno in range(1, len(doc)):  # skip cover page (index 0)
@@ -1519,6 +1752,8 @@ def scan_pdf_exam_geometry(
                 if _is_printed_token(wd["txt"])
             ]
             word_rects_by_page[page_no] = printed_rects
+            page_words_by_page[page_no] = page_words
+            exam_brackets_by_page[page_no] = _find_bracket_groups_on_words(raw_words, w, h)
 
             page_events: list[dict[str, Any]] = []
             for b in blocks:
@@ -1585,6 +1820,8 @@ def scan_pdf_exam_geometry(
                 ((tn, ys, ye) for tn, (ys, ye) in marker_map.items()),
                 key=lambda item: (item[1], len(item[0])),
             )
+            if markers:
+                first_task_y_by_page[page_no] = markers[0][1]
 
             for m_pos, (tnum, m_y0, m_y1) in enumerate(markers):
                 next_y0 = markers[m_pos + 1][1] if m_pos + 1 < len(markers) else exam_footer_y
@@ -1923,6 +2160,10 @@ def scan_pdf_exam_geometry(
         "anchors": anchors,
         "tables": tables_by_task,
         "word_rects": word_rects_by_page,
+        "page_words": page_words_by_page,
+        "exam_brackets": exam_brackets_by_page,
+        "first_task_y": first_task_y_by_page,
+        "bracket_map": bracket_map,
         "task_bands": task_bands,
     }
 
@@ -2139,9 +2380,133 @@ def build_cell_annotations_from_tables(
     return annotations
 
 
+_ECHO_VERB_RE = re.compile(
+    r"\b(?:Wybierz|Podkreśl|Zaznacz)\s+(?:właściw[eą]|poprawn[eą]|odpowiedź)\b",
+    re.IGNORECASE,
+)
+
+
+def _has_unresolved_bracket_text(txt: str) -> bool:
+    for m in _BRACKET_RE.finditer(txt):
+        inside = m.group(1).translate(_BRACKET_TRANS).strip()
+        if inside and not _BRACKET_UNIT_SLASH_RE.match(inside):
+            return True
+    return False
+
+
+def _pick_chosen_bracket_option(
+    group: dict[str, Any],
+    clean_num: str,
+    bundle_num: str,
+    official_key: str,
+    bracket_map: dict[str, list[dict[str, Any]]],
+    used_occ: set[tuple[str, int]],
+) -> dict[str, Any] | None:
+    gkey = group["groupKey"]
+    cands = bracket_map.get(gkey) or []
+    # Also try reversing +/- positions normalized key match if exact key absent
+    picked_norm: str | None = None
+
+    for occ_idx, cand in enumerate(cands):
+        if (gkey, occ_idx) in used_occ:
+            continue
+        if cand["task_hint"] in (clean_num, bundle_num):
+            used_occ.add((gkey, occ_idx))
+            picked_norm = cand["chosen_norm"]
+            break
+
+    if picked_norm is None:
+        for occ_idx, cand in enumerate(cands):
+            if (gkey, occ_idx) not in used_occ:
+                used_occ.add((gkey, occ_idx))
+                picked_norm = cand["chosen_norm"]
+                break
+
+    if picked_norm is None and cands:
+        picked_norm = cands[0]["chosen_norm"]
+
+    if picked_norm is not None:
+        for opt in group["options"]:
+            if opt["norm"] == picked_norm:
+                return opt
+
+    # Text fallback from stripped scoring key outside (...) brackets (for keys without repeating parens)
+    plain_key = _BRACKET_RE.sub(" ", strip_rubric_noise(official_key))
+    plain_norm = _norm_bracket_opt(plain_key)
+    hits = [opt for opt in group["options"] if opt["norm"] and opt["norm"] in plain_norm]
+    if len(hits) == 1:
+        return hits[0]
+    return None
+
+
+def _try_build_pen_circle_pair(
+    sheet_id: str,
+    page_no: int,
+    task_number: str,
+    clean_num: str,
+    points_label: str,
+    operational_verb: str,
+    margin_note: str,
+    related_chapter: dict[str, Any] | None,
+    final_ans: str,
+    ref_y0: float,
+    ref_y1: float,
+    page_words: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    m = _MC_PAIR_RE.match(final_ans.strip())
+    if not m or not page_words:
+        return []
+    letter = m.group(1) or m.group(4)
+    digit = m.group(2) or m.group(3)
+    band = [
+        w for w in page_words
+        if ref_y0 - 9.0 <= w["y0"] <= ref_y1 + 15.0
+    ]
+    l_toks = [w for w in band if w["txt"] == f"{letter}." and w["x0"] < 38.0]
+    min_ly = min(
+        (w["y0"] for w in band if re.match(r"^[A-F]\.$", w["txt"]) and w["x0"] < 38.0),
+        default=ref_y0,
+    )
+    d_toks = [
+        w for w in band
+        if w["txt"] == f"{digit}." and w["x0"] >= 38.0 and w["y0"] >= min_ly - 2.5
+    ]
+    if not l_toks or not d_toks:
+        return []
+
+    out: list[dict[str, Any]] = []
+    for ci, (tok, lbl) in enumerate(((l_toks[0], letter), (d_toks[0], digit)), 1):
+        cx0 = round(max(1.0, tok["x0"] - 0.55), 2)
+        cy0 = round(max(2.0, tok["y0"] - 0.35), 2)
+        cw = round(min(6.5, (tok["x1"] - tok["x0"]) + 1.1), 2)
+        ch = round(min(4.5, (tok["y1"] - tok["y0"]) + 0.7), 2)
+        ann: dict[str, Any] = {
+            "id": f"{sheet_id}-p{page_no}-z{clean_num}-cir{ci}",
+            "taskNumber": task_number,
+            "subTaskNumber": clean_num,
+            "pageNumber": page_no,
+            "kind": "pen-circle",
+            "boxType": "multiple-choice",
+            "xPct": cx0,
+            "yPct": cy0,
+            "widthPct": cw,
+            "heightPct": ch,
+            "pointsLabel": points_label,
+            "operationalVerb": operational_verb,
+            "answerText": lbl,
+            "marginNote": normalize_sci_unicode(margin_note),
+            "markedOptions": [letter, digit],
+        }
+        if related_chapter:
+            ann["relatedChapter"] = related_chapter
+        out.append(ann)
+    return out
+
+
 def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[str, Any]]]]:
     overlays: dict[str, dict[str, list[dict[str, Any]]]] = {}
     pdf_cache: dict[tuple[str, int, str], dict[str, Any]] = {}
+    emitted_ul_keys: set[tuple[str, int, float, float]] = set()
     existing_rc: dict[tuple[str, str], dict[str, Any]] = {}
     if OUTPUT_OVERLAYS_FILE.is_file():
         try:
@@ -2186,6 +2551,11 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
             anchors = geom["anchors"]
             tables_map = geom["tables"]
             word_rects_map = geom["word_rects"]
+            page_words_map = geom.get("page_words") or {}
+            exam_brackets_map = geom.get("exam_brackets") or {}
+            first_task_y_map = geom.get("first_task_y") or {}
+            bracket_map = geom.get("bracket_map") or {}
+            used_bracket_occ: set[tuple[str, int]] = geom.setdefault("used_bracket_occ", set())
             task_bands = geom["task_bands"]
             sheet_pages = overlays.setdefault(sheet_id, {})
             placed_by_page: dict[int, list[tuple[float, float, float, float]]] = {}
@@ -2302,6 +2672,64 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                     box_type = "true-false"
 
                 page_key = str(page_no)
+
+                # Emit native blue pen-underline marks for bracket choice tasks `(opt1 / opt2)`
+                task_bracket_candidates: list[tuple[int, dict[str, Any]]] = []
+                for g in exam_brackets_map.get(page_no, []):
+                    if y_bounds[0] - 0.5 <= g["y0Pct"] <= y_bounds[1] + 0.5:
+                        task_bracket_candidates.append((page_no, g))
+                if y_bounds[1] >= 82.0 and (page_no + 1) in exam_brackets_map:
+                    nxt_limit = first_task_y_map.get(page_no + 1, 95.0) - 0.5
+                    for g in exam_brackets_map.get(page_no + 1, []):
+                        if g["y0Pct"] <= nxt_limit:
+                            task_bracket_candidates.append((page_no + 1, g))
+
+                ul_emitted_count = 0
+                ul_seq = 0
+                for gpno, grp in task_bracket_candidates:
+                    chosen_opt = _pick_chosen_bracket_option(
+                        grp,
+                        clean_num,
+                        bundle_num,
+                        official_key,
+                        bracket_map,
+                        used_bracket_occ,
+                    )
+                    if not chosen_opt:
+                        continue
+                    for seg_x0, seg_y0, seg_x1, seg_y1 in chosen_opt["pctRects"]:
+                        dedup_key = (sheet_id, gpno, round(seg_x0, 1), round(seg_y1, 1))
+                        if dedup_key in emitted_ul_keys:
+                            ul_emitted_count += 1
+                            continue
+                        emitted_ul_keys.add(dedup_key)
+                        ul_seq += 1
+                        ul_emitted_count += 1
+                        ul_y0 = round(max(2.0, seg_y1 - 0.18), 2)
+                        ul_w = round(max(1.8, seg_x1 - seg_x0), 2)
+                        placed_by_page.setdefault(gpno, []).append(
+                            (seg_x0, ul_y0, round(seg_x0 + ul_w, 2), round(ul_y0 + 0.95, 2))
+                        )
+                        ul_ann: dict[str, Any] = {
+                            "id": f"{sheet_id}-p{gpno}-z{clean_num}-ul{ul_seq}",
+                            "taskNumber": task.get("taskNumber", f"Zadanie {clean_num}"),
+                            "subTaskNumber": clean_num,
+                            "pageNumber": gpno,
+                            "kind": "pen-underline",
+                            "boxType": "multiple-choice",
+                            "xPct": seg_x0,
+                            "yPct": ul_y0,
+                            "widthPct": ul_w,
+                            "heightPct": 0.95,
+                            "pointsLabel": points_label,
+                            "operationalVerb": operational_verb,
+                            "answerText": normalize_sci_unicode(chosen_opt["text"]),
+                            "marginNote": normalize_sci_unicode(margin_note),
+                        }
+                        if related_chapter:
+                            ul_ann["relatedChapter"] = related_chapter
+                        sheet_pages.setdefault(str(gpno), []).append(ul_ann)
+
                 if not truth_choices and len(dot_segments) >= 2:
                     seg_matches = extract_per_segment_answers(official_key, dot_segments)
                     if len(seg_matches) >= 2:
@@ -2341,6 +2769,8 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
 
                         emitted_segs = 0
                         for seg_i, (seg_info, seg_ans) in enumerate(seg_matches, 1):
+                            if _has_unresolved_bracket_text(seg_ans) or _ECHO_VERB_RE.search(seg_ans):
+                                continue
                             seg_cand = seg_info["tightBox"] if len(seg_ans) <= 10 else seg_info["wideBox"]
                             free_seg = resolve_collision_free_rect(
                                 seg_cand,
@@ -2380,6 +2810,14 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                     concise_answer = _strip_single_label_prefix(
                         concise_answer, dot_segments[0]["labelText"]
                     )
+
+                if ul_emitted_count > 0 and (
+                    not concise_answer
+                    or _has_unresolved_bracket_text(concise_answer)
+                    or _ECHO_VERB_RE.search(concise_answer)
+                    or len(concise_answer) > 340
+                ):
+                    continue
 
                 if (
                     marked_options
@@ -2487,6 +2925,43 @@ def build_overlays(limit: int | None = None) -> dict[str, dict[str, list[dict[st
                 )
                 if not free_box:
                     continue
+
+                # Ensure no text overlay slightly overlaps an already placed pen-underline on this page
+                for existing_ann in sheet_pages.get(page_key, []):
+                    if existing_ann.get("kind") != "pen-underline":
+                        continue
+                    ex0, ey0 = existing_ann["xPct"], existing_ann["yPct"]
+                    ex1, ey1 = ex0 + existing_ann["widthPct"], ey0 + existing_ann["heightPct"]
+                    if min(free_box[2], ex1) - max(free_box[0], ex0) > 0.1 and min(free_box[3], ey1) - max(free_box[1], ey0) > 0.1:
+                        trimmed_y0 = round(ey1 + 0.18, 2)
+                        if free_box[3] - trimmed_y0 >= 1.5:
+                            free_box = (free_box[0], trimmed_y0, free_box[2], free_box[3])
+
+                if anchor_box_type == "multiple-choice":
+                    cir_anns = _try_build_pen_circle_pair(
+                        sheet_id=sheet_id,
+                        page_no=page_no,
+                        task_number=task.get("taskNumber", f"Zadanie {clean_num}"),
+                        clean_num=clean_num,
+                        points_label=points_label,
+                        operational_verb=operational_verb,
+                        margin_note=margin_note,
+                        related_chapter=related_chapter,
+                        final_ans=normalize_sci_unicode(final_ans),
+                        ref_y0=free_box[1],
+                        ref_y1=free_box[3],
+                        page_words=page_words_map.get(page_no, []),
+                    )
+                    if cir_anns:
+                        sheet_pages.setdefault(page_key, []).extend(cir_anns)
+                        continue
+
+                if _has_unresolved_bracket_text(final_ans) or _ECHO_VERB_RE.search(final_ans) or len(final_ans) > 340:
+                    cleaned_no_br = normalize_sci_unicode(_BRACKET_RE.sub("", final_ans).strip(" .;:-"))
+                    if not cleaned_no_br or len(cleaned_no_br) > 340 or _ECHO_VERB_RE.search(cleaned_no_br):
+                        continue
+                    final_ans = cleaned_no_br
+
                 placed_list.append(free_box)
 
                 ann = {

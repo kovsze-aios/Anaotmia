@@ -79,7 +79,7 @@ function excerpt(html: string, limit = 300): string {
 }
 
 /**
- * Builds the fallback final microlearning page "🎯 Wytyczne CKE i Pewniaki Maturalne"
+ * Builds the fallback final reader section "🎯 Wytyczne CKE i Pewniaki Maturalne"
  * from the ground-truth CKE section curriculum whenever a chapter has not yet
  * been enriched by `scripts/enrich_cke_deepseek.py`.
  */
