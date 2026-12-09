@@ -26,7 +26,6 @@ const SUBJECTS: TheorySubject[] = [
   "biochemia",
   "neurobiologia",
   "farmakologia",
-  "informatyka",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -39,6 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/matura"), lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/matura/biologia"), lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/matura/chemia"), lastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/regulamin"), lastModified, changeFrequency: "monthly", priority: 0.4 },
+    { url: absoluteUrl("/polityka-prywatnosci"), lastModified, changeFrequency: "monthly", priority: 0.4 },
   ];
 
   const courseRoutes: MetadataRoute.Sitemap = SPORTNOTES_COURSES.map((course) => ({

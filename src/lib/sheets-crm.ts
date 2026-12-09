@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { getProductBySlug, type ProductSlug } from "./pricing";
 
 export interface CrmUserPublic {
   user_id: string;
@@ -42,6 +43,13 @@ export interface SubscribeNewsletterResult {
   alreadySubscribed: boolean;
 }
 
+export interface GrantPurchaseResult {
+  ok: true;
+  alreadyProcessed?: boolean;
+  unlockedCourses: string[];
+  activeCourses: string[];
+}
+
 export class SheetsCrmError extends Error {
   readonly statusCode: number;
 
@@ -79,10 +87,22 @@ interface DevCrmNewsletterRecord {
   created_at: string;
 }
 
+interface DevCrmTransactionRecord {
+  stripe_session_id: string;
+  user_id: string;
+  email: string;
+  product_slug: ProductSlug;
+  kwota_pln: number;
+  metoda_platnosci: string;
+  unlocked_courses: string[];
+  created_at: string;
+}
+
 interface DevCrmStore {
   users: DevCrmUserRecord[];
   interests: DevCrmInterestRecord[];
   newsletter: DevCrmNewsletterRecord[];
+  transactions: DevCrmTransactionRecord[];
 }
 
 const DEV_CRM_STORE_PATH = path.join(process.cwd(), ".tmp-dev-crm.json");
@@ -131,9 +151,10 @@ async function readDevStore(): Promise<DevCrmStore> {
       users: Array.isArray(parsed.users) ? parsed.users : [],
       interests: Array.isArray(parsed.interests) ? parsed.interests : [],
       newsletter: Array.isArray(parsed.newsletter) ? parsed.newsletter : [],
+      transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
     };
   } catch {
-    return { users: [], interests: [], newsletter: [] };
+    return { users: [], interests: [], newsletter: [], transactions: [] };
   }
 }
 
@@ -590,5 +611,94 @@ export async function subscribeNewsletter(input: {
   return {
     ok: true,
     alreadySubscribed: Boolean(data.alreadySubscribed),
+  };
+}
+
+export async function grantPurchase(input: {
+  user_id: string;
+  email: string;
+  product_slug: ProductSlug;
+  kwota_pln: number;
+  metoda_platnosci: string;
+  stripe_session_id: string;
+}): Promise<GrantPurchaseResult> {
+  const email = normalizeEmail(input.email);
+  const product = getProductBySlug(input.product_slug);
+  const defaultUnlocked = product ? [...product.unlocksCourseSlugs] : [];
+
+  if (!shouldUseLiveSheets()) {
+    return withDevStoreLock(async () => {
+      const store = await readDevStore();
+      const existingTx = store.transactions.find(
+        (t) => t.stripe_session_id === input.stripe_session_id,
+      );
+      const user =
+        store.users.find((u) => normalizeEmail(u.email) === email) ??
+        store.users.find((u) => u.user_id === input.user_id);
+
+      if (existingTx) {
+        return {
+          ok: true,
+          alreadyProcessed: true,
+          unlockedCourses: existingTx.unlocked_courses,
+          activeCourses: user ? normalizeStringArray(user.activeCourses) : [],
+        };
+      }
+
+      if (user) {
+        const merged = new Set([
+          ...normalizeStringArray(user.activeCourses),
+          ...defaultUnlocked,
+        ]);
+        user.activeCourses = Array.from(merged);
+      }
+
+      store.transactions.push({
+        stripe_session_id: input.stripe_session_id,
+        user_id: user?.user_id || input.user_id,
+        email,
+        product_slug: input.product_slug,
+        kwota_pln: input.kwota_pln,
+        metoda_platnosci: input.metoda_platnosci,
+        unlocked_courses: defaultUnlocked,
+        created_at: new Date().toISOString(),
+      });
+
+      await writeDevStore(store);
+      return {
+        ok: true,
+        alreadyProcessed: false,
+        unlockedCourses: defaultUnlocked,
+        activeCourses: user ? normalizeStringArray(user.activeCourses) : defaultUnlocked,
+      };
+    });
+  }
+
+  const data = await callAppsScript({
+    action: "grant_purchase",
+    user_id: input.user_id,
+    email,
+    product_slug: input.product_slug,
+    kwota_pln: input.kwota_pln,
+    metoda_platnosci: input.metoda_platnosci,
+    stripe_session_id: input.stripe_session_id,
+  });
+
+  if (data.ok === false) {
+    throw new SheetsCrmError(
+      typeof data.error === "string"
+        ? data.error
+        : "Nie udało się aktywować zakupionego dostępu.",
+      502,
+    );
+  }
+
+  const unlocked = normalizeStringArray(data.unlockedCourses);
+  const active = normalizeStringArray(data.activeCourses);
+  return {
+    ok: true,
+    alreadyProcessed: Boolean(data.alreadyProcessed),
+    unlockedCourses: unlocked.length > 0 ? unlocked : defaultUnlocked,
+    activeCourses: active,
   };
 }

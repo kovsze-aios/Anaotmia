@@ -38,6 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [interestCounts, setInterestCounts] = useState<Record<string, number>>(
     {},
   );
+  const [discordInviteUrl, setDiscordInviteUrl] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTab, setModalTab] = useState<AuthModalTab>("register");
   const [pendingCourse, setPendingCourse] =
@@ -75,6 +76,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const refreshSession = useCallback(async (): Promise<AuthSuccessPayload | null> => {
+    try {
+      const meRes = await fetch("/api/auth/me", { cache: "no-store" });
+      if (!meRes.ok) return null;
+      const meData = (await meRes.json()) as {
+        user?: AuthUser | null;
+        activeCourses?: string[];
+        interestedCourseSlugs?: string[];
+        discordInviteUrl?: string | null;
+      };
+      setUser(meData.user ?? null);
+      setActiveCourses(meData.activeCourses ?? []);
+      setInterestedCourseSlugs(meData.interestedCourseSlugs ?? []);
+      if (meData.discordInviteUrl !== undefined) {
+        setDiscordInviteUrl(meData.discordInviteUrl ?? null);
+      }
+      if (!meData.user) return null;
+      return {
+        user: meData.user,
+        activeCourses: meData.activeCourses ?? [],
+        interestedCourseSlugs: meData.interestedCourseSlugs ?? [],
+      };
+    } catch {
+      return null;
+    }
+  }, []);
+
   useEffect(() => {
     let active = true;
     async function hydrateSession() {
@@ -91,10 +119,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             user?: AuthUser | null;
             activeCourses?: string[];
             interestedCourseSlugs?: string[];
+            discordInviteUrl?: string | null;
           };
           setUser(meData.user ?? null);
           setActiveCourses(meData.activeCourses ?? []);
           setInterestedCourseSlugs(meData.interestedCourseSlugs ?? []);
+          setDiscordInviteUrl(meData.discordInviteUrl ?? null);
         }
 
         if (interestRes.ok) {
@@ -254,6 +284,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         activeCourses,
         interestedCourseSlugs,
         interestCounts,
+        discordInviteUrl,
         modalOpen,
         modalTab,
         pendingCourse,
@@ -263,6 +294,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         logout,
         toggleCourseInterest,
         refreshInterestCounts,
+        refreshSession,
+        showToast,
         completeAuthSuccess,
       }}
     >

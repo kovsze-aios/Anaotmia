@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { BookOpen, Box, Home } from "lucide-react";
 import { MaturaComingSoonCard } from "@/components/matura/MaturaComingSoonCard";
 
-type ComingSoonSubject = "fizyka" | "matematyka" | "informatyka";
+type ComingSoonSubject = "fizyka" | "matematyka";
 
 const SUBJECT_CONFIG: Record<
   ComingSoonSubject,
@@ -29,22 +29,12 @@ const SUBJECT_CONFIG: Record<
     description:
       "Pełne skany arkuszy CKE 1:1 z matematyki są w przygotowaniu. Tymczasem korzystaj z otwartego podręcznika OER Matematyka na stronie SportNotes.",
   },
-  informatyka: {
-    title: "Informatyka",
-    levelLabel: "Poziom Rozszerzony • Formuła 2023 i 2015",
-    theoryHref: "/theory/informatyka",
-    description:
-      "Pełne skany arkuszy CKE 1:1 z informatyki są w przygotowaniu. Tymczasem korzystaj z otwartego podręcznika OER Informatyka na stronie SportNotes.",
-  },
 };
-
-export const dynamicParams = false;
 
 export function generateStaticParams(): { subject: ComingSoonSubject }[] {
   return [
     { subject: "fizyka" },
     { subject: "matematyka" },
-    { subject: "informatyka" },
   ];
 }
 
@@ -70,6 +60,9 @@ export default async function MaturaComingSoonSubjectPage({
   params: Promise<{ subject: string }>;
 }) {
   const { subject } = await params;
+  if (subject === "informatyka") {
+    redirect("/matura");
+  }
   if (!(subject in SUBJECT_CONFIG)) {
     notFound();
   }

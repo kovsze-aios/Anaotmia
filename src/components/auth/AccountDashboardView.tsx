@@ -16,9 +16,11 @@ import { Topbar } from "@/components/Topbar";
 import { Footer } from "@/components/Footer";
 import type { SidebarNavigation } from "@/server/models";
 import { SPORTNOTES_COURSES } from "@/data/courses";
+import { hasCourseAccess } from "@/lib/pricing";
 import { useAuth, type AuthModalTab } from "./auth-context";
 import { AuthCardForm } from "./AuthModal";
 import { formatInterestedPeopleCount } from "@/components/courses/CourseInterestButton";
+import { DiscordCommunityCard } from "@/components/community/DiscordCommunityCard";
 
 export function AccountDashboardView({
   navigation,
@@ -44,7 +46,7 @@ export function AccountDashboardView({
     (c) => c.availability === "available",
   );
   const enrolledCourses = availableCourses.filter((c) =>
-    activeCourses.includes(c.slug) || activeCourses.includes(c.id),
+    hasCourseAccess(c.slug, user, activeCourses),
   );
   const observedCourses = interestedCourseSlugs
     .map((slug) => SPORTNOTES_COURSES.find((c) => c.slug === slug))
@@ -89,33 +91,37 @@ export function AccountDashboardView({
             Wczytywanie danych konta...
           </div>
         ) : !user ? (
-          <div
-            data-testid="account-guest-card"
-            className="mx-auto max-w-md rounded-2xl border border-slate-300/80 bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-7 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none"
-          >
-            <div className="mb-4">
-              <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400">
-                <Sparkles
-                  className="size-3.5 text-emerald-600 dark:text-emerald-400"
-                  aria-hidden="true"
-                />
-                Konto ucznia SportNotes
+          <div className="mx-auto max-w-2xl space-y-6">
+            <div
+              data-testid="account-guest-card"
+              className="mx-auto max-w-md rounded-2xl border border-slate-300/80 bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-7 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none"
+            >
+              <div className="mb-4">
+                <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400">
+                  <Sparkles
+                    className="size-3.5 text-emerald-600 dark:text-emerald-400"
+                    aria-hidden="true"
+                  />
+                  Konto ucznia SportNotes
+                </div>
+                <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-zinc-50">
+                  Zaloguj się lub załóż konto
+                </h1>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
+                  Obserwuj planowane kursy maturalne i sportowe oraz zapisz się na
+                  powiadomienia przed premierą.
+                </p>
               </div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-zinc-50">
-                Zaloguj się lub załóż konto
-              </h1>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
-                Obserwuj planowane kursy maturalne i sportowe oraz zapisz się na
-                powiadomienia przed premierą.
-              </p>
+
+              <AuthCardForm
+                tab={guestTab}
+                onTabChange={setGuestTab}
+                onSuccess={completeAuthSuccess}
+                source="konto"
+              />
             </div>
 
-            <AuthCardForm
-              tab={guestTab}
-              onTabChange={setGuestTab}
-              onSuccess={completeAuthSuccess}
-              source="konto"
-            />
+            <DiscordCommunityCard />
           </div>
         ) : (
           <div className="mx-auto max-w-4xl space-y-6">
@@ -156,6 +162,9 @@ export function AccountDashboardView({
                 </button>
               </div>
             </section>
+
+            {/* Discord Matura 90%+ Funnel */}
+            <DiscordCommunityCard />
 
             {/* Section 1: Active Courses */}
             <section
@@ -209,7 +218,7 @@ export function AccountDashboardView({
               ) : (
                 <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-zinc-800 dark:bg-[#121215]">
                   <p className="text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
-                    Wszystkie lekcje kursów{" "}
+                    Moduł 1 (4 lekcje) w kursach{" "}
                     <strong className="font-semibold text-slate-900 dark:text-zinc-100">
                       Matura z Biologii PR
                     </strong>{" "}
@@ -217,10 +226,17 @@ export function AccountDashboardView({
                     <strong className="font-semibold text-slate-900 dark:text-zinc-100">
                       Matura z Chemii PR
                     </strong>{" "}
-                    są obecnie otwarte w katalogu SportNotes bez dodatkowej
-                    aktywacji.
+                    jest dostępny za darmo. Po zakupie pełnego kursu lub Pakietu
+                    (249 zł) aktywny dostęp pojawi się w tym miejscu
+                    automatycznie.
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
+                    <Link
+                      href="/platnosc?product=pakiet-biologia-chemia"
+                      className="focus-ring inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 dark:bg-emerald-500 dark:text-zinc-950"
+                    >
+                      Pakiet Biologia + Chemia (249 zł) →
+                    </Link>
                     <Link
                       href="/kursy/matura-biologia-rozszerzona"
                       className="focus-ring inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-zinc-100 dark:text-zinc-950"

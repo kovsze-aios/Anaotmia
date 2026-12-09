@@ -6,6 +6,7 @@
  * into tmp/qa-screenshots/ and asserts zero layout/clipping/overlap defects.
  */
 
+import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -447,9 +448,11 @@ async function auditBiologyCoursePage(context, label, theme, viewportTag, failur
   }
   const has100Badge = await page.locator("text=100% wymagań CKE").first().isVisible().catch(() => false);
   if (!has100Badge) failures.push(`[${label}] Missing '100% wymagań CKE' badge on Biology PR course`);
+  const hasFreeMod1 = await page.locator("[data-testid='course-free-mod1-badge']").first().isVisible().catch(() => false);
+  if (!hasFreeMod1) failures.push(`[${label}] Missing 'Moduł 1 — Darmowy dostęp' badge for guest on Biology PR`);
   await verifyActiveLessonAudioFetch(page, `${label}-audio`, failures);
 
-  // Toggle 'Do powtórki' bookmark on initial lesson (Lesson 1)
+  // Toggle 'Do powtórki' bookmark on initial free Lesson 1 (bio-m1-l1)
   const bookmarkBtn = page.locator("[data-testid='lesson-bookmark-btn']").first();
   await bookmarkBtn.click();
   await page.waitForTimeout(150);
@@ -458,52 +461,39 @@ async function auditBiologyCoursePage(context, label, theme, viewportTag, failur
     failures.push(`[${label}] Expected 'Do powtórki (1)' after bookmarking, got '${bookmarkedTabText}'`);
   }
 
-  // Expand Module 6 and open Lesson 21 (Układ ruchu — includes figure SVG + Atlas link + CKE traps + drills + audio)
-  const mod6Toggle = page.locator("[data-testid='module-toggle-bio-mod-6']").first();
-  await mod6Toggle.scrollIntoViewIfNeeded();
-  const expanded = await mod6Toggle.getAttribute("aria-expanded");
-  if (expanded !== "true") {
-    await mod6Toggle.click();
-    await page.waitForTimeout(180);
-  }
-  const l21Btn = page.locator("[data-testid='lesson-nav-bio-m6-l1']").first();
-  await l21Btn.scrollIntoViewIfNeeded();
-  await l21Btn.click();
-  await page.waitForTimeout(300);
-
+  // Verify Module 1 Lesson 1 is 100% UNLOCKED for guests (traps, audio, deep-links, drills)
   const lessonState = await page.evaluate(() => {
     const panel = document.querySelector("#active-lesson-panel");
     const txt = (panel?.textContent || "").trim();
     const zeroTraps = panel?.querySelectorAll("[data-testid='cke-trap-zero']").length ?? 0;
     const oneTraps = panel?.querySelectorAll("[data-testid='cke-trap-one']").length ?? 0;
-    const figureSvg = panel?.querySelectorAll("figure svg").length ?? 0;
     const audioBtn = Boolean(panel?.querySelector("[data-testid='course-audio-play-btn']"));
     const hasTheoryLink = Boolean(panel?.querySelector("a[href^='/theory/biologia/']"));
     const hasCkeLink = Boolean(panel?.querySelector("a[href^='/matura/biologia?arkusz=']"));
-    const hasAtlasLink = Boolean(panel?.querySelector("a[href='/atlas']"));
+    const hasPaywall = Boolean(panel?.querySelector("[data-testid='course-soft-paywall']"));
     return {
-      hasHeading: txt.includes("Układ ruchu"),
+      hasHeading: txt.includes("Czasowniki operacyjne CKE"),
       zeroTraps,
       oneTraps,
-      figureSvg,
       audioBtn,
       hasTheoryLink,
       hasCkeLink,
-      hasAtlasLink,
+      hasPaywall,
     };
   });
 
-  if (!lessonState.hasHeading) failures.push(`[${label}] Active lesson did not switch to Lesson 21`);
-  if (lessonState.zeroTraps < 2 || lessonState.oneTraps < 2) {
-    failures.push(`[${label}] Expected >=2 0pkt vs 1pkt traps, got ${JSON.stringify(lessonState)}`);
+  if (!lessonState.hasHeading || lessonState.hasPaywall) {
+    failures.push(`[${label}] Module 1 Lesson 1 should be unlocked for guests: ${JSON.stringify(lessonState)}`);
   }
-  if (lessonState.figureSvg < 1) failures.push(`[${label}] Missing inline SVG figure in Lesson 21`);
+  if (lessonState.zeroTraps < 2 || lessonState.oneTraps < 2) {
+    failures.push(`[${label}] Expected >=2 0pkt vs 1pkt traps in Mod 1 Lesson 1, got ${JSON.stringify(lessonState)}`);
+  }
   if (!lessonState.audioBtn) failures.push(`[${label}] Missing 60-sec Zofia audio play button`);
-  if (!lessonState.hasTheoryLink || !lessonState.hasCkeLink || !lessonState.hasAtlasLink) {
-    failures.push(`[${label}] Missing deep-links in Lesson 21: ${JSON.stringify(lessonState)}`);
+  if (!lessonState.hasTheoryLink || !lessonState.hasCkeLink) {
+    failures.push(`[${label}] Missing deep-links in Mod 1 Lesson 1: ${JSON.stringify(lessonState)}`);
   }
 
-  // Capture main lesson + figure + 0 vs 1 pkt view
+  // Capture Module 1 lesson + 0 vs 1 pkt view
   await page.locator("[data-testid='cke-trap-zero']").first().scrollIntoViewIfNeeded().catch(() => {});
   await page.waitForTimeout(200);
   await page.screenshot({
@@ -511,15 +501,15 @@ async function auditBiologyCoursePage(context, label, theme, viewportTag, failur
     fullPage: false,
   });
 
-  // Interact with Prawda/Fałsz drill + Open-rubric drill + CKE checklist
-  const tfTrueBtn = page.locator("[data-testid='drill-tf-true']").first();
-  await tfTrueBtn.scrollIntoViewIfNeeded();
-  await tfTrueBtn.click();
+  // Interact with Prawda/Fałsz drill (bio-m1-l1-tf has isTrue: false) + Open-rubric drill + CKE checklist on unlocked Mod 1 Lesson 1
+  const tfFalseBtn = page.locator("[data-testid='drill-tf-false']").first();
+  await tfFalseBtn.scrollIntoViewIfNeeded();
+  await tfFalseBtn.click();
   await page.waitForTimeout(150);
 
   const openArea = page.locator("[data-testid='drill-open-textarea']").first();
   await openArea.scrollIntoViewIfNeeded();
-  await openArea.fill("Jony Ca2+ wiążą się z troponiną na aktynie i odsłaniają miejsca wiązania dla główek miozyny.");
+  await openArea.fill("Porównano zawartość chlorofilem między siewkami na świetle i w ciemności.");
   const revealBtn = page.locator("[data-testid='drill-open-reveal']").first();
   await revealBtn.click();
   await page.waitForTimeout(180);
@@ -531,7 +521,7 @@ async function auditBiologyCoursePage(context, label, theme, viewportTag, failur
   const drillResult = await page.evaluate(() => {
     const panelText = document.querySelector("#active-lesson-panel")?.innerText || "";
     return {
-      hasTfFeedback: /Poprawna ocena CKE/i.test(panelText),
+      hasTfFeedback: /ocena CKE|Wyjaśnienie CKE/i.test(panelText),
       hasRubricModel: /Wzorzec odpowiedzi CKE/i.test(panelText),
       hasRubricScore: /Trafione elementy klucza:\s*1\s*\//i.test(panelText),
     };
@@ -547,6 +537,42 @@ async function auditBiologyCoursePage(context, label, theme, viewportTag, failur
     path: path.join(SCREENSHOT_DIR, `kursy-bio-drills-${theme}-${viewportTag}.png`),
     fullPage: false,
   });
+
+  // Now expand Module 2 Lesson 5 (bio-m2-l1) as guest & verify Soft Paywall renders cleanly
+  const mod2Toggle = page.locator("[data-testid='module-toggle-bio-mod-2']").first();
+  await mod2Toggle.scrollIntoViewIfNeeded();
+  if ((await mod2Toggle.getAttribute("aria-expanded")) !== "true") {
+    await mod2Toggle.click();
+    await page.waitForTimeout(180);
+  }
+  const l5Btn = page.locator("[data-testid='lesson-nav-bio-m2-l1']").first();
+  await l5Btn.scrollIntoViewIfNeeded();
+  await l5Btn.click();
+  await page.waitForTimeout(260);
+
+  const paywallCheck = await page.evaluate(() => {
+    const pw = document.querySelector("[data-testid='course-soft-paywall']");
+    if (!pw) return { visible: false };
+    const text = pw.textContent || "";
+    return {
+      visible: true,
+      has159: text.includes("159 zł"),
+      has249: text.includes("249 zł"),
+      hasParentBtn: Boolean(pw.querySelector("[data-testid='paywall-parent-link-btn']")),
+    };
+  });
+  if (!paywallCheck.visible || !paywallCheck.has159 || !paywallCheck.has249 || !paywallCheck.hasParentBtn) {
+    failures.push(`[${label}] Soft paywall missing on locked Module 2 Lesson 5: ${JSON.stringify(paywallCheck)}`);
+  }
+  await checkCommonPageDefects(page, `${label}-paywall`, failures);
+  if (theme === "dark" && viewportTag === "mobile") {
+    await page.locator("[data-testid='paywall-buy-single']").scrollIntoViewIfNeeded().catch(() => {});
+    await page.waitForTimeout(200);
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "paywall-dark-mobile.png"),
+      fullPage: false,
+    });
+  }
 
   if (pageErrors.length > 0) {
     failures.push(`[${label}] Uncaught pageerror(s): ${pageErrors.join(" | ")}`);
@@ -569,29 +595,20 @@ async function auditChemistryCoursePage(context, label, theme, viewportTag, fail
   const has100Badge = await page.locator("text=100% wymagań CKE").first().isVisible().catch(() => false);
   if (!has100Badge) failures.push(`[${label}] Missing '100% wymagań CKE' badge on Chemistry PR course`);
 
-  // Open Module 4 Lesson 1 (Termochemia + SVG figure + KaTeX)
-  const mod4Toggle = page.locator("[data-testid='module-toggle-chem-mod-4']").first();
-  await mod4Toggle.scrollIntoViewIfNeeded();
-  if ((await mod4Toggle.getAttribute("aria-expanded")) !== "true") {
-    await mod4Toggle.click();
-    await page.waitForTimeout(180);
-  }
-  await page.locator("[data-testid='lesson-nav-chem-m4-l1']").first().click();
-  await page.waitForTimeout(300);
-
+  // Verify Module 1 Lesson 1 (chem-m1-l1) is 100% FREE & UNLOCKED with KaTeX + traps + audio
   const chemState = await page.evaluate(() => {
     const panel = document.querySelector("#active-lesson-panel");
     const katexCount = panel?.querySelectorAll(".katex").length ?? 0;
     const katexErrors = panel?.querySelectorAll(".katex-error").length ?? 0;
     const zeroTraps = panel?.querySelectorAll("[data-testid='cke-trap-zero']").length ?? 0;
-    const figureSvg = panel?.querySelectorAll("figure svg").length ?? 0;
-    return { katexCount, katexErrors, zeroTraps, figureSvg };
+    const hasPaywall = Boolean(panel?.querySelector("[data-testid='course-soft-paywall']"));
+    return { katexCount, katexErrors, zeroTraps, hasPaywall };
   });
-  if (chemState.katexCount < 2 || chemState.katexErrors > 0 || chemState.zeroTraps < 2 || chemState.figureSvg < 1) {
-    failures.push(`[${label}] Chemistry lesson state check failed: ${JSON.stringify(chemState)}`);
+  if (chemState.hasPaywall || chemState.katexCount < 2 || chemState.katexErrors > 0 || chemState.zeroTraps < 2) {
+    failures.push(`[${label}] Chemistry Module 1 Lesson 1 state check failed: ${JSON.stringify(chemState)}`);
   }
   await verifyActiveLessonAudioFetch(page, `${label}-audio`, failures);
-  await checkCommonPageDefects(page, `${label}-m4l1`, failures);
+  await checkCommonPageDefects(page, `${label}-m1l1`, failures);
 
   await page.locator(".chem-equation-block").first().scrollIntoViewIfNeeded().catch(() => {});
   await page.waitForTimeout(200);
@@ -599,6 +616,20 @@ async function auditChemistryCoursePage(context, label, theme, viewportTag, fail
     path: path.join(SCREENSHOT_DIR, `kursy-chem-lesson-${theme}-${viewportTag}.png`),
     fullPage: false,
   });
+
+  // Expand Module 2 Lesson 5 (chem-m2-l1) as guest & verify Soft Paywall renders cleanly
+  const mod2Toggle = page.locator("[data-testid='module-toggle-chem-mod-2']").first();
+  await mod2Toggle.scrollIntoViewIfNeeded();
+  if ((await mod2Toggle.getAttribute("aria-expanded")) !== "true") {
+    await mod2Toggle.click();
+    await page.waitForTimeout(180);
+  }
+  await page.locator("[data-testid='lesson-nav-chem-m2-l1']").first().click();
+  await page.waitForTimeout(240);
+  const hasPaywall = await page.locator("[data-testid='course-soft-paywall']").isVisible().catch(() => false);
+  if (!hasPaywall) {
+    failures.push(`[${label}] Expected Soft Paywall on locked Chemistry Module 2 Lesson 5`);
+  }
 
   if (pageErrors.length > 0) {
     failures.push(`[${label}] Uncaught pageerror(s): ${pageErrors.join(" | ")}`);
@@ -618,22 +649,58 @@ const CHEM_AUDIT_CHAPTERS = [
 ];
 
 async function auditAuthAndCoursesE2E(browser, failures) {
-  // 1. Desktop Light 1440x900: Catalog split + coming-soon preview route
+  // 1. Desktop Light 1440x900: No Informatyka on /, /theory, /matura, /kursy + Bundle & Discord checks
   const ctxDesk = await browser.newContext({
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 1,
   });
+  for (const [slug, route] of [
+    ["home", "/"],
+    ["theory", "/theory"],
+    ["matura", "/matura"],
+  ]) {
+    const checkPage = await applyThemeAndOpen(ctxDesk, "light", route);
+    const hasInfo = await checkPage.evaluate(() => /informatyk/i.test(document.body.innerText || ""));
+    if (hasInfo) {
+      failures.push(`[e2e-no-informatyka] Residual 'Informatyka' text found on ${route} (${slug})`);
+    }
+    await checkPage.close();
+  }
+
   const deskKursy = await applyThemeAndOpen(ctxDesk, "light", "/kursy");
   const splitCheck = await deskKursy.evaluate(() => {
     const avail = document.querySelectorAll("[data-testid^='available-course-card-']").length;
     const upcoming = document.querySelectorAll("[data-testid^='upcoming-course-card-']").length;
-    const hasHeadingAvail = (document.body.innerText || "").includes("Dostępne teraz — 100% wymagań CKE");
-    const hasHeadingUp = (document.body.innerText || "").includes("Planowane kursy — dostępne w przyszłości");
-    return { avail, upcoming, hasHeadingAvail, hasHeadingUp };
+    const bodyText = document.body.innerText || "";
+    const hasHeadingAvail = bodyText.includes("Dostępne teraz — 100% wymagań CKE");
+    const hasHeadingUp = bodyText.includes("Planowane kursy — dostępne w przyszłości");
+    const hasBundle = Boolean(document.querySelector("[data-testid='featured-bundle-card']")) && bodyText.includes("249 zł");
+    const hasDiscord = Boolean(document.querySelector("[data-testid='discord-community-card']"));
+    const hasInfo = /informatyk/i.test(bodyText);
+    return { avail, upcoming, hasHeadingAvail, hasHeadingUp, hasBundle, hasDiscord, hasInfo };
   });
-  if (splitCheck.avail !== 2 || splitCheck.upcoming !== 6 || !splitCheck.hasHeadingAvail || !splitCheck.hasHeadingUp) {
-    failures.push(`[e2e-kursy-split] Unexpected catalog split: ${JSON.stringify(splitCheck)}`);
+  if (
+    splitCheck.avail !== 2 ||
+    splitCheck.upcoming !== 5 ||
+    !splitCheck.hasHeadingAvail ||
+    !splitCheck.hasHeadingUp ||
+    !splitCheck.hasBundle ||
+    !splitCheck.hasDiscord ||
+    splitCheck.hasInfo
+  ) {
+    failures.push(`[e2e-kursy-split] Unexpected catalog/bundle/discord state: ${JSON.stringify(splitCheck)}`);
   }
+
+  await deskKursy
+    .locator("[data-testid='featured-bundle-card']")
+    .scrollIntoViewIfNeeded()
+    .catch(() => {});
+  await deskKursy.waitForTimeout(220);
+  await deskKursy.screenshot({
+    path: path.join(SCREENSHOT_DIR, "kursy-bundle-light-desktop.png"),
+    fullPage: false,
+  });
+
   await deskKursy
     .locator("[data-testid='courses-upcoming-section']")
     .scrollIntoViewIfNeeded()
@@ -643,6 +710,15 @@ async function auditAuthAndCoursesE2E(browser, failures) {
     path: path.join(SCREENSHOT_DIR, "kursy-upcoming-light-desktop.png"),
     fullPage: false,
   });
+
+  // Removed Informatyka course redirect guard
+  await deskKursy.goto(`${BASE_URL}/kursy/matura-informatyka-rozszerzona`, {
+    waitUntil: "load",
+    timeout: 45000,
+  });
+  if (!deskKursy.url().endsWith("/kursy")) {
+    failures.push(`[e2e-informatyka-redirect] Expected /kursy/matura-informatyka-rozszerzona -> /kursy, got ${deskKursy.url()}`);
+  }
 
   // Direct URL guard for coming_soon course
   await deskKursy.goto(`${BASE_URL}/kursy/matura-fizyka-rozszerzona`, {
@@ -657,13 +733,38 @@ async function auditAuthAndCoursesE2E(browser, failures) {
   await deskKursy.close();
   await ctxDesk.close();
 
-  // 2. Mobile 390x844 Full E2E Guest -> Register -> Auto-Interest -> Reload -> /konto -> Logout
+  // 2. Mobile 390x844 Checkout (/platnosc) + Legal Pages (/regulamin, /polityka-prywatnosci) + E2E Purchase Unlock
   const ctxE2E = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
     isMobile: true,
     hasTouch: true,
   });
+
+  // Check /platnosc consent enforcement & 0px overflow
+  const payPage = await applyThemeAndOpen(ctxE2E, "light", "/platnosc?product=pakiet-biologia-chemia");
+  await payPage.waitForSelector("[data-testid='checkout-summary-card']", { timeout: 10000 });
+  await payPage.locator("[data-testid='checkout-submit-btn']").click();
+  await payPage.waitForSelector("[data-testid='checkout-error-alert']", { timeout: 5000 });
+  await payPage.locator("[data-testid='checkout-consent-checkbox']").check();
+  await checkCommonPageDefects(payPage, "platnosc-light-mob", failures);
+  await payPage.screenshot({
+    path: path.join(SCREENSHOT_DIR, "platnosc-light-mobile.png"),
+    fullPage: false,
+  });
+  await payPage.close();
+
+  // Check legal pages on 390px and 360px
+  for (const [legalRoute, testId] of [
+    ["/regulamin", "legal-regulamin-article"],
+    ["/polityka-prywatnosci", "legal-privacy-article"],
+  ]) {
+    const lp = await applyThemeAndOpen(ctxE2E, "light", legalRoute);
+    await lp.waitForSelector(`[data-testid='${testId}']`, { timeout: 10000 });
+    await checkCommonPageDefects(lp, `${legalRoute}-light-mob`, failures);
+    await lp.close();
+  }
+
   const testEmail = `anna.qa.${Date.now()}@example.com`;
   const page = await applyThemeAndOpen(ctxE2E, "light", "/kursy");
 
@@ -742,7 +843,7 @@ async function auditAuthAndCoursesE2E(browser, failures) {
     fullPage: false,
   });
 
-  // Navigate to /konto in dark mode
+  // Navigate to /konto in dark mode (verify Discord Matura 90%+ card & observed course)
   await page.goto(`${BASE_URL}/konto`, { waitUntil: "load", timeout: 45000 });
   await page.evaluate(() => {
     localStorage.setItem("theme", "dark");
@@ -752,6 +853,7 @@ async function auditAuthAndCoursesE2E(browser, failures) {
     content: "nextjs-portal { display: none !important; pointer-events: none !important; }",
   }).catch(() => {});
   await page.waitForSelector("[data-testid='account-profile-card']", { timeout: 10000 });
+  await page.waitForSelector("[data-testid='discord-community-card']", { timeout: 10000 });
   await page.waitForSelector("[data-testid='observed-course-matura-fizyka-rozszerzona']", { timeout: 10000 });
   const kontoText = await page.locator("body").innerText();
   if (!kontoText.includes("Anna") || !kontoText.includes(testEmail)) {
@@ -762,8 +864,108 @@ async function auditAuthAndCoursesE2E(browser, failures) {
     path: path.join(SCREENSHOT_DIR, "konto-dark-mobile.png"),
     fullPage: false,
   });
+  await page
+    .locator("[data-testid='discord-community-card']")
+    .scrollIntoViewIfNeeded()
+    .catch(() => {});
+  await page.waitForTimeout(200);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, "konto-discord-dark-mobile.png"),
+    fullPage: false,
+  });
 
-  // Logout & verify guest state restores
+  // Signed Stripe webhook E2E -> instant unlock of BOTH Biology PR & Chemistry PR!
+  const webhookPayload = JSON.stringify({
+    id: `evt_qa_${Date.now()}`,
+    type: "checkout.session.completed",
+    data: {
+      object: {
+        id: `cs_qa_${Date.now()}`,
+        payment_status: "paid",
+        amount_total: 24900,
+        customer_email: testEmail,
+        payment_method_types: ["blik", "p24"],
+        metadata: {
+          user_id: "",
+          email: testEmail,
+          product_slug: "pakiet-biologia-chemia",
+          amount_pln: "249",
+        },
+      },
+    },
+  });
+  const ts = Math.floor(Date.now() / 1000);
+  const sig = crypto
+    .createHmac("sha256", "whsec_dev_local_test_secret")
+    .update(`${ts}.${webhookPayload}`, "utf8")
+    .digest("hex");
+
+  const whRes = await page.request.post(`${BASE_URL}/api/webhooks/stripe`, {
+    headers: {
+      "Content-Type": "application/json",
+      "stripe-signature": `t=${ts},v1=${sig}`,
+    },
+    data: webhookPayload,
+  });
+  if (whRes.status() !== 200) {
+    failures.push(`[e2e-stripe-webhook] Webhook returned HTTP ${whRes.status()}`);
+  }
+
+  // Verify Biology PR Module 6 Lesson 21 (bio-m6-l1) is now UNLOCKED for Anna
+  await page.goto(`${BASE_URL}/kursy/matura-biologia-rozszerzona`, {
+    waitUntil: "load",
+    timeout: 45000,
+  });
+  await page.waitForSelector("[data-testid='course-full-access-badge']", { timeout: 10000 });
+  const bioMod6 = page.locator("[data-testid='module-toggle-bio-mod-6']").first();
+  await bioMod6.scrollIntoViewIfNeeded();
+  if ((await bioMod6.getAttribute("aria-expanded")) !== "true") {
+    await bioMod6.click();
+    await page.waitForTimeout(180);
+  }
+  await page.locator("[data-testid='lesson-nav-bio-m6-l1']").first().click();
+  await page.waitForTimeout(300);
+  const bioUnlockedState = await page.evaluate(() => {
+    const panel = document.querySelector("#active-lesson-panel");
+    return {
+      hasPaywall: Boolean(panel?.querySelector("[data-testid='course-soft-paywall']")),
+      figureSvg: panel?.querySelectorAll("figure svg").length ?? 0,
+      hasAtlas: Boolean(panel?.querySelector("a[href='/atlas']")),
+    };
+  });
+  if (bioUnlockedState.hasPaywall || bioUnlockedState.figureSvg < 1 || !bioUnlockedState.hasAtlas) {
+    failures.push(`[e2e-unlock-bio] Biology M6L1 not unlocked after webhook: ${JSON.stringify(bioUnlockedState)}`);
+  }
+
+  // Verify Chemistry PR Module 4 Lesson 1 (chem-m4-l1) is now UNLOCKED for Anna
+  await page.goto(`${BASE_URL}/kursy/matura-chemia-rozszerzona`, {
+    waitUntil: "load",
+    timeout: 45000,
+  });
+  await page.waitForSelector("[data-testid='course-full-access-badge']", { timeout: 10000 });
+  const chemMod4 = page.locator("[data-testid='module-toggle-chem-mod-4']").first();
+  await chemMod4.scrollIntoViewIfNeeded();
+  if ((await chemMod4.getAttribute("aria-expanded")) !== "true") {
+    await chemMod4.click();
+    await page.waitForTimeout(180);
+  }
+  await page.locator("[data-testid='lesson-nav-chem-m4-l1']").first().click();
+  await page.waitForTimeout(300);
+  const chemUnlockedState = await page.evaluate(() => {
+    const panel = document.querySelector("#active-lesson-panel");
+    return {
+      hasPaywall: Boolean(panel?.querySelector("[data-testid='course-soft-paywall']")),
+      figureSvg: panel?.querySelectorAll("figure svg").length ?? 0,
+      katex: panel?.querySelectorAll(".katex").length ?? 0,
+    };
+  });
+  if (chemUnlockedState.hasPaywall || chemUnlockedState.figureSvg < 1 || chemUnlockedState.katex < 2) {
+    failures.push(`[e2e-unlock-chem] Chemistry M4L1 not unlocked after webhook: ${JSON.stringify(chemUnlockedState)}`);
+  }
+
+  // Return to /konto, verify Logout & guest state restores cleanly
+  await page.goto(`${BASE_URL}/konto`, { waitUntil: "load", timeout: 45000 });
+  await page.waitForSelector("[data-testid='account-logout-btn']", { timeout: 10000 });
   await page.locator("[data-testid='account-logout-btn']").click();
   await page.waitForSelector("[data-testid='account-guest-card']", { timeout: 10000 });
   await page.waitForSelector("[data-testid='topbar-login-btn']", { timeout: 10000 });
@@ -1151,6 +1353,12 @@ async function main() {
       const chem360 = await applyThemeAndOpen(ctx360, theme, "/kursy/matura-chemia-rozszerzona");
       await checkCommonPageDefects(chem360, `kursy-chem-${theme}-360px`, failures);
       await chem360.close();
+      const pay360 = await applyThemeAndOpen(ctx360, theme, "/platnosc?product=pakiet-biologia-chemia");
+      await checkCommonPageDefects(pay360, `platnosc-${theme}-360px`, failures);
+      await pay360.close();
+      const reg360 = await applyThemeAndOpen(ctx360, theme, "/regulamin");
+      await checkCommonPageDefects(reg360, `regulamin-${theme}-360px`, failures);
+      await reg360.close();
       await ctx360.close();
     }
 

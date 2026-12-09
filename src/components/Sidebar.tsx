@@ -77,7 +77,6 @@ export function SidebarDrawer({
     biochemistry: biochemistryLinks = [],
     neurobiology: neurobiologyLinks = [],
     pharmacology: pharmacologyLinks = [],
-    informatics: informaticsLinks = [],
   } = navigation;
 
   const { t } = useI18n();
@@ -368,20 +367,6 @@ export function SidebarDrawer({
               <span>Przegląd działu Farmakologia</span>
             </Link>
             {pharmacologyLinks.map((l) => (
-              <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>
-                {l.label}
-              </Link>
-            ))}
-          </AccordionGroup>
-
-          <div className="mobile-drawer__divider" />
-
-          <AccordionGroup label={t.sidebar.informatics} icon={<span className="text-base leading-none" aria-hidden="true">💻</span>} defaultExpanded={false}>
-            <Link href="/theory/informatyka" className="drawer-link flex items-center gap-2 focus-ring" onClick={onClose}>
-              <span aria-hidden="true">📘</span>
-              <span>Przegląd działu Informatyka</span>
-            </Link>
-            {informaticsLinks.map((l) => (
               <Link key={l.label} href={l.href} className="drawer-link focus-ring" onClick={onClose}>
                 {l.label}
               </Link>

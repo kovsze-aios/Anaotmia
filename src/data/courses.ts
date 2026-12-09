@@ -480,26 +480,6 @@ const PLANNED_MATURA_COURSES: SportNotesCourse[] = [
     ],
     modules: [],
   }),
-  defineMaturaCourse({
-    id: "course-matura-informatyka-pr",
-    slug: "matura-informatyka-rozszerzona",
-    title: "Matura z Informatyki PR — Algorytmika, Python/C++, SQL i Arkusz",
-    subtitle:
-      "Planowana ścieżka praktyczna pod część teoretyczną i praktyczną CKE: złożoność obliczeniowa, algorytmy liczbowe i tekstowe, Python/C++, relacyjne bazy SQL oraz modelowanie w arkuszu.",
-    availability: "coming_soon",
-    examSubject: "informatyka",
-    categoryLabel: "Matura CKE · Informatyka PR",
-    level: "Zaawansowany",
-    duration: "W przygotowaniu • 8 modułów",
-    supportedFormulas: ["2023", "2015"],
-    examSheetHubPath: "/matura/informatyka",
-    plannedScope: [
-      "Analiza algorytmów, rekurencja, wyszukiwanie binarne, grafy i programowanie dynamiczne",
-      "Zadania maturalne CKE w Pythonie i C++ oraz reprezentacja liczb w systemach pozycyjnych",
-      "Złożone zapytania SQL (JOIN, GROUP BY, podzapytania) oraz modelowanie w arkuszu kalkulacyjnym",
-    ],
-    modules: [],
-  }),
 ];
 
 export const SPORTNOTES_COURSES: SportNotesCourse[] = [
@@ -522,7 +502,6 @@ export function getCourseAccentKey(
   if (s.includes("fizjolog")) return "fizjologia";
   if (s.includes("fizyk")) return "fizyka";
   if (s.includes("matemat")) return "matematyka";
-  if (s.includes("informat")) return "informatyka";
   if (s.includes("biochem")) return "biochemia";
   if (s.includes("neuro")) return "neurobiologia";
   if (s.includes("farmak")) return "farmakologia";

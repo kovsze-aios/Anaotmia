@@ -10,10 +10,16 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const discordInviteUrl = process.env.DISCORD_INVITE_URL?.trim() || null;
   const session = await readSessionFromCookies();
   if (!session) {
     return NextResponse.json(
-      { user: null, activeCourses: [], interestedCourseSlugs: [] },
+      {
+        user: null,
+        activeCourses: [],
+        interestedCourseSlugs: [],
+        discordInviteUrl,
+      },
       { status: 200 },
     );
   }
@@ -22,7 +28,12 @@ export async function GET() {
     const found = await getUserByEmail(session.email);
     if (!found.ok) {
       const res = NextResponse.json(
-        { user: null, activeCourses: [], interestedCourseSlugs: [] },
+        {
+          user: null,
+          activeCourses: [],
+          interestedCourseSlugs: [],
+          discordInviteUrl,
+        },
         { status: 200 },
       );
       res.cookies.set(SESSION_COOKIE_NAME, "", {
@@ -43,6 +54,7 @@ export async function GET() {
         },
         activeCourses: found.user.activeCourses ?? [],
         interestedCourseSlugs: found.user.interestedCourseSlugs ?? [],
+        discordInviteUrl,
       },
       { status: 200 },
     );
@@ -58,6 +70,7 @@ export async function GET() {
         },
         activeCourses: [],
         interestedCourseSlugs: [],
+        discordInviteUrl,
       },
       { status: 200 },
     );

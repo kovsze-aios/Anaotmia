@@ -4,8 +4,7 @@ export type CourseExamSubject =
   | "biologia"
   | "chemia"
   | "matematyka"
-  | "fizyka"
-  | "informatyka";
+  | "fizyka";
 
 export type SportNotesCourseTrack = "matura-cke" | "sport-zdrowie";
 

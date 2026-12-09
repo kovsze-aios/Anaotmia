@@ -15,7 +15,6 @@ import {
   biochemiaTheory,
   neurobiologiaTheory,
   farmakologiaTheory,
-  informatykaTheory,
 } from "../repositories";
 import { getTheoryDomains, type TheorySubject } from "./textbook.service";
 
@@ -161,7 +160,6 @@ export function getSidebarNavigation(): SidebarNavigation {
     biochemistry: toDepartmentLinks("biochemia", biochemiaTheory),
     neurobiology: toDepartmentLinks("neurobiologia", neurobiologiaTheory),
     pharmacology: toDepartmentLinks("farmakologia", farmakologiaTheory),
-    informatics: toDepartmentLinks("informatyka", informatykaTheory),
   };
 }
 

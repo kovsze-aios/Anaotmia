@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Topbar } from "@/components/Topbar";
 import { Footer } from "@/components/Footer";
 import { CourseDetailView } from "@/components/courses/CourseDetailView";
@@ -19,6 +19,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "matura-informatyka-rozszerzona") {
+    return { title: "Kursy SportNotes" };
+  }
   const course = getCourseBySlug(slug);
   if (!course) {
     return { title: "Kurs nie znaleziony" };
@@ -38,6 +41,9 @@ export default async function KursDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "matura-informatyka-rozszerzona") {
+    redirect("/kursy");
+  }
   const course = getCourseBySlug(slug);
   if (!course) {
     notFound();

@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { MATURA_CHEMIA_COURSE } from "@/data/courses/chemia-matura";
 import {
   ChemicalEquationBlock,
   ChemistryRichHtml,
@@ -64,5 +65,57 @@ describe("ChemicalEquationBlock & KaTeX mhchem renderer", () => {
     );
     expect(markup).toContain("chem-equation-block");
     expect(markup).not.toContain("katex-error");
+
+    const wrappedMarkup = renderToStaticMarkup(
+      <ChemistryRichText
+        text={
+          "Węglan wapnia jest osadem: $\\ce{CaCO3(s) + 2 H+(aq) -> Ca^2+(aq) + CO2(g) ^ + H2O(l)}$ (lub z $\\ce{H3O+}$)."
+        }
+        allowAutoEquationBlocks
+      />,
+    );
+    expect(wrappedMarkup).toContain("chem-equation-block");
+    expect(wrappedMarkup).not.toContain("katex-error");
+    expect(wrappedMarkup).not.toContain("$");
+  });
+
+  it("renders all 40 Chemistry PR course lessons with zero katex-error nodes", () => {
+    const failures: string[] = [];
+    for (const mod of MATURA_CHEMIA_COURSE.modules) {
+      for (const lesson of mod.lessons) {
+        const htmls = [
+          ...(lesson.coreExplanation ?? []).map((h, i) => [`coreExplanation[${i}]`, h] as const),
+        ];
+        for (const [field, h] of htmls) {
+          const out = renderToStaticMarkup(<ChemistryRichHtml html={h} />);
+          if (out.includes("katex-error")) {
+            failures.push(`${lesson.id}.${field}: ${out}`);
+          }
+        }
+        const texts: Array<[string, string, boolean]> = [
+          ["summary", lesson.summary, false],
+          ...lesson.keyTakeaways.map((k, i) => [`keyTakeaways[${i}]`, k, false] as [string, string, boolean]),
+          ...(lesson.ckeTraps ?? []).flatMap((t, i) => {
+            if ("wrongAnswer" in t) {
+              return [
+                [`ckeTraps[${i}].wrongAnswer`, t.wrongAnswer, false],
+                [`ckeTraps[${i}].correctAnswer`, t.correctAnswer, true],
+                [`ckeTraps[${i}].examinerReason`, t.examinerReason, false],
+              ] as Array<[string, string, boolean]>;
+            }
+            return [];
+          }),
+        ];
+        for (const [field, txt, autoEq] of texts) {
+          const out = renderToStaticMarkup(
+            <ChemistryRichText text={txt} allowAutoEquationBlocks={autoEq} />,
+          );
+          if (out.includes("katex-error")) {
+            failures.push(`${lesson.id}.${field}: ${out}`);
+          }
+        }
+      }
+    }
+    expect(failures).toEqual([]);
   });
 });

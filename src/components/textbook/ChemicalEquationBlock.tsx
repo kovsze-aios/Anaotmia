@@ -44,6 +44,20 @@ function findBalancedBraceEnd(src: string, openIdx: number): number {
   return -1;
 }
 
+function escapeHtmlString(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function escapeHtmlChar(ch: string): string {
+  if (ch === "&") return "&amp;";
+  if (ch === "<") return "&lt;";
+  if (ch === ">") return "&gt;";
+  return ch;
+}
+
 function renderLatexToHtml(latex: string, displayMode: boolean): string {
   try {
     return katex.renderToString(unwrapDisplayOrInlineDelimiters(latex), {
@@ -51,16 +65,19 @@ function renderLatexToHtml(latex: string, displayMode: boolean): string {
       displayMode,
     });
   } catch {
-    return latex;
+    return escapeHtmlString(latex);
   }
 }
 
 /**
  * Converts `\ce{...}`, `\pu{...}`, `\overset{...}{\ce{...}}`, and `$...$` math
- * inside an HTML string into server/client-identical KaTeX HTML markup while
- * leaving HTML tags intact.
+ * inside an HTML string (or plain text when `escapePlainText` is true) into
+ * server/client-identical KaTeX HTML markup.
  */
-export function transformInlineChemAndMathHtml(html: string): string {
+export function transformInlineChemAndMathHtml(
+  html: string,
+  escapePlainText = false,
+): string {
   if (
     !html ||
     (!html.includes("\\ce{") &&
@@ -68,15 +85,15 @@ export function transformInlineChemAndMathHtml(html: string): string {
       !html.includes("\\overset{") &&
       !html.includes("$"))
   ) {
-    return html;
+    return escapePlainText ? escapeHtmlString(html) : html;
   }
 
   let out = "";
   let i = 0;
 
   while (i < html.length) {
-    // 1. Preserve HTML tags verbatim
-    if (html[i] === "<") {
+    // 1. Preserve HTML tags verbatim (only when rendering raw HTML input)
+    if (!escapePlainText && html[i] === "<") {
       const closeTag = html.indexOf(">", i);
       if (closeTag !== -1) {
         out += html.slice(i, closeTag + 1);
@@ -123,7 +140,7 @@ export function transformInlineChemAndMathHtml(html: string): string {
           j += 1;
           continue;
         }
-        if (html[j] === "<" || html[j] === "\n") break;
+        if ((!escapePlainText && html[j] === "<") || html[j] === "\n") break;
         if (html[j] === "$") {
           closeDollar = j;
           break;
@@ -145,7 +162,7 @@ export function transformInlineChemAndMathHtml(html: string): string {
       }
     }
 
-    out += html[i];
+    out += escapePlainText ? escapeHtmlChar(html[i]) : html[i];
     i += 1;
   }
 
@@ -376,14 +393,26 @@ export function ChemistryRichText({
         if (braceEnd === -1) break;
         const expr = trimmed.slice(ceIdx, braceEnd);
         if (/(?:->|<=>|<-)/.test(expr)) {
-          if (ceIdx > cursor) {
+          const wrappedBySingleDollar =
+            ceIdx > cursor &&
+            trimmed[ceIdx - 1] === "$" &&
+            (ceIdx - 2 < 0 || trimmed[ceIdx - 2] !== "$") &&
+            braceEnd < trimmed.length &&
+            trimmed[braceEnd] === "$" &&
+            (braceEnd + 1 >= trimmed.length || trimmed[braceEnd + 1] !== "$");
+          const sliceStart = wrappedBySingleDollar ? ceIdx - 1 : ceIdx;
+          const nextCursor = wrappedBySingleDollar ? braceEnd + 1 : braceEnd;
+
+          if (sliceStart > cursor) {
             segments.push({
               kind: "text",
-              value: trimmed.slice(cursor, ceIdx),
+              value: trimmed.slice(cursor, sliceStart),
             });
           }
           segments.push({ kind: "equation", latex: expr });
-          cursor = braceEnd;
+          cursor = nextCursor;
+          idx = nextCursor;
+          continue;
         }
         idx = braceEnd;
       }
@@ -408,15 +437,11 @@ export function ChemistryRichText({
     if (!hasInlineChem) {
       return <span className={className}>{text}</span>;
     }
-    const escaped = text
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
     return (
       <span
         className={className}
         dangerouslySetInnerHTML={{
-          __html: transformInlineChemAndMathHtml(escaped),
+          __html: transformInlineChemAndMathHtml(text, true),
         }}
       />
     );
@@ -436,12 +461,7 @@ export function ChemistryRichText({
           <span
             key={idx}
             dangerouslySetInnerHTML={{
-              __html: transformInlineChemAndMathHtml(
-                part.value
-                  .replace(/&/g, "&amp;")
-                  .replace(/</g, "&lt;")
-                  .replace(/>/g, "&gt;"),
-              ),
+              __html: transformInlineChemAndMathHtml(part.value, true),
             }}
           />
         ),

@@ -34,6 +34,7 @@ export interface AuthContextValue {
   activeCourses: string[];
   interestedCourseSlugs: string[];
   interestCounts: Record<string, number>;
+  discordInviteUrl: string | null;
   modalOpen: boolean;
   modalTab: AuthModalTab;
   pendingCourse: PendingCourseInterest | null;
@@ -43,6 +44,8 @@ export interface AuthContextValue {
   logout: () => Promise<void>;
   toggleCourseInterest: (courseSlug: string, courseTitle: string) => Promise<void>;
   refreshInterestCounts: () => Promise<void>;
+  refreshSession: () => Promise<AuthSuccessPayload | null>;
+  showToast: (msg: string) => void;
   completeAuthSuccess: (payload: AuthSuccessPayload) => Promise<void>;
 }
 

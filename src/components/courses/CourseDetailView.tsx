@@ -14,14 +14,16 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  ExternalLink,
   FileText,
   Lock,
   PlayCircle,
   Sparkles,
-  Users,
 } from "lucide-react";
 import { getCourseAccentKey } from "@/data/courses";
+import { hasCourseAccess } from "@/lib/pricing";
+import { useAuth } from "@/components/auth/auth-context";
+import { DiscordCommunityCard } from "@/components/community/DiscordCommunityCard";
+import { CourseSoftPaywallPanel } from "./CourseSoftPaywallPanel";
 import {
   getLessonEstimatedMinutes,
   normalizeCkeTrap,
@@ -76,6 +78,8 @@ function getStorageKeyV1(courseId: string): string {
 }
 
 export function CourseDetailView({ course }: { course: SportNotesCourse }) {
+  const { user, activeCourses } = useAuth();
+  const hasFullAccess = hasCourseAccess(course.slug, user, activeCourses);
   const accent = useMemo(
     () => getSubjectAccentClasses(getCourseAccentKey(course)),
     [course],
@@ -196,6 +200,11 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
     );
     return idx >= 0 ? idx : 0;
   }, [course.modules, activeLesson]);
+
+  const activeLessonUnlocked =
+    hasFullAccess ||
+    activeModuleIdx === 0 ||
+    Boolean(activeLesson?.isFreePreview);
 
   const prevLesson =
     activeGlobalIdx > 0 ? allLessons[activeGlobalIdx - 1] : undefined;
@@ -468,6 +477,21 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
               {f === "2023" ? "Formuła 2023 (Nowa matura)" : "Formuła 2015"}
             </span>
           ))}
+          {hasFullAccess ? (
+            <span
+              data-testid="course-full-access-badge"
+              className="rounded-lg border border-emerald-400/70 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-200"
+            >
+              Pełny dostęp aktywny ✓
+            </span>
+          ) : (
+            <span
+              data-testid="course-free-mod1-badge"
+              className="rounded-lg border border-emerald-300/80 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/35 dark:text-emerald-200"
+            >
+              Moduł 1 — Darmowy dostęp
+            </span>
+          )}
         </div>
 
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-zinc-100">
@@ -614,12 +638,14 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
             </div>
           ) : (
             <div className="space-y-3">
-              {visibleModules.map(({ mod, filteredLessons }) => {
+              {visibleModules.map(({ mod, mIdx, filteredLessons }) => {
                 const isOpen =
                   syllabusFilter !== "all" || (openModuleIds[mod.id] ?? false);
                 const modCompletedCount = mod.lessons.filter((l) =>
                   completedSet.has(l.id),
                 ).length;
+                const modUnlocked =
+                  hasFullAccess || mIdx === 0 || Boolean(mod.isFreePreview);
 
                 return (
                   <div
@@ -636,6 +662,11 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                       <span className="min-w-0 flex-1 break-words">
                         {mod.title}
                       </span>
+                      {mIdx === 0 && !hasFullAccess && (
+                        <span className="shrink-0 rounded-full border border-emerald-300/80 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:border-emerald-700/60 dark:bg-emerald-950/35 dark:text-emerald-300">
+                          Darmowy
+                        </span>
+                      )}
                       <span className="shrink-0 font-mono text-[10px] font-medium text-slate-500 dark:text-zinc-400">
                         {modCompletedCount}/{mod.lessons.length}
                       </span>
@@ -654,6 +685,8 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                           const done = completedSet.has(lesson.id);
                           const bookmarked = bookmarkedSet.has(lesson.id);
                           const mins = getLessonEstimatedMinutes(lesson);
+                          const lessonUnlocked =
+                            modUnlocked || Boolean(lesson.isFreePreview);
 
                           return (
                             <button
@@ -673,7 +706,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                                     className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400"
                                     aria-hidden="true"
                                   />
-                                ) : lesson.isFreePreview ? (
+                                ) : lessonUnlocked ? (
                                   <PlayCircle
                                     className="mt-0.5 size-4 shrink-0 text-slate-700 dark:text-zinc-300"
                                     aria-hidden="true"
@@ -719,42 +752,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
             </div>
           )}
 
-          {/* Community & Resources Card */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
-            <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
-              <Users
-                className="size-4 shrink-0 text-slate-600 dark:text-zinc-300"
-                aria-hidden="true"
-              />
-              Społeczność SportNotes
-            </div>
-            <p className="text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
-              Dołącz do społeczności SportNotes na Facebooku, aby otrzymywać
-              nowe notatki anatomiczne, omówienia arkuszy CKE oraz informacje o
-              kolejnych modułach kursów.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <a
-                href="https://www.facebook.com/SportNotes"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
-              >
-                <ExternalLink
-                  className="size-3.5 shrink-0"
-                  aria-hidden="true"
-                />
-                SportNotes na Facebooku
-              </a>
-              <Link
-                href="/theory"
-                className="focus-ring inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-100 hover:text-slate-950 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300 dark:hover:border-zinc-700"
-              >
-                <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
-                Baza wiedzy OER
-              </Link>
-            </div>
-          </div>
+          <DiscordCommunityCard compact />
         </aside>
 
         {/* Right Column: Sequential Exam Lesson Workspace */}
@@ -764,7 +762,23 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
           aria-label="Podgląd aktywnej lekcji"
           className="min-w-0 lg:col-span-7"
         >
-          {activeLesson && (
+          {activeLesson && !activeLessonUnlocked && (
+            <CourseSoftPaywallPanel
+              course={course}
+              lesson={activeLesson}
+              moduleTitle={course.modules[activeModuleIdx]?.title ?? ""}
+              moduleNumber={activeModuleIdx + 1}
+              lessonNumber={activeGlobalIdx + 1}
+              totalLessons={allLessons.length}
+              trapCount={normalizedTraps.length}
+              drillCount={activeLesson.interactiveDrills?.length ?? 2}
+              prevLesson={prevLesson}
+              nextLesson={nextLesson}
+              onSelectLesson={(id) => selectLesson(id, true)}
+            />
+          )}
+
+          {activeLesson && activeLessonUnlocked && (
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-7 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
               {/* 1. Lesson Header */}
               <div className="border-b border-slate-100 pb-5 dark:border-[#222227]">

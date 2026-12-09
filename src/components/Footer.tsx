@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FacebookIcon, GitHubIcon, InstagramIcon } from "./icons";
 import { DonateButton } from "./DonateButton";
 
@@ -51,7 +52,26 @@ export function Footer() {
               here rather than in the topbar, where a monetisation control
               competes with navigation on every page. */}
           <div className="footer-minimal__bar">
-            <p className="footer-minimal__attribution">SportNotes © 2026</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:justify-start">
+              <p className="footer-minimal__attribution">SportNotes © 2026</p>
+              <nav
+                aria-label="Informacje prawne"
+                className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-zinc-400"
+              >
+                <Link
+                  href="/regulamin"
+                  className="focus-ring rounded-sm hover:text-slate-950 hover:underline dark:hover:text-zinc-100"
+                >
+                  Regulamin
+                </Link>
+                <Link
+                  href="/polityka-prywatnosci"
+                  className="focus-ring rounded-sm hover:text-slate-950 hover:underline dark:hover:text-zinc-100"
+                >
+                  Polityka prywatności
+                </Link>
+              </nav>
+            </div>
             <DonateButton />
           </div>
         </div>

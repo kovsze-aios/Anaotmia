@@ -49,11 +49,14 @@ describe("sitemap", () => {
     }
   });
 
-  it("includes each subject landing page and the site root", () => {
+  it("includes each subject landing page, legal pages, and excludes informatyka", () => {
     expect(urls.some((u) => /\/$/.test(u) || u.endsWith(".pl"))).toBe(true);
     for (const subject of SUBJECTS) {
       expect(urls.some((u) => u.endsWith(`/theory/${subject}`)), subject).toBe(true);
     }
+    expect(urls.some((u) => u.endsWith("/regulamin"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/polityka-prywatnosci"))).toBe(true);
+    expect(urls.some((u) => /informatyk/i.test(u))).toBe(false);
   });
 });
 

@@ -21,6 +21,14 @@ import {
   type SportNotesCourseTrack,
 } from "@/data/courses";
 import { getSubjectAccentClasses } from "@/components/subjectCatalog";
+import { useAuth } from "@/components/auth/auth-context";
+import { DiscordCommunityCard } from "@/components/community/DiscordCommunityCard";
+import {
+  getProductBySlug,
+  hasCourseAccess,
+  hasFullBundleAccess,
+  SPORTNOTES_PRODUCTS,
+} from "@/lib/pricing";
 import { CourseInterestButton } from "./CourseInterestButton";
 
 const COURSE_CTA_BG: Record<string, string> = {
@@ -34,10 +42,17 @@ const COURSE_CTA_BG: Record<string, string> = {
   informatyka: "#4f46e5",
 };
 
-function AvailableCourseCard({ course }: { course: SportNotesCourse }) {
+function AvailableCourseCard({
+  course,
+  owned,
+}: {
+  course: SportNotesCourse;
+  owned: boolean;
+}) {
   const accentKey = getCourseAccentKey(course);
   const accent = getSubjectAccentClasses(accentKey);
   const ctaBg = COURSE_CTA_BG[accentKey] ?? accent.color;
+  const product = getProductBySlug(course.slug);
   const lessonCount = course.modules.reduce(
     (sum, m) => sum + m.lessons.length,
     0,
@@ -65,10 +80,16 @@ function AvailableCourseCard({ course }: { course: SportNotesCourse }) {
           <span className="whitespace-nowrap">
             {isMaturaTrack ? "ŚCIEŻKA MATURALNA CKE 1:1" : "KURS SPECJALISTYCZNY"}
           </span>
-          {freeCount > 0 && (
-            <span className="whitespace-nowrap rounded-md bg-white/18 px-2 py-0.5 text-[10px] font-semibold text-white ring-1 ring-inset ring-white/25">
-              Darmowy Moduł 1
+          {owned ? (
+            <span className="whitespace-nowrap rounded-md bg-emerald-500/85 px-2 py-0.5 text-[10px] font-bold text-white ring-1 ring-inset ring-white/30">
+              Pełny dostęp ✓
             </span>
+          ) : (
+            freeCount > 0 && (
+              <span className="whitespace-nowrap rounded-md bg-white/18 px-2 py-0.5 text-[10px] font-semibold text-white ring-1 ring-inset ring-white/25">
+                Darmowy Moduł 1
+              </span>
+            )
           )}
         </div>
         <div className="relative flex h-[112px] w-full items-center justify-center">
@@ -92,9 +113,15 @@ function AvailableCourseCard({ course }: { course: SportNotesCourse }) {
             >
               {course.categoryLabel}
             </span>
-            <span className="whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10px] text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400">
-              {course.level}
-            </span>
+            {owned ? (
+              <span className="whitespace-nowrap rounded-lg border border-emerald-300/80 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-900 dark:border-emerald-700/60 dark:bg-emerald-950/35 dark:text-emerald-200">
+                Odblokowany ✓
+              </span>
+            ) : (
+              <span className="whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10px] text-slate-700 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300">
+                {product ? `${product.pricePln} zł · Moduł 1 gratis` : course.level}
+              </span>
+            )}
           </div>
 
           <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
@@ -171,7 +198,7 @@ function AvailableCourseCard({ course }: { course: SportNotesCourse }) {
               className="focus-ring inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold text-white shadow-xs transition-opacity hover:opacity-90"
               style={{ background: ctaBg }}
             >
-              <span>Rozpocznij kurs</span>
+              <span>{owned ? "Kontynuuj naukę" : "Rozpocznij za darmo"}</span>
               <span aria-hidden="true">→</span>
             </Link>
             {course.examSheetHubPath && (
@@ -271,9 +298,12 @@ function UpcomingCourseCard({ course }: { course: SportNotesCourse }) {
 }
 
 export function CoursesCatalogView() {
+  const { user, activeCourses } = useAuth();
   const [selectedTrack, setSelectedTrack] = useState<
     "all" | SportNotesCourseTrack
   >("all");
+  const bundleProduct = SPORTNOTES_PRODUCTS["pakiet-biologia-chemia"];
+  const ownsBundle = hasFullBundleAccess(user, activeCourses);
 
   const filteredCourses = useMemo(
     () =>
@@ -391,7 +421,7 @@ export function CoursesCatalogView() {
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
-                Otwarte ścieżki • Pełny program + nagrania audio
+                Otwarte ścieżki • Moduł 1 za darmo + nagrania audio
               </p>
               <h2
                 id="courses-available-heading"
@@ -405,9 +435,85 @@ export function CoursesCatalogView() {
             </span>
           </div>
 
+          {/* Featured Bio + Chem 249 PLN Bundle Card */}
+          <div
+            data-testid="featured-bundle-card"
+            className="mb-6 rounded-2xl border-2 border-emerald-600/75 bg-white p-5 shadow-[0_4px_18px_rgba(16,185,129,0.08)] sm:p-6 dark:border-emerald-500/60 dark:bg-[#09090B] dark:shadow-none"
+          >
+            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+              <div className="min-w-0 flex-1">
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white">
+                    <Sparkles className="size-3 shrink-0" aria-hidden="true" />
+                    BESTSELLER MATURA 90%+
+                  </span>
+                  <span className="rounded-full border border-emerald-300/80 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900 dark:border-emerald-700/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+                    {bundleProduct.savingsBadge}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-bold tracking-tight text-slate-950 sm:text-2xl dark:text-zinc-50">
+                  {bundleProduct.title}
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
+                  {bundleProduct.subtitle}
+                </p>
+
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-700 dark:text-zinc-300">
+                  <span className="inline-flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                    Biologia PR + Chemia PR (80 lekcji + audio)
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                    Kanał #strefa-kursantow na Discordzie
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                    Płatność jednorazowa BLIK / P24 / Karta
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 flex-col items-stretch gap-2.5 md:items-end">
+                {ownsBundle ? (
+                  <div
+                    data-testid="bundle-owned-badge"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-emerald-500/45 bg-emerald-500/15 px-5 py-2.5 text-xs font-bold text-emerald-900 dark:text-emerald-200"
+                  >
+                    <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+                    <span>Masz pełny dostęp do Pakietu Biologia + Chemia PR ✓</span>
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex items-baseline gap-2 md:justify-end">
+                      <span className="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-zinc-50">
+                        {bundleProduct.pricePln} zł
+                      </span>
+                      <span className="text-sm font-medium text-slate-400 line-through">
+                        {bundleProduct.compareAtPricePln} zł
+                      </span>
+                    </div>
+                    <Link
+                      href="/platnosc?product=pakiet-biologia-chemia"
+                      data-testid="bundle-cta-btn"
+                      className="focus-ring inline-flex min-h-[44px] items-center justify-center rounded-full bg-emerald-600 px-6 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-emerald-700 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+                    >
+                      Odblokuj pakiet — 249 zł →
+                    </Link>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {availableCourses.map((course) => (
-              <AvailableCourseCard key={course.id} course={course} />
+              <AvailableCourseCard
+                key={course.id}
+                course={course}
+                owned={hasCourseAccess(course.slug, user, activeCourses)}
+              />
             ))}
           </div>
         </section>
@@ -457,6 +563,11 @@ export function CoursesCatalogView() {
           </div>
         </section>
       )}
+
+      {/* Discord Matura 90%+ Community Funnel */}
+      <div className="mt-12">
+        <DiscordCommunityCard />
+      </div>
     </div>
   );
 }

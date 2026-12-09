@@ -148,7 +148,9 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
     expect(sportCourses).toHaveLength(3);
   });
 
-  it("marks strictly Biologia PR and Chemia PR as available and all 6 planned courses as coming_soon", () => {
+  it("marks strictly Biologia PR and Chemia PR as available, removes Informatyka, and marks all 5 planned courses as coming_soon", () => {
+    expect(getCourseBySlug("matura-informatyka-rozszerzona")).toBeUndefined();
+
     const availableSlugs = SPORTNOTES_COURSES.filter(
       (c) => c.availability === "available",
     )
@@ -169,7 +171,6 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
       "biochemia-sportu-i-suplementacja-evidence-based",
       "fizjologia-wysilku-i-programowanie-treningowe",
       "matura-fizyka-rozszerzona",
-      "matura-informatyka-rozszerzona",
       "matura-matematyka-rozszerzona",
     ]);
   });

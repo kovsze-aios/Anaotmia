@@ -325,34 +325,6 @@ export default function MaturaPage() {
             <span className="matura-card__cta">Status i podręcznik OER →</span>
           </div>
         </Link>
-
-        <Link
-          href="/matura/informatyka"
-          className="matura-card group min-w-0 focus-ring"
-          style={{ "--card-accent": "#4f46e5" } as CSSProperties}
-        >
-          <div className="matura-card__img" style={{ background: "#4f46e5" }}>
-            <span className="matura-card__icon" aria-hidden="true">💻</span>
-            <span className="pointer-events-none absolute bottom-2.5 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-black/24 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white ring-1 ring-inset ring-white/20">
-              Informatyka PR
-            </span>
-          </div>
-          <div className="matura-card__content">
-            <div className="mb-2.5 flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                Arkusze w budowie
-              </span>
-              <span className="whitespace-nowrap rounded-lg border border-amber-300/80 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-300">
-                Wkrótce
-              </span>
-            </div>
-            <h3 className="matura-card__title">Informatyka — Poziom Rozszerzony</h3>
-            <p className="matura-card__desc">
-              Skany arkuszy CKE 1:1 są w przygotowaniu. Darmowy podręcznik OER Informatyka jest już dostępny.
-            </p>
-            <span className="matura-card__cta">Status i podręcznik OER →</span>
-          </div>
-        </Link>
       </div>
     </div>
   );

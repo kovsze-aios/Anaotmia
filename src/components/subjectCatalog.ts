@@ -272,17 +272,6 @@ export const SUBJECT_CARDS: {
     domainCount: 1,
     topicCount: 10,
   },
-  {
-    key: "informatics",
-    subtitleKey: "oerSubtitle",
-    bodyKey: "informaticsBody",
-    emphasisKey: "informaticsEmphasis",
-    href: "/theory/informatyka",
-    icon: "💻",
-    color: "#4f46e5",
-    domainCount: 1,
-    topicCount: 10,
-  },
 ];
 
 /** The eight anatomy domains shown on the landing page. */
