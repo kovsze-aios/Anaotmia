@@ -1,3 +1,12 @@
+export type CourseAvailability = "available" | "coming_soon";
+
+export type CourseExamSubject =
+  | "biologia"
+  | "chemia"
+  | "matematyka"
+  | "fizyka"
+  | "informatyka";
+
 export type SportNotesCourseTrack = "matura-cke" | "sport-zdrowie";
 
 export type SportNotesCourseCategory =
@@ -104,14 +113,17 @@ export interface SportNotesCourse {
   slug: string;
   title: string;
   subtitle: string;
+  availability: CourseAvailability;
   track: SportNotesCourseTrack;
   category: SportNotesCourseCategory;
   categoryLabel: string;
   level: "Podstawowy" | "Średniozaawansowany" | "Zaawansowany";
   duration: string;
-  examSubject?: "biologia" | "chemia" | "matematyka" | "fizyka";
+  examSubject?: CourseExamSubject;
   supportedFormulas?: Array<"2015" | "2023">;
   examSheetHubPath?: string;
+  plannedScope?: string[];
+  relatedTheoryHubPath?: string;
   modules: SportNotesModule[];
 }
 
@@ -124,12 +136,14 @@ export interface MaturaCourseBlueprint {
   slug: string;
   title: string;
   subtitle: string;
-  examSubject: "biologia" | "chemia" | "matematyka" | "fizyka";
+  availability?: CourseAvailability;
+  examSubject: CourseExamSubject;
   categoryLabel: string;
   level: "Podstawowy" | "Średniozaawansowany" | "Zaawansowany";
   duration: string;
   supportedFormulas: Array<"2015" | "2023">;
   examSheetHubPath: string;
+  plannedScope?: string[];
   modules: SportNotesModule[];
 }
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   BookOpen,
+  CheckCircle2,
   Clock,
   FileText,
   GraduationCap,
@@ -14,11 +15,13 @@ import {
 } from "lucide-react";
 import {
   COURSE_TRACKS,
+  getCourseAccentKey,
   SPORTNOTES_COURSES,
   type SportNotesCourse,
   type SportNotesCourseTrack,
 } from "@/data/courses";
 import { getSubjectAccentClasses } from "@/components/subjectCatalog";
+import { CourseInterestButton } from "./CourseInterestButton";
 
 const COURSE_CTA_BG: Record<string, string> = {
   biologia: "#2e7d32",
@@ -26,20 +29,12 @@ const COURSE_CTA_BG: Record<string, string> = {
   anatomia: "#3a5062",
   fizjologia: "#c62828",
   biochemia: "#047857",
+  fizyka: "#0284c7",
+  matematyka: "#d97706",
+  informatyka: "#4f46e5",
 };
 
-function getCourseAccentKey(course: SportNotesCourse): string {
-  const s = `${course.slug} ${course.categoryLabel}`.toLowerCase();
-  if (s.includes("biol")) return "biologia";
-  if (s.includes("chem")) return "chemia";
-  if (s.includes("fizjolog")) return "fizjologia";
-  if (s.includes("biochem")) return "biochemia";
-  if (s.includes("neuro")) return "neurobiologia";
-  if (s.includes("farmak")) return "farmakologia";
-  return "anatomia";
-}
-
-function CourseCard({ course }: { course: SportNotesCourse }) {
+function AvailableCourseCard({ course }: { course: SportNotesCourse }) {
   const accentKey = getCourseAccentKey(course);
   const accent = getSubjectAccentClasses(accentKey);
   const ctaBg = COURSE_CTA_BG[accentKey] ?? accent.color;
@@ -58,6 +53,7 @@ function CourseCard({ course }: { course: SportNotesCourse }) {
   return (
     <article
       style={{ "--card-accent": accent.color } as CSSProperties}
+      data-testid={`available-course-card-${course.slug}`}
       className="course-card group flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-slate-300/90 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.05)] transition-all duration-200 hover:-translate-y-0.5 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none"
     >
       {/* Track Differentiation Header Strip + Day-One Colored Discipline Banner */}
@@ -194,24 +190,108 @@ function CourseCard({ course }: { course: SportNotesCourse }) {
   );
 }
 
+function UpcomingCourseCard({ course }: { course: SportNotesCourse }) {
+  const accentKey = getCourseAccentKey(course);
+  const accent = getSubjectAccentClasses(accentKey);
+  const isMaturaTrack = course.track === "matura-cke";
+  const scopeItems = course.plannedScope?.slice(0, 2) ?? [];
+
+  return (
+    <article
+      data-testid={`upcoming-course-card-${course.slug}`}
+      className="flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50/90 opacity-85 transition-opacity hover:opacity-100 dark:border-zinc-800/90 dark:bg-zinc-950/75"
+    >
+      {/* Muted grayscale header & tile */}
+      <div className="relative flex flex-col border-b border-slate-200/80 bg-slate-200/75 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-900/10 px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:bg-black/35 dark:text-zinc-300">
+          <span className="whitespace-nowrap">
+            {isMaturaTrack ? "PLANOWANY KURS MATURALNY" : "PLANOWANY KURS SPECJALISTYCZNY"}
+          </span>
+          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-slate-400/50 bg-white/85 px-2.5 py-0.5 text-[10px] font-semibold text-slate-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
+            <Clock className="size-3 shrink-0" aria-hidden="true" />
+            Dostępne w przyszłości
+          </span>
+        </div>
+
+        <div className="flex items-center gap-3.5 px-5 py-4">
+          <div
+            className="flex size-12 shrink-0 items-center justify-center rounded-xl text-2xl grayscale-[0.75] opacity-80 shadow-xs"
+            style={{ background: accent.color }}
+            aria-hidden="true"
+          >
+            {accent.icon}
+          </div>
+          <div className="min-w-0">
+            <span className="inline-block rounded-md border border-slate-300/80 bg-white/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
+              {course.categoryLabel}
+            </span>
+            <p className="mt-1 font-mono text-[11px] text-slate-500 dark:text-zinc-400">
+              {course.duration}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div className="min-w-0">
+          <h3 className="text-lg font-bold tracking-tight text-slate-800 dark:text-zinc-200">
+            {course.title}
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
+            {course.subtitle}
+          </p>
+
+          {scopeItems.length > 0 && (
+            <ul className="mt-3 space-y-1.5 border-t border-slate-200/80 pt-3 dark:border-zinc-800">
+              {scopeItems.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2 text-xs text-slate-600 dark:text-zinc-400"
+                >
+                  <CheckCircle2
+                    className="mt-0.5 size-3.5 shrink-0 text-slate-400 dark:text-zinc-500"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="mt-5 border-t border-slate-200/80 pt-4 dark:border-zinc-800">
+          <CourseInterestButton
+            courseSlug={course.slug}
+            courseTitle={course.title}
+          />
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function CoursesCatalogView() {
   const [selectedTrack, setSelectedTrack] = useState<
     "all" | SportNotesCourseTrack
   >("all");
 
-  const maturaCourses = useMemo(
-    () => SPORTNOTES_COURSES.filter((c) => c.track === "matura-cke"),
-    [],
+  const filteredCourses = useMemo(
+    () =>
+      selectedTrack === "all"
+        ? SPORTNOTES_COURSES
+        : SPORTNOTES_COURSES.filter((c) => c.track === selectedTrack),
+    [selectedTrack],
   );
 
-  const sportCourses = useMemo(
-    () => SPORTNOTES_COURSES.filter((c) => c.track === "sport-zdrowie"),
-    [],
+  const availableCourses = useMemo(
+    () => filteredCourses.filter((c) => c.availability === "available"),
+    [filteredCourses],
   );
 
-  const showMatura = selectedTrack === "all" || selectedTrack === "matura-cke";
-  const showSport =
-    selectedTrack === "all" || selectedTrack === "sport-zdrowie";
+  const upcomingCourses = useMemo(
+    () => filteredCourses.filter((c) => c.availability === "coming_soon"),
+    [filteredCourses],
+  );
 
   return (
     <div className="l-container pb-16 sm:pb-24 pt-[max(2.25rem,calc(env(safe-area-inset-top)+1rem))]">
@@ -250,8 +330,9 @@ export function CoursesCatalogView() {
           <strong className="font-semibold text-slate-900 dark:text-zinc-200">
             SportNotes
           </strong>
-          : oddzielne plany maturalne CKE w modelu 1:1 oraz specjalistyczne
-          moduły dla trenerów, fizjoterapeutów i studentów medycyny.
+          : kompletne kursy maturalne CKE w modelu 1:1 (Biologia PR i Chemia PR
+          — 100% wymagań) oraz planowane ścieżki, na które możesz już zgłosić
+          zainteresowanie.
         </p>
 
         {/* Quick Ecosystem Links */}
@@ -300,78 +381,79 @@ export function CoursesCatalogView() {
         })}
       </div>
 
-      {/* Track 1: Flagship Matura Courses */}
-      {showMatura && (
+      {/* Section 1: Available Now — Flagship 100% CKE Courses */}
+      {availableCourses.length > 0 && (
         <section
-          aria-labelledby="track-matura-heading"
-          className={showSport ? "mb-12" : undefined}
+          aria-labelledby="courses-available-heading"
+          data-testid="courses-available-section"
+          className={upcomingCourses.length > 0 ? "mb-12" : undefined}
         >
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                Ścieżka 1 · Model Nauki 1:1
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+                Otwarte ścieżki • Pełny program + nagrania audio
               </p>
               <h2
-                id="track-matura-heading"
+                id="courses-available-heading"
                 className="mt-1 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-100"
               >
-                Kursy Maturalne CKE (Formuła 2023 i Formuła 2015)
+                Dostępne teraz — 100% wymagań CKE
               </h2>
             </div>
-            <span className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-              {maturaCourses.length} flagowe przedmioty PR
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/35 dark:text-emerald-200">
+              {availableCourses.length} pełne kursy (80 lekcji + audio)
             </span>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {maturaCourses.map((course) => (
-              <CourseCard key={course.id} course={course} />
+            {availableCourses.map((course) => (
+              <AvailableCourseCard key={course.id} course={course} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Section 2: Grayed-Out Upcoming Courses with Interest Tracker */}
+      {upcomingCourses.length > 0 && (
+        <section
+          aria-labelledby="courses-upcoming-heading"
+          data-testid="courses-upcoming-section"
+        >
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                Plan wydawniczy • Zgłoś zapotrzebowanie
+              </p>
+              <h2
+                id="courses-upcoming-heading"
+                className="mt-1 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-100"
+              >
+                Planowane kursy — dostępne w przyszłości
+              </h2>
+            </div>
+            <span className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+              {upcomingCourses.length} ścieżek w przygotowaniu
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {upcomingCourses.map((course) => (
+              <UpcomingCourseCard key={course.id} course={course} />
             ))}
           </div>
 
-          {/* Subtle Blueprint Roadmap Notice */}
-          <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-dashed border-zinc-300 bg-zinc-50/60 px-4 py-3 text-xs leading-relaxed text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400">
+          <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-dashed border-zinc-300 bg-zinc-50/60 px-4 py-3 text-xs leading-relaxed text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400">
             <Sparkles
               className="mt-0.5 size-4 shrink-0 text-zinc-500 dark:text-zinc-400"
               aria-hidden="true"
             />
             <p>
               <strong className="font-semibold text-zinc-800 dark:text-zinc-200">
-                Rozszerzalny model kursów maturalnych:
+                Kolejność premier ustalana przez uczniów:
               </strong>{" "}
-              ten sam schemat interaktywnej pętli egzaminacyjnej (Esencja CKE +
-              Rycina · Pułapki 0 vs 1 pkt · Trening CKE i Audio · Arkusze 1:1)
-              zostanie wkrótce rozszerzony na kolejne przedmioty egzaminacyjne:
-              Matematykę PR, Fizykę PR oraz Geografię PR.
+              kliknij „Zgłoś zainteresowanie” przy wybranym kursie, aby zapisać
+              się na listę powiadomień i przyspieszyć jego publikację.
             </p>
-          </div>
-        </section>
-      )}
-
-      {/* Track 2: Sport & Health Courses */}
-      {showSport && (
-        <section aria-labelledby="track-sport-heading">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-                Ścieżka 2 · Medycyna, Fizjoterapia i Trening
-              </p>
-              <h2
-                id="track-sport-heading"
-                className="mt-1 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-100"
-              >
-                Kursy Sportowe i Nauki o Zdrowiu
-              </h2>
-            </div>
-            <span className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-              {sportCourses.length} specjalistyczne kursy
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {sportCourses.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
           </div>
         </section>
       )}

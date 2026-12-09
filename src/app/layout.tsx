@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Caveat } from "next/font/google";
 import localFont from "next/font/local";
 import { I18nProvider } from "@/i18n";
+import { AuthProvider } from "@/components/auth/AuthProvider";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
@@ -103,7 +104,9 @@ export default function RootLayout({
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: localeInitScript }} />
-        <I18nProvider>{children}</I18nProvider>
+        <I18nProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </I18nProvider>
       </body>
     </html>
   );

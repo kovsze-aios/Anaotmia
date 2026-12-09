@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
-import { BookOpen, Box, FileText, GraduationCap, X } from "lucide-react";
+import { BookOpen, Box, FileText, GraduationCap, LogOut, User as UserIcon, X } from "lucide-react";
 
 import type { SidebarNavigation } from "@/server/models";
 import { useI18n } from "@/i18n";
 import { HIDE_SCROLLBAR } from "@/lib/utils";
+import { useAuth } from "./auth/auth-context";
 
 /* ─── Accordion group ─── */
 function AccordionGroup({
@@ -80,6 +81,7 @@ export function SidebarDrawer({
   } = navigation;
 
   const { t } = useI18n();
+  const { user, openAuthModal, logout } = useAuth();
   const drawerRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -149,6 +151,55 @@ export function SidebarDrawer({
           </button>
         </div>
         <nav className={`mobile-drawer__nav ${HIDE_SCROLLBAR} overscroll-contain`}>
+          {/* ─── Account Quick Access ─── */}
+          <div className="px-4 pt-3 pb-2">
+            {user ? (
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/90 p-2.5 dark:border-[#222227] dark:bg-[#121215]">
+                <Link
+                  href="/konto"
+                  onClick={onClose}
+                  className="focus-ring flex min-w-0 flex-1 items-center gap-2.5 rounded-lg"
+                >
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
+                    {user.imie.trim().charAt(0).toUpperCase() || "S"}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-xs font-bold text-slate-900 dark:text-zinc-100">
+                      {user.imie}
+                    </span>
+                    <span className="block text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                      Moje konto →
+                    </span>
+                  </span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    void logout();
+                  }}
+                  aria-label="Wyloguj się"
+                  className="focus-ring inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-zinc-700 dark:bg-[#09090B] dark:text-zinc-300"
+                >
+                  <LogOut className="size-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  openAuthModal({ tab: "register" });
+                }}
+                className="focus-ring flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-zinc-100 dark:text-zinc-950"
+              >
+                <UserIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>Zaloguj się / Załóż konto</span>
+              </button>
+            )}
+          </div>
+
+          <div className="mobile-drawer__divider" />
 
           {/* ─── Group 1: Free Reference Library ─── */}
           <div className="px-4 pt-3 pb-1 text-[10px] font-semibold tracking-widest uppercase text-slate-500 dark:text-zinc-400">

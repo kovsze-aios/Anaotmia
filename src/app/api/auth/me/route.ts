@@ -1,0 +1,65 @@
+import { NextResponse } from "next/server";
+import {
+  getSessionCookieOptions,
+  readSessionFromCookies,
+  SESSION_COOKIE_NAME,
+} from "@/lib/auth";
+import { getUserByEmail } from "@/lib/sheets-crm";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const session = await readSessionFromCookies();
+  if (!session) {
+    return NextResponse.json(
+      { user: null, activeCourses: [], interestedCourseSlugs: [] },
+      { status: 200 },
+    );
+  }
+
+  try {
+    const found = await getUserByEmail(session.email);
+    if (!found.ok) {
+      const res = NextResponse.json(
+        { user: null, activeCourses: [], interestedCourseSlugs: [] },
+        { status: 200 },
+      );
+      res.cookies.set(SESSION_COOKIE_NAME, "", {
+        ...getSessionCookieOptions(0),
+        maxAge: 0,
+      });
+      return res;
+    }
+
+    return NextResponse.json(
+      {
+        user: {
+          user_id: found.user.user_id,
+          email: found.user.email,
+          imie: found.user.imie,
+          rola: found.user.rola,
+          data_rejestracji: found.user.data_rejestracji,
+        },
+        activeCourses: found.user.activeCourses ?? [],
+        interestedCourseSlugs: found.user.interestedCourseSlugs ?? [],
+      },
+      { status: 200 },
+    );
+  } catch {
+    return NextResponse.json(
+      {
+        user: {
+          user_id: session.user_id,
+          email: session.email,
+          imie: session.imie,
+          rola: session.rola,
+          data_rejestracji: "",
+        },
+        activeCourses: [],
+        interestedCourseSlugs: [],
+      },
+      { status: 200 },
+    );
+  }
+}

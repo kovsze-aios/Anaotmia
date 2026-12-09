@@ -17,6 +17,7 @@ export function defineMaturaCourse(
     slug: blueprint.slug,
     title: blueprint.title,
     subtitle: blueprint.subtitle,
+    availability: blueprint.availability ?? "available",
     track: "matura-cke",
     category: "matura-cke",
     categoryLabel: blueprint.categoryLabel,
@@ -25,6 +26,7 @@ export function defineMaturaCourse(
     examSubject: blueprint.examSubject,
     supportedFormulas: blueprint.supportedFormulas,
     examSheetHubPath: blueprint.examSheetHubPath,
+    plannedScope: blueprint.plannedScope,
     modules: blueprint.modules,
   };
 }
@@ -53,14 +55,21 @@ const SPORT_HEALTH_COURSES: SportNotesCourse[] = [
   {
     id: "course-anatomia-biomechanika",
     slug: "anatomia-funkcjonalna-i-biomechanika-ruchu",
-    title: "Anatomia Funkcjonalna i Biomechanika Ruchu w Sporcie",
+    title: "Anatomia Funkcjonalna i Biomechanika Ruchu (AWF / Medycyna)",
     subtitle:
-      "Kompendium dla trenerów, fizjoterapeutów i pasjonatów treningu siłowego: dźwignie stawowe, łańcuchy mięśniowo-powięziowe oraz profilaktyka przeciążeń.",
+      "Kompendium dla studentów AWF, medycyny, fizjoterapeutów i trenerów: dźwignie stawowe, łańcuchy mięśniowo-powięziowe oraz prewencja przeciążeń.",
+    availability: "coming_soon",
     track: "sport-zdrowie",
     category: "anatomia-biomechanika",
     categoryLabel: "Anatomia & Biomechanika",
     level: "Średniozaawansowany",
-    duration: "8 godz. • 3 moduły",
+    duration: "W przygotowaniu • 3 moduły",
+    relatedTheoryHubPath: "/theory/anatomia",
+    plannedScope: [
+      "Osteon, prawo Wolffa i adaptacja mechaniczna kości oraz ścięgien",
+      "Dźwignie I–III rodzaju w stawie kolanowym, biodrowym i obręczy barkowej",
+      "Splot ramienny, stabilizacja centralna (IAP) i adaptacje serca sportowca",
+    ],
     modules: [
       {
         id: "mod-anat-1",
@@ -188,11 +197,18 @@ const SPORT_HEALTH_COURSES: SportNotesCourse[] = [
     title: "Fizjologia Wysiłku i Programowanie Treningowe",
     subtitle:
       "Fizjologia pracy mięśniowej oparta na twardych parametrach: VO₂max, strefy progu mleczanowego LT1/LT2, EKG wysiłkowe oraz krzywa dysocjacji oksyhemoglobiny.",
+    availability: "coming_soon",
     track: "sport-zdrowie",
     category: "fizjologia-treningu",
     categoryLabel: "Fizjologia Treningu",
     level: "Zaawansowany",
-    duration: "9 godz. • 3 moduły",
+    duration: "W przygotowaniu • 3 moduły",
+    relatedTheoryHubPath: "/theory/fizjologia",
+    plannedScope: [
+      "Zasada wielkości Hennemana, kodowanie częstotliwościowe i cykl mostków poprzecznych",
+      "Efekt Bohra, progi mleczanowe LT1/LT2 i krzywa dysocjacji hemoglobiny",
+      "Zmienność rytmu zatokowego (HRV RMSSD), oś HPA i periodyzacja wysiłku",
+    ],
     modules: [
       {
         id: "mod-fiz-1",
@@ -305,11 +321,18 @@ const SPORT_HEALTH_COURSES: SportNotesCourse[] = [
     title: "Biochemia Sportu i Suplementacja Evidence-Based",
     subtitle:
       "Metabolizm ATP-PCr, glikoliza mleczanowa (Corich), łańcuch oddechowy w mitochondriach oraz mechanizmy ergogeniczne kreatyny, kofeiny i beta-alaniny.",
+    availability: "coming_soon",
     track: "sport-zdrowie",
     category: "biochemia-sportu",
     categoryLabel: "Biochemia Sportu",
     level: "Średniozaawansowany",
-    duration: "7 godz. • 3 moduły",
+    duration: "W przygotowaniu • 3 moduły",
+    relatedTheoryHubPath: "/theory/biochemia",
+    plannedScope: [
+      "Szlaki ATP-PCr, glikoliza, cykl Corich oraz biogeneza mitochondriów (AMPK / PGC-1α)",
+      "Mechanizmy ergogeniczne z grupy A (kreatyna, beta-alanina, azotany, kofeina)",
+      "Szlak mTORC1, próg leucynowy oraz ochrona odporności śluzówkowej sportowca",
+    ],
     modules: [
       {
         id: "mod-biochem-1",
@@ -416,11 +439,95 @@ const SPORT_HEALTH_COURSES: SportNotesCourse[] = [
   },
 ];
 
+const PLANNED_MATURA_COURSES: SportNotesCourse[] = [
+  defineMaturaCourse({
+    id: "course-matura-fizyka-pr",
+    slug: "matura-fizyka-rozszerzona",
+    title: "Matura z Fizyki PR — Mechanika, Elektromagnetyzm i Fizyka Współczesna",
+    subtitle:
+      "Planowana ścieżka egzaminacyjna 100% wymagań CKE: kinematyka i dynamika, bryła sztywna, termodynamika, drgania i fale, optyka, pole elektryczne i magnetyczne oraz fizyka jądrowa.",
+    availability: "coming_soon",
+    examSubject: "fizyka",
+    categoryLabel: "Matura CKE · Fizyka PR",
+    level: "Zaawansowany",
+    duration: "W przygotowaniu • 10 modułów",
+    supportedFormulas: ["2023", "2015"],
+    examSheetHubPath: "/matura/fizyka",
+    plannedScope: [
+      "Kinematyka, dynamika, zasady zachowania pędu, energii i momentu pędu",
+      "Termodynamika gazów doskonałych, elektrostatyka, obwody prądu stałego i zmiennego",
+      "Indukcja elektromagnetyczna, optyka geometryczna i falowa oraz fizyka jądrowa",
+    ],
+    modules: [],
+  }),
+  defineMaturaCourse({
+    id: "course-matura-matematyka-pr",
+    slug: "matura-matematyka-rozszerzona",
+    title: "Matura z Matematyki PR — Analiza, Geometria i Rachunek Prawdopodobieństwa",
+    subtitle:
+      "Planowana ścieżka egzaminacyjna CKE krok po kroku: dowody algebraiczne i geometryczne, wielomiany, trygonometria, pochodne i optymalizacja, planimetria, stereometria i kombinatoryka.",
+    availability: "coming_soon",
+    examSubject: "matematyka",
+    categoryLabel: "Matura CKE · Matematyka PR",
+    level: "Zaawansowany",
+    duration: "W przygotowaniu • 10 modułów",
+    supportedFormulas: ["2023", "2015"],
+    examSheetHubPath: "/matura/matematyka",
+    plannedScope: [
+      "Dowody algebraiczne, wielomiany, równania z parametrem i funkcje wykładniczo-logarytmiczne",
+      "Granice ciągów i funkcji, rachunek różniczkowy i zadania optymalizacyjne CKE",
+      "Planimetria, geometria analityczna, stereometria oraz rachunek prawdopodobieństwa",
+    ],
+    modules: [],
+  }),
+  defineMaturaCourse({
+    id: "course-matura-informatyka-pr",
+    slug: "matura-informatyka-rozszerzona",
+    title: "Matura z Informatyki PR — Algorytmika, Python/C++, SQL i Arkusz",
+    subtitle:
+      "Planowana ścieżka praktyczna pod część teoretyczną i praktyczną CKE: złożoność obliczeniowa, algorytmy liczbowe i tekstowe, Python/C++, relacyjne bazy SQL oraz modelowanie w arkuszu.",
+    availability: "coming_soon",
+    examSubject: "informatyka",
+    categoryLabel: "Matura CKE · Informatyka PR",
+    level: "Zaawansowany",
+    duration: "W przygotowaniu • 8 modułów",
+    supportedFormulas: ["2023", "2015"],
+    examSheetHubPath: "/matura/informatyka",
+    plannedScope: [
+      "Analiza algorytmów, rekurencja, wyszukiwanie binarne, grafy i programowanie dynamiczne",
+      "Zadania maturalne CKE w Pythonie i C++ oraz reprezentacja liczb w systemach pozycyjnych",
+      "Złożone zapytania SQL (JOIN, GROUP BY, podzapytania) oraz modelowanie w arkuszu kalkulacyjnym",
+    ],
+    modules: [],
+  }),
+];
+
 export const SPORTNOTES_COURSES: SportNotesCourse[] = [
   MATURA_BIOLOGIA_COURSE,
   MATURA_CHEMIA_COURSE,
+  ...PLANNED_MATURA_COURSES,
   ...SPORT_HEALTH_COURSES,
 ];
+
+export function isCourseAvailable(course: SportNotesCourse): boolean {
+  return course.availability === "available";
+}
+
+export function getCourseAccentKey(
+  course: Pick<SportNotesCourse, "slug" | "categoryLabel">,
+): string {
+  const s = `${course.slug} ${course.categoryLabel}`.toLowerCase();
+  if (s.includes("biol")) return "biologia";
+  if (s.includes("chem")) return "chemia";
+  if (s.includes("fizjolog")) return "fizjologia";
+  if (s.includes("fizyk")) return "fizyka";
+  if (s.includes("matemat")) return "matematyka";
+  if (s.includes("informat")) return "informatyka";
+  if (s.includes("biochem")) return "biochemia";
+  if (s.includes("neuro")) return "neurobiologia";
+  if (s.includes("farmak")) return "farmakologia";
+  return "anatomia";
+}
 
 export function getCourseBySlug(slug: string): SportNotesCourse | undefined {
   return SPORTNOTES_COURSES.find((course) => course.slug === slug);

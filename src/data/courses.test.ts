@@ -148,6 +148,32 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
     expect(sportCourses).toHaveLength(3);
   });
 
+  it("marks strictly Biologia PR and Chemia PR as available and all 6 planned courses as coming_soon", () => {
+    const availableSlugs = SPORTNOTES_COURSES.filter(
+      (c) => c.availability === "available",
+    )
+      .map((c) => c.slug)
+      .sort();
+    expect(availableSlugs).toEqual([
+      "matura-biologia-rozszerzona",
+      "matura-chemia-rozszerzona",
+    ]);
+
+    const comingSoonSlugs = SPORTNOTES_COURSES.filter(
+      (c) => c.availability === "coming_soon",
+    )
+      .map((c) => c.slug)
+      .sort();
+    expect(comingSoonSlugs).toEqual([
+      "anatomia-funkcjonalna-i-biomechanika-ruchu",
+      "biochemia-sportu-i-suplementacja-evidence-based",
+      "fizjologia-wysilku-i-programowanie-treningowe",
+      "matura-fizyka-rozszerzona",
+      "matura-informatyka-rozszerzona",
+      "matura-matematyka-rozszerzona",
+    ]);
+  });
+
   it("validates every single one of the 80 flagship Matura PR lessons (40 Bio + 40 Chem) for rich content, drills, traps, static MP3 audio, and deep-links", () => {
     const manifest = JSON.parse(
       fs.readFileSync(MANIFEST_PATH, "utf-8"),
@@ -283,9 +309,9 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
     }
   });
 
-  it("equips every Matura course lesson with >= 2 CKE traps and valid practice links", () => {
+  it("equips every active Matura course lesson with >= 2 CKE traps and valid practice links", () => {
     const maturaCourses = SPORTNOTES_COURSES.filter(
-      (c) => c.track === "matura-cke",
+      (c) => c.track === "matura-cke" && c.availability === "available",
     );
     const manifest = JSON.parse(
       fs.readFileSync(MANIFEST_PATH, "utf-8"),

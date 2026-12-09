@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Topbar } from "@/components/Topbar";
 import { Footer } from "@/components/Footer";
 import { CourseDetailView } from "@/components/courses/CourseDetailView";
+import { CourseComingSoonView } from "@/components/courses/CourseComingSoonView";
 import { getCourseBySlug, SPORTNOTES_COURSES } from "@/data/courses";
 import { getSidebarNavigation } from "@/server";
 
@@ -43,6 +44,10 @@ export default async function KursDetailPage({
   }
 
   const navigation = getSidebarNavigation();
+
+  if (course.availability === "coming_soon") {
+    return <CourseComingSoonView course={course} navigation={navigation} />;
+  }
 
   return (
     <main className="overflow-x-clip">

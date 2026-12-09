@@ -12,6 +12,7 @@ export const MATURA_BIOLOGIA_COURSE: SportNotesCourse = {
     "Matura z Biologii PR — Kompletny Plan 100% (Formuła 2023 i Formuła 2015)",
   subtitle:
     "Pełny 10-modułowy system egzaminacyjny pod klucz CKE (40 lekcji): od czasowników operacyjnych, metodologii doświadczeń, metabolizmu, botaniki i zoologii po anatomię z Atlasem 3D, immunologię, genetykę, epigenetykę, ekologię i arkusze CKE 1:1 (2015–2024).",
+  availability: "available",
   track: "matura-cke",
   category: "matura-cke",
   categoryLabel: "Matura CKE · Biologia PR",

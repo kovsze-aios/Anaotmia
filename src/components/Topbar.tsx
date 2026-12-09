@@ -10,12 +10,16 @@ import { Sun, Moon, Box, BookOpen, FileText, GraduationCap } from "lucide-react"
 import type { SidebarNavigation } from "@/server/models";
 import { useI18n } from "@/i18n";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useAuth } from "./auth/auth-context";
 
 export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { dark, toggleTheme } = useTheme();
   const { t, locale } = useI18n();
+  const { user, openAuthModal } = useAuth();
   const pathname = usePathname();
+  const firstName = user?.imie?.trim().split(/\s+/)[0] || "Konto";
+  const initial = firstName.charAt(0).toUpperCase() || "S";
 
   const onAtlas = pathname === "/" || pathname.startsWith("/atlas");
   const onTheory = pathname.startsWith("/theory");
@@ -84,7 +88,7 @@ export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
             </Link>
           </nav>
 
-          <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none">
+          <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:flex-none sm:gap-2">
             <GlobalSearch />
             <LanguageSwitcher />
             {/* The "buy me a coffee" pill used to sit here. Support belongs in
@@ -94,7 +98,7 @@ export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
 
             <button
               onClick={toggleTheme}
-              className="relative inline-flex h-7 w-14 items-center rounded-full bg-zinc-200 dark:bg-zinc-800 p-1 cursor-pointer transition-colors duration-300 focus-ring"
+              className="relative inline-flex h-7 w-14 shrink-0 items-center rounded-full bg-zinc-200 dark:bg-zinc-800 p-1 cursor-pointer transition-colors duration-300 focus-ring"
               aria-label={t.topbar.toggleTheme}
             >
               {/* Icons Layer */}
@@ -110,6 +114,31 @@ export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
                 }`}
               />
             </button>
+
+            {user ? (
+              <Link
+                href="/konto"
+                data-testid="topbar-user-pill"
+                className="topbar-user-pill focus-ring"
+                aria-label={`Moje konto (${firstName})`}
+              >
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
+                  {initial}
+                </span>
+                <span className="hidden max-w-[84px] truncate sm:inline">
+                  {firstName}
+                </span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                data-testid="topbar-login-btn"
+                onClick={() => openAuthModal({ tab: "login" })}
+                className="topbar-auth-btn focus-ring"
+              >
+                Zaloguj się
+              </button>
+            )}
           </div>
         </div>
       </div>

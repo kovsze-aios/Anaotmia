@@ -12,6 +12,7 @@ export const MATURA_CHEMIA_COURSE: SportNotesCourse = {
     "Matura z Chemii PR — Kompletny Plan 100% (Formuła 2023 i Formuła 2015)",
   subtitle:
     "Pełny 10-modułowy kurs egzaminacyjny (40 lekcji) obejmujący 100% wymagań CKE: stechiometrię i Clapeyrona, budowę atomu i VSEPR, termochemię, kinetykę, pH/bufory/Kso, systematykę nieorganiczną, redoks/elektrochemię, chemię organiczną oraz mapę prób CKE.",
+  availability: "available",
   track: "matura-cke",
   category: "matura-cke",
   categoryLabel: "Matura CKE · Chemia PR",

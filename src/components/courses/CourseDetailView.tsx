@@ -21,6 +21,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
+import { getCourseAccentKey } from "@/data/courses";
 import {
   getLessonEstimatedMinutes,
   normalizeCkeTrap,
@@ -40,17 +41,6 @@ import {
   CourseInteractiveDrills,
   type LessonDrillAttempt,
 } from "./CourseInteractiveDrills";
-
-function getCourseAccentKey(course: SportNotesCourse): string {
-  const s = `${course.slug} ${course.categoryLabel}`.toLowerCase();
-  if (s.includes("biol")) return "biologia";
-  if (s.includes("chem")) return "chemia";
-  if (s.includes("fizjolog")) return "fizjologia";
-  if (s.includes("biochem")) return "biochemia";
-  if (s.includes("neuro")) return "neurobiologia";
-  if (s.includes("farmak")) return "farmakologia";
-  return "anatomia";
-}
 
 function formatStudyTime(minutes: number): string {
   if (minutes <= 0) return "0 min";

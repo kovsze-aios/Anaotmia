@@ -61,3 +61,4 @@ __pycache__/
 # Pipeline checkpoint caches
 scripts/.cache/
 tmp/
+.tmp-dev-crm.json

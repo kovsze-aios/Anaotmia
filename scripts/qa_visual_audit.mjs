@@ -617,6 +617,161 @@ const CHEM_AUDIT_CHAPTERS = [
   ],
 ];
 
+async function auditAuthAndCoursesE2E(browser, failures) {
+  // 1. Desktop Light 1440x900: Catalog split + coming-soon preview route
+  const ctxDesk = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 1,
+  });
+  const deskKursy = await applyThemeAndOpen(ctxDesk, "light", "/kursy");
+  const splitCheck = await deskKursy.evaluate(() => {
+    const avail = document.querySelectorAll("[data-testid^='available-course-card-']").length;
+    const upcoming = document.querySelectorAll("[data-testid^='upcoming-course-card-']").length;
+    const hasHeadingAvail = (document.body.innerText || "").includes("Dostępne teraz — 100% wymagań CKE");
+    const hasHeadingUp = (document.body.innerText || "").includes("Planowane kursy — dostępne w przyszłości");
+    return { avail, upcoming, hasHeadingAvail, hasHeadingUp };
+  });
+  if (splitCheck.avail !== 2 || splitCheck.upcoming !== 6 || !splitCheck.hasHeadingAvail || !splitCheck.hasHeadingUp) {
+    failures.push(`[e2e-kursy-split] Unexpected catalog split: ${JSON.stringify(splitCheck)}`);
+  }
+  await deskKursy
+    .locator("[data-testid='courses-upcoming-section']")
+    .scrollIntoViewIfNeeded()
+    .catch(() => {});
+  await deskKursy.waitForTimeout(250);
+  await deskKursy.screenshot({
+    path: path.join(SCREENSHOT_DIR, "kursy-upcoming-light-desktop.png"),
+    fullPage: false,
+  });
+
+  // Direct URL guard for coming_soon course
+  await deskKursy.goto(`${BASE_URL}/kursy/matura-fizyka-rozszerzona`, {
+    waitUntil: "load",
+    timeout: 45000,
+  });
+  await deskKursy
+    .waitForSelector("[data-testid='course-coming-soon-view']", { timeout: 10000 })
+    .catch(() => {
+      failures.push("[e2e-coming-soon-guard] /kursy/matura-fizyka-rozszerzona did not render CourseComingSoonView");
+    });
+  await deskKursy.close();
+  await ctxDesk.close();
+
+  // 2. Mobile 390x844 Full E2E Guest -> Register -> Auto-Interest -> Reload -> /konto -> Logout
+  const ctxE2E = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+  });
+  const testEmail = `anna.qa.${Date.now()}@example.com`;
+  const page = await applyThemeAndOpen(ctxE2E, "light", "/kursy");
+
+  await page.waitForSelector("[data-testid='topbar-login-btn']", { timeout: 10000 });
+  const interestBtn = page.locator("[data-testid='interest-btn-matura-fizyka-rozszerzona']");
+  await interestBtn.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  await interestBtn.click();
+
+  await page.waitForSelector("[data-testid='auth-modal']", { timeout: 10000 });
+  const bannerText = await page
+    .locator("[data-testid='auth-pending-course-banner']")
+    .innerText()
+    .catch(() => "");
+  if (!bannerText.includes("Matura z Fizyki PR")) {
+    failures.push(`[e2e-auth-modal] Missing pending course banner text: ${bannerText}`);
+  }
+  await checkCommonPageDefects(page, "auth-modal-light-mob", failures);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, "auth-modal-light-mobile.png"),
+    fullPage: false,
+  });
+
+  await page.locator("[data-testid='auth-imie-input']").fill("Anna");
+  await page.locator("[data-testid='auth-email-input']").fill(testEmail);
+  await page.locator("[data-testid='auth-password-input']").fill("BezpieczneHaslo123!");
+  await page.locator("[data-testid='auth-submit-btn']").click();
+
+  await page.waitForSelector("[data-testid='auth-modal']", { state: "detached", timeout: 12000 });
+  await page.waitForSelector("[data-testid='topbar-user-pill']", { timeout: 10000 });
+
+  await page.waitForFunction(
+    () => {
+      const btn = document.querySelector("[data-testid='interest-btn-matura-fizyka-rozszerzona']");
+      const cnt = document.querySelector("[data-testid='interest-count-matura-fizyka-rozszerzona']");
+      return Boolean(
+        btn &&
+          (btn.textContent || "").includes("Zainteresowanie zapisane") &&
+          cnt &&
+          (cnt.textContent || "").includes("1 osoba zainteresowana"),
+      );
+    },
+    null,
+    { timeout: 10000 },
+  );
+
+  // Switch to dark theme on /kursy after reload to test HttpOnly persistence + capture dark mobile upcoming view
+  await page.evaluate(() => {
+    localStorage.setItem("theme", "dark");
+    document.documentElement.classList.add("dark");
+  });
+  await page.reload({ waitUntil: "load", timeout: 45000 });
+  await page.evaluate(() => {
+    localStorage.setItem("theme", "dark");
+    document.documentElement.classList.add("dark");
+  });
+  await page.addStyleTag({
+    content: "nextjs-portal { display: none !important; pointer-events: none !important; }",
+  }).catch(() => {});
+
+  await page.waitForSelector("[data-testid='topbar-user-pill']", { timeout: 10000 });
+  const persistedText = await page
+    .locator("[data-testid='interest-btn-matura-fizyka-rozszerzona']")
+    .innerText();
+  if (!persistedText.includes("Zainteresowanie zapisane")) {
+    failures.push(`[e2e-persist] Interest state did not persist after reload: ${persistedText}`);
+  }
+  await page
+    .locator("[data-testid='upcoming-course-card-matura-fizyka-rozszerzona']")
+    .scrollIntoViewIfNeeded()
+    .catch(() => {});
+  await page.waitForTimeout(250);
+  await checkCommonPageDefects(page, "kursy-upcoming-dark-mob", failures);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, "kursy-upcoming-dark-mobile.png"),
+    fullPage: false,
+  });
+
+  // Navigate to /konto in dark mode
+  await page.goto(`${BASE_URL}/konto`, { waitUntil: "load", timeout: 45000 });
+  await page.evaluate(() => {
+    localStorage.setItem("theme", "dark");
+    document.documentElement.classList.add("dark");
+  });
+  await page.addStyleTag({
+    content: "nextjs-portal { display: none !important; pointer-events: none !important; }",
+  }).catch(() => {});
+  await page.waitForSelector("[data-testid='account-profile-card']", { timeout: 10000 });
+  await page.waitForSelector("[data-testid='observed-course-matura-fizyka-rozszerzona']", { timeout: 10000 });
+  const kontoText = await page.locator("body").innerText();
+  if (!kontoText.includes("Anna") || !kontoText.includes(testEmail)) {
+    failures.push("[e2e-konto] Logged-in /konto missing student name or email");
+  }
+  await checkCommonPageDefects(page, "konto-dark-mob", failures);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, "konto-dark-mobile.png"),
+    fullPage: false,
+  });
+
+  // Logout & verify guest state restores
+  await page.locator("[data-testid='account-logout-btn']").click();
+  await page.waitForSelector("[data-testid='account-guest-card']", { timeout: 10000 });
+  await page.waitForSelector("[data-testid='topbar-login-btn']", { timeout: 10000 });
+
+  await page.close();
+  await ctxE2E.close();
+}
+
 async function main() {
   ensureCleanDir(SCREENSHOT_DIR);
 
@@ -624,6 +779,11 @@ async function main() {
   const lockPath = path.join(ROOT, ".next", "dev", "lock");
   if (fs.existsSync(lockPath)) {
     try { fs.rmSync(lockPath, { force: true }); } catch {}
+  }
+
+  const crmPath = path.join(ROOT, ".tmp-dev-crm.json");
+  if (fs.existsSync(crmPath)) {
+    try { fs.rmSync(crmPath, { force: true }); } catch {}
   }
 
   console.log(`Starting Next dev server on ${BASE_URL}...`);
@@ -975,13 +1135,16 @@ async function main() {
       await atlasMob.close();
       await ctxMob.close();
 
-      // 3b. Narrow 360x800 horizontal overflow gate for Biology & Chemistry PR courses
+      // 3b. Narrow 360x800 horizontal overflow gate for Kursy (Topbar + Zaloguj się) & flagship courses
       const ctx360 = await browser.newContext({
         viewport: { width: 360, height: 800 },
         deviceScaleFactor: 2,
         isMobile: true,
         hasTouch: true,
       });
+      const kursy360 = await applyThemeAndOpen(ctx360, theme, "/kursy");
+      await checkCommonPageDefects(kursy360, `kursy-catalog-${theme}-360px`, failures);
+      await kursy360.close();
       const bio360 = await applyThemeAndOpen(ctx360, theme, "/kursy/matura-biologia-rozszerzona");
       await checkCommonPageDefects(bio360, `kursy-bio-${theme}-360px`, failures);
       await bio360.close();
@@ -990,9 +1153,16 @@ async function main() {
       await chem360.close();
       await ctx360.close();
     }
+
+    // 4. Full E2E Auth + Upcoming Courses Interest Tracker + /konto Persistence + Logout
+    await auditAuthAndCoursesE2E(browser, failures);
   } finally {
     if (browser) await browser.close().catch(() => {});
     killProcessTree(devProc.pid);
+    const crmPath = path.join(ROOT, ".tmp-dev-crm.json");
+    if (fs.existsSync(crmPath)) {
+      try { fs.rmSync(crmPath, { force: true }); } catch {}
+    }
   }
 
   const shots = fs.readdirSync(SCREENSHOT_DIR).filter((f) => f.endsWith(".png"));
