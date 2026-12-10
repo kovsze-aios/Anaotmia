@@ -1,7 +1,9 @@
 import type {
   NavDomain,
+  NavSection,
   SidebarNavigation,
   TextbookDomain,
+  TextbookSection,
 } from "../models";
 import {
   biologiaTheory,
@@ -18,6 +20,22 @@ import {
 } from "../repositories";
 import { getTheoryDomains, type TheorySubject } from "./textbook.service";
 
+function toNavSection(section: TextbookSection): NavSection {
+  return section.ckeMetadata
+    ? {
+        id: section.id,
+        title: section.title,
+        ckeStatus: section.ckeMetadata.status,
+        tier: section.ckeMetadata.tier,
+        formulas: section.ckeMetadata.formulas,
+        requirementCodes: section.ckeMetadata.requirementCodes,
+      }
+    : {
+        id: section.id,
+        title: section.title,
+      };
+}
+
 /**
  * Strips a domain down to what navigation renders. Dropping `content`,
  * `summary`, `academic_detail` and friends here is what lets a client
@@ -25,27 +43,25 @@ import { getTheoryDomains, type TheorySubject } from "./textbook.service";
  * with it.
  */
 export function toNavDomain(domain: TextbookDomain): NavDomain {
-  return {
+  const base: NavDomain = {
     id: domain.id,
     title: domain.title,
     shortTitle: domain.shortTitle,
     icon: domain.icon,
-    sections: domain.sections.map((section) =>
-      section.ckeMetadata
-        ? {
-            id: section.id,
-            title: section.title,
-            ckeStatus: section.ckeMetadata.status,
-            tier: section.ckeMetadata.tier,
-            formulas: section.ckeMetadata.formulas,
-            requirementCodes: section.ckeMetadata.requirementCodes,
-          }
-        : {
-            id: section.id,
-            title: section.title,
-          },
-    ),
+    sections: domain.sections.map(toNavSection),
   };
+
+  if (domain.subchapters && domain.subchapters.length > 0) {
+    base.subchapters = domain.subchapters.map((sub) => ({
+      id: sub.id,
+      title: sub.title,
+      shortTitle: sub.shortTitle,
+      icon: sub.icon,
+      sections: sub.sections.map(toNavSection),
+    }));
+  }
+
+  return base;
 }
 
 /** The chapter tree for one subject, content removed. */
@@ -82,12 +98,12 @@ export function getSidebarNavigation(): SidebarNavigation {
   }));
 
   const biology = biologiaTheory.map((domain) => ({
-    href: "/theory/biologia",
+    href: `/theory/biologia?domain=${encodeURIComponent(domain.id)}`,
     label: domain.title,
   }));
 
   const chemistry = chemiaTheory.map((domain) => ({
-    href: "/theory/chemia",
+    href: `/theory/chemia?domain=${encodeURIComponent(domain.id)}`,
     label: domain.title,
   }));
 

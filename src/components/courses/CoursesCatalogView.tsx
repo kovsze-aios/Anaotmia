@@ -69,7 +69,7 @@ function AvailableCourseCard({
     <article
       style={{ "--card-accent": accent.color } as CSSProperties}
       data-testid={`available-course-card-${course.slug}`}
-      className="course-card group flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-slate-300/90 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.05)] transition-all duration-200 hover:-translate-y-0.5 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none"
+      className="course-card group flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-slate-300/90 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.05)] transition-all duration-200 hover:-translate-y-0.5 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none"
     >
       {/* Track Differentiation Header Strip + Day-One Colored Discipline Banner */}
       <div
@@ -156,7 +156,7 @@ function AvailableCourseCard({
           )}
         </div>
 
-        <div className="mt-6 border-t border-slate-200/80 pt-4 dark:border-[#222227]">
+        <div className="mt-auto border-t border-slate-200/80 pt-4 dark:border-[#222227]">
           <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600 dark:text-zinc-400">
             <span className="inline-flex items-center gap-1 font-medium text-slate-800 dark:text-zinc-200">
               <Layers className="size-3.5 shrink-0 text-slate-500 dark:text-zinc-400" aria-hidden="true" />
@@ -226,7 +226,7 @@ function UpcomingCourseCard({ course }: { course: SportNotesCourse }) {
   return (
     <article
       data-testid={`upcoming-course-card-${course.slug}`}
-      className="flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50/90 opacity-85 transition-opacity hover:opacity-100 dark:border-zinc-800/90 dark:bg-zinc-950/75"
+      className="flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-slate-50/90 opacity-85 transition-opacity hover:opacity-100 dark:border-zinc-800/90 dark:bg-zinc-950/75"
     >
       {/* Muted grayscale header & tile */}
       <div className="relative flex flex-col border-b border-slate-200/80 bg-slate-200/75 dark:border-zinc-800 dark:bg-zinc-900">
@@ -286,7 +286,7 @@ function UpcomingCourseCard({ course }: { course: SportNotesCourse }) {
           )}
         </div>
 
-        <div className="mt-5 border-t border-slate-200/80 pt-4 dark:border-zinc-800">
+        <div className="mt-auto border-t border-slate-200/80 pt-4 dark:border-zinc-800">
           <CourseInterestButton
             courseSlug={course.slug}
             courseTitle={course.title}
@@ -542,7 +542,7 @@ export function CoursesCatalogView() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {upcomingCourses.map((course) => (
               <UpcomingCourseCard key={course.id} course={course} />
             ))}

@@ -16,6 +16,7 @@ export type {
   ContentBlockTable,
   AcademicSource,
   TextbookSection,
+  TextbookSubchapter,
   TextbookDomain,
   CkeFormula,
   CkeTopicStatus,
@@ -38,6 +39,7 @@ export type {
 
 export type {
   NavSection,
+  NavSubchapter,
   NavDomain,
   NavLink,
   SidebarNavigation,

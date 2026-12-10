@@ -48,7 +48,6 @@ export const COURSE_CATEGORIES: Array<{
   { id: "matura-cke", label: "Matura CKE" },
   { id: "anatomia-biomechanika", label: "Anatomia & Biomechanika" },
   { id: "fizjologia-treningu", label: "Fizjologia Treningu" },
-  { id: "biochemia-sportu", label: "Biochemia Sportu" },
 ];
 
 const SPORT_HEALTH_COURSES: SportNotesCourse[] = [
@@ -310,128 +309,6 @@ const SPORT_HEALTH_COURSES: SportNotesCourse[] = [
               "Światło poranne i stała pora snu synchronizują jądro SCN oraz szczyt wyrzutu kortyzolu na poranek.",
             ],
             figureId: "fig-fizjo-os-hpa-stres",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "course-biochemia-sportu",
-    slug: "biochemia-sportu-i-suplementacja-evidence-based",
-    title: "Biochemia Sportu i Suplementacja Evidence-Based",
-    subtitle:
-      "Metabolizm ATP-PCr, glikoliza mleczanowa (Corich), łańcuch oddechowy w mitochondriach oraz mechanizmy ergogeniczne kreatyny, kofeiny i beta-alaniny.",
-    availability: "coming_soon",
-    track: "sport-zdrowie",
-    category: "biochemia-sportu",
-    categoryLabel: "Biochemia Sportu",
-    level: "Średniozaawansowany",
-    duration: "W przygotowaniu • 3 moduły",
-    relatedTheoryHubPath: "/theory/biochemia",
-    plannedScope: [
-      "Szlaki ATP-PCr, glikoliza, cykl Corich oraz biogeneza mitochondriów (AMPK / PGC-1α)",
-      "Mechanizmy ergogeniczne z grupy A (kreatyna, beta-alanina, azotany, kofeina)",
-      "Szlak mTORC1, próg leucynowy oraz ochrona odporności śluzówkowej sportowca",
-    ],
-    modules: [
-      {
-        id: "mod-biochem-1",
-        title: "Moduł 1: Szlaki bioenergetyczne i biogeneza mitochondriów",
-        lessons: [
-          {
-            id: "lec-biochem-1-1",
-            title: "Łańcuch oddechowy, gradient H⁺ i syntaza ATP u sportowców wytrzymałościowych",
-            duration: "26 min",
-            isFreePreview: true,
-            relatedTheoryPath:
-              "/theory/biochemia/oer-biochem-lancuch-oddechowy-i-fosforylacja-oksydacyjna",
-            summary:
-              "Jak aktywacja kinazy AMPK oraz kofaktora PGC-1α w długim wysiłku zwiększa gęstość kompleksów I–IV i syntazy ATP.",
-            contentHtml:
-              "<p>Wzrost stosunku AMP/ATP podczas długotrwałego biegu lub jazdy na rowerze aktywuje kinazę <strong>AMPK</strong> oraz koaktywator transkrypcji <strong>PGC-1α</strong>. Efektem adaptacyjnym jest biogeneza nowych mitochondriów i zagęszczenie kompleksów I–IV łańcucha transportu elektronów w wewnętrznej błonie mitochondrialnej.</p><p>Większa pula syntazy ATP (F<sub>0</sub>F<sub>1</sub>) pozwala mięśniom utrzymywać tę samą produkcję energii przy wyższym udziale β-oksydacji kwasów tłuszczowych i oszczędzaniu glikogenu wątrobowo-mięśniowego.</p>",
-            keyTakeaways: [
-              "Większa liczba mitochondriów przyspiesza utlenianie pirogronianu i obniża akumulację mleczanu przy stałej mocy.",
-              "Teoria chemiosmotyczna Mitchella wyjaśnia, jak gradient protonowy H⁺ napędza wirnik syntazy ATP.",
-            ],
-            figureId: "fig-bio-lancuch-oddechowy",
-          },
-          {
-            id: "lec-biochem-1-2",
-            title: "Cykl Krebsa i cykl Corich — mleczan jako paliwo, nie odpad",
-            duration: "24 min",
-            isFreePreview: false,
-            relatedTheoryPath:
-              "/theory/biochemia/biochem-cykl-krebsa-i-glukoneogeneza",
-            summary:
-              "Rola transporterów MCT1/MCT4 w przerzucie mleczanu między włóknami IIx, kardiomiocytami a glukoneogenezą wątrobową.",
-            contentHtml:
-              "<p>Mleczan nie jest toksycznym produktem ubocznym — za pośrednictwem transporterów monokarboksylanowych (<strong>MCT4/MCT1</strong>) trafia do włókien tlenowych typu I, serca oraz wątroby (cykl Corich), gdzie wraca do pirogronianu i zasila cykl Krebsa lub glukoneogenezę.</p>",
-            keyTakeaways: [
-              "Aktywna regeneracja po interwałach przyspiesza utlenianie mleczanu w mięśniu sercowym i włóknach typu I.",
-              "Cykl Krebsa dostarcza 3 NADH, 1 FADH₂ i 1 GTP na każdą resztę acetylo-CoA.",
-            ],
-            figureId: "fig-bio-cykl-krebsa",
-          },
-        ],
-      },
-      {
-        id: "mod-biochem-2",
-        title: "Moduł 2: Farmakologia ergogeniczna z grupy A (AIS / ISSN)",
-        lessons: [
-          {
-            id: "lec-biochem-2-1",
-            title: "Fosfokreatyna, kinaza kreatynowa oraz mechanizm działania kreatyny",
-            duration: "21 min",
-            isFreePreview: true,
-            relatedTheoryPath:
-              "/theory/farmakologia/oer-farm-adme-wchlanianie-dystrybucja-metabolizm-wydalanie",
-            summary:
-              "Buforowanie stężenia ATP w pierwszych 10 sekundach sprintu oraz długofalowy wpływ nawodnienia wewnątrzkomórkowego na objętość treningową.",
-            contentHtml:
-              "<p>Monohydrat kreatyny wysyca mięśniową pulę <strong>fosfokreatyny (PCr)</strong> o ok. 15–30%. W obecności kinazy kreatynowej PCr błyskawicznie refosforyluje ADP do ATP bez generowania jonów wodorowych H<sup>+</sup>, wydłużając moc szczytową w powtarzalnych sprintach oraz zwiększając tolerowaną objętość treningu siłowego.</p>",
-            keyTakeaways: [
-              "Stała dawka 3–5 g dziennie (0,03–0,05 g/kg m.c.) zapewnia pełne wysycenie w ok. 3–4 tygodnie bez fazy ładowania.",
-              "Około 20–30% populacji wykazuje mniejszą odpowiedź przy wyjściowo wysokiej diecie mięsnej.",
-            ],
-          },
-          {
-            id: "lec-biochem-2-2",
-            title: "Beta-alanina (karnozyna), azotany z buraka (NO) oraz kofeina (antagonizm A₂A)",
-            duration: "29 min",
-            isFreePreview: false,
-            relatedTheoryPath:
-              "/theory/farmakologia/oer-farm-farmakodynamika-agonisci-antagonisci-i-ec50",
-            summary:
-              "Jak karnozyna wewnątrzkomórkowo buforuje H⁺ w wysiłkach 1–4 min oraz dlaczego kofeina zmniejsza subiektywne odczucie wysiłku (RPE).",
-            contentHtml:
-              "<p>Kofeina jako kompetycyjny <strong>antagonista receptorów adenozynowych A<sub>1</sub>/A<sub>2A</sub></strong> w OUN opóźnia narastanie zmęczenia ośrodkowego i obniża RPE. Z kolei beta-alanina jest czynnikiem limitującym syntezę mięśniowej <strong>karnozyny</strong> — buforu pH kluczowego dla biegów na 400–1500 m i sportów walki.</p>",
-            keyTakeaways: [
-              "Efekt kofeiny zależy m.in. od wariantu genu CYP1A2 (szybki vs wolny metabolizm wątrobowy).",
-              "Azotany dietetyczne NO₃⁻ obniżają koszt tlenowy pracy mięśni dzięki sprawniejszej konwersji ATP w mitochondriach.",
-            ],
-          },
-        ],
-      },
-      {
-        id: "mod-biochem-3",
-        title: "Moduł 3: Synteza białek mięśniowych (MPS) i układ odpornościowy",
-        lessons: [
-          {
-            id: "lec-biochem-3-1",
-            title: "Szlak mTORC1, próg leucynowy i równowaga immunologiczna w ciężkim makrocyklu",
-            duration: "23 min",
-            isFreePreview: false,
-            relatedTheoryPath:
-              "/theory/biochemia/oer-biochem-struktura-bialek-kolagen-i-hemoglobina",
-            summary:
-              "Optymalne okno podaży pełnowartościowego białka (~2,5–3 g leucyny na posiłek) oraz ochrona odporności śluzówkowej (IgA/IgG).",
-            contentHtml:
-              "<p>Kinaza <strong>mTORC1</strong> integruje sygnał napięcia mechanicznego z dostępnością egzogennej <strong>leucyny</strong>, uruchamiając rybosomalną translację białek miofibrylarnych przez 24–48 godzin po treningu oporowym.</p>",
-            keyTakeaways: [
-              "Dobowa podaż białka (1,6–2,2 g/kg m.c.) znaczy wielokrotnie więcej niż wąskie okno 30 minut po treningu.",
-              "Zbyt mała dostępność energii (LEA / RED-S) obniża stężenie immunoglobulin i zwiększa ryzyko infekcji górnych dróg oddechowych.",
-            ],
-            figureId: "fig-bio-przeciwcialo-igg",
           },
         ],
       },

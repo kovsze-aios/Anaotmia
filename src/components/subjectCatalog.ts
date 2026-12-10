@@ -181,7 +181,7 @@ export const SUBJECT_CARDS: {
     href: "/theory/anatomia",
     icon: "🩺",
     color: "#3a5062",
-    domainCount: 8,
+    domainCount: 4,
     topicCount: 690,
   },
   {
@@ -192,7 +192,7 @@ export const SUBJECT_CARDS: {
     href: "/theory/fizjologia",
     icon: "🫀",
     color: "#e63946",
-    domainCount: 10,
+    domainCount: 4,
     topicCount: 225,
   },
   {
@@ -273,6 +273,9 @@ export const SUBJECT_CARDS: {
     topicCount: 10,
   },
 ];
+
+export const CORE_SUBJECT_CARDS = SUBJECT_CARDS.slice(0, 4);
+export const OER_EXTRA_SUBJECT_CARDS = SUBJECT_CARDS.slice(4);
 
 /** The eight anatomy domains shown on the landing page. */
 export const ANATOMY_DOMAINS: {

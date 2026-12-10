@@ -44,16 +44,25 @@ export function TheorySubjectLanding({
   const subjectAccent = getSubjectAccentClasses(subjectSlug);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const domainParam = params.get("domain");
-    if (domainParam && domains.some((d) => d.id === domainParam)) {
+    const syncDomainFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const domainParam = params.get("domain");
+      if (!domainParam) return;
+      const matched =
+        domains.find((d) => d.id === domainParam) ??
+        domains.find((d) => d.subchapters?.some((sub) => sub.id === domainParam));
+      if (!matched) return;
       setExpandedDomainIds((prev) => {
-        if (prev.has(domainParam)) return prev;
+        if (prev.has(matched.id)) return prev;
         const next = new Set(prev);
-        next.add(domainParam);
+        next.add(matched.id);
         return next;
       });
-    }
+    };
+
+    syncDomainFromUrl();
+    window.addEventListener("popstate", syncDomainFromUrl);
+    return () => window.removeEventListener("popstate", syncDomainFromUrl);
   }, [domains]);
 
   const toggleDomain = (domainId: string) => {
@@ -81,23 +90,26 @@ export function TheorySubjectLanding({
           {scopeHeading}
         </h2>
         <p>{domainsLabel}</p>
-        <div className="textbook-welcome__domain-grid grid w-full max-w-full min-w-0 box-border grid-cols-1 gap-2.5 md:grid-cols-2">
+        <div className="textbook-welcome__domain-grid grid w-full max-w-full min-w-0 box-border grid-cols-1 gap-3 sm:grid-cols-2">
           {visibleDomains.map((domain) => {
             const isExpanded = expandedDomainIds.has(domain.id);
+            const hasSubchapters = Boolean(domain.subchapters && domain.subchapters.length > 0);
             return (
               <div
                 key={domain.id}
                 className={
                   isExpanded
-                    ? "min-w-0 w-full max-w-full box-border md:col-span-2"
-                    : "min-w-0 w-full max-w-full box-border"
+                    ? "min-w-0 w-full max-w-full box-border sm:col-span-2"
+                    : "flex h-full min-w-0 w-full max-w-full box-border flex-col"
                 }
               >
                 <button
                   type="button"
                   onClick={() => toggleDomain(domain.id)}
                   aria-expanded={isExpanded}
-                  className="textbook-welcome__domain-btn flex w-full max-w-full min-w-0 box-border items-center justify-between gap-2 text-left focus-ring"
+                  className={`textbook-welcome__domain-btn flex w-full max-w-full min-w-0 box-border items-center justify-between gap-2 text-left focus-ring ${
+                    !isExpanded && !hasSubchapters ? "h-full" : ""
+                  }`}
                 >
                   <span className="flex min-w-0 flex-1 items-center gap-2.5 font-medium">
                     <span
@@ -118,24 +130,78 @@ export function TheorySubjectLanding({
                   </span>
                 </button>
 
-                {isExpanded && (
-                  <ul className="mt-2 w-full max-w-full min-w-0 box-border space-y-1 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/80 p-2.5 dark:border-[#222227] dark:bg-[#09090B]">
-                    {domain.sections.map((section, idx) => (
-                      <li key={section.id} className="min-w-0 max-w-full">
+                {!isExpanded && hasSubchapters && (
+                  <div className="mt-1.5 flex flex-1 flex-wrap content-start gap-1.5 px-1">
+                    {domain.subchapters!.map((sub) => {
+                      const firstSection = sub.sections[0];
+                      return firstSection ? (
                         <Link
-                          href={`${basePath}/${section.id}`}
-                          className="flex min-w-0 max-w-full items-start gap-2 rounded-lg px-2.5 py-2 text-xs leading-relaxed text-slate-700 transition-colors hover:bg-slate-200/70 hover:text-slate-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                          key={sub.id}
+                          href={`${basePath}/${firstSection.id}`}
+                          className="focus-ring inline-flex max-w-full items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
                         >
-                          <span className="shrink-0 font-mono text-slate-400 dark:text-zinc-500">
-                            {idx + 1}.
-                          </span>
-                          <span className="min-w-0 flex-1 break-words">
-                            {section.title}
+                          <span className="truncate">{sub.title}</span>
+                          <span className="font-mono text-[10px] text-slate-400 dark:text-zinc-500">
+                            ({sub.sections.length})
                           </span>
                         </Link>
-                      </li>
+                      ) : null;
+                    })}
+                  </div>
+                )}
+
+                {isExpanded && hasSubchapters ? (
+                  <div className="mt-2 w-full max-w-full min-w-0 box-border space-y-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/80 p-3 dark:border-[#222227] dark:bg-[#09090B]">
+                    {domain.subchapters!.map((sub) => (
+                      <div key={sub.id} className="min-w-0">
+                        <div className="mb-1.5 flex items-center justify-between gap-2 border-b border-slate-200/80 px-1 pb-1 dark:border-zinc-800">
+                          <span className="text-xs font-semibold text-slate-800 dark:text-zinc-200">
+                            {sub.title}
+                          </span>
+                          <span className="rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400">
+                            {sub.sections.length}
+                          </span>
+                        </div>
+                        <ul className="space-y-1">
+                          {sub.sections.map((section, idx) => (
+                            <li key={section.id} className="min-w-0 max-w-full">
+                              <Link
+                                href={`${basePath}/${section.id}`}
+                                className="flex min-w-0 max-w-full items-start gap-2 rounded-lg px-2.5 py-1.5 text-xs leading-relaxed text-slate-700 transition-colors hover:bg-slate-200/70 hover:text-slate-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                              >
+                                <span className="shrink-0 font-mono text-slate-400 dark:text-zinc-500">
+                                  {idx + 1}.
+                                </span>
+                                <span className="min-w-0 flex-1 break-words">
+                                  {section.title}
+                                </span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
+                ) : (
+                  isExpanded && (
+                    <ul className="mt-2 w-full max-w-full min-w-0 box-border space-y-1 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/80 p-2.5 dark:border-[#222227] dark:bg-[#09090B]">
+                      {domain.sections.map((section, idx) => (
+                        <li key={section.id} className="min-w-0 max-w-full">
+                          <Link
+                            href={`${basePath}/${section.id}`}
+                            className="flex min-w-0 max-w-full items-start gap-2 rounded-lg px-2.5 py-2 text-xs leading-relaxed text-slate-700 transition-colors hover:bg-slate-200/70 hover:text-slate-950 focus-ring dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                          >
+                            <span className="shrink-0 font-mono text-slate-400 dark:text-zinc-500">
+                              {idx + 1}.
+                            </span>
+                            <span className="min-w-0 flex-1 break-words">
+                              {section.title}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )
                 )}
               </div>
             );

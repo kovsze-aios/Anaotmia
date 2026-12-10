@@ -4,7 +4,11 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 
 import { useI18n } from "@/i18n";
-import { SUBJECT_CARDS, ANATOMY_DOMAINS } from "./subjectCatalog";
+import {
+  ANATOMY_DOMAINS,
+  CORE_SUBJECT_CARDS,
+  OER_EXTRA_SUBJECT_CARDS,
+} from "./subjectCatalog";
 
 /**
  * Landing-page subject grid.
@@ -15,9 +19,48 @@ import { SUBJECT_CARDS, ANATOMY_DOMAINS } from "./subjectCatalog";
  * going English above the fold and Polish below it.
  */
 export function Topics() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const ctaLabel = t.subjects.subjectCta.replace(/\s*→+\s*$/, "");
   const domainCta = t.domains.cta.replace(/\s*→+\s*$/, "");
+
+  const renderSubjectCard = (card: (typeof CORE_SUBJECT_CARDS)[number]) => (
+    <Link
+      key={card.key}
+      href={card.href}
+      className="subject-card group focus-ring h-full"
+      style={{ "--card-accent": card.color } as CSSProperties}
+    >
+      <div className="subject-card__img" style={{ background: card.color }}>
+        <span className="subject-card__icon" aria-hidden="true">
+          {card.icon}
+        </span>
+        <span className="pointer-events-none absolute bottom-2.5 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-black/24 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white ring-1 ring-inset ring-white/20">
+          {t.subjects[card.key]}
+        </span>
+      </div>
+      <div className="subject-card__content flex-1 flex flex-col justify-between">
+        <div>
+          <div className="subject-card__subtitle">
+            {t.subjects[card.subtitleKey]}
+          </div>
+          <div className="subject-card__title">{t.subjects[card.key]}</div>
+          <div className="subject-card__desc">
+            {t.subjects[card.bodyKey]}{" "}
+            <strong>{t.subjects[card.emphasisKey]}</strong>
+          </div>
+        </div>
+        <div className="subject-card__cta mt-auto inline-flex items-center gap-1.5 pt-2">
+          <span>{ctaLabel}</span>
+          <span
+            aria-hidden="true"
+            className="transition-transform group-hover:translate-x-0.5"
+          >
+            →
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
 
   return (
     <div className="topics">
@@ -25,43 +68,21 @@ export function Topics() {
       <h2>{t.subjects.chooseSubject}</h2>
       <p className="topics__subtitle">{t.subjects.chooseSubjectHint}</p>
 
+      {/* 4 Core Subjects — symmetrical 2×2 grid */}
+      <div className="topics__subjectboxes topics__subjectboxes--2col">
+        {CORE_SUBJECT_CARDS.map(renderSubjectCard)}
+      </div>
+
+      {/* Auxiliary Academic OER Departments */}
+      <div className="mt-8 mb-4">
+        <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400">
+          {locale === "pl"
+            ? "Działy Akademickie OER (Studia & Extra)"
+            : "Academic OER Modules"}
+        </p>
+      </div>
       <div className="topics__subjectboxes">
-        {SUBJECT_CARDS.map((card) => (
-          <Link
-            key={card.key}
-            href={card.href}
-            className="subject-card group focus-ring"
-            style={{ "--card-accent": card.color } as CSSProperties}
-          >
-            <div className="subject-card__img" style={{ background: card.color }}>
-              <span className="subject-card__icon" aria-hidden="true">
-                {card.icon}
-              </span>
-              <span className="pointer-events-none absolute bottom-2.5 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-black/24 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white ring-1 ring-inset ring-white/20">
-                {t.subjects[card.key]}
-              </span>
-            </div>
-            <div className="subject-card__content">
-              <div className="subject-card__subtitle">
-                {t.subjects[card.subtitleKey]}
-              </div>
-              <div className="subject-card__title">{t.subjects[card.key]}</div>
-              <div className="subject-card__desc">
-                {t.subjects[card.bodyKey]}{" "}
-                <strong>{t.subjects[card.emphasisKey]}</strong>
-              </div>
-              <div className="subject-card__cta inline-flex items-center gap-1.5">
-                <span>{ctaLabel}</span>
-                <span
-                  aria-hidden="true"
-                  className="transition-transform group-hover:translate-x-0.5"
-                >
-                  →
-                </span>
-              </div>
-            </div>
-          </Link>
-        ))}
+        {OER_EXTRA_SUBJECT_CARDS.map(renderSubjectCard)}
       </div>
 
       {/* ─── Anatomy domain grid ─── */}

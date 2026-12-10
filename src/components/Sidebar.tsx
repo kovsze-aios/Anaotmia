@@ -279,10 +279,6 @@ export function SidebarDrawer({
                 {l.label}
               </Link>
             ))}
-            <Link href="/matura/biologia" className="drawer-link flex items-center gap-2 focus-ring" onClick={onClose}>
-              <span aria-hidden="true">📝</span>
-              <span>{t.sidebar.examSheetsBiology}</span>
-            </Link>
           </AccordionGroup>
 
           <div className="mobile-drawer__divider" />
@@ -294,10 +290,6 @@ export function SidebarDrawer({
                 {l.label}
               </Link>
             ))}
-            <Link href="/matura/chemia" className="drawer-link flex items-center gap-2 focus-ring" onClick={onClose}>
-              <span aria-hidden="true">📝</span>
-              <span>{t.sidebar.examSheetsChemistry}</span>
-            </Link>
           </AccordionGroup>
 
           <div className="mobile-drawer__divider" />

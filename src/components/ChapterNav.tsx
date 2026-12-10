@@ -25,16 +25,25 @@ export function ChapterNav({
   );
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const domainParam = params.get("domain");
-    if (domainParam && domains.some((d) => d.id === domainParam)) {
+    const syncDomainFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const domainParam = params.get("domain");
+      if (!domainParam) return;
+      const matched =
+        domains.find((d) => d.id === domainParam) ??
+        domains.find((d) => d.subchapters?.some((sub) => sub.id === domainParam));
+      if (!matched) return;
       setExpandedDomains((prev) => {
-        if (prev.has(domainParam)) return prev;
+        if (prev.has(matched.id)) return prev;
         const next = new Set(prev);
-        next.add(domainParam);
+        next.add(matched.id);
         return next;
       });
-    }
+    };
+
+    syncDomainFromUrl();
+    window.addEventListener("popstate", syncDomainFromUrl);
+    return () => window.removeEventListener("popstate", syncDomainFromUrl);
   }, [domains]);
 
   const toggleDomain = (id: string) => {
@@ -93,19 +102,42 @@ export function ChapterNav({
 
           {expandedDomains.has(domain.id) && (
             <div className="chapter-nav__sections">
-              {domain.sections.map((section) => (
-                <button
-                  key={section.id}
-                  className={`chapter-nav__section flex items-center justify-between gap-2 focus-ring ${
-                    activeSection === section.id
-                      ? "chapter-nav__section--active"
-                      : ""
-                  }`}
-                  onClick={() => onSectionSelect(domain.id, section.id)}
-                >
-                  <span className="text-left leading-snug break-words">{section.title}</span>
-                </button>
-              ))}
+              {domain.subchapters && domain.subchapters.length > 0 ? (
+                domain.subchapters.map((sub) => (
+                  <div key={sub.id} className="mb-2 last:mb-0">
+                    <div className="px-2 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      {sub.title}
+                    </div>
+                    {sub.sections.map((section) => (
+                      <button
+                        key={section.id}
+                        className={`chapter-nav__section flex items-center justify-between gap-2 focus-ring ${
+                          activeSection === section.id
+                            ? "chapter-nav__section--active"
+                            : ""
+                        }`}
+                        onClick={() => onSectionSelect(domain.id, section.id)}
+                      >
+                        <span className="text-left leading-snug break-words">{section.title}</span>
+                      </button>
+                    ))}
+                  </div>
+                ))
+              ) : (
+                domain.sections.map((section) => (
+                  <button
+                    key={section.id}
+                    className={`chapter-nav__section flex items-center justify-between gap-2 focus-ring ${
+                      activeSection === section.id
+                        ? "chapter-nav__section--active"
+                        : ""
+                    }`}
+                    onClick={() => onSectionSelect(domain.id, section.id)}
+                  >
+                    <span className="text-left leading-snug break-words">{section.title}</span>
+                  </button>
+                ))
+              )}
             </div>
           )}
         </div>

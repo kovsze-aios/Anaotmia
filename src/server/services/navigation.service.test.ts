@@ -52,11 +52,21 @@ describe("getNavDomains", () => {
 describe("getSidebarNavigation", () => {
   const nav = getSidebarNavigation();
 
-  it("produces links for every group", () => {
-    expect(nav.anatomy.length).toBeGreaterThan(0);
-    expect(nav.physiology.length).toBeGreaterThan(0);
-    expect(nav.biology.length).toBeGreaterThan(0);
-    expect(nav.chemistry.length).toBeGreaterThan(0);
+  it("produces 4 symmetrical links for each core subject group", () => {
+    expect(nav.anatomy).toHaveLength(4);
+    expect(nav.physiology).toHaveLength(4);
+    expect(nav.biology).toHaveLength(4);
+    expect(nav.chemistry).toHaveLength(4);
+  });
+
+  it("preserves all 10 physiology sub-chapters across the 4 grouped physiology sections", () => {
+    const physDomains = getNavDomains("fizjologia");
+    expect(physDomains).toHaveLength(4);
+    const totalSubchapters = physDomains.reduce(
+      (sum, d) => sum + (d.subchapters?.length ?? 0),
+      0,
+    );
+    expect(totalSubchapters).toBe(10);
   });
 
   // Every anatomy domain points at the same route, so `label` — not `href` —
@@ -81,6 +91,20 @@ describe("getSidebarNavigation", () => {
     expect(new Set(targets).size).toBe(targets.length);
     for (const href of targets) {
       expect(href.startsWith("/theory/fizjologia?domain=")).toBe(true);
+    }
+  });
+
+  it("deep-links every biology and chemistry domain in the sidebar", () => {
+    for (const [links, prefix] of [
+      [nav.biology, "/theory/biologia?domain="],
+      [nav.chemistry, "/theory/chemia?domain="],
+    ] as const) {
+      const targets = links.map((l) => l.href);
+      expect(targets).toHaveLength(4);
+      expect(new Set(targets).size).toBe(4);
+      for (const href of targets) {
+        expect(href.startsWith(prefix)).toBe(true);
+      }
     }
   });
 

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Caveat } from "next/font/google";
 import localFont from "next/font/local";
 import { I18nProvider } from "@/i18n";
 import { AuthProvider } from "@/components/auth/AuthProvider";
@@ -7,13 +6,6 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://sportnotes.pl";
-
-const caveatHandwriting = Caveat({
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
-  variable: "--font-caveat",
-  display: "swap",
-});
 
 const plutoSansLight = localFont({
   src: "../../public/fonts/PlutoSansLight.woff2",
@@ -99,8 +91,16 @@ export default function RootLayout({
     <html
       lang="pl"
       suppressHydrationWarning
-      className={`${plutoSansLight.variable} ${plutoSansRegular.variable} ${plutoSansMedium.variable} ${plutoLightItalic.variable} ${caveatHandwriting.variable}`}
+      className={`${plutoSansLight.variable} ${plutoSansRegular.variable} ${plutoSansMedium.variable} ${plutoLightItalic.variable}`}
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: localeInitScript }} />

@@ -681,7 +681,7 @@ async function auditAuthAndCoursesE2E(browser, failures) {
   });
   if (
     splitCheck.avail !== 2 ||
-    splitCheck.upcoming !== 5 ||
+    splitCheck.upcoming !== 4 ||
     !splitCheck.hasHeadingAvail ||
     !splitCheck.hasHeadingUp ||
     !splitCheck.hasBundle ||
@@ -711,13 +711,18 @@ async function auditAuthAndCoursesE2E(browser, failures) {
     fullPage: false,
   });
 
-  // Removed Informatyka course redirect guard
-  await deskKursy.goto(`${BASE_URL}/kursy/matura-informatyka-rozszerzona`, {
-    waitUntil: "load",
-    timeout: 45000,
-  });
-  if (!deskKursy.url().endsWith("/kursy")) {
-    failures.push(`[e2e-informatyka-redirect] Expected /kursy/matura-informatyka-rozszerzona -> /kursy, got ${deskKursy.url()}`);
+  // Removed Informatyka & legacy biochemia-sportu course redirect guards
+  for (const legacySlug of [
+    "matura-informatyka-rozszerzona",
+    "biochemia-sportu-i-suplementacja-evidence-based",
+  ]) {
+    await deskKursy.goto(`${BASE_URL}/kursy/${legacySlug}`, {
+      waitUntil: "load",
+      timeout: 45000,
+    });
+    if (!deskKursy.url().endsWith("/kursy")) {
+      failures.push(`[e2e-legacy-course-redirect] Expected /kursy/${legacySlug} -> /kursy, got ${deskKursy.url()}`);
+    }
   }
 
   // Direct URL guard for coming_soon course
@@ -1022,6 +1027,7 @@ async function main() {
         ["matura-fizyka", "/matura/fizyka"],
         ["theory-biologia", "/theory/biologia"],
         ["theory-chemia", "/theory/chemia"],
+        ["theory-fizjologia", "/theory/fizjologia"],
       ]) {
         const p = await applyThemeAndOpen(ctx100, theme, route);
         await checkCommonPageDefects(p, `${slug}-${theme}-d100`, failures);
@@ -1031,6 +1037,17 @@ async function main() {
         }
         if (slug === "theory-chemia") {
           await auditTheoryChemia(p, `${slug}-${theme}-d100`, failures);
+        }
+        if (slug === "theory-fizjologia") {
+          const physCheck = await p.evaluate(() => {
+            const buttons = document.querySelectorAll(".textbook-welcome__domain-btn").length;
+            const txt = document.body.innerText || "";
+            const hasSub = txt.includes("Wprowadzenie") && txt.includes("Krążenie") && txt.includes("Układ odpornościowy");
+            return { buttons, hasSub };
+          });
+          if (physCheck.buttons !== 4 || !physCheck.hasSub) {
+            failures.push(`[theory-fizjologia-${theme}-d100] Expected 4 physiology sections + subchapter chips: ${JSON.stringify(physCheck)}`);
+          }
         }
         await p.screenshot({ path: path.join(SCREENSHOT_DIR, `${slug}-${theme}-desktop100.png`), fullPage: false });
         if (slug === "home") {
@@ -1098,6 +1115,7 @@ async function main() {
         ["home", "/"],
         ["theory", "/theory"],
         ["theory-chemia", "/theory/chemia"],
+        ["theory-fizjologia", "/theory/fizjologia"],
         ["kursy", "/kursy"],
         ["matura", "/matura"],
       ]) {
@@ -1150,6 +1168,7 @@ async function main() {
         ["home", "/"],
         ["theory", "/theory"],
         ["theory-chemia", "/theory/chemia"],
+        ["theory-fizjologia", "/theory/fizjologia"],
         ["kursy", "/kursy"],
         ["matura", "/matura"],
         ["theory-fizyka", "/theory/fizyka#sekcja-matura"],
@@ -1220,6 +1239,27 @@ async function main() {
       await bioMob.waitForTimeout(200);
       await bioMob.screenshot({ path: path.join(SCREENSHOT_DIR, `bio2024-p7-${theme}-mobile.png`), fullPage: false });
       await bioMob.close();
+
+      // Capture mobile Sidebar drawer (Light & Dark) verifying 4x4 subject symmetry
+      const sbPage = await applyThemeAndOpen(ctxMob, theme, "/");
+      const menuBtn = sbPage.locator(".topbar-hamburger, button[aria-label*='Menu'], button[aria-label*='menu']").first();
+      if (await menuBtn.isVisible().catch(() => false)) {
+        await menuBtn.click();
+        await sbPage.waitForSelector(".mobile-drawer--open", { timeout: 5000 });
+        await sbPage.waitForTimeout(200);
+        const physAcc = sbPage.locator(".sidebar-accordion__trigger", { hasText: "Fizjologia" }).first();
+        if (await physAcc.isVisible().catch(() => false)) {
+          await physAcc.click();
+          await sbPage.waitForTimeout(200);
+        }
+        const chemAcc = sbPage.locator(".sidebar-accordion__trigger", { hasText: "Chemia" }).first();
+        if (await chemAcc.isVisible().catch(() => false)) {
+          await chemAcc.click();
+          await sbPage.waitForTimeout(200);
+        }
+        await sbPage.screenshot({ path: path.join(SCREENSHOT_DIR, `sidebar-mobile-${theme}.png`), fullPage: false });
+      }
+      await sbPage.close();
 
       await auditBiologyCoursePage(ctxMob, `kursy-bio-${theme}-mob`, theme, "mobile", failures);
       await auditChemistryCoursePage(ctxMob, `kursy-chem-${theme}-mob`, theme, "mobile", failures);

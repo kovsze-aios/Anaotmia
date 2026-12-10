@@ -7,6 +7,11 @@ import { CourseComingSoonView } from "@/components/courses/CourseComingSoonView"
 import { getCourseBySlug, SPORTNOTES_COURSES } from "@/data/courses";
 import { getSidebarNavigation } from "@/server";
 
+const REDIRECTED_LEGACY_COURSE_SLUGS = new Set([
+  "matura-informatyka-rozszerzona",
+  "biochemia-sportu-i-suplementacja-evidence-based",
+]);
+
 export function generateStaticParams() {
   return SPORTNOTES_COURSES.map((course) => ({
     slug: course.slug,
@@ -19,7 +24,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (slug === "matura-informatyka-rozszerzona") {
+  if (REDIRECTED_LEGACY_COURSE_SLUGS.has(slug)) {
     return { title: "Kursy SportNotes" };
   }
   const course = getCourseBySlug(slug);
@@ -41,7 +46,7 @@ export default async function KursDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  if (slug === "matura-informatyka-rozszerzona") {
+  if (REDIRECTED_LEGACY_COURSE_SLUGS.has(slug)) {
     redirect("/kursy");
   }
   const course = getCourseBySlug(slug);

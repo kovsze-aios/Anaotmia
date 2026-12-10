@@ -145,12 +145,21 @@ export interface TextbookSection {
   processingMode?: "DIRECT_ADAPTATION" | "CONCEPT_SYNTHESIS";
 }
 
+export interface TextbookSubchapter {
+  id: string;
+  title: string;
+  shortTitle: string;
+  icon?: string;
+  sections: TextbookSection[];
+}
+
 export interface TextbookDomain {
   id: string;
   title: string;
   shortTitle: string;
   icon?: string;
   sections: TextbookSection[];
+  subchapters?: TextbookSubchapter[];
 }
 
 

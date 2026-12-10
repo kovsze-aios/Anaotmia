@@ -20,6 +20,14 @@ export interface NavSection {
   requirementCodes?: string[];
 }
 
+export interface NavSubchapter {
+  id: string;
+  title: string;
+  shortTitle: string;
+  icon?: string;
+  sections: NavSection[];
+}
+
 /** A domain and its sections, stripped of all content blocks. */
 export interface NavDomain {
   id: string;
@@ -27,6 +35,7 @@ export interface NavDomain {
   shortTitle: string;
   icon?: string;
   sections: NavSection[];
+  subchapters?: NavSubchapter[];
 }
 
 /** A flat link rendered in the global drawer. */
