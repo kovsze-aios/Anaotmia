@@ -301,6 +301,88 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
             `Broken ${subj} chapter ${lesson.relatedTheoryPath} in ${lesson.id}`,
           ).toBeDefined();
 
+          if (subj === "biologia") {
+            expect(
+              lesson.coreExplanation?.length ?? 0,
+              `${lesson.id} Biology masterclass requires >= 4 coreExplanation paragraphs`,
+            ).toBeGreaterThanOrEqual(4);
+            const coreLen = (lesson.coreExplanation ?? []).join(" ").trim().length;
+            expect(
+              coreLen,
+              `${lesson.id} Biology coreExplanation length (${coreLen})`,
+            ).toBeGreaterThanOrEqual(1400);
+
+            expect(
+              lesson.comparisonMatrix,
+              `${lesson.id} missing comparisonMatrix`,
+            ).toBeDefined();
+            expect(
+              lesson.comparisonMatrix!.headers.length,
+              `${lesson.id} comparisonMatrix headers`,
+            ).toBeGreaterThanOrEqual(3);
+            expect(
+              lesson.comparisonMatrix!.rows.length,
+              `${lesson.id} comparisonMatrix rows`,
+            ).toBeGreaterThanOrEqual(4);
+            for (const row of lesson.comparisonMatrix!.rows) {
+              expect(row.length, `${lesson.id} matrix row width`).toBe(
+                lesson.comparisonMatrix!.headers.length,
+              );
+            }
+
+            expect(
+              lesson.methodologyBox,
+              `${lesson.id} missing methodologyBox`,
+            ).toBeDefined();
+            expect(lesson.methodologyBox!.title.trim().length).toBeGreaterThan(5);
+            expect(lesson.methodologyBox!.scenario.trim().length).toBeGreaterThan(25);
+            expect(lesson.methodologyBox!.researchProblem.trim().length).toBeGreaterThan(15);
+            expect(lesson.methodologyBox!.hypothesis.trim().length).toBeGreaterThan(15);
+            expect(
+              lesson.methodologyBox!.hypothesis.trim().endsWith("?"),
+              `${lesson.id} hypothesis must NOT end with '?'`,
+            ).toBe(false);
+            expect(lesson.methodologyBox!.independentVariable.trim().length).toBeGreaterThan(4);
+            expect(lesson.methodologyBox!.dependentVariable.trim().length).toBeGreaterThan(4);
+            expect(lesson.methodologyBox!.controlSetup.trim().length).toBeGreaterThan(20);
+            expect(lesson.methodologyBox!.expectedConclusion.trim().length).toBeGreaterThan(20);
+
+            expect(
+              lesson.keyTakeaways.length,
+              `${lesson.id} keyTakeaways`,
+            ).toBeGreaterThanOrEqual(4);
+            expect(
+              lesson.ckeTraps?.length ?? 0,
+              `${lesson.id} Biology ckeTraps count`,
+            ).toBeGreaterThanOrEqual(4);
+            for (const rawTrap of lesson.ckeTraps ?? []) {
+              const trap = normalizeCkeTrap(rawTrap);
+              expect(
+                trap.correctAnswer,
+                `${lesson.id} trap correctAnswer should highlight CKE keywords with <strong>`,
+              ).toContain("<strong>");
+            }
+
+            const bioDrills = lesson.interactiveDrills ?? [];
+            expect(
+              bioDrills.length,
+              `${lesson.id} Biology interactiveDrills count`,
+            ).toBeGreaterThanOrEqual(6);
+            const bioOpen = bioDrills.filter((d) => d.type === "open-rubric");
+            expect(
+              bioOpen.length,
+              `${lesson.id} Biology open-rubric drills count`,
+            ).toBeGreaterThanOrEqual(3);
+            for (const d of bioOpen) {
+              if (d.type === "open-rubric") {
+                expect(
+                  d.modelAnswer,
+                  `${lesson.id}.${d.id} modelAnswer must highlight CKE keywords with <strong>`,
+                ).toContain("<strong>");
+              }
+            }
+          }
+
           if (mod.id === "bio-mod-6" || mod.id === "bio-mod-7") {
             expect(
               lesson.atlasDeepLink?.href,

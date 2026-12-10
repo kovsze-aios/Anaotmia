@@ -467,6 +467,9 @@ async function auditBiologyCoursePage(context, label, theme, viewportTag, failur
     const txt = (panel?.textContent || "").trim();
     const zeroTraps = panel?.querySelectorAll("[data-testid='cke-trap-zero']").length ?? 0;
     const oneTraps = panel?.querySelectorAll("[data-testid='cke-trap-one']").length ?? 0;
+    const hasMatrix = Boolean(panel?.querySelector("[data-testid='lesson-comparison-matrix'] table"));
+    const hasMethodology = Boolean(panel?.querySelector("[data-testid='lesson-methodology-box']"));
+    const katexErrors = panel?.querySelectorAll(".katex-error").length ?? 0;
     const audioBtn = Boolean(panel?.querySelector("[data-testid='course-audio-play-btn']"));
     const hasTheoryLink = Boolean(panel?.querySelector("a[href^='/theory/biologia/']"));
     const hasCkeLink = Boolean(panel?.querySelector("a[href^='/matura/biologia?arkusz=']"));
@@ -475,6 +478,9 @@ async function auditBiologyCoursePage(context, label, theme, viewportTag, failur
       hasHeading: txt.includes("Czasowniki operacyjne CKE"),
       zeroTraps,
       oneTraps,
+      hasMatrix,
+      hasMethodology,
+      katexErrors,
       audioBtn,
       hasTheoryLink,
       hasCkeLink,
@@ -485,15 +491,25 @@ async function auditBiologyCoursePage(context, label, theme, viewportTag, failur
   if (!lessonState.hasHeading || lessonState.hasPaywall) {
     failures.push(`[${label}] Module 1 Lesson 1 should be unlocked for guests: ${JSON.stringify(lessonState)}`);
   }
-  if (lessonState.zeroTraps < 2 || lessonState.oneTraps < 2) {
-    failures.push(`[${label}] Expected >=2 0pkt vs 1pkt traps in Mod 1 Lesson 1, got ${JSON.stringify(lessonState)}`);
+  if (lessonState.zeroTraps < 4 || lessonState.oneTraps < 4) {
+    failures.push(`[${label}] Expected >=4 0pkt vs 1pkt traps in Mod 1 Lesson 1, got ${JSON.stringify(lessonState)}`);
+  }
+  if (!lessonState.hasMatrix || !lessonState.hasMethodology || lessonState.katexErrors > 0) {
+    failures.push(`[${label}] Missing comparison matrix / methodology box or KaTeX error: ${JSON.stringify(lessonState)}`);
   }
   if (!lessonState.audioBtn) failures.push(`[${label}] Missing 60-sec Zofia audio play button`);
   if (!lessonState.hasTheoryLink || !lessonState.hasCkeLink) {
     failures.push(`[${label}] Missing deep-links in Mod 1 Lesson 1: ${JSON.stringify(lessonState)}`);
   }
 
-  // Capture Module 1 lesson + 0 vs 1 pkt view
+  // Capture Module 1 masterclass matrix + methodology box + 0 vs 1 pkt view
+  await page.locator("[data-testid='lesson-comparison-matrix']").first().scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(200);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `kursy-bio-matrix-${theme}-${viewportTag}.png`),
+    fullPage: false,
+  });
+
   await page.locator("[data-testid='cke-trap-zero']").first().scrollIntoViewIfNeeded().catch(() => {});
   await page.waitForTimeout(200);
   await page.screenshot({

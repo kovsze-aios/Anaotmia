@@ -74,6 +74,24 @@ export type CourseInteractiveDrill =
   | McqInteractiveDrill
   | OpenRubricInteractiveDrill;
 
+export interface LessonComparisonMatrix {
+  title: string;
+  headers: string[];
+  rows: string[][];
+  caption?: string;
+}
+
+export interface LessonMethodologyBox {
+  title: string;
+  scenario: string;
+  researchProblem: string;
+  hypothesis: string;
+  independentVariable: string;
+  dependentVariable: string;
+  controlSetup: string;
+  expectedConclusion: string;
+}
+
 export interface SportNotesLesson {
   id: string;
   title: string;
@@ -86,6 +104,10 @@ export interface SportNotesLesson {
   summary: string;
   /** Structured Przyczyna -> Mechanizm -> Skutek paragraphs (supports HTML tags and KaTeX/\ce{...}). */
   coreExplanation?: string[];
+  /** Optional CKE comparative table rendered inside the lesson panel. */
+  comparisonMatrix?: LessonComparisonMatrix;
+  /** Optional CKE experimental methodology checkpoint box. */
+  methodologyBox?: LessonMethodologyBox;
   /** Legacy / fallback HTML prose. */
   contentHtml: string;
   keyTakeaways: string[];

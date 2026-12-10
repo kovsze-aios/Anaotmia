@@ -51,6 +51,9 @@ function escapeHtmlString(str: string): string {
     .replace(/>/g, "&gt;");
 }
 
+const SAFE_INLINE_TAG_RE = /^<\/?(?:strong|em|sub|sup)>/i;
+const SAFE_INLINE_TAG_TEST_RE = /<\/?(?:strong|em|sub|sup)>/i;
+
 function escapeHtmlChar(ch: string): string {
   if (ch === "&") return "&amp;";
   if (ch === "<") return "&lt;";
@@ -83,7 +86,8 @@ export function transformInlineChemAndMathHtml(
     (!html.includes("\\ce{") &&
       !html.includes("\\pu{") &&
       !html.includes("\\overset{") &&
-      !html.includes("$"))
+      !html.includes("$") &&
+      !(escapePlainText && SAFE_INLINE_TAG_TEST_RE.test(html)))
   ) {
     return escapePlainText ? escapeHtmlString(html) : html;
   }
@@ -92,12 +96,20 @@ export function transformInlineChemAndMathHtml(
   let i = 0;
 
   while (i < html.length) {
-    // 1. Preserve HTML tags verbatim (only when rendering raw HTML input)
+    // 1. Preserve HTML tags verbatim (only when rendering raw HTML input),
+    //    or preserve strictly whitelisted inline emphasis tags when escapePlainText is true.
     if (!escapePlainText && html[i] === "<") {
       const closeTag = html.indexOf(">", i);
       if (closeTag !== -1) {
         out += html.slice(i, closeTag + 1);
         i = closeTag + 1;
+        continue;
+      }
+    } else if (escapePlainText && html[i] === "<") {
+      const safeTag = SAFE_INLINE_TAG_RE.exec(html.slice(i));
+      if (safeTag) {
+        out += safeTag[0];
+        i += safeTag[0].length;
         continue;
       }
     }
@@ -433,7 +445,8 @@ export function ChemistryRichText({
       text.includes("\\ce{") ||
       text.includes("\\pu{") ||
       text.includes("\\overset{") ||
-      text.includes("$");
+      text.includes("$") ||
+      SAFE_INLINE_TAG_TEST_RE.test(text);
     if (!hasInlineChem) {
       return <span className={className}>{text}</span>;
     }

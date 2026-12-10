@@ -17,7 +17,7 @@ export const MATURA_BIOLOGIA_COURSE: SportNotesCourse = {
   category: "matura-cke",
   categoryLabel: "Matura CKE · Biologia PR",
   level: "Zaawansowany",
-  duration: "9,5 godz. • 10 modułów • 40 lekcji",
+  duration: "13 godz. • 10 modułów • 40 lekcji",
   examSubject: "biologia",
   supportedFormulas: ["2015", "2023"],
   examSheetHubPath: "/matura/biologia",

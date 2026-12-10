@@ -15,9 +15,11 @@ import {
   ChevronRight,
   Clock,
   FileText,
+  FlaskConical,
   Lock,
   PlayCircle,
   Sparkles,
+  Table2,
 } from "lucide-react";
 import { getCourseAccentKey } from "@/data/courses";
 import { hasCourseAccess } from "@/lib/pricing";
@@ -884,6 +886,152 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                         </li>
                       ))}
                     </ul>
+                  </div>
+                )}
+
+                {activeLesson.comparisonMatrix && (
+                  <div
+                    data-testid="lesson-comparison-matrix"
+                    className="mt-5 w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_4px_rgba(15,23,42,0.03)] dark:border-[#222227] dark:bg-[#121215] dark:shadow-none"
+                  >
+                    <div className="mb-3 flex items-center gap-2">
+                      <Table2
+                        className="size-4 shrink-0 text-[#3a5062] dark:text-zinc-300"
+                        aria-hidden="true"
+                      />
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-zinc-100">
+                        <ChemistryRichText text={activeLesson.comparisonMatrix.title} />
+                      </h4>
+                    </div>
+
+                    <div className="w-full max-w-full overflow-x-auto rounded-lg border border-slate-200/80 dark:border-[#222227]">
+                      <table
+                        className={`w-full border-collapse text-left text-[11.5px] ${
+                          activeLesson.comparisonMatrix.headers.length <= 4
+                            ? "min-w-[440px] sm:min-w-0"
+                            : "min-w-[540px] md:min-w-0"
+                        }`}
+                      >
+                        <thead>
+                          <tr className="border-b border-slate-200 bg-slate-50/90 dark:border-[#222227] dark:bg-[#09090B]">
+                            {activeLesson.comparisonMatrix.headers.map((header, hIdx) => (
+                              <th
+                                key={hIdx}
+                                scope="col"
+                                className="px-2 py-2.5 font-bold text-slate-900 sm:px-2.5 dark:text-zinc-100"
+                              >
+                                <ChemistryRichText text={header} />
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 dark:divide-[#222227]">
+                          {activeLesson.comparisonMatrix.rows.map((row, rIdx) => (
+                            <tr
+                              key={rIdx}
+                              className="transition-colors hover:bg-slate-50/70 dark:hover:bg-[#18181d]"
+                            >
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className={`px-2 py-2.5 align-top leading-relaxed sm:px-2.5 ${
+                                    cIdx === 0
+                                      ? "font-semibold text-slate-900 dark:text-zinc-100"
+                                      : "text-slate-700 dark:text-zinc-300"
+                                  }`}
+                                >
+                                  <ChemistryRichText text={cell} />
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {activeLesson.comparisonMatrix.caption && (
+                      <p className="mt-2.5 text-[11px] leading-relaxed text-slate-500 dark:text-zinc-400">
+                        <ChemistryRichText text={activeLesson.comparisonMatrix.caption} />
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {activeLesson.methodologyBox && (
+                  <div
+                    data-testid="lesson-methodology-box"
+                    className="mt-5 w-full max-w-full min-w-0 rounded-xl border border-slate-200 border-l-2 border-l-emerald-600 bg-emerald-50/35 p-4 dark:border-[#222227] dark:border-l-emerald-500 dark:bg-[#101412]"
+                  >
+                    <div className="mb-2.5 flex items-center gap-2">
+                      <FlaskConical
+                        className="size-4 shrink-0 text-emerald-700 dark:text-emerald-400"
+                        aria-hidden="true"
+                      />
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-zinc-100">
+                        Warsztat Doświadczalny CKE ·{" "}
+                        <ChemistryRichText text={activeLesson.methodologyBox.title} />
+                      </h4>
+                    </div>
+
+                    <p className="mb-3 break-words text-xs leading-relaxed text-slate-700 dark:text-zinc-300">
+                      <ChemistryRichText text={activeLesson.methodologyBox.scenario} />
+                    </p>
+
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      <div className="min-w-0 rounded-lg border border-slate-200/80 bg-white/90 p-3 dark:border-[#222227] dark:bg-[#09090B]">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                          Problem badawczy
+                        </p>
+                        <p className="mt-1 break-words text-xs leading-relaxed text-slate-900 dark:text-zinc-100">
+                          <ChemistryRichText text={activeLesson.methodologyBox.researchProblem} />
+                        </p>
+                      </div>
+
+                      <div className="min-w-0 rounded-lg border border-slate-200/80 bg-white/90 p-3 dark:border-[#222227] dark:bg-[#09090B]">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                          Hipoteza badawcza
+                        </p>
+                        <p className="mt-1 break-words text-xs leading-relaxed text-slate-900 dark:text-zinc-100">
+                          <ChemistryRichText text={activeLesson.methodologyBox.hypothesis} />
+                        </p>
+                      </div>
+
+                      <div className="min-w-0 rounded-lg border border-slate-200/80 bg-white/90 p-3 dark:border-[#222227] dark:bg-[#09090B]">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                          Zmienna niezależna
+                        </p>
+                        <p className="mt-1 break-words text-xs leading-relaxed text-slate-800 dark:text-zinc-200">
+                          <ChemistryRichText text={activeLesson.methodologyBox.independentVariable} />
+                        </p>
+                      </div>
+
+                      <div className="min-w-0 rounded-lg border border-slate-200/80 bg-white/90 p-3 dark:border-[#222227] dark:bg-[#09090B]">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                          Zmienna zależna
+                        </p>
+                        <p className="mt-1 break-words text-xs leading-relaxed text-slate-800 dark:text-zinc-200">
+                          <ChemistryRichText text={activeLesson.methodologyBox.dependentVariable} />
+                        </p>
+                      </div>
+
+                      <div className="min-w-0 rounded-lg border border-slate-200/80 bg-white/90 p-3 sm:col-span-2 dark:border-[#222227] dark:bg-[#09090B]">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                          Próba kontrolna i stałe warunki
+                        </p>
+                        <p className="mt-1 break-words text-xs leading-relaxed text-slate-800 dark:text-zinc-200">
+                          <ChemistryRichText text={activeLesson.methodologyBox.controlSetup} />
+                        </p>
+                      </div>
+
+                      <div className="min-w-0 rounded-lg border border-emerald-200/80 bg-white/95 p-3 sm:col-span-2 dark:border-emerald-900/50 dark:bg-[#09090B]">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
+                          Wniosek CKE
+                        </p>
+                        <p className="mt-1 break-words text-xs leading-relaxed text-slate-900 dark:text-zinc-100">
+                          <ChemistryRichText text={activeLesson.methodologyBox.expectedConclusion} />
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 )}
 
