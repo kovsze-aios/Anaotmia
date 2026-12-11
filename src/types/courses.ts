@@ -92,6 +92,14 @@ export interface LessonMethodologyBox {
   expectedConclusion: string;
 }
 
+export interface LessonWorkedExample {
+  title: string;
+  taskPrompt: string;
+  givenAndEquation: string;
+  steps: string[];
+  finalAnswer: string;
+}
+
 export interface SportNotesLesson {
   id: string;
   title: string;
@@ -108,6 +116,8 @@ export interface SportNotesLesson {
   comparisonMatrix?: LessonComparisonMatrix;
   /** Optional CKE experimental methodology checkpoint box. */
   methodologyBox?: LessonMethodologyBox;
+  /** Optional step-by-step CKE worked calculation / synthesis / analytical example cards. */
+  workedExamples?: LessonWorkedExample[];
   /** Legacy / fallback HTML prose. */
   contentHtml: string;
   keyTakeaways: string[];

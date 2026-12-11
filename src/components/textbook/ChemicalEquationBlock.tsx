@@ -152,7 +152,14 @@ export function transformInlineChemAndMathHtml(
           j += 1;
           continue;
         }
-        if ((!escapePlainText && html[j] === "<") || html[j] === "\n") break;
+        if (
+          (!escapePlainText &&
+            html[j] === "<" &&
+            /^<\/?[A-Za-z!]/.test(html.slice(j))) ||
+          html[j] === "\n"
+        ) {
+          break;
+        }
         if (html[j] === "$") {
           closeDollar = j;
           break;
@@ -164,8 +171,8 @@ export function transformInlineChemAndMathHtml(
         if (
           trimmed.length > 0 &&
           (trimmed.includes("\\") ||
-            /[=^_{}]/.test(trimmed) ||
-            /^[A-Za-z0-9]/.test(trimmed))
+            /[=^_{}|]/.test(trimmed) ||
+            /^[-+]?[([|]?[A-Za-z0-9]/.test(trimmed))
         ) {
           out += renderLatexToHtml(inner, false);
           i = closeDollar + 1;

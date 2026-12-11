@@ -93,6 +93,16 @@ describe("ChemicalEquationBlock & KaTeX mhchem renderer", () => {
     expect(out).not.toContain("katex-error");
   });
 
+  it("renders inline math and mhchem expressions containing '<' inside ChemistryRichHtml without leaking '$'", () => {
+    const out = renderToStaticMarkup(
+      <ChemistryRichHtml html="<p>Równowaga $\ce{NH3 + H2O <=> NH4+ + OH-}$ zachodzi dla $\Delta H < 0$ i $1^\circ < 2^\circ < 3^\circ$.</p>" />,
+    );
+    const visible = out.replace(/<annotation[\s\S]*?<\/annotation>/g, "");
+    expect(out).not.toContain("katex-error");
+    expect(visible).not.toContain("$");
+    expect(visible).not.toMatch(/\\(?:ce|pu|frac|overset|underset)\b/);
+  });
+
   it("renders all 40 Biology PR masterclass lessons cleanly with zero katex-error nodes", () => {
     const failures: string[] = [];
     for (const mod of MATURA_BIOLOGIA_COURSE.modules) {
@@ -158,40 +168,117 @@ describe("ChemicalEquationBlock & KaTeX mhchem renderer", () => {
     expect(failures).toEqual([]);
   });
 
-  it("renders all 40 Chemistry PR course lessons with zero katex-error nodes", () => {
+  it("renders all 40 Chemistry PR masterclass lessons exhaustively with zero katex-error nodes or leaked delimiters", () => {
     const failures: string[] = [];
+    const checkRendered = (context: string, out: string) => {
+      if (out.includes("katex-error")) {
+        failures.push(`${context}: katex-error found in ${out.slice(0, 240)}`);
+      }
+      const visible = out.replace(/<annotation[\s\S]*?<\/annotation>/g, "");
+      if (visible.includes("$")) {
+        failures.push(`${context}: leaked '$' delimiter in ${visible.slice(0, 240)}`);
+      }
+      if (/\\(?:ce|pu|frac|overset|underset)\b/.test(visible)) {
+        failures.push(`${context}: unparsed LaTeX command in ${visible.slice(0, 240)}`);
+      }
+    };
+
     for (const mod of MATURA_CHEMIA_COURSE.modules) {
       for (const lesson of mod.lessons) {
-        const htmls = [
-          ...(lesson.coreExplanation ?? []).map((h, i) => [`coreExplanation[${i}]`, h] as const),
-        ];
-        for (const [field, h] of htmls) {
-          const out = renderToStaticMarkup(<ChemistryRichHtml html={h} />);
-          if (out.includes("katex-error")) {
-            failures.push(`${lesson.id}.${field}: ${out}`);
-          }
+        for (const [i, h] of (lesson.coreExplanation ?? []).entries()) {
+          checkRendered(
+            `${lesson.id}.coreExplanation[${i}]`,
+            renderToStaticMarkup(<ChemistryRichHtml html={h} />),
+          );
         }
+
         const texts: Array<[string, string, boolean]> = [
           ["summary", lesson.summary, false],
-          ...lesson.keyTakeaways.map((k, i) => [`keyTakeaways[${i}]`, k, false] as [string, string, boolean]),
+          ...lesson.keyTakeaways.map(
+            (k, i) => [`keyTakeaways[${i}]`, k, false] as [string, string, boolean],
+          ),
+          ...(lesson.workedExamples ?? []).flatMap((ex, i) => [
+            [`workedExamples[${i}].title`, ex.title, false] as [string, string, boolean],
+            [`workedExamples[${i}].taskPrompt`, ex.taskPrompt, true] as [string, string, boolean],
+            [`workedExamples[${i}].givenAndEquation`, ex.givenAndEquation, true] as [string, string, boolean],
+            ...ex.steps.map(
+              (step, sIdx) =>
+                [`workedExamples[${i}].steps[${sIdx}]`, step, false] as [string, string, boolean],
+            ),
+            [`workedExamples[${i}].finalAnswer`, ex.finalAnswer, true] as [string, string, boolean],
+          ]),
+          ...(lesson.comparisonMatrix
+            ? [
+                ["comparisonMatrix.title", lesson.comparisonMatrix.title, false] as [string, string, boolean],
+                ...lesson.comparisonMatrix.headers.map(
+                  (h, j) => [`comparisonMatrix.headers[${j}]`, h, false] as [string, string, boolean],
+                ),
+                ...lesson.comparisonMatrix.rows.flatMap((row, rIdx) =>
+                  row.map(
+                    (cell, cIdx) =>
+                      [`comparisonMatrix.rows[${rIdx}][${cIdx}]`, cell, false] as [string, string, boolean],
+                  ),
+                ),
+                ...(lesson.comparisonMatrix.caption
+                  ? [["comparisonMatrix.caption", lesson.comparisonMatrix.caption, false] as [string, string, boolean]]
+                  : []),
+              ]
+            : []),
+          ...(lesson.methodologyBox
+            ? [
+                ["methodologyBox.title", lesson.methodologyBox.title, false] as [string, string, boolean],
+                ["methodologyBox.scenario", lesson.methodologyBox.scenario, false] as [string, string, boolean],
+                ["methodologyBox.researchProblem", lesson.methodologyBox.researchProblem, false] as [string, string, boolean],
+                ["methodologyBox.hypothesis", lesson.methodologyBox.hypothesis, false] as [string, string, boolean],
+                ["methodologyBox.independentVariable", lesson.methodologyBox.independentVariable, false] as [string, string, boolean],
+                ["methodologyBox.dependentVariable", lesson.methodologyBox.dependentVariable, false] as [string, string, boolean],
+                ["methodologyBox.controlSetup", lesson.methodologyBox.controlSetup, false] as [string, string, boolean],
+                ["methodologyBox.expectedConclusion", lesson.methodologyBox.expectedConclusion, false] as [string, string, boolean],
+              ]
+            : []),
           ...(lesson.ckeTraps ?? []).flatMap((t, i) => {
-            if ("wrongAnswer" in t) {
+            const norm = normalizeCkeTrap(t);
+            return [
+              [`ckeTraps[${i}].wrongAnswer`, norm.wrongAnswer, false] as [string, string, boolean],
+              [`ckeTraps[${i}].correctAnswer`, norm.correctAnswer, true] as [string, string, boolean],
+              [`ckeTraps[${i}].examinerReason`, norm.examinerReason, false] as [string, string, boolean],
+            ];
+          }),
+          ...(lesson.interactiveDrills ?? []).flatMap((d, i) => {
+            if (d.type === "tf") {
               return [
-                [`ckeTraps[${i}].wrongAnswer`, t.wrongAnswer, false],
-                [`ckeTraps[${i}].correctAnswer`, t.correctAnswer, true],
-                [`ckeTraps[${i}].examinerReason`, t.examinerReason, false],
-              ] as Array<[string, string, boolean]>;
+                [`drill[${i}].statement`, d.statement, false] as [string, string, boolean],
+                [`drill[${i}].explanation`, d.explanation, false] as [string, string, boolean],
+              ];
             }
-            return [];
+            if (d.type === "mcq") {
+              return [
+                [`drill[${i}].question`, d.question, false] as [string, string, boolean],
+                ...d.options.map(
+                  (opt, oIdx) =>
+                    [`drill[${i}].options[${oIdx}]`, opt, false] as [string, string, boolean],
+                ),
+                [`drill[${i}].explanation`, d.explanation, false] as [string, string, boolean],
+              ];
+            }
+            return [
+              [`drill[${i}].prompt`, d.prompt, true] as [string, string, boolean],
+              [`drill[${i}].modelAnswer`, d.modelAnswer, true] as [string, string, boolean],
+              ...d.rubricChecklist.map(
+                (item, rIdx) =>
+                  [`drill[${i}].rubricChecklist[${rIdx}]`, item, false] as [string, string, boolean],
+              ),
+            ];
           }),
         ];
+
         for (const [field, txt, autoEq] of texts) {
-          const out = renderToStaticMarkup(
-            <ChemistryRichText text={txt} allowAutoEquationBlocks={autoEq} />,
+          checkRendered(
+            `${lesson.id}.${field}`,
+            renderToStaticMarkup(
+              <ChemistryRichText text={txt} allowAutoEquationBlocks={autoEq} />,
+            ),
           );
-          if (out.includes("katex-error")) {
-            failures.push(`${lesson.id}.${field}: ${out}`);
-          }
         }
       }
     }

@@ -17,7 +17,7 @@ export const MATURA_CHEMIA_COURSE: SportNotesCourse = {
   category: "matura-cke",
   categoryLabel: "Matura CKE · Chemia PR",
   level: "Zaawansowany",
-  duration: "10 godz. • 10 modułów • 40 lekcji",
+  duration: "14 godz. • 10 modułów • 40 lekcji",
   examSubject: "chemia",
   supportedFormulas: ["2015", "2023"],
   examSheetHubPath: "/matura/chemia",

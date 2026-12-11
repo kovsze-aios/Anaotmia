@@ -8,6 +8,7 @@ import {
   BookOpen,
   Bookmark,
   Box,
+  Calculator,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -889,6 +890,97 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                   </div>
                 )}
 
+                {activeLesson.workedExamples &&
+                  activeLesson.workedExamples.length > 0 && (
+                    <div
+                      data-testid="lesson-worked-examples"
+                      className="mt-5 w-full max-w-full min-w-0 space-y-3.5 [&_.chem-equation-block]:my-2 [&_.chem-equation-block]:px-3 [&_.chem-equation-block]:py-2 [&_.chem-eq-scroll]:text-[12.5px] sm:[&_.chem-eq-scroll]:text-[13px]"
+                    >
+                      {activeLesson.workedExamples.map((ex, exIdx) => (
+                        <div
+                          key={exIdx}
+                          className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 border-l-2 border-l-blue-600 bg-blue-50/35 p-4 dark:border-[#222227] dark:border-l-blue-500 dark:bg-[#0f1218]"
+                        >
+                          <div className="mb-3 flex items-center gap-2">
+                            <Calculator
+                              className="size-4 shrink-0 text-blue-700 dark:text-blue-400"
+                              aria-hidden="true"
+                            />
+                            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-zinc-100">
+                              Algorytm CKE Krok po Kroku ·{" "}
+                              <ChemistryRichText text={ex.title} />
+                            </h4>
+                          </div>
+
+                          <div className="space-y-2.5">
+                            <div className="min-w-0 rounded-lg border border-slate-200/80 bg-white/90 p-3 dark:border-[#222227] dark:bg-[#09090B]">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                                Zadanie maturalne
+                              </p>
+                              <div className="mt-1 min-w-0 overflow-x-auto break-words text-xs leading-relaxed text-slate-900 dark:text-zinc-100">
+                                <ChemistryRichText
+                                  text={ex.taskPrompt}
+                                  allowAutoEquationBlocks
+                                />
+                              </div>
+                            </div>
+
+                            <div className="min-w-0 rounded-lg border border-slate-200/80 bg-white/90 p-3 dark:border-[#222227] dark:bg-[#09090B]">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                                Dane i równanie reakcji
+                              </p>
+                              <div className="mt-1 min-w-0 overflow-x-auto break-words text-xs leading-relaxed text-slate-800 dark:text-zinc-200">
+                                <ChemistryRichText
+                                  text={ex.givenAndEquation}
+                                  allowAutoEquationBlocks
+                                />
+                              </div>
+                            </div>
+
+                            <div className="min-w-0 rounded-lg border border-slate-200/80 bg-white/90 p-3 dark:border-[#222227] dark:bg-[#09090B]">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                                Rozwiązanie krok po kroku
+                              </p>
+                              <ol className="mt-1.5 space-y-1.5">
+                                {ex.steps.map((step, sIdx) => {
+                                  const cleanedStep = step.replace(
+                                    new RegExp(`^${sIdx + 1}\\.\\s+`),
+                                    "",
+                                  );
+                                  return (
+                                    <li
+                                      key={sIdx}
+                                      className="flex min-w-0 items-start gap-2 text-xs leading-relaxed text-slate-800 dark:text-zinc-200"
+                                    >
+                                      <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded bg-blue-100 font-mono text-[10px] font-bold text-blue-900 dark:bg-blue-950/60 dark:text-blue-200">
+                                        {sIdx + 1}
+                                      </span>
+                                      <div className="min-w-0 flex-1 overflow-x-auto break-words">
+                                        <ChemistryRichText text={cleanedStep} />
+                                      </div>
+                                    </li>
+                                  );
+                                })}
+                              </ol>
+                            </div>
+
+                            <div className="min-w-0 rounded-lg border border-blue-200/90 bg-white/95 p-3 dark:border-blue-900/50 dark:bg-[#09090B]">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-blue-800 dark:text-blue-400">
+                                Wynik i odpowiedź CKE
+                              </p>
+                              <div className="mt-1 min-w-0 overflow-x-auto break-words text-xs font-medium leading-relaxed text-slate-900 dark:text-zinc-100">
+                                <ChemistryRichText
+                                  text={ex.finalAnswer}
+                                  allowAutoEquationBlocks
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
                 {activeLesson.comparisonMatrix && (
                   <div
                     data-testid="lesson-comparison-matrix"
@@ -906,7 +998,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
 
                     <div className="w-full max-w-full overflow-x-auto rounded-lg border border-slate-200/80 dark:border-[#222227]">
                       <table
-                        className={`w-full border-collapse text-left text-[11.5px] ${
+                        className={`w-full border-collapse text-left text-[11px] [&_.katex]:text-[0.88em] [&_.chem-inline]:align-baseline ${
                           activeLesson.comparisonMatrix.headers.length <= 4
                             ? "min-w-[440px] sm:min-w-0"
                             : "min-w-[540px] md:min-w-0"
@@ -918,7 +1010,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                               <th
                                 key={hIdx}
                                 scope="col"
-                                className="px-2 py-2.5 font-bold text-slate-900 sm:px-2.5 dark:text-zinc-100"
+                                className="px-2 py-2 font-bold text-slate-900 dark:text-zinc-100"
                               >
                                 <ChemistryRichText text={header} />
                               </th>
@@ -934,7 +1026,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                               {row.map((cell, cIdx) => (
                                 <td
                                   key={cIdx}
-                                  className={`px-2 py-2.5 align-top leading-relaxed sm:px-2.5 ${
+                                  className={`px-2 py-2 align-top leading-relaxed ${
                                     cIdx === 0
                                       ? "font-semibold text-slate-900 dark:text-zinc-100"
                                       : "text-slate-700 dark:text-zinc-300"

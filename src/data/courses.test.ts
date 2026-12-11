@@ -301,15 +301,15 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
             `Broken ${subj} chapter ${lesson.relatedTheoryPath} in ${lesson.id}`,
           ).toBeDefined();
 
-          if (subj === "biologia") {
+          if (subj === "biologia" || subj === "chemia") {
             expect(
               lesson.coreExplanation?.length ?? 0,
-              `${lesson.id} Biology masterclass requires >= 4 coreExplanation paragraphs`,
+              `${lesson.id} masterclass requires >= 4 coreExplanation paragraphs`,
             ).toBeGreaterThanOrEqual(4);
             const coreLen = (lesson.coreExplanation ?? []).join(" ").trim().length;
             expect(
               coreLen,
-              `${lesson.id} Biology coreExplanation length (${coreLen})`,
+              `${lesson.id} coreExplanation length (${coreLen})`,
             ).toBeGreaterThanOrEqual(1400);
 
             expect(
@@ -353,7 +353,7 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
             ).toBeGreaterThanOrEqual(4);
             expect(
               lesson.ckeTraps?.length ?? 0,
-              `${lesson.id} Biology ckeTraps count`,
+              `${lesson.id} ckeTraps count`,
             ).toBeGreaterThanOrEqual(4);
             for (const rawTrap of lesson.ckeTraps ?? []) {
               const trap = normalizeCkeTrap(rawTrap);
@@ -363,23 +363,45 @@ describe("SportNotes Courses & Flagship Matura Blueprint", () => {
               ).toContain("<strong>");
             }
 
-            const bioDrills = lesson.interactiveDrills ?? [];
+            const masterDrills = lesson.interactiveDrills ?? [];
             expect(
-              bioDrills.length,
-              `${lesson.id} Biology interactiveDrills count`,
+              masterDrills.length,
+              `${lesson.id} interactiveDrills count`,
             ).toBeGreaterThanOrEqual(6);
-            const bioOpen = bioDrills.filter((d) => d.type === "open-rubric");
+            const masterOpen = masterDrills.filter((d) => d.type === "open-rubric");
             expect(
-              bioOpen.length,
-              `${lesson.id} Biology open-rubric drills count`,
+              masterOpen.length,
+              `${lesson.id} open-rubric drills count`,
             ).toBeGreaterThanOrEqual(3);
-            for (const d of bioOpen) {
+            for (const d of masterOpen) {
               if (d.type === "open-rubric") {
                 expect(
                   d.modelAnswer,
                   `${lesson.id}.${d.id} modelAnswer must highlight CKE keywords with <strong>`,
                 ).toContain("<strong>");
               }
+            }
+          }
+
+          if (subj === "chemia") {
+            expect(
+              lesson.estimatedMinutes,
+              `${lesson.id} Chemistry estimatedMinutes`,
+            ).toBeGreaterThanOrEqual(18);
+            expect(
+              lesson.workedExamples,
+              `${lesson.id} missing workedExamples`,
+            ).toBeDefined();
+            expect(
+              lesson.workedExamples!.length,
+              `${lesson.id} workedExamples count`,
+            ).toBeGreaterThanOrEqual(1);
+            for (const ex of lesson.workedExamples!) {
+              expect(ex.title.trim().length, `${lesson.id} workedExample title`).toBeGreaterThan(10);
+              expect(ex.taskPrompt.trim().length, `${lesson.id} workedExample taskPrompt`).toBeGreaterThan(10);
+              expect(ex.givenAndEquation.trim().length, `${lesson.id} workedExample givenAndEquation`).toBeGreaterThan(10);
+              expect(ex.finalAnswer.trim().length, `${lesson.id} workedExample finalAnswer`).toBeGreaterThan(10);
+              expect(ex.steps.length, `${lesson.id} workedExample steps`).toBeGreaterThanOrEqual(3);
             }
           }
 

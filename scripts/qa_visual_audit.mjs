@@ -611,25 +611,106 @@ async function auditChemistryCoursePage(context, label, theme, viewportTag, fail
   const has100Badge = await page.locator("text=100% wymagań CKE").first().isVisible().catch(() => false);
   if (!has100Badge) failures.push(`[${label}] Missing '100% wymagań CKE' badge on Chemistry PR course`);
 
-  // Verify Module 1 Lesson 1 (chem-m1-l1) is 100% FREE & UNLOCKED with KaTeX + traps + audio
+  // Verify Module 1 Lesson 1 (chem-m1-l1) is 100% FREE & UNLOCKED with workedExamples, matrix, methodology, KaTeX, traps & audio
   const chemState = await page.evaluate(() => {
     const panel = document.querySelector("#active-lesson-panel");
     const katexCount = panel?.querySelectorAll(".katex").length ?? 0;
     const katexErrors = panel?.querySelectorAll(".katex-error").length ?? 0;
     const zeroTraps = panel?.querySelectorAll("[data-testid='cke-trap-zero']").length ?? 0;
+    const oneTraps = panel?.querySelectorAll("[data-testid='cke-trap-one']").length ?? 0;
+    const hasWorkedExamples = Boolean(panel?.querySelector("[data-testid='lesson-worked-examples']"));
+    const hasMatrix = Boolean(panel?.querySelector("[data-testid='lesson-comparison-matrix']"));
+    const hasMethodology = Boolean(panel?.querySelector("[data-testid='lesson-methodology-box']"));
     const hasPaywall = Boolean(panel?.querySelector("[data-testid='course-soft-paywall']"));
-    return { katexCount, katexErrors, zeroTraps, hasPaywall };
+    return {
+      katexCount,
+      katexErrors,
+      zeroTraps,
+      oneTraps,
+      hasWorkedExamples,
+      hasMatrix,
+      hasMethodology,
+      hasPaywall,
+    };
   });
-  if (chemState.hasPaywall || chemState.katexCount < 2 || chemState.katexErrors > 0 || chemState.zeroTraps < 2) {
+  if (
+    chemState.hasPaywall ||
+    chemState.katexCount < 6 ||
+    chemState.katexErrors > 0 ||
+    chemState.zeroTraps < 4 ||
+    chemState.oneTraps < 4 ||
+    !chemState.hasWorkedExamples ||
+    !chemState.hasMatrix ||
+    !chemState.hasMethodology
+  ) {
     failures.push(`[${label}] Chemistry Module 1 Lesson 1 state check failed: ${JSON.stringify(chemState)}`);
   }
   await verifyActiveLessonAudioFetch(page, `${label}-audio`, failures);
   await checkCommonPageDefects(page, `${label}-m1l1`, failures);
 
-  await page.locator(".chem-equation-block").first().scrollIntoViewIfNeeded().catch(() => {});
+  await page.locator("[data-testid='lesson-worked-examples']").first().scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(200);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `kursy-chem-worked-${theme}-${viewportTag}.png`),
+    fullPage: false,
+  });
+
+  await page.locator("[data-testid='lesson-comparison-matrix']").first().scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(200);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `kursy-chem-matrix-${theme}-${viewportTag}.png`),
+    fullPage: false,
+  });
+
+  await page.locator("[data-testid='cke-trap-zero']").first().scrollIntoViewIfNeeded().catch(() => {});
   await page.waitForTimeout(200);
   await page.screenshot({
     path: path.join(SCREENSHOT_DIR, `kursy-chem-lesson-${theme}-${viewportTag}.png`),
+    fullPage: false,
+  });
+
+  // Interact with Prawda/Fałsz drill + Open-rubric drill + CKE checklist on unlocked Chemistry Mod 1 Lesson 1
+  const tfTrueBtn = page.locator("[data-testid='drill-tf-true']").first();
+  await tfTrueBtn.scrollIntoViewIfNeeded();
+  await tfTrueBtn.click();
+  await page.waitForTimeout(150);
+
+  const openArea = page.locator("[data-testid='drill-open-textarea']").first();
+  await openArea.scrollIntoViewIfNeeded();
+  await openArea.fill("Osad Cu(OH)2 roztwarza się w kwasie z utworzeniem jonów Cu2+ i wody.");
+  const revealBtn = page.locator("[data-testid='drill-open-reveal']").first();
+  await revealBtn.click();
+  await page.waitForTimeout(180);
+
+  const check0 = page.locator("[data-testid='drill-rubric-check-0']").first();
+  await check0.click();
+  await page.waitForTimeout(150);
+
+  const drillResult = await page.evaluate(() => {
+    const panel = document.querySelector("#active-lesson-panel");
+    const panelText = panel?.innerText || "";
+    const katexErrors = panel?.querySelectorAll(".katex-error").length ?? 0;
+    return {
+      hasTfFeedback: /ocena CKE|Poprawna odpowiedź/i.test(panelText),
+      hasRubricModel: /Wzorzec odpowiedzi CKE/i.test(panelText),
+      hasRubricScore: /Trafione elementy klucza:\s*1\s*\//i.test(panelText),
+      katexErrors,
+    };
+  });
+  if (
+    !drillResult.hasTfFeedback ||
+    !drillResult.hasRubricModel ||
+    !drillResult.hasRubricScore ||
+    drillResult.katexErrors > 0
+  ) {
+    failures.push(`[${label}] Chemistry interactive drill verification failed: ${JSON.stringify(drillResult)}`);
+  }
+
+  await checkCommonPageDefects(page, `${label}-after-drills`, failures);
+  await page.locator("[data-testid='drill-open-reveal']").first().scrollIntoViewIfNeeded().catch(() => {});
+  await page.waitForTimeout(150);
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, `kursy-chem-drills-${theme}-${viewportTag}.png`),
     fullPage: false,
   });
 
