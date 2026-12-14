@@ -42,6 +42,7 @@ import {
   ChemistryRichHtml,
   ChemistryRichText,
 } from "@/components/textbook/ChemicalEquationBlock";
+import { DEFAULT_DISCORD_INVITE_URL } from "@/lib/social";
 
 /**
  * Inside each chapter: NOIR callout box showing official CKE section code,
@@ -1117,7 +1118,7 @@ export function CkeSolvedPdfPageOverlay({
               }`}
             >
               <PenLine className="size-3.5 text-slate-700 dark:text-zinc-300" aria-hidden="true" />
-              Rozwiązany
+              Rozwiązany (BETA)
             </button>
           </div>
         ) : (
@@ -1144,6 +1145,32 @@ export function CkeSolvedPdfPageOverlay({
           )}
         </div>
       </div>
+
+      {/* Solved Overlay BETA Info Banner */}
+      {solvedMode && (
+        <div
+          role="note"
+          data-testid="cke-solved-beta-banner"
+          className="mb-3 flex items-start gap-2 rounded-xl border border-amber-300/80 bg-amber-50/90 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/35 dark:text-amber-100"
+        >
+          <AlertTriangle
+            className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400"
+            aria-hidden="true"
+          />
+          <p>
+            Nakładka z rozwiązaniami jest w wersji BETA (część wzorów i równań jest w trakcie poprawy). Pełny klucz znajdziesz niżej w sekcji „Oficjalny klucz i zasady oceniania CKE”. Wyłapałeś błąd? Zgłoś go na{" "}
+            <a
+              href={DEFAULT_DISCORD_INVITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-2 hover:text-amber-800 dark:hover:text-amber-200"
+            >
+              Discordzie (#opinie-i-poprawki)
+            </a>{" "}
+            i odbierz kod -30%.
+          </p>
+        </div>
+      )}
 
       {/* Main Paper Canvas */}
       <div className="w-full">{renderPaperCanvas(false)}</div>
@@ -1260,7 +1287,7 @@ export function CkeSolvedPdfPageOverlay({
                     }`}
                   >
                     <PenLine className="size-3.5 text-slate-700 dark:text-zinc-300" aria-hidden="true" />
-                    Arkusz rozwiązany
+                    Rozwiązany (BETA)
                   </button>
                 </div>
               )}
@@ -1289,7 +1316,7 @@ export function CkeSolvedPdfPageOverlay({
  */
 export function CkeSolvedPdfSheetViewer({
   sheet,
-  initialSolved = true,
+  initialSolved = false,
   filterTasks,
 }: {
   sheet: CkeExamSheet;
