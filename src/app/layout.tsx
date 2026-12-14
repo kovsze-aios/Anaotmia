@@ -5,7 +5,7 @@ import { AuthProvider } from "@/components/auth/AuthProvider";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://sportnotes.pl";
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://sportnotes.online").replace(/\/$/, "");
 
 const plutoSansLight = localFont({
   src: "../../public/fonts/PlutoSansLight.woff2",

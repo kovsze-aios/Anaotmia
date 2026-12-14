@@ -50,7 +50,8 @@ describe("sitemap", () => {
   });
 
   it("includes each subject landing page, legal pages, and excludes informatyka", () => {
-    expect(urls.some((u) => /\/$/.test(u) || u.endsWith(".pl"))).toBe(true);
+    expect(urls.some((u) => u === "https://sportnotes.online/" || /\/$/.test(u) || u.endsWith(".online"))).toBe(true);
+    expect(urls[0]).toMatch(/^https:\/\/sportnotes\.online\/?$/);
     for (const subject of SUBJECTS) {
       expect(urls.some((u) => u.endsWith(`/theory/${subject}`)), subject).toBe(true);
     }

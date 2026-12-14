@@ -104,9 +104,9 @@ const WELCOME_MESSAGE = [
   "To miejsce dla maturzystów celujących w wynik **90%+ z Biologii PR i Chemii PR** oraz kandydatów na kierunki medyczne, farmację, biotechnologię i AWF.",
   "",
   "**Na start sprawdź darmowe zasoby na platformie:**",
-  "• Pełny **Moduł 1** kursów Biologia PR i Chemia PR: <https://anaotmia.vercel.app/kursy>",
-  "• **20 arkuszy CKE 1:1** (Formuła 2015 i 2023) z kluczem i linkami do podręcznika: <https://anaotmia.vercel.app/matura>",
-  "• **Atlas Anatomiczny 3D** i darmowy podręcznik OER: <https://anaotmia.vercel.app/atlas>",
+  "• Pełny **Moduł 1** kursów Biologia PR i Chemia PR: <https://sportnotes.online/kursy>",
+  "• **20 arkuszy CKE 1:1** (Formuła 2015 i 2023) z kluczem i linkami do podręcznika: <https://sportnotes.online/matura>",
+  "• **Atlas Anatomiczny 3D** i darmowy podręcznik OER: <https://sportnotes.online/atlas>",
   "",
   "**Zasady kanałów:**",
   "1. Wrzucając pytanie do zadania CKE, napisz swój tok rozumowania — dzięki temu od razu znajdziemy brakujące ogniwo (*Przyczyna → Mechanizm → Skutek*).",
@@ -153,7 +153,7 @@ async function discordRequest(method, endpoint, body, attempt = 0) {
     headers: {
       Authorization: `Bot ${botToken}`,
       "Content-Type": "application/json",
-      "User-Agent": "SportNotesSetupBot (https://anaotmia.vercel.app, 1.0)",
+      "User-Agent": "SportNotesSetupBot (https://sportnotes.online, 1.0)",
     },
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });

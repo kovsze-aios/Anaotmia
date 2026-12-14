@@ -55,7 +55,7 @@ export function resolveVideoEmbed(
   }
 
   try {
-    const url = new URL(trimmed, "https://sportnotes.pl");
+    const url = new URL(trimmed, "https://sportnotes.online");
     const host = url.hostname.toLowerCase().replace(/^www\./, "");
 
     if (host === "youtu.be") {
