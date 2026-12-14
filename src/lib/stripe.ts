@@ -79,9 +79,6 @@ export async function createStripeCheckoutSession(params: {
   form.set("mode", "payment");
   form.set("locale", "pl");
   form.set("customer_email", params.studentEmail);
-  form.set("payment_method_types[0]", "blik");
-  form.set("payment_method_types[1]", "p24");
-  form.set("payment_method_types[2]", "card");
   form.set("line_items[0][quantity]", "1");
   form.set("line_items[0][price_data][currency]", "pln");
   form.set(

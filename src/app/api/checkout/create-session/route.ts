@@ -171,7 +171,7 @@ export async function POST(req: Request) {
       supportEmail: process.env.SUPPORT_EMAIL?.trim() || "kontakt@sportnotes.pl",
       discordInviteUrl: process.env.DISCORD_INVITE_URL?.trim() || null,
       message:
-        "Płatności automatyczne BLIK/Przelewy24 są w trakcie aktywacji bramki. Napisz na nasz e-mail lub Discorda, aby odebrać dostęp od ręki.",
+        "Płatności automatyczne BLIK, Apple Pay, Google Pay i Karta są w trakcie aktywacji bramki. Napisz na nasz e-mail lub Discorda, aby odebrać dostęp od ręki.",
     },
     { status: 200 },
   );

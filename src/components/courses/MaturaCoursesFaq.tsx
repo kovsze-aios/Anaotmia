@@ -29,7 +29,7 @@ export const MATURA_COURSES_FAQ_ITEMS: MaturaFaqItem[] = [
     question:
       "Czy płatność za pełny kurs / pakiet Bio+Chem 249 zł to jednorazowy zakup czy abonament?",
     answer:
-      "To wyłącznie jednorazowy zakup bez żadnej subskrypcji i bez automatycznego odnawiania opłat. Płacisz raz (BLIK, Przelewy24 lub karta przez Stripe) — 159 zł za pojedynczy kurs lub 249 zł za kompletny Pakiet Biologia PR + Chemia PR (oszczędzasz 69 zł) — i korzystasz ze wszystkich 10 modułów bez ukrytych kosztów.",
+      "To wyłącznie jednorazowy zakup bez żadnej subskrypcji i bez automatycznego odnawiania opłat. Płacisz raz (BLIK, Apple Pay, Google Pay lub karta przez Stripe) — 159 zł za pojedynczy kurs lub 249 zł za kompletny Pakiet Biologia PR + Chemia PR (oszczędzasz 69 zł) — i korzystasz ze wszystkich 10 modułów bez ukrytych kosztów.",
   },
   {
     id: "discord-webinary",
@@ -41,7 +41,7 @@ export const MATURA_COURSES_FAQ_ITEMS: MaturaFaqItem[] = [
     id: "czas-odblokowania",
     question: "Jak szybko odblokowuje się dostęp po płatności?",
     answer:
-      "Dostęp odblokowuje się automatycznie natychmiast po zatwierdzeniu płatności (zwykle w kilka sekund po BLIK-u lub Przelewach24). Wystarczy wrócić na stronę kursu lub odświeżyć panel Moje konto — wszystkie 10 modułów każdego wykupionego przedmiotu staje się od razu aktywne. Możesz też wygenerować gotowy link do płatności dla rodzica.",
+      "Dostęp odblokowuje się automatycznie natychmiast po zatwierdzeniu płatności (zwykle w kilka sekund po płatności BLIK, Apple Pay, Google Pay lub kartą). Wystarczy wrócić na stronę kursu lub odświeżyć panel Moje konto — wszystkie 10 modułów każdego wykupionego przedmiotu staje się od razu aktywne. Możesz też wygenerować gotowy link do płatności dla rodzica.",
   },
   {
     id: "nauka-na-telefonie",

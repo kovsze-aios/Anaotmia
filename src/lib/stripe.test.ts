@@ -1,5 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { SPORTNOTES_PRODUCTS } from "./pricing";
 import {
+  createStripeCheckoutSession,
   signStripeWebhookPayload,
   verifyStripeWebhookSignature,
 } from "./stripe";
@@ -63,5 +65,54 @@ describe("Stripe webhook HMAC-SHA256 verification", () => {
         toleranceSeconds: 300,
       }),
     ).toBe(false);
+  });
+});
+
+describe("Stripe Checkout Session creation", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("omits payment_method_types and automatic_payment_methods so Live Dashboard methods apply", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: async () =>
+        JSON.stringify({
+          id: "cs_live_test_123",
+          url: "https://checkout.stripe.com/c/pay/cs_live_test_123",
+        }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const session = await createStripeCheckoutSession({
+      stripeSecretKey: "sk_test_dummy",
+      product: SPORTNOTES_PRODUCTS["pakiet-biologia-chemia"],
+      userId: "user_123",
+      studentEmail: "uczen@sportnotes.online",
+      origin: "https://sportnotes.online/",
+    });
+
+    expect(session).toEqual({
+      id: "cs_live_test_123",
+      url: "https://checkout.stripe.com/c/pay/cs_live_test_123",
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe("https://api.stripe.com/v1/checkout/sessions");
+    expect(init.method).toBe("POST");
+
+    const params = new URLSearchParams(String(init.body));
+    expect(params.get("mode")).toBe("payment");
+    expect(params.get("locale")).toBe("pl");
+    expect(params.get("customer_email")).toBe("uczen@sportnotes.online");
+    expect(params.get("line_items[0][price_data][currency]")).toBe("pln");
+    expect(params.get("line_items[0][price_data][unit_amount]")).toBe("24900");
+
+    for (const key of params.keys()) {
+      expect(key.startsWith("payment_method_types")).toBe(false);
+      expect(key.startsWith("automatic_payment_methods")).toBe(false);
+    }
   });
 });

@@ -39,7 +39,7 @@ export const SPORTNOTES_PRODUCTS: Record<ProductSlug, SportNotesProduct> = {
       "20 modułów i 80 pełnych lekcji (Biologia PR + Chemia PR — 100% wymagań CKE)",
       "Ponad 160 pułapek CKE (0 pkt vs 1 pkt), interaktywne treningi z kluczem i 80 nagrań audio",
       "Dostęp do prywatnego kanału #strefa-kursantow na Discordzie Matura 90%+",
-      "Płatność jednorazowa (BLIK / Przelewy24 / Karta) — zero abonamentu",
+      "Płatność jednorazowa (BLIK, Apple Pay, Google Pay i Karta) — zero abonamentu",
     ],
   },
   "matura-biologia-rozszerzona": {

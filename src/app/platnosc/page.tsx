@@ -6,7 +6,7 @@ import { CheckoutPageView } from "@/components/checkout/CheckoutPageView";
 export const metadata: Metadata = {
   title: "Zamówienie dostępu do kursu",
   description:
-    "Jednorazowe odblokowanie kursów Matura z Biologii PR i Matura z Chemii PR (BLIK, Przelewy24, karta).",
+    "Jednorazowe odblokowanie kursów Matura z Biologii PR i Matura z Chemii PR (BLIK, Apple Pay, Google Pay i Karta).",
 };
 
 export default async function PlatnoscPage({

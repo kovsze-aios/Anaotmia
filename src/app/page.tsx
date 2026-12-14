@@ -5,16 +5,11 @@ import { Footer } from "@/components/Footer";
 import { AtlasStage } from "@/components/atlas/AtlasStage";
 import { getSidebarNavigation } from "@/server";
 
-// Route metadata is rendered on the server and cannot follow the client-side
-// language switcher without giving up static generation, so it is written in
-// English — the primary language, and what crawlers index.
 export const metadata: Metadata = {
-  // Brand spelled out rather than left to the root template: `title.template`
-  // applies to child route segments only, and this page shares the root
-  // layout's segment — so the template would never reach it.
-  title: "3D Atlas — Interactive human anatomy | SportNotes",
+  title:
+    "SportNotes — Kursy maturalne (Biologia i Chemia PR), arkusze CKE i Atlas 3D",
   description:
-    "Interactive 3D anatomy atlas: 2,234 structures across 15 systems. Rotate, explode and explore a model of the human body, then move on to the textbook.",
+    "Zacznij za darmo: Moduł 1, 20 rozwiązanych arkuszy CKE (Formuła 2015 i 2023) oraz interaktywny Atlas Anatomii 3D na sportnotes.online.",
 };
 
 export default function Home() {

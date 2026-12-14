@@ -485,7 +485,7 @@ export function CoursesCatalogView() {
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-medium">
                     <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                    Płatność jednorazowa BLIK / P24 / Karta
+                    Płatność jednorazowa BLIK, Apple Pay, Google Pay i Karta
                   </span>
                 </div>
               </div>

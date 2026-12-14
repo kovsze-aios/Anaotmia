@@ -104,8 +104,8 @@ export default function RegulaminPage() {
               </h2>
               <p className="mt-2">
                 Płatności obsługiwane są w złotych polskich (PLN) za
-                pośrednictwem operatora Stripe (BLIK, Przelewy24, karta
-                płatnicza). Zakup może zostać opłacony zarówno przez ucznia, jak
+                pośrednictwem operatora Stripe (BLIK, Apple Pay, Google Pay i
+                karta płatnicza). Zakup może zostać opłacony zarówno przez ucznia, jak
                 i przez rodzica/opiekuna po podaniu adresu e-mail przypisanego do
                 konta ucznia. Odblokowanie treści cyfrowych następuje
                 automatycznie niezwłocznie po potwierdzeniu płatności przez

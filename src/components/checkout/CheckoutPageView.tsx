@@ -158,7 +158,7 @@ export function CheckoutPageView({
         setManualPendingInfo({
           message:
             data.message ||
-            "Płatności automatyczne BLIK/Przelewy24 są w trakcie aktywacji bramki. Napisz na nasz e-mail lub Discorda, aby odebrać dostęp od ręki.",
+            "Płatności automatyczne BLIK, Apple Pay, Google Pay i Karta są w trakcie aktywacji bramki. Napisz na nasz e-mail lub Discorda, aby odebrać dostęp od ręki.",
           supportEmail: data.supportEmail || "kontakt@sportnotes.pl",
           discordInviteUrl: data.discordInviteUrl ?? null,
         });
@@ -476,7 +476,7 @@ export function CheckoutPageView({
                 <span>
                   {submitting
                     ? "Przygotowywanie płatności..."
-                    : `Przejdź do płatności (BLIK / P24 / Karta) — ${product.pricePln} zł`}
+                    : `Przejdź do płatności (BLIK, Apple Pay, Google Pay i Karta) — ${product.pricePln} zł`}
                 </span>
               </button>
 

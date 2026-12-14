@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { I18nProvider } from "@/i18n";
 import { AuthProvider } from "@/components/auth/AuthProvider";
+import { TIME_BASED_THEME_INIT_SCRIPT } from "@/lib/theme";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
@@ -46,24 +47,30 @@ export const metadata: Metadata = {
   // subject and the brand is appended once, here. Pages that set no title of
   // their own fall back to `default`.
   title: {
-    default: "SportNotes",
+    default:
+      "SportNotes — Kursy maturalne (Biologia i Chemia PR), arkusze CKE i Atlas 3D",
     template: "%s | SportNotes",
   },
   applicationName: "SportNotes",
   description:
-    "Inteligentny podręcznik i baza wiedzy medycznej. Anatomia, interaktywny atlas 3D i system Active Recall.",
+    "Zacznij za darmo: Moduł 1, 20 rozwiązanych arkuszy CKE (Formuła 2015 i 2023) oraz interaktywny Atlas Anatomii 3D na sportnotes.online.",
   metadataBase: new URL(SITE_URL),
-  icons: {
-    icon: [
-      { url: "/seo/favicon.ico" },
-      { url: "/seo/favicon.svg", type: "image/svg+xml" },
-    ],
-  },
   openGraph: {
     siteName: "SportNotes",
     url: SITE_URL,
     type: "website",
-    images: "/seo/og-image",
+    locale: "pl_PL",
+    title:
+      "SportNotes — Kursy maturalne (Biologia i Chemia PR), arkusze CKE i Atlas 3D",
+    description:
+      "Zacznij za darmo: Moduł 1, 20 rozwiązanych arkuszy CKE (Formuła 2015 i 2023) oraz interaktywny Atlas Anatomii 3D na sportnotes.online.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "SportNotes — Kursy maturalne (Biologia i Chemia PR), arkusze CKE i Atlas 3D",
+    description:
+      "Zacznij za darmo: Moduł 1, 20 rozwiązanych arkuszy CKE (Formuła 2015 i 2023) oraz interaktywny Atlas Anatomii 3D na sportnotes.online.",
   },
 };
 
@@ -73,10 +80,6 @@ export const viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
-
-// Applies the persisted theme before first paint, so there is no flash of the
-// wrong theme and dark-mode users don't get a light flash on reload.
-const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})();`;
 
 // Corrects `<html lang>` before paint if the visitor picked another language,
 // defaulting to Polish (`pl`).
@@ -102,7 +105,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: TIME_BASED_THEME_INIT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: localeInitScript }} />
         <I18nProvider>
           <AuthProvider>{children}</AuthProvider>

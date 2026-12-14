@@ -4,7 +4,7 @@ export function Recommendations() {
       <div className="recommendations">
         <h2 className="text-center">
           Over 7,166,018 medical students and professionals all over the world
-          have used Kenhub to learn anatomy.
+          have used SportNotes-style active recall to master anatomy.
         </h2>
       </div>
 
@@ -23,7 +23,7 @@ export function Recommendations() {
           <div className="recommendation">
             <div className="recommendation-quote">
               “People do not like the memorization aspect of learning, but
-              anatomy requires it. Kenhub&apos;s trainer allows you to{" "}
+              anatomy requires it. SportNotes&apos;s trainer allows you to{" "}
               <strong>repeat structures</strong> over and over so you{" "}
               <strong>absorb them like a sponge</strong>.”
             </div>

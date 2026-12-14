@@ -100,7 +100,7 @@ export function Benefits() {
         <div className="image relative" style={{ minHeight: "236px", minWidth: "382px" }}>
           <Image
             src="/images/home_devices.webp"
-            alt="Kenhub on multiple devices"
+            alt="SportNotes na różnych urządzeniach"
             fill
             style={{ objectFit: "contain" }}
             sizes="(max-width: 768px) 100vw, 382px"

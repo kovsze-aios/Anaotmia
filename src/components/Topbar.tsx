@@ -11,6 +11,7 @@ import type { SidebarNavigation } from "@/server/models";
 import { useI18n } from "@/i18n";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useAuth } from "./auth/auth-context";
+import { BrandLogo } from "./BrandLogo";
 
 export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -45,8 +46,12 @@ export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
               the rule in globals.css. A Tailwind `max-sm:hidden` cannot do it:
               utilities live in a cascade layer and lose to the unlayered
               `.l-topbar-container .logo` rule regardless of specificity. */}
-          <Link href="/" className="logo focus-ring rounded-sm">
-            <span className="logo-text">{t.nav.brand}</span>
+          <Link
+            href="/"
+            className="logo focus-ring rounded-sm"
+            aria-label="SportNotes — Strona główna"
+          >
+            <BrandLogo size={30} />
           </Link>
 
           <nav className="topbar-nav" aria-label={t.topbar.mainNav}>

@@ -5,9 +5,9 @@ import { CoursesCatalogView } from "@/components/courses/CoursesCatalogView";
 import { getSidebarNavigation } from "@/server";
 
 export const metadata: Metadata = {
-  title: "Kursy i Szkolenia — Anatomia, Fizjologia, Biochemia Sportu i Matura CKE",
+  title: "Kursy maturalne (Biologia i Chemia PR) — 100% CKE i audio MP3",
   description:
-    "Ustrukturyzowane kursy w ekosystemie SportNotes z lektorem Zofia, interaktywnymi rycinami oraz bezpłatnym dostępem do bazy akademickiej i arkuszy CKE.",
+    "Zacznij za darmo: Moduł 1 z Biologii PR i Chemii PR, 80 lekcji Masterclass z zadaniami otwartymi CKE, pułapkami 0 vs 1 pkt i nagraniami audio Zofii.",
   openGraph: {
     siteName: "SportNotes",
   },

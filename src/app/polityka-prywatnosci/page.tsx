@@ -94,8 +94,8 @@ export default function PolitykaPrywatnosciPage() {
                 3. Obsługa płatności (Stripe) i bezpieczeństwo
               </h2>
               <p className="mt-2">
-                Dane płatnicze (numer karty, autoryzacja BLIK czy przelew
-                Przelewy24) są przetwarzane bezpośrednio przez operatora Stripe w
+                Dane płatnicze (numer karty, autoryzacja BLIK, Apple Pay lub
+                Google Pay) są przetwarzane bezpośrednio przez operatora Stripe w
                 szyfrowanym oknie płatności — SportNotes nigdy nie gromadzi ani
                 nie przechowuje danych kart płatniczych. Po zaksięgowaniu wpłaty
                 otrzymujemy jedynie identyfikator sesji oraz potwierdzenie
