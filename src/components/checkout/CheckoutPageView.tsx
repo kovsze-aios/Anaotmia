@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -13,6 +13,8 @@ import {
   Share2,
   ShieldCheck,
   Sparkles,
+  Tag,
+  X,
 } from "lucide-react";
 import { Topbar } from "@/components/Topbar";
 import { Footer } from "@/components/Footer";
@@ -20,21 +22,31 @@ import type { SidebarNavigation } from "@/server/models";
 import { useAuth } from "@/components/auth/auth-context";
 import {
   buildParentPaymentUrl,
+  formatPlnFromGrosze,
   getProductBySlug,
   SPORTNOTES_PRODUCTS,
   type ProductSlug,
 } from "@/lib/pricing";
+
+interface AppliedPromoState {
+  code: string;
+  discountPercent: number;
+  originalAmountGrosze: number;
+  finalAmountGrosze: number;
+}
 
 export function CheckoutPageView({
   navigation,
   initialProductSlug,
   initialBuyerEmail,
   wasCanceled,
+  initialPromoCode = "",
 }: {
   navigation: SidebarNavigation;
   initialProductSlug: ProductSlug;
   initialBuyerEmail: string;
   wasCanceled: boolean;
+  initialPromoCode?: string;
 }) {
   const { user, openAuthModal, showToast } = useAuth();
   const [selectedSlug, setSelectedSlug] =
@@ -43,6 +55,10 @@ export function CheckoutPageView({
   const [overrideEmail, setOverrideEmail] = useState(
     Boolean(initialBuyerEmail),
   );
+  const [promoInput, setPromoInput] = useState(initialPromoCode);
+  const [appliedPromo, setAppliedPromo] = useState<AppliedPromoState | null>(null);
+  const [promoLoading, setPromoLoading] = useState(false);
+  const [promoError, setPromoError] = useState<string | null>(null);
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -53,7 +69,9 @@ export function CheckoutPageView({
   } | null>(null);
 
   const emailId = useId();
+  const promoId = useId();
   const consentId = useId();
+  const autoValidatedPromoRef = useRef(false);
 
   useEffect(() => {
     if (!initialBuyerEmail && user?.email && !overrideEmail) {
@@ -68,6 +86,81 @@ export function CheckoutPageView({
   const effectiveEmail =
     (overrideEmail || !user ? buyerEmail : user.email).trim().toLowerCase();
 
+  const validatePromoCode = useCallback(
+    async (rawCode: string, targetPlan: ProductSlug) => {
+      const normalized = rawCode.trim().toUpperCase();
+      if (!normalized) {
+        setPromoError("Wpisz kod rabatowy przed zastosowaniem.");
+        setAppliedPromo(null);
+        return;
+      }
+
+      setPromoLoading(true);
+      setPromoError(null);
+      try {
+        const res = await fetch("/api/checkout/validate-promo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: normalized, planId: targetPlan }),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          valid?: boolean;
+          code?: string;
+          discountPercent?: number;
+          originalAmountGrosze?: number;
+          finalAmountGrosze?: number;
+          message?: string;
+        };
+
+        if (!res.ok || !data.valid || !data.code || typeof data.finalAmountGrosze !== "number") {
+          setAppliedPromo(null);
+          setPromoError(data.message || "Nieprawidłowy lub nieaktywny kod rabatowy");
+          return;
+        }
+
+        setPromoInput(data.code);
+        setAppliedPromo({
+          code: data.code,
+          discountPercent: data.discountPercent ?? 0,
+          originalAmountGrosze:
+            data.originalAmountGrosze ?? product.unitAmountGrosze,
+          finalAmountGrosze: data.finalAmountGrosze,
+        });
+      } catch {
+        setPromoError("Nie udało się sprawdzić kodu rabatowego. Spróbuj ponownie.");
+      } finally {
+        setPromoLoading(false);
+      }
+    },
+    [product.unitAmountGrosze],
+  );
+
+  useEffect(() => {
+    if (initialPromoCode && !autoValidatedPromoRef.current) {
+      autoValidatedPromoRef.current = true;
+      void validatePromoCode(initialPromoCode, initialProductSlug);
+    }
+  }, [initialPromoCode, initialProductSlug, validatePromoCode]);
+
+  async function handleSelectProduct(nextSlug: ProductSlug) {
+    setSelectedSlug(nextSlug);
+    setError(null);
+    setManualPendingInfo(null);
+    if (appliedPromo) {
+      await validatePromoCode(appliedPromo.code, nextSlug);
+    }
+  }
+
+  function handleRemovePromo() {
+    setAppliedPromo(null);
+    setPromoInput("");
+    setPromoError(null);
+  }
+
+  const finalPriceLabel = appliedPromo
+    ? formatPlnFromGrosze(appliedPromo.finalAmountGrosze)
+    : `${product.pricePln} zł`;
+
   async function handleCopyParentLink() {
     if (!effectiveEmail && !user) {
       openAuthModal({ tab: "register" });
@@ -81,6 +174,7 @@ export function CheckoutPageView({
       window.location.origin,
       selectedSlug,
       effectiveEmail,
+      appliedPromo?.code,
     );
     try {
       if (navigator.clipboard?.writeText) {
@@ -131,6 +225,7 @@ export function CheckoutPageView({
           productSlug: selectedSlug,
           buyerEmail: overrideEmail || !user ? effectiveEmail : undefined,
           consentDigitalContent: consent,
+          promoCode: appliedPromo?.code,
         }),
       });
 
@@ -226,11 +321,7 @@ export function CheckoutPageView({
                   key={item.slug}
                   type="button"
                   data-testid={`checkout-select-${item.slug}`}
-                  onClick={() => {
-                    setSelectedSlug(item.slug);
-                    setError(null);
-                    setManualPendingInfo(null);
-                  }}
+                  onClick={() => void handleSelectProduct(item.slug)}
                   className={`focus-ring flex flex-col items-start rounded-xl border p-3.5 text-left transition-colors ${
                     active
                       ? "border-emerald-600 bg-emerald-50/70 text-slate-950 dark:border-emerald-500 dark:bg-emerald-950/30 dark:text-zinc-50"
@@ -276,17 +367,34 @@ export function CheckoutPageView({
                   {product.subtitle}
                 </p>
               </div>
-              <div className="flex shrink-0 items-baseline gap-2">
+              <div className="flex shrink-0 flex-wrap items-baseline gap-2">
                 <span
                   data-testid="checkout-price"
                   className="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-zinc-50"
                 >
-                  {product.pricePln} zł
+                  {finalPriceLabel}
                 </span>
-                {product.compareAtPricePln && (
-                  <span className="text-sm font-medium text-slate-400 line-through">
-                    {product.compareAtPricePln} zł
-                  </span>
+                {appliedPromo ? (
+                  <>
+                    <span
+                      data-testid="checkout-original-price"
+                      className="text-sm font-medium text-slate-400 line-through"
+                    >
+                      {formatPlnFromGrosze(appliedPromo.originalAmountGrosze)}
+                    </span>
+                    <span
+                      data-testid="checkout-discount-badge"
+                      className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white dark:bg-emerald-500 dark:text-zinc-950"
+                    >
+                      -{appliedPromo.discountPercent}%
+                    </span>
+                  </>
+                ) : (
+                  product.compareAtPricePln && (
+                    <span className="text-sm font-medium text-slate-400 line-through">
+                      {product.compareAtPricePln} zł
+                    </span>
+                  )
                 )}
               </div>
             </div>
@@ -303,7 +411,7 @@ export function CheckoutPageView({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setSelectedSlug("pakiet-biologia-chemia")}
+                  onClick={() => void handleSelectProduct("pakiet-biologia-chemia")}
                   className="focus-ring rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-bold text-white hover:bg-emerald-700"
                 >
                   Zamień na Pakiet 249 zł
@@ -381,6 +489,95 @@ export function CheckoutPageView({
                       </div>
                     )}
                   </div>
+                )}
+              </div>
+
+              {/* Promo Code Box */}
+              <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-zinc-800 dark:bg-[#121215]">
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor={promoId}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-zinc-200"
+                  >
+                    <Tag className="size-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                    <span>Masz kod rabatowy?</span>
+                  </label>
+                  {appliedPromo && (
+                    <span className="rounded-full border border-emerald-500/40 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                      -{appliedPromo.discountPercent}% aktywny
+                    </span>
+                  )}
+                </div>
+
+                <div className="mt-2 flex gap-2">
+                  <input
+                    id={promoId}
+                    type="text"
+                    value={promoInput}
+                    disabled={Boolean(appliedPromo) || promoLoading}
+                    onChange={(e) => {
+                      setPromoInput(e.target.value.toUpperCase());
+                      if (promoError) setPromoError(null);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !appliedPromo) {
+                        e.preventDefault();
+                        void validatePromoCode(promoInput, selectedSlug);
+                      }
+                    }}
+                    placeholder="np. START20"
+                    data-testid="checkout-promo-input"
+                    className="focus-ring min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-mono uppercase text-slate-900 placeholder:normal-case placeholder:font-sans placeholder:text-slate-400 disabled:opacity-75 dark:border-zinc-700 dark:bg-[#09090B] dark:text-zinc-100 dark:placeholder:text-zinc-500"
+                  />
+                  {appliedPromo ? (
+                    <button
+                      type="button"
+                      onClick={handleRemovePromo}
+                      data-testid="checkout-promo-remove-btn"
+                      className="focus-ring inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-zinc-700 dark:bg-[#09090B] dark:text-zinc-200 dark:hover:bg-zinc-800"
+                    >
+                      <X className="size-3.5" aria-hidden="true" />
+                      <span>Usuń</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={promoLoading || !promoInput.trim()}
+                      onClick={() => void validatePromoCode(promoInput, selectedSlug)}
+                      data-testid="checkout-promo-apply-btn"
+                      className="focus-ring inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl border border-emerald-600 bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50 dark:border-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
+                    >
+                      {promoLoading ? (
+                        <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                      ) : (
+                        "Zastosuj"
+                      )}
+                    </button>
+                  )}
+                </div>
+
+                {appliedPromo && (
+                  <p
+                    data-testid="checkout-promo-success"
+                    className="mt-2 flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400"
+                  >
+                    <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      Zastosowano kod <strong>{appliedPromo.code}</strong> (-
+                      {appliedPromo.discountPercent}%) — nowa cena: {finalPriceLabel}.
+                    </span>
+                  </p>
+                )}
+
+                {promoError && (
+                  <p
+                    role="alert"
+                    data-testid="checkout-promo-error"
+                    className="mt-2 flex items-center gap-1.5 text-xs font-medium text-red-700 dark:text-red-400"
+                  >
+                    <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{promoError}</span>
+                  </p>
                 )}
               </div>
 
@@ -476,7 +673,7 @@ export function CheckoutPageView({
                 <span>
                   {submitting
                     ? "Przygotowywanie płatności..."
-                    : `Przejdź do płatności (BLIK, Apple Pay, Google Pay i Karta) — ${product.pricePln} zł`}
+                    : `Przejdź do płatności (BLIK, Apple Pay, Google Pay i Karta) — ${finalPriceLabel}`}
                 </span>
               </button>
 

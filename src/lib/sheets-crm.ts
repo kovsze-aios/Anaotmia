@@ -50,6 +50,27 @@ export interface GrantPurchaseResult {
   activeCourses: string[];
 }
 
+export interface RawPromoCodeRecord {
+  kod: string;
+  znizka_procent: unknown;
+  max_uzyc: unknown;
+  uzyto: unknown;
+  aktywny: unknown;
+  dla_kogo?: string;
+  utworzono?: string;
+}
+
+export type GetPromoCodeResult =
+  | { ok: true; found: true; promo: RawPromoCodeRecord }
+  | { ok: true; found: false };
+
+export interface IncrementPromoCodeResult {
+  ok: true;
+  updated: boolean;
+  code: string;
+  uzyto?: number;
+}
+
 export class SheetsCrmError extends Error {
   readonly statusCode: number;
 
@@ -103,7 +124,20 @@ interface DevCrmStore {
   interests: DevCrmInterestRecord[];
   newsletter: DevCrmNewsletterRecord[];
   transactions: DevCrmTransactionRecord[];
+  promoCodes: RawPromoCodeRecord[];
 }
+
+const DEFAULT_DEV_PROMO_CODES: RawPromoCodeRecord[] = [
+  {
+    kod: "START20",
+    znizka_procent: 20,
+    max_uzyc: 5,
+    uzyto: 0,
+    aktywny: "TAK",
+    dla_kogo: "Pula startowa Discord",
+    utworzono: "2026-12-14",
+  },
+];
 
 const DEV_CRM_STORE_PATH = path.join(process.cwd(), ".tmp-dev-crm.json");
 
@@ -152,9 +186,18 @@ async function readDevStore(): Promise<DevCrmStore> {
       interests: Array.isArray(parsed.interests) ? parsed.interests : [],
       newsletter: Array.isArray(parsed.newsletter) ? parsed.newsletter : [],
       transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+      promoCodes: Array.isArray(parsed.promoCodes)
+        ? parsed.promoCodes
+        : DEFAULT_DEV_PROMO_CODES.map((row) => ({ ...row })),
     };
   } catch {
-    return { users: [], interests: [], newsletter: [], transactions: [] };
+    return {
+      users: [],
+      interests: [],
+      newsletter: [],
+      transactions: [],
+      promoCodes: DEFAULT_DEV_PROMO_CODES.map((row) => ({ ...row })),
+    };
   }
 }
 
@@ -700,5 +743,120 @@ export async function grantPurchase(input: {
     alreadyProcessed: Boolean(data.alreadyProcessed),
     unlockedCourses: unlocked.length > 0 ? unlocked : defaultUnlocked,
     activeCourses: active,
+  };
+}
+
+function normalizePromoCodeKey(code: string): string {
+  return code.trim().toUpperCase();
+}
+
+export async function getPromoCode(
+  codeInput: string,
+): Promise<GetPromoCodeResult> {
+  const code = normalizePromoCodeKey(codeInput);
+  if (!code) {
+    return { ok: true, found: false };
+  }
+
+  if (!shouldUseLiveSheets()) {
+    return withDevStoreLock(async () => {
+      const store = await readDevStore();
+      const found = store.promoCodes.find(
+        (row) => normalizePromoCodeKey(String(row.kod ?? "")) === code,
+      );
+      if (!found) {
+        return { ok: true, found: false };
+      }
+      return { ok: true, found: true, promo: { ...found } };
+    });
+  }
+
+  const data = await callAppsScript({
+    action: "get_promo_code",
+    code,
+  });
+
+  if (data.ok === false) {
+    throw new SheetsCrmError(
+      typeof data.error === "string"
+        ? data.error
+        : "Nie udało się zweryfikować kodu rabatowego.",
+      502,
+    );
+  }
+
+  if (!data.found || !data.promo || typeof data.promo !== "object") {
+    return { ok: true, found: false };
+  }
+
+  const rawPromo = data.promo as Record<string, unknown>;
+  return {
+    ok: true,
+    found: true,
+    promo: {
+      kod: normalizePromoCodeKey(String(rawPromo.kod ?? code)),
+      znizka_procent: rawPromo.znizka_procent,
+      max_uzyc: rawPromo.max_uzyc,
+      uzyto: rawPromo.uzyto,
+      aktywny: rawPromo.aktywny,
+      dla_kogo:
+        typeof rawPromo.dla_kogo === "string" ? rawPromo.dla_kogo : undefined,
+      utworzono:
+        typeof rawPromo.utworzono === "string" ? rawPromo.utworzono : undefined,
+    },
+  };
+}
+
+export async function incrementPromoCodeUsage(
+  codeInput: string,
+): Promise<IncrementPromoCodeResult> {
+  const code = normalizePromoCodeKey(codeInput);
+  if (!code) {
+    return { ok: true, updated: false, code: "" };
+  }
+
+  if (!shouldUseLiveSheets()) {
+    return withDevStoreLock(async () => {
+      const store = await readDevStore();
+      const idx = store.promoCodes.findIndex(
+        (row) => normalizePromoCodeKey(String(row.kod ?? "")) === code,
+      );
+      if (idx < 0) {
+        return { ok: true, updated: false, code };
+      }
+      const current = Number(store.promoCodes[idx].uzyto) || 0;
+      const next = current + 1;
+      store.promoCodes[idx] = {
+        ...store.promoCodes[idx],
+        uzyto: next,
+      };
+      await writeDevStore(store);
+      return { ok: true, updated: true, code, uzyto: next };
+    });
+  }
+
+  const data = await callAppsScript({
+    action: "increment_promo_code",
+    code,
+  });
+
+  if (data.ok === false) {
+    throw new SheetsCrmError(
+      typeof data.error === "string"
+        ? data.error
+        : "Nie udało się zaktualizować licznika użyć kodu rabatowego.",
+      502,
+    );
+  }
+
+  const uzytoNum =
+    typeof data.uzyto === "number" && Number.isFinite(data.uzyto)
+      ? data.uzyto
+      : undefined;
+  return {
+    ok: true,
+    updated: Boolean(data.updated),
+    code: normalizePromoCodeKey(String(data.code ?? code)),
+    uzyto: uzytoNum,
   };
 }

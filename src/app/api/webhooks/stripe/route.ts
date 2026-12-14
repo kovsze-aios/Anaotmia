@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { getProductBySlug } from "@/lib/pricing";
-import { grantPurchase, SheetsCrmError } from "@/lib/sheets-crm";
+import {
+  grantPurchase,
+  incrementPromoCodeUsage,
+  SheetsCrmError,
+} from "@/lib/sheets-crm";
 import { verifyStripeWebhookSignature } from "@/lib/stripe";
 
 export const runtime = "nodejs";
@@ -78,7 +82,7 @@ export async function POST(req: Request) {
       const kwotaPln =
         typeof sessionObj?.amount_total === "number" &&
         Number.isFinite(sessionObj.amount_total)
-          ? Math.round(sessionObj.amount_total / 100)
+          ? Math.round(sessionObj.amount_total) / 100
           : product.pricePln;
       const metodaPlatnosci =
         Array.isArray(sessionObj?.payment_method_types) &&
@@ -87,7 +91,7 @@ export async function POST(req: Request) {
           : "stripe";
 
       try {
-        await grantPurchase({
+        const grantResult = await grantPurchase({
           user_id: userId,
           email,
           product_slug: product.slug,
@@ -95,6 +99,20 @@ export async function POST(req: Request) {
           metoda_platnosci: metodaPlatnosci,
           stripe_session_id: stripeSessionId,
         });
+
+        const promoCode = String(metadata.promoCode ?? "")
+          .trim()
+          .toUpperCase();
+        if (!grantResult.alreadyProcessed && promoCode) {
+          try {
+            await incrementPromoCodeUsage(promoCode);
+          } catch (promoErr) {
+            console.error(
+              "Nie udało się zaktualizować licznika kodu rabatowego po płatności:",
+              promoErr,
+            );
+          }
+        }
       } catch (err) {
         if (err instanceof SheetsCrmError) {
           return NextResponse.json(

@@ -112,16 +112,30 @@ export function hasFullBundleAccess(
   );
 }
 
+/** Formats grosze into clean Polish PLN display (`249 zł` or `199,20 zł`). */
+export function formatPlnFromGrosze(amountGrosze: number): string {
+  const rounded = Math.round(amountGrosze);
+  if (rounded % 100 === 0) {
+    return `${rounded / 100} zł`;
+  }
+  return `${(rounded / 100).toFixed(2).replace(".", ",")} zł`;
+}
+
 export function buildParentPaymentUrl(
   origin: string,
   productSlug: ProductSlug,
   studentEmail?: string | null,
+  promoCode?: string | null,
 ): string {
   const cleanOrigin = origin.replace(/\/$/, "");
   const params = new URLSearchParams({ product: productSlug });
   const cleanEmail = studentEmail?.trim().toLowerCase();
   if (cleanEmail) {
     params.set("email", cleanEmail);
+  }
+  const cleanPromo = promoCode?.trim().toUpperCase();
+  if (cleanPromo) {
+    params.set("kod", cleanPromo);
   }
   return `${cleanOrigin}/platnosc?${params.toString()}`;
 }

@@ -67,33 +67,45 @@ export function signStripeWebhookPayload(
   return `t=${timestampSeconds},v1=${sig}`;
 }
 
+export interface StripeCheckoutPromo {
+  code: string;
+  discountPercent: number;
+  finalAmountGrosze: number;
+}
+
 export async function createStripeCheckoutSession(params: {
   stripeSecretKey: string;
   product: SportNotesProduct;
   userId: string;
   studentEmail: string;
   origin: string;
+  promo?: StripeCheckoutPromo;
 }): Promise<{ id: string; url: string }> {
   const cleanOrigin = params.origin.replace(/\/$/, "");
+  const unitAmount = params.promo
+    ? params.promo.finalAmountGrosze
+    : params.product.unitAmountGrosze;
+  const description = params.promo
+    ? `${params.product.subtitle} (Kod: ${params.promo.code} -${params.promo.discountPercent}%)`
+    : params.product.subtitle;
+
   const form = new URLSearchParams();
   form.set("mode", "payment");
   form.set("locale", "pl");
   form.set("customer_email", params.studentEmail);
   form.set("line_items[0][quantity]", "1");
   form.set("line_items[0][price_data][currency]", "pln");
-  form.set(
-    "line_items[0][price_data][unit_amount]",
-    String(params.product.unitAmountGrosze),
-  );
+  form.set("line_items[0][price_data][unit_amount]", String(unitAmount));
   form.set("line_items[0][price_data][product_data][name]", params.product.title);
-  form.set(
-    "line_items[0][price_data][product_data][description]",
-    params.product.subtitle,
-  );
+  form.set("line_items[0][price_data][product_data][description]", description);
   form.set("metadata[user_id]", params.userId);
   form.set("metadata[email]", params.studentEmail);
   form.set("metadata[product_slug]", params.product.slug);
-  form.set("metadata[amount_pln]", String(params.product.pricePln));
+  form.set("metadata[amount_pln]", String(Math.round(unitAmount) / 100));
+  if (params.promo) {
+    form.set("metadata[promoCode]", params.promo.code);
+    form.set("metadata[discountPercent]", String(params.promo.discountPercent));
+  }
   form.set(
     "success_url",
     `${cleanOrigin}/platnosc/sukces?session_id={CHECKOUT_SESSION_ID}&product=${encodeURIComponent(params.product.slug)}`,

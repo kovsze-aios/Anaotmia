@@ -12,7 +12,12 @@ export const metadata: Metadata = {
 export default async function PlatnoscPage({
   searchParams,
 }: {
-  searchParams: Promise<{ product?: string; email?: string; canceled?: string }>;
+  searchParams: Promise<{
+    product?: string;
+    email?: string;
+    canceled?: string;
+    kod?: string;
+  }>;
 }) {
   const sp = await searchParams;
   const productParam = String(sp.product ?? "").trim();
@@ -21,6 +26,7 @@ export default async function PlatnoscPage({
     : "pakiet-biologia-chemia";
   const initialBuyerEmail = String(sp.email ?? "").trim().toLowerCase();
   const wasCanceled = sp.canceled === "1";
+  const initialPromoCode = String(sp.kod ?? "").trim().toUpperCase();
 
   const navigation = getSidebarNavigation();
 
@@ -30,6 +36,7 @@ export default async function PlatnoscPage({
       initialProductSlug={initialProductSlug}
       initialBuyerEmail={initialBuyerEmail}
       wasCanceled={wasCanceled}
+      initialPromoCode={initialPromoCode}
     />
   );
 }

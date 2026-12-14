@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { readSessionFromCookies } from "@/lib/auth";
 import { getProductBySlug } from "@/lib/pricing";
+import { validatePromoCodeForProduct } from "@/lib/promo-codes";
 import { getUserByEmail, SheetsCrmError } from "@/lib/sheets-crm";
-import { createStripeCheckoutSession } from "@/lib/stripe";
+import {
+  createStripeCheckoutSession,
+  type StripeCheckoutPromo,
+} from "@/lib/stripe";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -129,6 +133,41 @@ export async function POST(req: Request) {
     );
   }
 
+  const rawPromoCode =
+    typeof body.promoCode === "string" ? body.promoCode.trim() : "";
+
+  let validatedPromo: StripeCheckoutPromo | undefined;
+  if (rawPromoCode) {
+    try {
+      const promoResult = await validatePromoCodeForProduct(
+        rawPromoCode,
+        product.slug,
+      );
+      if (!promoResult.valid) {
+        return NextResponse.json(
+          { error: promoResult.message },
+          { status: 400 },
+        );
+      }
+      validatedPromo = {
+        code: promoResult.code,
+        discountPercent: promoResult.discountPercent,
+        finalAmountGrosze: promoResult.finalAmountGrosze,
+      };
+    } catch (err) {
+      if (err instanceof SheetsCrmError) {
+        return NextResponse.json(
+          { error: err.message },
+          { status: err.statusCode },
+        );
+      }
+      return NextResponse.json(
+        { error: "Nie udało się zweryfikować kodu rabatowego." },
+        { status: 502 },
+      );
+    }
+  }
+
   const siteOrigin =
     process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") ||
     new URL(req.url).origin;
@@ -142,6 +181,7 @@ export async function POST(req: Request) {
         userId: targetUserId,
         studentEmail: targetEmail,
         origin: siteOrigin,
+        promo: validatedPromo,
       });
       return NextResponse.json(
         { ok: true, mode: "stripe", url: session.url },
