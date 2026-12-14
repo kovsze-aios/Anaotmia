@@ -1,6 +1,6 @@
 export const FACEBOOK_PAGE_URL = "https://www.facebook.com/sportnotespl/";
 export const DEFAULT_DISCORD_INVITE_URL = "https://discord.gg/S8RzA6pbdD";
-export const DEFAULT_SUPPORT_EMAIL = "kontakt@sportnotes.online";
+export const DEFAULT_SUPPORT_EMAIL = "sportnoteslink@gmail.com";
 
 /**
  * Resolves the Discord invite URL server-side from `DISCORD_INVITE_URL`,
@@ -12,7 +12,7 @@ export function getDiscordInviteUrl(): string {
 
 /**
  * Resolves the public support contact email server-side from `SUPPORT_EMAIL`,
- * falling back to `kontakt@sportnotes.online`.
+ * falling back to `sportnoteslink@gmail.com`.
  */
 export function getSupportEmail(): string {
   return process.env.SUPPORT_EMAIL?.trim() || DEFAULT_SUPPORT_EMAIL;

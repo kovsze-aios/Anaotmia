@@ -25,9 +25,9 @@ describe("social and support helpers", () => {
 
     expect(FACEBOOK_PAGE_URL).toBe("https://www.facebook.com/sportnotespl/");
     expect(getDiscordInviteUrl()).toBe("https://discord.gg/S8RzA6pbdD");
-    expect(getSupportEmail()).toBe("kontakt@sportnotes.online");
+    expect(getSupportEmail()).toBe("sportnoteslink@gmail.com");
     expect(DEFAULT_DISCORD_INVITE_URL).toBe("https://discord.gg/S8RzA6pbdD");
-    expect(DEFAULT_SUPPORT_EMAIL).toBe("kontakt@sportnotes.online");
+    expect(DEFAULT_SUPPORT_EMAIL).toBe("sportnoteslink@gmail.com");
   });
 
   it("prefers non-empty environment overrides when configured", () => {
