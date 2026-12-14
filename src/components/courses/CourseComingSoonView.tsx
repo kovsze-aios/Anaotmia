@@ -88,6 +88,15 @@ export function CourseComingSoonView({
               <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400">
                 {course.duration}
               </span>
+              {course.track === "matura-cke" && (
+                <Link
+                  href="/kursy#faq-matura"
+                  className="focus-ring inline-flex items-center gap-1 rounded-full border border-emerald-300/80 bg-emerald-50/70 px-3 py-1 text-[11px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100/80 dark:border-emerald-800/70 dark:bg-emerald-950/30 dark:text-emerald-200"
+                >
+                  <CheckCircle2 className="size-3 shrink-0" aria-hidden="true" />
+                  <span>Zgodne z Formułą 2015 i 2023 (CKE)</span>
+                </Link>
+              )}
             </div>
 
             <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-zinc-50">

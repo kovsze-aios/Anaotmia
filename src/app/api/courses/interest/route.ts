@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCourseBySlug } from "@/data/courses";
+import { resolveInterestTarget } from "@/data/waitlist-items";
 import { readSessionFromCookies } from "@/lib/auth";
 import {
   getCourseInterestCounts,
@@ -68,14 +68,14 @@ export async function POST(req: Request) {
   }
 
   const courseSlug = String(body.courseSlug ?? "").trim();
-  const knownCourse = courseSlug ? getCourseBySlug(courseSlug) : undefined;
-  if (!courseSlug || !knownCourse) {
+  const knownTarget = courseSlug ? resolveInterestTarget(courseSlug) : undefined;
+  if (!courseSlug || !knownTarget) {
     return NextResponse.json({ error: "Nieznany kurs." }, { status: 400 });
   }
 
   const rawTitle =
     typeof body.courseTitle === "string" ? body.courseTitle.trim() : "";
-  const courseTitle = (rawTitle || knownCourse.title).slice(0, 160);
+  const courseTitle = (rawTitle || knownTarget.title).slice(0, 160);
   const mode = body.mode === "ensure" ? "ensure" : "toggle";
 
   try {

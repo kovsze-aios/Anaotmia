@@ -23,9 +23,13 @@ export function formatInterestedPeopleCount(count: number): string {
 export function CourseInterestButton({
   courseSlug,
   courseTitle,
+  idleLabel = "Zgłoś zainteresowanie",
+  savedLabel = "Zainteresowanie zapisane ✓",
 }: {
   courseSlug: string;
   courseTitle: string;
+  idleLabel?: string;
+  savedLabel?: string;
 }) {
   const { user, interestedCourseSlugs, interestCounts, toggleCourseInterest } =
     useAuth();
@@ -75,7 +79,7 @@ export function CourseInterestButton({
           <BellPlus className="size-3.5 shrink-0" aria-hidden="true" />
         )}
         <span>
-          {isInterested ? "Zainteresowanie zapisane ✓" : "Zgłoś zainteresowanie"}
+          {isInterested ? savedLabel : idleLabel}
         </span>
       </button>
 

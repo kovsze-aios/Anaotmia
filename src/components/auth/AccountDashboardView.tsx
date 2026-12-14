@@ -16,6 +16,7 @@ import { Topbar } from "@/components/Topbar";
 import { Footer } from "@/components/Footer";
 import type { SidebarNavigation } from "@/server/models";
 import { SPORTNOTES_COURSES } from "@/data/courses";
+import { resolveInterestTarget } from "@/data/waitlist-items";
 import { hasCourseAccess } from "@/lib/pricing";
 import { useAuth, type AuthModalTab } from "./auth-context";
 import { AuthCardForm } from "./AuthModal";
@@ -49,7 +50,7 @@ export function AccountDashboardView({
     hasCourseAccess(c.slug, user, activeCourses),
   );
   const observedCourses = interestedCourseSlugs
-    .map((slug) => SPORTNOTES_COURSES.find((c) => c.slug === slug))
+    .map((slug) => resolveInterestTarget(slug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   async function handleRemoveInterest(slug: string, title: string) {
@@ -320,7 +321,7 @@ export function AccountDashboardView({
                           </div>
                           <h3 className="mt-1.5 text-sm font-bold text-slate-950 dark:text-zinc-100">
                             <Link
-                              href={`/kursy/${course.slug}`}
+                              href={course.href}
                               className="focus-ring rounded-sm hover:underline"
                             >
                               {course.title}

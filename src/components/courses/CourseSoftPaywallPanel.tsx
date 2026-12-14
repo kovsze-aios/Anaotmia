@@ -292,43 +292,50 @@ export function CourseSoftPaywallPanel({
       </div>
 
       {/* Navigation to Prev / Next */}
-      <div className="mt-6 grid grid-cols-1 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-2 dark:border-[#222227]">
-        {prevLesson ? (
-          <button
-            type="button"
-            onClick={() => onSelectLesson(prevLesson.id)}
-            className="focus-ring flex min-h-[56px] w-full min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-left text-xs transition-colors hover:border-slate-400 dark:border-[#222227] dark:bg-[#121215]"
-          >
-            <ChevronLeft className="size-4 shrink-0 text-slate-500" aria-hidden="true" />
-            <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                Poprzednia lekcja
-              </p>
-              <p className="truncate font-semibold text-slate-900 dark:text-zinc-100">
-                {prevLesson.title}
-              </p>
-            </div>
-          </button>
-        ) : (
-          <div />
-        )}
-        {nextLesson && (
-          <button
-            type="button"
-            onClick={() => onSelectLesson(nextLesson.id)}
-            className="focus-ring flex min-h-[56px] w-full min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-right text-xs transition-colors hover:border-slate-400 dark:border-[#222227] dark:bg-[#121215]"
-          >
-            <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                Następna lekcja
-              </p>
-              <p className="truncate font-semibold text-slate-900 dark:text-zinc-100">
-                {nextLesson.title}
-              </p>
-            </div>
-            <ChevronRight className="size-4 shrink-0 text-slate-500" aria-hidden="true" />
-          </button>
-        )}
+      <div className="mt-6 border-t border-slate-100 pt-5 pb-[max(0.25rem,env(safe-area-inset-bottom))] dark:border-[#222227]">
+        <div className="mb-3 flex justify-end">
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-0.5 font-mono text-[11px] font-medium text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300">
+            Moduł {moduleNumber} • Lekcja {lessonNumber} / {totalLessons}
+          </span>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {prevLesson ? (
+            <button
+              type="button"
+              onClick={() => onSelectLesson(prevLesson.id)}
+              className="focus-ring flex min-h-[52px] w-full min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-left text-xs transition-colors hover:border-slate-400 dark:border-[#222227] dark:bg-[#121215]"
+            >
+              <ChevronLeft className="size-4 shrink-0 text-slate-500" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  ← Poprzednia lekcja
+                </p>
+                <p className="truncate font-semibold text-slate-900 dark:text-zinc-100">
+                  {prevLesson.title}
+                </p>
+              </div>
+            </button>
+          ) : (
+            <div />
+          )}
+          {nextLesson && (
+            <button
+              type="button"
+              onClick={() => onSelectLesson(nextLesson.id)}
+              className="focus-ring flex min-h-[52px] w-full min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-right text-xs transition-colors hover:border-slate-400 dark:border-[#222227] dark:bg-[#121215]"
+            >
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  Następna lekcja →
+                </p>
+                <p className="truncate font-semibold text-slate-900 dark:text-zinc-100">
+                  {nextLesson.title}
+                </p>
+              </div>
+              <ChevronRight className="size-4 shrink-0 text-slate-500" aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

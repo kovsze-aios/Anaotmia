@@ -12,6 +12,7 @@ import { formatOcrText, getSectionWordCount, uniqueId } from "@/lib/textbookForm
 import { AnatomicalTextLinker, AnatomyRichText } from "./textbook/AnatomyRichText";
 import { ChemistryRichHtml, ChemistryRichText } from "./textbook/ChemicalEquationBlock";
 import { TextbookFigureCard } from "./textbook/TextbookFigureCard";
+import { TopicMediaHub } from "./media/TopicMediaHub";
 import { getFiguresForChapter } from "@/data/textbook-figures";
 
 
@@ -344,6 +345,14 @@ export function TextbookContent({
           />
         </div>
       )}
+
+      <TopicMediaHub
+        topicKeys={[
+          ...(subject ? [`${subject}/${section.id}`] : []),
+          section.id,
+        ]}
+        className="mb-6"
+      />
 
       {section.pages && section.pages.length > 0 ? (
         <div

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -42,6 +42,7 @@ import {
 } from "@/components/textbook/ChemicalEquationBlock";
 import { htmlToSpeechText } from "@/lib/speechText";
 import { CourseAudioSummaryPlayer } from "./CourseAudioSummaryPlayer";
+import { TopicMediaHub } from "@/components/media/TopicMediaHub";
 import {
   CourseInteractiveDrills,
   type LessonDrillAttempt,
@@ -80,7 +81,70 @@ function getStorageKeyV1(courseId: string): string {
   return `sportnotes:course-progress:v1:${courseId}`;
 }
 
-export function CourseDetailView({ course }: { course: SportNotesCourse }) {
+function LessonReadingProgressBar({
+  targetRef,
+  lessonKey,
+  accentColor,
+}: {
+  targetRef: RefObject<HTMLElement | null>;
+  lessonKey: string;
+  accentColor: string;
+}) {
+  const [pct, setPct] = useState(0);
+
+  useEffect(() => {
+    setPct(0);
+    let rafId = 0;
+
+    const updateProgress = () => {
+      cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        if (window.scrollY <= 8) {
+          setPct(0);
+          return;
+        }
+        const el = targetRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const viewportH = window.innerHeight || 800;
+        const total = Math.max(1, el.offsetHeight - viewportH * 0.55);
+        const scrolled = Math.max(0, -rect.top + viewportH * 0.15);
+        const nextPct = Math.min(100, Math.max(0, (scrolled / total) * 100));
+        setPct(nextPct);
+      });
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [targetRef, lessonKey]);
+
+  return (
+    <div
+      data-testid="lesson-reading-progress"
+      aria-hidden="true"
+      className="pointer-events-none fixed top-0 right-0 left-0 z-[60] h-[3px] bg-transparent"
+    >
+      <div
+        className="h-full transition-[width] duration-150"
+        style={{ width: `${pct}%`, background: accentColor }}
+      />
+    </div>
+  );
+}
+
+export function CourseDetailView({
+  course,
+  initialLessonId,
+}: {
+  course: SportNotesCourse;
+  initialLessonId?: string;
+}) {
   const { user, activeCourses } = useAuth();
   const hasFullAccess = hasCourseAccess(course.slug, user, activeCourses);
   const accent = useMemo(
@@ -92,8 +156,13 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
     [course],
   );
   const initialLesson = useMemo(
-    () => allLessons.find((l) => l.isFreePreview) ?? allLessons[0],
-    [allLessons],
+    () =>
+      (initialLessonId
+        ? allLessons.find((l) => l.id === initialLessonId)
+        : undefined) ??
+      allLessons.find((l) => l.isFreePreview) ??
+      allLessons[0],
+    [allLessons, initialLessonId],
   );
 
   const [activeLessonId, setActiveLessonId] = useState<string>(
@@ -420,7 +489,12 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
   }, [course.modules, syllabusFilter, completedSet, bookmarkedSet]);
 
   return (
-    <div className="l-container pb-20 sm:pb-28 pt-[max(2.25rem,calc(env(safe-area-inset-top)+1rem))]">
+    <div className="l-container pb-[max(4.5rem,calc(env(safe-area-inset-bottom)+3rem))] sm:pb-28 pt-[max(2.25rem,calc(env(safe-area-inset-top)+1rem))]">
+      <LessonReadingProgressBar
+        targetRef={lessonPanelRef}
+        lessonKey={activeLessonId}
+        accentColor={accent.color}
+      />
       {/* Breadcrumb Bar */}
       <nav aria-label="Okruszki" className="pb-4 text-sm">
         <ol className="flex min-w-0 flex-wrap items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
@@ -480,6 +554,16 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
               {f === "2023" ? "Formuła 2023 (Nowa matura)" : "Formuła 2015"}
             </span>
           ))}
+          {course.track === "matura-cke" && (
+            <Link
+              href="/kursy#faq-matura"
+              data-testid="formula-compat-badge"
+              className="focus-ring inline-flex items-center gap-1 rounded-full border border-emerald-300/80 bg-emerald-50/70 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100/80 dark:border-emerald-800/70 dark:bg-emerald-950/30 dark:text-emerald-200 dark:hover:bg-emerald-950/50"
+            >
+              <CheckCircle2 className="size-3 shrink-0" aria-hidden="true" />
+              <span>Zgodne z Formułą 2015 i 2023 (CKE)</span>
+            </Link>
+          )}
           {hasFullAccess ? (
             <span
               data-testid="course-full-access-badge"
@@ -840,6 +924,13 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                   <ChemistryRichText text={activeLesson.summary} />
                 </p>
               </div>
+
+              {/* Optional Author Video / Audio Briefing / Community Notes Hub */}
+              <TopicMediaHub
+                key={activeLesson.id}
+                topicKeys={[`${course.slug}/${activeLesson.id}`, activeLesson.id]}
+                className="mt-5"
+              />
 
               {/* 2. Core Exam Explanation + Key Takeaways + Inline Monograph SVG Figure */}
               <div className="mt-6">
@@ -1361,7 +1452,10 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
               </div>
 
               {/* 7. Symmetrical Lesson Completion + Prev / Next Navigation Footer */}
-              <div className="mt-8 border-t border-slate-100 pt-6 dark:border-[#222227]">
+              <div
+                data-testid="lesson-bottom-nav"
+                className="mt-8 border-t border-slate-100 pt-6 pb-[max(0.5rem,env(safe-area-inset-bottom))] dark:border-[#222227]"
+              >
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="button"
@@ -1382,8 +1476,9 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                     </span>
                   </button>
 
-                  <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">
-                    Lekcja {activeGlobalIdx + 1} / {allLessons.length}
+                  <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[11px] font-medium text-slate-600 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300">
+                    Moduł {activeModuleIdx + 1} • Lekcja {activeGlobalIdx + 1} /{" "}
+                    {allLessons.length}
                   </span>
                 </div>
 
@@ -1393,7 +1488,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                       type="button"
                       data-testid="prev-lesson-btn"
                       onClick={() => selectLesson(prevLesson.id, true)}
-                      className="focus-ring flex min-h-[64px] w-full min-w-0 items-center gap-3 whitespace-normal rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-left transition-colors hover:border-slate-400 hover:bg-slate-100/70 dark:border-[#222227] dark:bg-[#121215] dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+                      className="focus-ring flex min-h-[56px] w-full min-w-0 items-center gap-3 whitespace-normal rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-left transition-colors hover:border-slate-400 hover:bg-slate-100/70 dark:border-[#222227] dark:bg-[#121215] dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
                     >
                       <ChevronLeft
                         className="size-4 shrink-0 text-slate-500 dark:text-zinc-400"
@@ -1401,7 +1496,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                       />
                       <div className="min-w-0 flex-1">
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                          Poprzednia lekcja
+                          ← Poprzednia lekcja
                         </p>
                         <p className="mt-0.5 break-words text-xs font-semibold leading-snug text-slate-900 dark:text-zinc-100">
                           {prevLesson.title}
@@ -1409,7 +1504,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                       </div>
                     </button>
                   ) : (
-                    <div className="flex min-h-[64px] items-center rounded-xl border border-dashed border-slate-200 bg-slate-50/40 px-4 py-3 text-xs text-slate-500 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-500">
+                    <div className="flex min-h-[56px] items-center rounded-xl border border-dashed border-slate-200 bg-slate-50/40 px-4 py-3 text-xs text-slate-500 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-500">
                       Początek kursu — Lekcja 1 z {allLessons.length}
                     </div>
                   )}
@@ -1419,11 +1514,11 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                       type="button"
                       data-testid="next-lesson-btn"
                       onClick={() => selectLesson(nextLesson.id, true)}
-                      className="focus-ring flex min-h-[64px] w-full min-w-0 items-center justify-between gap-3 whitespace-normal rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-right transition-colors hover:border-slate-400 hover:bg-slate-100/70 dark:border-[#222227] dark:bg-[#121215] dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+                      className="focus-ring flex min-h-[56px] w-full min-w-0 items-center justify-between gap-3 whitespace-normal rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-right transition-colors hover:border-slate-400 hover:bg-slate-100/70 dark:border-[#222227] dark:bg-[#121215] dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
                     >
                       <div className="min-w-0 flex-1">
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                          Następna lekcja
+                          Następna lekcja →
                         </p>
                         <p className="mt-0.5 break-words text-xs font-semibold leading-snug text-slate-900 dark:text-zinc-100">
                           {nextLesson.title}
@@ -1435,7 +1530,7 @@ export function CourseDetailView({ course }: { course: SportNotesCourse }) {
                       />
                     </button>
                   ) : (
-                    <div className="flex min-h-[64px] items-center justify-end rounded-xl border border-dashed border-slate-200 bg-slate-50/40 px-4 py-3 text-right text-xs text-slate-500 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-500">
+                    <div className="flex min-h-[56px] items-center justify-end rounded-xl border border-dashed border-slate-200 bg-slate-50/40 px-4 py-3 text-right text-xs text-slate-500 dark:border-[#222227] dark:bg-[#09090B] dark:text-zinc-500">
                       Koniec kursu — kompletny materiał CKE
                     </div>
                   )}

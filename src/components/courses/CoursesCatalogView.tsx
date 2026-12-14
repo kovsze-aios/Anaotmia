@@ -29,7 +29,9 @@ import {
   hasFullBundleAccess,
   SPORTNOTES_PRODUCTS,
 } from "@/lib/pricing";
+import { WAITLIST_DEMAND_ITEMS } from "@/data/waitlist-items";
 import { CourseInterestButton } from "./CourseInterestButton";
+import { MaturaCoursesFaq } from "./MaturaCoursesFaq";
 
 const COURSE_CTA_BG: Record<string, string> = {
   biologia: "#2e7d32",
@@ -304,6 +306,9 @@ export function CoursesCatalogView() {
   >("all");
   const bundleProduct = SPORTNOTES_PRODUCTS["pakiet-biologia-chemia"];
   const ownsBundle = hasFullBundleAccess(user, activeCourses);
+  const basicMaturaWaitlist = WAITLIST_DEMAND_ITEMS.find(
+    (item) => item.slug === "pakiet-matura-podstawowa",
+  );
 
   const filteredCourses = useMemo(
     () =>
@@ -348,9 +353,19 @@ export function CoursesCatalogView() {
 
       {/* Hero Section */}
       <header className="mb-8 rounded-xl border border-slate-300/80 bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] sm:p-8 dark:border-[#222227] dark:bg-[#09090B] dark:shadow-none">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-slate-700 dark:border-[#2a2a32] dark:bg-[#121216] dark:text-zinc-300">
-          <GraduationCap className="size-3.5 shrink-0" aria-hidden="true" />
-          SportNotes Training Ecosystem
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-slate-700 dark:border-[#2a2a32] dark:bg-[#121216] dark:text-zinc-300">
+            <GraduationCap className="size-3.5 shrink-0" aria-hidden="true" />
+            SportNotes Training Ecosystem
+          </div>
+          <a
+            href="#faq-matura"
+            data-testid="formula-compat-badge"
+            className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-emerald-300/80 bg-emerald-50/80 px-3 py-1 text-[11px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100/80 dark:border-emerald-800/70 dark:bg-emerald-950/35 dark:text-emerald-200 dark:hover:bg-emerald-950/55"
+          >
+            <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
+            <span>Zgodne z Formułą 2015 i 2023 (CKE)</span>
+          </a>
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-zinc-100">
           SportNotes — Kursy i Szkolenia
@@ -548,6 +563,49 @@ export function CoursesCatalogView() {
             ))}
           </div>
 
+          {basicMaturaWaitlist && (
+            <article
+              id="waitlist-matura-podstawowa"
+              data-testid="waitlist-matura-podstawowa-card"
+              className="mt-6 flex flex-col justify-between gap-5 rounded-2xl border border-slate-200/90 bg-slate-50/90 p-5 sm:p-6 md:flex-row md:items-center dark:border-zinc-800/90 dark:bg-zinc-950/75"
+            >
+              <div className="min-w-0 flex-1">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-300/80 bg-white px-3 py-0.5 text-[11px] font-semibold text-slate-700 dark:border-zinc-700 dark:bg-[#121215] dark:text-zinc-300">
+                  <Clock className="size-3 shrink-0" aria-hidden="true" />
+                  <span>{basicMaturaWaitlist.badge}</span>
+                </span>
+                <h3 className="mt-2.5 text-lg font-bold tracking-tight text-slate-900 dark:text-zinc-100">
+                  {basicMaturaWaitlist.title}
+                </h3>
+                <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
+                  {basicMaturaWaitlist.subtitle}
+                </p>
+                {basicMaturaWaitlist.highlights && (
+                  <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-600 dark:text-zinc-400">
+                    {basicMaturaWaitlist.highlights.map((h) => (
+                      <li key={h} className="inline-flex items-center gap-1.5">
+                        <CheckCircle2
+                          className="size-3.5 shrink-0 text-slate-400 dark:text-zinc-500"
+                          aria-hidden="true"
+                        />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="w-full shrink-0 md:w-72">
+                <CourseInterestButton
+                  courseSlug={basicMaturaWaitlist.slug}
+                  courseTitle={basicMaturaWaitlist.title}
+                  idleLabel="Zapisz się na listę oczekujących"
+                  savedLabel="Zapisano zainteresowanie ✓"
+                />
+              </div>
+            </article>
+          )}
+
           <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-dashed border-zinc-300 bg-zinc-50/60 px-4 py-3 text-xs leading-relaxed text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-400">
             <Sparkles
               className="mt-0.5 size-4 shrink-0 text-zinc-500 dark:text-zinc-400"
@@ -564,8 +622,11 @@ export function CoursesCatalogView() {
         </section>
       )}
 
+      {/* Formula 2015 / 2023 & Pricing Collapsible FAQ */}
+      <MaturaCoursesFaq />
+
       {/* Discord Matura 90%+ Community Funnel */}
-      <div className="mt-12">
+      <div className="mt-8">
         <DiscordCommunityCard />
       </div>
     </div>
