@@ -5,12 +5,13 @@ import {
   SESSION_COOKIE_NAME,
 } from "@/lib/auth";
 import { getUserByEmail } from "@/lib/sheets-crm";
+import { getDiscordInviteUrl } from "@/lib/social";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const discordInviteUrl = process.env.DISCORD_INVITE_URL?.trim() || null;
+  const discordInviteUrl = getDiscordInviteUrl();
   const session = await readSessionFromCookies();
   if (!session) {
     return NextResponse.json(

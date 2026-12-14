@@ -27,6 +27,10 @@ import {
   SPORTNOTES_PRODUCTS,
   type ProductSlug,
 } from "@/lib/pricing";
+import {
+  DEFAULT_DISCORD_INVITE_URL,
+  DEFAULT_SUPPORT_EMAIL,
+} from "@/lib/social";
 
 interface AppliedPromoState {
   code: string;
@@ -254,8 +258,9 @@ export function CheckoutPageView({
           message:
             data.message ||
             "Płatności automatyczne BLIK, Apple Pay, Google Pay i Karta są w trakcie aktywacji bramki. Napisz na nasz e-mail lub Discorda, aby odebrać dostęp od ręki.",
-          supportEmail: data.supportEmail || "kontakt@sportnotes.pl",
-          discordInviteUrl: data.discordInviteUrl ?? null,
+          supportEmail: data.supportEmail || DEFAULT_SUPPORT_EMAIL,
+          discordInviteUrl:
+            data.discordInviteUrl?.trim() || DEFAULT_DISCORD_INVITE_URL,
         });
       }
     } catch {

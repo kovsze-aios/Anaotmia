@@ -17,6 +17,7 @@ import {
   type PendingCourseInterest,
 } from "./auth-context";
 import { AuthModal } from "./AuthModal";
+import { DEFAULT_DISCORD_INVITE_URL } from "@/lib/social";
 
 export { useAuth } from "./auth-context";
 export type {
@@ -38,7 +39,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [interestCounts, setInterestCounts] = useState<Record<string, number>>(
     {},
   );
-  const [discordInviteUrl, setDiscordInviteUrl] = useState<string | null>(null);
+  const [discordInviteUrl, setDiscordInviteUrl] = useState<string | null>(
+    DEFAULT_DISCORD_INVITE_URL,
+  );
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTab, setModalTab] = useState<AuthModalTab>("register");
   const [pendingCourse, setPendingCourse] =
@@ -90,7 +93,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setActiveCourses(meData.activeCourses ?? []);
       setInterestedCourseSlugs(meData.interestedCourseSlugs ?? []);
       if (meData.discordInviteUrl !== undefined) {
-        setDiscordInviteUrl(meData.discordInviteUrl ?? null);
+        setDiscordInviteUrl(
+          meData.discordInviteUrl?.trim() || DEFAULT_DISCORD_INVITE_URL,
+        );
       }
       if (!meData.user) return null;
       return {
@@ -124,7 +129,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setUser(meData.user ?? null);
           setActiveCourses(meData.activeCourses ?? []);
           setInterestedCourseSlugs(meData.interestedCourseSlugs ?? []);
-          setDiscordInviteUrl(meData.discordInviteUrl ?? null);
+          setDiscordInviteUrl(
+            meData.discordInviteUrl?.trim() || DEFAULT_DISCORD_INVITE_URL,
+          );
         }
 
         if (interestRes.ok) {

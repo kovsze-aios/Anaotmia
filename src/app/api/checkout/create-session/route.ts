@@ -3,6 +3,7 @@ import { readSessionFromCookies } from "@/lib/auth";
 import { getProductBySlug } from "@/lib/pricing";
 import { validatePromoCodeForProduct } from "@/lib/promo-codes";
 import { getUserByEmail, SheetsCrmError } from "@/lib/sheets-crm";
+import { getDiscordInviteUrl, getSupportEmail } from "@/lib/social";
 import {
   createStripeCheckoutSession,
   type StripeCheckoutPromo,
@@ -208,8 +209,8 @@ export async function POST(req: Request) {
     {
       ok: true,
       mode: "manual_pending",
-      supportEmail: process.env.SUPPORT_EMAIL?.trim() || "kontakt@sportnotes.pl",
-      discordInviteUrl: process.env.DISCORD_INVITE_URL?.trim() || null,
+      supportEmail: getSupportEmail(),
+      discordInviteUrl: getDiscordInviteUrl(),
       message:
         "Płatności automatyczne BLIK, Apple Pay, Google Pay i Karta są w trakcie aktywacji bramki. Napisz na nasz e-mail lub Discorda, aby odebrać dostęp od ręki.",
     },

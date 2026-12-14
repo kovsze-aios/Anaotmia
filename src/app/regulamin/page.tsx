@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getSidebarNavigation } from "@/server";
 import { Topbar } from "@/components/Topbar";
 import { Footer } from "@/components/Footer";
+import { getSupportEmail } from "@/lib/social";
 
 export const metadata: Metadata = {
   title: "Regulamin świadczenia usług",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RegulaminPage() {
   const navigation = getSidebarNavigation();
-  const supportEmail = process.env.SUPPORT_EMAIL?.trim() || "kontakt@sportnotes.pl";
+  const supportEmail = getSupportEmail();
 
   return (
     <main className="overflow-x-clip">
@@ -66,7 +67,11 @@ export default function RegulaminPage() {
               </h2>
               <p className="mt-2">
                 Niniejszy regulamin określa zasady korzystania z platformy
-                edukacyjnej SportNotes, w tym bezpłatnych zasobów (Atlas
+                edukacyjnej SportNotes dostępnej pod adresem{" "}
+                <span className="font-semibold text-slate-900 dark:text-zinc-100">
+                  sportnotes.online
+                </span>
+                , w tym bezpłatnych zasobów (Atlas
                 Anatomiczny 3D, podręczniki, arkusze maturalne CKE 1:1, Moduł 1
                 kursów) oraz płatnych kursów cyfrowych w modelu dostępu
                 jednorazowego. W sprawach dotyczących zamówień, reklamacji i

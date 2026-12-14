@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getSidebarNavigation } from "@/server";
 import { Topbar } from "@/components/Topbar";
 import { Footer } from "@/components/Footer";
+import { getSupportEmail } from "@/lib/social";
 
 export const metadata: Metadata = {
   title: "Polityka prywatności",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PolitykaPrywatnosciPage() {
   const navigation = getSidebarNavigation();
-  const supportEmail = process.env.SUPPORT_EMAIL?.trim() || "kontakt@sportnotes.pl";
+  const supportEmail = getSupportEmail();
 
   return (
     <main className="overflow-x-clip">

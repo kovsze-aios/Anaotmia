@@ -1535,6 +1535,12 @@ export function CourseDetailView({
                     </div>
                   )}
                 </div>
+
+                {course.modules[activeModuleIdx]?.isFreePreview && (
+                  <div className="mt-6">
+                    <DiscordCommunityCard compact />
+                  </div>
+                )}
               </div>
             </div>
           )}
