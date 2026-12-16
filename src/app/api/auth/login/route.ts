@@ -10,6 +10,7 @@ import {
   SheetsCrmError,
   updateLastLogin,
 } from "@/lib/sheets-crm";
+import { resolveActiveCoursesForUser } from "@/lib/entitlements";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -69,7 +70,10 @@ export async function POST(req: Request) {
     const res = NextResponse.json(
       {
         user,
-        activeCourses: found.user.activeCourses ?? [],
+        activeCourses: resolveActiveCoursesForUser(
+          found.user.email,
+          found.user.activeCourses ?? [],
+        ),
         interestedCourseSlugs: found.user.interestedCourseSlugs ?? [],
       },
       { status: 200 },

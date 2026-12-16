@@ -5,6 +5,7 @@ import {
   SESSION_COOKIE_NAME,
 } from "@/lib/auth";
 import { getUserByEmail } from "@/lib/sheets-crm";
+import { resolveActiveCoursesForUser } from "@/lib/entitlements";
 import { getDiscordInviteUrl } from "@/lib/social";
 
 export const runtime = "nodejs";
@@ -53,7 +54,10 @@ export async function GET() {
           rola: found.user.rola,
           data_rejestracji: found.user.data_rejestracji,
         },
-        activeCourses: found.user.activeCourses ?? [],
+        activeCourses: resolveActiveCoursesForUser(
+          found.user.email,
+          found.user.activeCourses ?? [],
+        ),
         interestedCourseSlugs: found.user.interestedCourseSlugs ?? [],
         discordInviteUrl,
       },
@@ -69,7 +73,7 @@ export async function GET() {
           rola: session.rola,
           data_rejestracji: "",
         },
-        activeCourses: [],
+        activeCourses: resolveActiveCoursesForUser(session.email, []),
         interestedCourseSlugs: [],
         discordInviteUrl,
       },

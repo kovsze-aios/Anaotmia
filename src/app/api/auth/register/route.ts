@@ -6,6 +6,7 @@ import {
   SESSION_COOKIE_NAME,
 } from "@/lib/auth";
 import { registerUser, SheetsCrmError } from "@/lib/sheets-crm";
+import { resolveActiveCoursesForUser } from "@/lib/entitlements";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -86,7 +87,7 @@ export async function POST(req: Request) {
     const res = NextResponse.json(
       {
         user,
-        activeCourses: [] as string[],
+        activeCourses: resolveActiveCoursesForUser(result.user.email, []),
         interestedCourseSlugs: [] as string[],
       },
       { status: 201 },
