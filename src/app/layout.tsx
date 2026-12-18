@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { I18nProvider } from "@/i18n";
 import { AuthProvider } from "@/components/auth/AuthProvider";
+import { MetaPixel } from "@/components/MetaPixel";
 import { TIME_BASED_THEME_INIT_SCRIPT } from "@/lib/theme";
 import "katex/dist/katex.min.css";
 import "./globals.css";
@@ -110,6 +111,7 @@ export default function RootLayout({
         <I18nProvider>
           <AuthProvider>{children}</AuthProvider>
         </I18nProvider>
+        <MetaPixel />
       </body>
     </html>
   );

@@ -8,6 +8,7 @@ import {
   type AuthSuccessPayload,
   type PendingCourseInterest,
 } from "./auth-context";
+import { trackCompleteRegistration } from "@/lib/metaPixel";
 
 interface AuthCardFormProps {
   tab: AuthModalTab;
@@ -106,6 +107,10 @@ export function AuthCardForm({
           setSuggestLoginSwitch(true);
         }
         return;
+      }
+
+      if (tab === "register") {
+        trackCompleteRegistration();
       }
 
       await onSuccess({

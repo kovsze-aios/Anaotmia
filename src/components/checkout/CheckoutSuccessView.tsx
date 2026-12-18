@@ -9,13 +9,16 @@ import type { SidebarNavigation } from "@/server/models";
 import { useAuth } from "@/components/auth/auth-context";
 import { DiscordCommunityCard } from "@/components/community/DiscordCommunityCard";
 import { getProductBySlug, hasCourseAccess } from "@/lib/pricing";
+import { trackPurchase } from "@/lib/metaPixel";
 
 export function CheckoutSuccessView({
   navigation,
   productSlug,
+  sessionId,
 }: {
   navigation: SidebarNavigation;
   productSlug: string;
+  sessionId?: string;
 }) {
   const { user, activeCourses, refreshSession } = useAuth();
   const [syncing, setSyncing] = useState(true);
@@ -51,6 +54,15 @@ export function CheckoutSuccessView({
       cancelled = true;
     };
   }, [refreshSession]);
+
+  useEffect(() => {
+    const planTitle = product?.title ?? "SportNotes Kurs Maturalny";
+    const valuePln = Number(
+      ((product?.unitAmountGrosze ?? 24900) / 100).toFixed(2),
+    );
+    const txId = sessionId?.trim() || productSlug || "checkout-success";
+    trackPurchase(planTitle, valuePln, txId);
+  }, [product?.title, product?.unitAmountGrosze, productSlug, sessionId]);
 
   return (
     <main className="overflow-x-clip">

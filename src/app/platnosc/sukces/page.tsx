@@ -15,9 +15,14 @@ export default async function PlatnoscSukcesPage({
 }) {
   const sp = await searchParams;
   const productSlug = String(sp.product ?? "").trim();
+  const sessionId = String(sp.session_id ?? "").trim();
   const navigation = getSidebarNavigation();
 
   return (
-    <CheckoutSuccessView navigation={navigation} productSlug={productSlug} />
+    <CheckoutSuccessView
+      navigation={navigation}
+      productSlug={productSlug}
+      sessionId={sessionId}
+    />
   );
 }

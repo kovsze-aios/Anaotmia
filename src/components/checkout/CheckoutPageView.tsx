@@ -31,6 +31,7 @@ import {
   DEFAULT_DISCORD_INVITE_URL,
   DEFAULT_SUPPORT_EMAIL,
 } from "@/lib/social";
+import { trackInitiateCheckout } from "@/lib/metaPixel";
 
 interface AppliedPromoState {
   code: string;
@@ -249,6 +250,14 @@ export function CheckoutPageView({
       }
 
       if ((data.mode === "stripe" || data.mode === "external") && data.url) {
+        const finalValuePln = Number(
+          (
+            (appliedPromo
+              ? appliedPromo.finalAmountGrosze
+              : product.unitAmountGrosze) / 100
+          ).toFixed(2),
+        );
+        trackInitiateCheckout(product.title, finalValuePln);
         window.location.assign(data.url);
         return;
       }
