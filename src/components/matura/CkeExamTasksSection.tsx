@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NativeUpgradeCard } from "@/components/NativeUpgradeCard";
 import {
   useCallback,
   useEffect,
@@ -1463,6 +1464,10 @@ export function CkeSolvedPdfSheetViewer({
             />
           );
         })}
+      </div>
+
+      <div className="pt-2">
+        <NativeUpgradeCard placement="arkusz" />
       </div>
     </div>
   );

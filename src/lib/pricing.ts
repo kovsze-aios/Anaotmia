@@ -112,6 +112,17 @@ export function hasFullBundleAccess(
   );
 }
 
+/** True for any active PRO / paid course holder, whitelisted PRO email, or admin. */
+export function hasAnyProAccess(
+  user: { rola?: string } | null | undefined,
+  activeCourses: readonly string[],
+): boolean {
+  if (user?.rola && user.rola.trim().toLowerCase() === "admin") {
+    return true;
+  }
+  return activeCourses.length > 0;
+}
+
 /** Formats grosze into clean Polish PLN display (`249 zł` or `199,20 zł`). */
 export function formatPlnFromGrosze(amountGrosze: number): string {
   const rounded = Math.round(amountGrosze);

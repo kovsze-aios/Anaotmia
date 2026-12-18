@@ -25,6 +25,8 @@ export type UtmParams = Partial<Record<UtmKey, string>>;
 export const UTM_STORAGE_KEY = "sportnotes_utm_params";
 export const PURCHASE_TRACKED_PREFIX = "sportnotes_meta_purchase_tracked:";
 
+export type NativeCardPlacement = "arkusz" | "lekcja";
+
 export function getMetaPixelId(): string {
   const raw = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
   return /^[0-9]+$/.test(raw) ? raw : "";
@@ -108,6 +110,13 @@ export function trackPurchase(
     // Ignore storage write errors
   }
 
+  return true;
+}
+
+export function trackNativeCardClick(placement: NativeCardPlacement): boolean {
+  const fbq = getFbq();
+  if (!fbq) return false;
+  fbq("trackCustom", "NativeCardClick", { placement });
   return true;
 }
 

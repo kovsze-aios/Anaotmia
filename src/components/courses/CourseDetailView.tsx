@@ -26,6 +26,7 @@ import { getCourseAccentKey } from "@/data/courses";
 import { hasCourseAccess } from "@/lib/pricing";
 import { useAuth } from "@/components/auth/auth-context";
 import { DiscordCommunityCard } from "@/components/community/DiscordCommunityCard";
+import { NativeUpgradeCard } from "@/components/NativeUpgradeCard";
 import { CourseSoftPaywallPanel } from "./CourseSoftPaywallPanel";
 import {
   getLessonEstimatedMinutes,
@@ -1537,7 +1538,8 @@ export function CourseDetailView({
                 </div>
 
                 {course.modules[activeModuleIdx]?.isFreePreview && (
-                  <div className="mt-6">
+                  <div className="mt-6 space-y-4">
+                    <NativeUpgradeCard placement="lekcja" />
                     <DiscordCommunityCard compact />
                   </div>
                 )}

@@ -1,0 +1,6 @@
+# Exclude heavy source/reference files from Vercel build uploads
+# (keeps local files and git history completely untouched)
+materiały-źródłowe/
+docs/
+pdftotext.exe
+test-results/

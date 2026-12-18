@@ -7,6 +7,7 @@ import {
   PURCHASE_TRACKED_PREFIX,
   trackCompleteRegistration,
   trackInitiateCheckout,
+  trackNativeCardClick,
   trackPageView,
   trackPurchase,
   UTM_STORAGE_KEY,
@@ -94,6 +95,8 @@ describe("metaPixel helper", () => {
     expect(trackPurchase("Pakiet Biologia + Chemia PR", 249, "cs_live_1")).toBe(
       false,
     );
+    expect(trackNativeCardClick("arkusz")).toBe(false);
+    expect(trackNativeCardClick("lekcja")).toBe(false);
   });
 
   it("fires standard Meta conversion events with expected PLN payloads", () => {
@@ -115,6 +118,16 @@ describe("metaPixel helper", () => {
       content_name: "Pakiet Biologia + Chemia PR",
       value: 199.2,
       currency: "PLN",
+    });
+
+    expect(trackNativeCardClick("arkusz")).toBe(true);
+    expect(fbq).toHaveBeenLastCalledWith("trackCustom", "NativeCardClick", {
+      placement: "arkusz",
+    });
+
+    expect(trackNativeCardClick("lekcja")).toBe(true);
+    expect(fbq).toHaveBeenLastCalledWith("trackCustom", "NativeCardClick", {
+      placement: "lekcja",
     });
   });
 
