@@ -26,6 +26,8 @@ export const UTM_STORAGE_KEY = "sportnotes_utm_params";
 export const PURCHASE_TRACKED_PREFIX = "sportnotes_meta_purchase_tracked:";
 
 export type NativeCardPlacement = "arkusz" | "lekcja";
+export type SupportBarPlacement = "matura" | "theory" | "atlas";
+export type SupportBarVariant = "coffee" | "pro" | "adsense";
 
 export function getMetaPixelId(): string {
   const raw = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
@@ -117,6 +119,16 @@ export function trackNativeCardClick(placement: NativeCardPlacement): boolean {
   const fbq = getFbq();
   if (!fbq) return false;
   fbq("trackCustom", "NativeCardClick", { placement });
+  return true;
+}
+
+export function trackSupportBarClick(
+  placement: SupportBarPlacement,
+  variant: SupportBarVariant,
+): boolean {
+  const fbq = getFbq();
+  if (!fbq) return false;
+  fbq("trackCustom", "SupportBarClick", { placement, variant });
   return true;
 }
 

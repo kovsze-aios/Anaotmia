@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import type { NavDomain } from "@/server/models";
+import { InlineSupportBar } from "./InlineSupportBar";
 import { CkeExamSheetsRepositoryView } from "./matura/CkeExamTasksSection";
 import { MaturaComingSoonCard } from "./matura/MaturaComingSoonCard";
 import { getSubjectAccentClasses } from "./subjectCatalog";
@@ -213,6 +214,8 @@ export function TheorySubjectLanding({
         System oparty na metodzie aktywnego przypominania (<em>Active Recall</em>) — kliknij na
         pytanie w tekście, aby odsłonić oficjalny klucz odpowiedzi.
       </p>
+
+      <InlineSupportBar placement="theory" variant="coffee" />
 
       {isMaturaSubject && (
         <>

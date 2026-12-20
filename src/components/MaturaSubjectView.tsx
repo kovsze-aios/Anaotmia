@@ -6,6 +6,7 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { BookOpen, Box, Home } from "lucide-react";
 import { ActiveRecall } from "@/components/ActiveRecall";
+import { InlineSupportBar } from "@/components/InlineSupportBar";
 import { CkeSolvedPdfSheetViewer } from "@/components/matura/CkeExamTasksSection";
 import { getCkeExamSheets } from "@/data/cke-exams";
 import type { CkeExamSheet } from "@/types/curriculum";
@@ -370,6 +371,8 @@ function MaturaSubjectViewInner({
               ? `Kompletny arkusz CKE 1:1 (${activeSheet.totalPoints} pkt, ${activeSheet.totalTasks} zadań) z oryginalnymi stronami PDF i naniesionymi rozwiązaniami.`
               : "Kliknij zadanie, aby odsłonić oficjalną odpowiedź z klucza CKE."}
           </p>
+
+          <InlineSupportBar placement="matura" variant="coffee" />
 
           {activeSheet ? (
             filteredSheetTasks.length === 0 ? (
