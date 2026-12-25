@@ -11,9 +11,9 @@ import { getSidebarNavigation } from "@/server";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Podręczniki PDF + EPUB — SportNotes",
+  title: "PDF + Audio EPUB (ElevenReader) — SportNotes",
   description:
-    "Jednorazowy zakup wydań offline SportNotes: Biologia Matura CKE (PDF + Audio EPUB, 49 zł), Chemia Matura CKE (PDF + Audio EPUB, 49 zł) oraz Kompendium Anatomia (PDF + EPUB, 99 zł).",
+    "Online czytasz za darmo — kup raz za wygodę offline i odsłuch. Podręczniki PDF A4 + specjalne wydania Audio-EPUB3 pod ElevenReader: Biologia (49 zł, 142 str.), Chemia (49 zł, 175 str.), Anatomia (99 zł, 841 str.).",
 };
 
 export default async function KsiazkiPage({

@@ -8,7 +8,9 @@ import {
   Download,
   Headphones,
   Loader2,
+  Minus,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import { trackInitiateCheckout } from "@/lib/metaPixel";
 import { DEFAULT_SUPPORT_EMAIL } from "@/lib/social";
@@ -28,6 +30,33 @@ export interface BookStoreItem {
   sampleEpubUrl: string | null;
   checkoutReady: boolean;
 }
+
+const COMPARISON_ROWS = [
+  {
+    feature: "Czytanie lekcji w przeglądarce",
+    free: true,
+    bundle: true,
+    note: "Zawsze za darmo na sportnotes.online",
+  },
+  {
+    feature: "Cały podręcznik w 1 pliku PDF A4 (druk / iPad GoodNotes)",
+    free: false,
+    bundle: true,
+    note: "142 / 175 / 841 stron ze spisem treści i ramkami CKE",
+  },
+  {
+    feature: "Specjalna edycja Audio-EPUB przepisana pod ElevenReader",
+    free: false,
+    bundle: true,
+    note: "Wzory, reakcje i tabele zamienione na płynną mowę",
+  },
+  {
+    feature: "Jednorazowy zakup bez abonamentu i reklam",
+    free: true,
+    bundle: true,
+    note: "Płacisz raz — pliki zostają z Tobą na zawsze",
+  },
+] as const;
 
 export function BookStoreSection({
   books,
@@ -78,27 +107,115 @@ export function BookStoreSection({
   return (
     <section
       aria-labelledby="books-store-heading"
-      className="w-full space-y-6"
+      className="w-full space-y-8"
     >
-      <div className="space-y-2">
+      {/* Hero */}
+      <div className="space-y-3">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-          <BookOpen className="size-3.5" aria-hidden="true" />
-          <span>Wydania Offline • Zero subskrypcji</span>
+          <Headphones className="size-3.5" aria-hidden="true" />
+          <span>Audio EPUB (ElevenReader) + Offline PDF A4</span>
         </span>
         <h2
           id="books-store-heading"
           className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-zinc-50"
         >
-          Podręczniki PDF + EPUB (jednorazowy zakup)
+          Online czytasz za darmo — tutaj kupujesz wygodę offline i audiobook
         </h2>
-        <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
-          Ucz się offline na iPadzie (GoodNotes), wydrukuj w formacie A4 albo wrzuć wydanie Audio-EPUB3 do aplikacji ElevenReader i słuchaj w drodze do szkoły.
+        <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
+          Wszystkie lekcje zostają bezpłatne w przeglądarce. Ten jednorazowy pakiet oszczędza godziny formatowania i zamienia cały przedmiot w <strong>dwa gotowe pliki</strong>: specjalną edycję <strong>Audio-EPUB3 do aplikacji ElevenReader</strong> (słuchasz w drodze do szkoły, na spacerze albo siłowni) oraz elegancki <strong>podręcznik PDF A4</strong> do druku i notatek na iPadzie (GoodNotes).
         </p>
+      </div>
+
+      {/* Compact comparison block: Free online vs PDF + Audio EPUB */}
+      <div
+        aria-label="Porównanie wersji darmowej online i pakietu PDF plus Audio EPUB"
+        className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white dark:border-zinc-800/90 dark:bg-[#0e0e12]"
+      >
+        <div className="border-b border-slate-200/80 bg-slate-50/80 px-4 py-3 sm:px-5 dark:border-zinc-800/80 dark:bg-[#131318]">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-zinc-100">
+            Czytaj za darmo online vs Pakiet PDF + Audio EPUB
+          </h3>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[520px] border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-slate-200/80 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:border-zinc-800/80 dark:text-zinc-400">
+                <th className="px-4 py-2.5 sm:px-5">Co otrzymujesz</th>
+                <th className="px-4 py-2.5 text-center sm:px-5">Online (0 zł)</th>
+                <th className="px-4 py-2.5 text-center text-emerald-700 sm:px-5 dark:text-emerald-400">
+                  Pakiet (od 49 zł)
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-zinc-800/70">
+              {COMPARISON_ROWS.map((row) => (
+                <tr key={row.feature} className="align-middle">
+                  <td className="px-4 py-3 sm:px-5">
+                    <p className="font-medium text-slate-900 dark:text-zinc-100">
+                      {row.feature}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-slate-500 dark:text-zinc-400">
+                      {row.note}
+                    </p>
+                  </td>
+                  <td className="px-4 py-3 text-center sm:px-5">
+                    {row.free ? (
+                      <Check
+                        className="mx-auto size-4 text-slate-500 dark:text-zinc-400"
+                        aria-label="Tak"
+                      />
+                    ) : (
+                      <Minus
+                        className="mx-auto size-4 text-slate-300 dark:text-zinc-600"
+                        aria-label="Nie"
+                      />
+                    )}
+                  </td>
+                  <td className="px-4 py-3 text-center sm:px-5">
+                    <Check
+                      className="mx-auto size-4 text-emerald-600 dark:text-emerald-400"
+                      aria-label="Tak"
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Why the EPUB sounds natural in ElevenReader */}
+      <div className="rounded-2xl border border-slate-200/90 bg-slate-50/75 p-4 sm:p-5 dark:border-zinc-800/90 dark:bg-[#121217]">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <Sparkles className="size-3.5" aria-hidden="true" />
+              <span>Dlaczego ten EPUB brzmi naturalnie w ElevenReader?</span>
+            </div>
+            <p className="text-xs leading-relaxed text-slate-700 sm:text-[13px] dark:text-zinc-300">
+              To <strong>nie jest surowy zrzut strony internetowej</strong>. Każdy wzór chemiczny, reakcja, skrót i tabela zostały specjalnie przepisane na płynną, mówioną polszczyznę — tak, żeby dało się uczyć ze słuchu bez patrzenia w ekran.
+            </p>
+          </div>
+          <ol className="grid shrink-0 grid-cols-1 gap-2 text-[11px] sm:grid-cols-3 lg:w-[460px]">
+            <li className="rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-slate-700 dark:border-zinc-800 dark:bg-[#0c0c10] dark:text-zinc-300">
+              <strong className="block text-slate-950 dark:text-zinc-100">1. Wrzuć 1 plik</strong>
+              Importuj → Prześlij <code>.epub</code> w darmowym ElevenReader.
+            </li>
+            <li className="rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-slate-700 dark:border-zinc-800 dark:bg-[#0c0c10] dark:text-zinc-300">
+              <strong className="block text-slate-950 dark:text-zinc-100">2. Wybierz głos</strong>
+              Naturalny polski lektor z biblioteki aplikacji (~10 sek.).
+            </li>
+            <li className="rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-slate-700 dark:border-zinc-800 dark:bg-[#0c0c10] dark:text-zinc-300">
+              <strong className="block text-slate-950 dark:text-zinc-100">3. Słuchaj offline</strong>
+              W autobusie, na spacerze albo siłowni — bez reklam.
+            </li>
+          </ol>
+        </div>
       </div>
 
       {wasCanceled && (
         <div className="rounded-xl border border-amber-300/70 bg-amber-50/80 px-4 py-3 text-xs text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200">
-          Płatność została przerwana — możesz spokojnie wybrać podręcznik i dokończyć zamówienie, gdy będziesz gotowy.
+          Płatność została przerwana — możesz spokojnie przetestować darmowe próbki PDF i EPUB i wrócić, gdy będziesz gotowy.
         </div>
       )}
 
@@ -112,10 +229,10 @@ export function BookStoreSection({
         </div>
       )}
 
+      {/* Product cards */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {books.map((book) => {
           const isLoading = loadingSlug === book.slug;
-          const isAudioBundle = book.formatLabel.includes("Audio");
           return (
             <article
               key={book.slug}
@@ -134,11 +251,7 @@ export function BookStoreSection({
                   {book.badge}
                 </span>
                 <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500 dark:text-zinc-400">
-                  {isAudioBundle ? (
-                    <Headphones className="size-3.5" aria-hidden="true" />
-                  ) : (
-                    <BookOpen className="size-3.5" aria-hidden="true" />
-                  )}
+                  <Headphones className="size-3.5" aria-hidden="true" />
                   <span>{book.formatLabel}</span>
                 </span>
               </div>
@@ -193,11 +306,23 @@ export function BookStoreSection({
                         <span>Przekierowuję do płatności...</span>
                       </>
                     ) : book.checkoutReady ? (
-                      <span>Kup teraz — {book.pricePln} zł →</span>
+                      <span>Kup pakiet PDF + EPUB ({book.pricePln} zł) →</span>
                     ) : (
-                      <span>Kup PDF + EPUB (wkrótce online)</span>
+                      <span>Kup pakiet PDF + EPUB (wkrótce online)</span>
                     )}
                   </button>
+
+                  {book.sampleEpubUrl ? (
+                    <a
+                      href={book.sampleEpubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="focus-ring inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-50/70 px-3 py-1.5 text-center text-[11px] font-semibold text-emerald-900 transition-colors hover:bg-emerald-100/80 dark:border-emerald-500/35 dark:bg-emerald-950/25 dark:text-emerald-300 dark:hover:bg-emerald-950/45"
+                    >
+                      <Headphones className="size-3.5 shrink-0" aria-hidden="true" />
+                      <span>Pobierz darmowy 1. rozdział EPUB i przetestuj w ElevenReader</span>
+                    </a>
+                  ) : null}
 
                   {book.samplePdfUrl ? (
                     <a
@@ -206,20 +331,8 @@ export function BookStoreSection({
                       rel="noopener noreferrer"
                       className="focus-ring inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-zinc-700 dark:bg-[#141418] dark:text-zinc-200 dark:hover:bg-zinc-800"
                     >
-                      <Download className="size-3.5" aria-hidden="true" />
+                      <Download className="size-3.5 shrink-0" aria-hidden="true" />
                       <span>Pobierz darmowy 1. rozdział (PDF)</span>
-                    </a>
-                  ) : null}
-
-                  {book.sampleEpubUrl ? (
-                    <a
-                      href={book.sampleEpubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="focus-ring inline-flex min-h-[34px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-1 text-[11px] font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-zinc-800 dark:bg-[#111114] dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
-                    >
-                      <Headphones className="size-3" aria-hidden="true" />
-                      <span>Pobierz próbkę Audio (EPUB)</span>
                     </a>
                   ) : null}
                 </div>
@@ -228,6 +341,13 @@ export function BookStoreSection({
           );
         })}
       </div>
+
+      <p className="flex items-center gap-2 text-xs text-slate-500 dark:text-zinc-400">
+        <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
+        <span>
+          Po zakupie dostajesz od razu dwa osobne przyciski pobierania (PDF + EPUB), ważne natychmiast bez zakładania abonamentu.
+        </span>
+      </p>
     </section>
   );
 }

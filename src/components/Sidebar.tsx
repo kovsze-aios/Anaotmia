@@ -226,7 +226,7 @@ export function SidebarDrawer({
             className="drawer-link drawer-link--section focus-ring"
             onClick={onClose}
           >
-            <BookOpen className="inline-block w-4 h-4 mr-2 text-slate-600 dark:text-zinc-400" aria-hidden="true" /> PODRĘCZNIKI PDF
+            <BookOpen className="inline-block w-4 h-4 mr-2 text-slate-600 dark:text-zinc-400" aria-hidden="true" /> PODRĘCZNIKI PDF + AUDIO
           </Link>
 
           <div className="mobile-drawer__divider" />

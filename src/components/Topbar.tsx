@@ -86,7 +86,7 @@ export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
               aria-current={onBooks ? "page" : undefined}
             >
               <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Podręczniki PDF</span>
+              <span>PDF + Audio</span>
             </Link>
             <span
               aria-hidden="true"
