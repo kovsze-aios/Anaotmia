@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import type { SportNotesBookProduct } from "./books";
 import type { SportNotesProduct } from "./pricing";
 
 export function verifyStripeWebhookSignature(
@@ -147,4 +148,117 @@ export async function createStripeCheckoutSession(params: {
   }
 
   return { id, url };
+}
+
+export async function createBookCheckoutSession(params: {
+  stripeSecretKey: string;
+  book: SportNotesBookProduct;
+  origin: string;
+  stripePriceId?: string | null;
+  customerEmail?: string | null;
+}): Promise<{ id: string; url: string }> {
+  const cleanOrigin = params.origin.replace(/\/$/, "");
+  const form = new URLSearchParams();
+  form.set("mode", "payment");
+  form.set("locale", "pl");
+  form.set("line_items[0][quantity]", "1");
+
+  if (params.customerEmail?.trim()) {
+    form.set("customer_email", params.customerEmail.trim().toLowerCase());
+  }
+
+  if (params.stripePriceId?.trim()) {
+    form.set("line_items[0][price]", params.stripePriceId.trim());
+  } else {
+    form.set("line_items[0][price_data][currency]", "pln");
+    form.set(
+      "line_items[0][price_data][unit_amount]",
+      String(params.book.unitAmountGrosze),
+    );
+    form.set("line_items[0][price_data][product_data][name]", params.book.title);
+    form.set(
+      "line_items[0][price_data][product_data][description]",
+      params.book.subtitle,
+    );
+  }
+
+  form.set("metadata[purchase_kind]", "book");
+  form.set("metadata[product_slug]", params.book.slug);
+  form.set("metadata[amount_pln]", String(params.book.pricePln));
+  form.set(
+    "success_url",
+    `${cleanOrigin}/platnosc/sukces?session_id={CHECKOUT_SESSION_ID}&product=${encodeURIComponent(params.book.slug)}`,
+  );
+  form.set(
+    "cancel_url",
+    `${cleanOrigin}/ksiazki?canceled=1&product=${encodeURIComponent(params.book.slug)}`,
+  );
+
+  const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${params.stripeSecretKey}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: form.toString(),
+    cache: "no-store",
+  });
+
+  const rawText = await res.text();
+  let data: Record<string, unknown> = {};
+  try {
+    data = JSON.parse(rawText) as Record<string, unknown>;
+  } catch {
+    throw new Error(`Stripe zwrócił nieprawidłową odpowiedź (HTTP ${res.status}).`);
+  }
+
+  if (!res.ok) {
+    const errObj = data.error as { message?: string } | undefined;
+    throw new Error(
+      errObj?.message || `Błąd Stripe Checkout (HTTP ${res.status}).`,
+    );
+  }
+
+  const id = typeof data.id === "string" ? data.id : "";
+  const url = typeof data.url === "string" ? data.url : "";
+  if (!id || !url) {
+    throw new Error("Brak adresu URL sesji płatności Stripe.");
+  }
+
+  return { id, url };
+}
+
+export async function retrieveStripeCheckoutSession(params: {
+  stripeSecretKey: string;
+  sessionId: string;
+}): Promise<{
+  id: string;
+  payment_status?: string;
+  metadata?: Record<string, string | undefined>;
+} | null> {
+  const cleanId = params.sessionId.trim();
+  if (!cleanId || !/^cs_[A-Za-z0-9_]+$/.test(cleanId)) {
+    return null;
+  }
+
+  const res = await fetch(
+    `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(cleanId)}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${params.stripeSecretKey}`,
+      },
+      cache: "no-store",
+    },
+  );
+  if (!res.ok) return null;
+  try {
+    return (await res.json()) as {
+      id: string;
+      payment_status?: string;
+      metadata?: Record<string, string | undefined>;
+    };
+  } catch {
+    return null;
+  }
 }

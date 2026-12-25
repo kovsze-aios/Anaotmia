@@ -10,6 +10,7 @@ import {
   type SpeechPlaybackRate,
 } from "@/lib/speechText";
 import { ChemistryRichText } from "@/components/textbook/ChemicalEquationBlock";
+import { ElevenReaderHelperButton } from "@/components/audio/ElevenReaderHelperButton";
 
 const DEFAULT_VOICE: NeuralVoiceId = "pl-PL-ZofiaNeural";
 const SPEED_OPTIONS: SpeechPlaybackRate[] = [1, 1.25, 1.5];
@@ -54,6 +55,8 @@ export function CourseAudioSummaryPlayer({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const sessionIdRef = useRef(0);
   const speechWatchdogRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const keepAliveRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const modeRef = useRef<"none" | "audio" | "speech">("none");
 
   const clearSpeechWatchdog = useCallback(() => {
@@ -63,10 +66,18 @@ export function CourseAudioSummaryPlayer({
     }
   }, []);
 
+  const clearKeepAlive = useCallback(() => {
+    if (keepAliveRef.current !== null) {
+      clearInterval(keepAliveRef.current);
+      keepAliveRef.current = null;
+    }
+  }, []);
+
   const stopPlayback = useCallback(() => {
     sessionIdRef.current += 1;
     modeRef.current = "none";
     clearSpeechWatchdog();
+    clearKeepAlive();
 
     const audio = audioRef.current;
     if (audio) {
@@ -84,14 +95,34 @@ export function CourseAudioSummaryPlayer({
 
     setCurrentTime(0);
     setStatus("idle");
-  }, [clearSpeechWatchdog]);
+  }, [clearSpeechWatchdog, clearKeepAlive]);
 
   useEffect(() => {
     setMounted(true);
+
+    const refreshVoices = () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        voicesRef.current = window.speechSynthesis.getVoices();
+      }
+    };
+
+    const handlePageExit = () => {
+      stopPlayback();
+    };
+
+    refreshVoices();
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.getVoices();
+      window.speechSynthesis.addEventListener?.("voiceschanged", refreshVoices);
     }
+    window.addEventListener("pagehide", handlePageExit);
+    window.addEventListener("beforeunload", handlePageExit);
+
     return () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.removeEventListener?.("voiceschanged", refreshVoices);
+      }
+      window.removeEventListener("pagehide", handlePageExit);
+      window.removeEventListener("beforeunload", handlePageExit);
       stopPlayback();
     };
   }, [stopPlayback]);
@@ -139,12 +170,31 @@ export function CourseAudioSummaryPlayer({
       utterance.lang = "pl-PL";
       utterance.rate = rate;
 
-      const availableVoices = window.speechSynthesis.getVoices();
+      const availableVoices =
+        voicesRef.current.length > 0
+          ? voicesRef.current
+          : window.speechSynthesis.getVoices();
       const chosen = pickBestPolishVoice(availableVoices, DEFAULT_VOICE);
       if (chosen) {
         utterance.voice = chosen;
         utterance.lang = chosen.lang || "pl-PL";
       }
+
+      clearKeepAlive();
+      keepAliveRef.current = setInterval(() => {
+        if (sessionId !== sessionIdRef.current) {
+          clearKeepAlive();
+          return;
+        }
+        try {
+          if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+            window.speechSynthesis.pause();
+            window.speechSynthesis.resume();
+          }
+        } catch {
+          clearKeepAlive();
+        }
+      }, 10000);
 
       utterance.onstart = () => {
         if (sessionId !== sessionIdRef.current) return;
@@ -157,12 +207,14 @@ export function CourseAudioSummaryPlayer({
       utterance.onend = () => {
         if (sessionId !== sessionIdRef.current) return;
         clearSpeechWatchdog();
+        clearKeepAlive();
         speakBrowserFrom(idx + 1, sessionId, rate);
       };
 
       utterance.onerror = () => {
         if (sessionId !== sessionIdRef.current) return;
         clearSpeechWatchdog();
+        clearKeepAlive();
         modeRef.current = "none";
         setStatus("idle");
         setFallbackNotice(
@@ -174,6 +226,7 @@ export function CourseAudioSummaryPlayer({
         window.speechSynthesis.speak(utterance);
       } catch {
         clearSpeechWatchdog();
+        clearKeepAlive();
         modeRef.current = "none";
         setStatus("idle");
         return;
@@ -182,6 +235,7 @@ export function CourseAudioSummaryPlayer({
       speechWatchdogRef.current = setTimeout(() => {
         if (sessionId !== sessionIdRef.current || started) return;
         window.speechSynthesis.cancel();
+        clearKeepAlive();
         modeRef.current = "none";
         setStatus("idle");
         setFallbackNotice(
@@ -189,7 +243,7 @@ export function CourseAudioSummaryPlayer({
         );
       }, SPEECH_WATCHDOG_MS);
     },
-    [chunks, clearSpeechWatchdog],
+    [chunks, clearKeepAlive, clearSpeechWatchdog],
   );
 
   const handleTogglePlay = () => {
@@ -327,6 +381,7 @@ export function CourseAudioSummaryPlayer({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <ElevenReaderHelperButton />
           <button
             type="button"
             data-testid="course-audio-speed-btn"

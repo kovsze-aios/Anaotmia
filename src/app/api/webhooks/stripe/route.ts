@@ -65,7 +65,15 @@ export async function POST(req: Request) {
     eventType === "checkout.session.async_payment_succeeded"
   ) {
     const metadata = sessionObj?.metadata ?? {};
+    const purchaseKind = String(metadata.purchase_kind ?? "").trim();
     const productSlug = String(metadata.product_slug ?? "").trim();
+
+    if (purchaseKind === "book") {
+      // One-time book downloads are verified directly against the paid Stripe
+      // Checkout session via `/api/checkout/books/download`.
+      return NextResponse.json({ received: true, kind: "book" }, { status: 200 });
+    }
+
     const product = getProductBySlug(productSlug);
     const email = String(
       metadata.email ||

@@ -151,7 +151,14 @@ export function htmlToSpeechText(html: string): string {
     .replace(/\$/g, "")
     .replace(/\\(?:ce|pu|text|overset|underset)\{([^}]*)\}/g, "$1")
     .replace(/<=>/g, " w równowadze z ")
-    .replace(/->/g, " daje ");
+    .replace(/⇌/g, " w równowadze z ")
+    .replace(/->/g, " daje ")
+    .replace(/→/g, " daje ")
+    .replace(/°C/g, " stopni Celsjusza")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/(^|\s)\*([^*\s][^*]*?)\*(?=\s|[.,;:!?]|$)/g, "$1$2")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/^[ \t]*#{1,6}[ \t]+/gm, "");
 
   return chemCleaned
     .replace(BLOCK_TAG, "\n")

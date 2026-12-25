@@ -3,6 +3,7 @@ import { Topbar } from "@/components/Topbar";
 import { Topics } from "@/components/Topics";
 import { Footer } from "@/components/Footer";
 import { AtlasStage } from "@/components/atlas/AtlasStage";
+import { HomeBooksBanner } from "@/components/books/HomeBooksBanner";
 import { getSidebarNavigation } from "@/server";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function Home() {
       */}
       <AtlasStage />
       <div className="l-container">
+        <HomeBooksBanner />
         <Topics />
       </div>
       <Footer />

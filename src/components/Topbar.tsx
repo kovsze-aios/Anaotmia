@@ -25,6 +25,7 @@ export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
   const onAtlas = pathname === "/" || pathname.startsWith("/atlas");
   const onTheory = pathname.startsWith("/theory");
   const onMatura = pathname.startsWith("/matura");
+  const onBooks = pathname.startsWith("/ksiazki");
   const onCourses = pathname.startsWith("/kursy");
   const maturaLabel = locale === "pl" ? "Matura CKE" : "CKE Exams";
 
@@ -78,6 +79,14 @@ export function Topbar({ navigation }: { navigation: SidebarNavigation }) {
             >
               <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{maturaLabel}</span>
+            </Link>
+            <Link
+              href="/ksiazki"
+              className={`topbar-nav__link focus-ring ${onBooks ? "is-active" : ""}`}
+              aria-current={onBooks ? "page" : undefined}
+            >
+              <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Podręczniki PDF</span>
             </Link>
             <span
               aria-hidden="true"

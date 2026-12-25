@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Play, Square } from "lucide-react";
 import { useI18n } from "@/i18n";
+import { ElevenReaderHelperButton } from "@/components/audio/ElevenReaderHelperButton";
 import {
   chunkForSpeech,
   htmlToSpeechText,
@@ -45,7 +46,7 @@ export function TextToSpeechPlayer({
   const chunks = useMemo(() => {
     const bodyText = htmlToSpeechText(html);
     const combined = title ? `${title}\n${bodyText}` : bodyText;
-    return chunkForSpeech(combined);
+    return chunkForSpeech(combined, 180);
   }, [title, html]);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -53,6 +54,15 @@ export function TextToSpeechPlayer({
   const blobCacheRef = useRef<Map<string, string>>(new Map());
   const sessionIdRef = useRef(0);
   const autoPlayedChapterRef = useRef<string | null>(null);
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+  const keepAliveRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const clearKeepAlive = useCallback(() => {
+    if (keepAliveRef.current !== null) {
+      clearInterval(keepAliveRef.current);
+      keepAliveRef.current = null;
+    }
+  }, []);
 
   const clearAudioCache = useCallback(() => {
     for (const url of blobCacheRef.current.values()) {
@@ -63,6 +73,7 @@ export function TextToSpeechPlayer({
 
   const stopPlayback = useCallback(() => {
     sessionIdRef.current += 1;
+    clearKeepAlive();
 
     if (abortRef.current) {
       abortRef.current.abort();
@@ -82,16 +93,34 @@ export function TextToSpeechPlayer({
     }
 
     setStatus("idle");
-  }, []);
+  }, [clearKeepAlive]);
 
   useEffect(() => {
     setMounted(true);
 
+    const refreshVoices = () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        voicesRef.current = window.speechSynthesis.getVoices();
+      }
+    };
+
+    const handlePageExit = () => {
+      stopPlayback();
+    };
+
+    refreshVoices();
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.getVoices();
+      window.speechSynthesis.addEventListener?.("voiceschanged", refreshVoices);
     }
+    window.addEventListener("pagehide", handlePageExit);
+    window.addEventListener("beforeunload", handlePageExit);
 
     return () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.removeEventListener?.("voiceschanged", refreshVoices);
+      }
+      window.removeEventListener("pagehide", handlePageExit);
+      window.removeEventListener("beforeunload", handlePageExit);
       stopPlayback();
       clearAudioCache();
     };
@@ -166,26 +195,48 @@ export function TextToSpeechPlayer({
       utterance.lang = "pl-PL";
       utterance.rate = DEFAULT_RATE;
 
-      const availableVoices = window.speechSynthesis.getVoices();
+      const availableVoices =
+        voicesRef.current.length > 0
+          ? voicesRef.current
+          : window.speechSynthesis.getVoices();
       const chosen = pickBestPolishVoice(availableVoices, DEFAULT_VOICE);
       if (chosen) {
         utterance.voice = chosen;
         utterance.lang = chosen.lang || "pl-PL";
       }
 
+      clearKeepAlive();
+      // Chromium workaround: keep speechSynthesis alive on longer chapters.
+      keepAliveRef.current = setInterval(() => {
+        if (sessionId !== sessionIdRef.current) {
+          clearKeepAlive();
+          return;
+        }
+        try {
+          if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+            window.speechSynthesis.pause();
+            window.speechSynthesis.resume();
+          }
+        } catch {
+          clearKeepAlive();
+        }
+      }, 10000);
+
       utterance.onend = () => {
         if (sessionId !== sessionIdRef.current) return;
+        clearKeepAlive();
         speakBrowserFrom(idx + 1, sessionId);
       };
 
       utterance.onerror = () => {
         if (sessionId !== sessionIdRef.current) return;
+        clearKeepAlive();
         setStatus("idle");
       };
 
       window.speechSynthesis.speak(utterance);
     },
-    [chunks, handleFinishedChapter],
+    [chunks, clearKeepAlive, handleFinishedChapter],
   );
 
   const speakNeuralFrom = useCallback(
@@ -283,21 +334,24 @@ export function TextToSpeechPlayer({
   const label = isActive ? t.reader.stopListening : t.reader.listen;
 
   return (
-    <button
-      type="button"
-      onClick={handleTogglePlay}
-      aria-label={label}
-      aria-pressed={isActive}
-      title={label}
-      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-200 bg-white/95 text-zinc-900 shadow-lg backdrop-blur-md transition-colors hover:bg-zinc-100 focus-ring dark:border-zinc-800 dark:bg-zinc-950/95 dark:text-zinc-100 dark:hover:bg-zinc-900 print:hidden"
-    >
-      {status === "loading" ? (
-        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-      ) : status === "playing" ? (
-        <Square className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-      ) : (
-        <Play className="h-4 w-4 translate-x-0.5 fill-current" aria-hidden="true" />
-      )}
-    </button>
+    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:right-6 z-40 flex items-center gap-2 print:hidden">
+      <ElevenReaderHelperButton compact />
+      <button
+        type="button"
+        onClick={handleTogglePlay}
+        aria-label={label}
+        aria-pressed={isActive}
+        title={label}
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-200 bg-white/95 text-zinc-900 shadow-lg backdrop-blur-md transition-colors hover:bg-zinc-100 focus-ring dark:border-zinc-800 dark:bg-zinc-950/95 dark:text-zinc-100 dark:hover:bg-zinc-900"
+      >
+        {status === "loading" ? (
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        ) : status === "playing" ? (
+          <Square className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+        ) : (
+          <Play className="h-4 w-4 translate-x-0.5 fill-current" aria-hidden="true" />
+        )}
+      </button>
+    </div>
   );
 }
